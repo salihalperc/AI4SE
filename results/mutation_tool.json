@@ -1,0 +1,131 @@
+{
+  "tool": "mutmut",
+  "version": "3.8.1",
+  "mutators_file_sha256": "ec999655e5d3ff1907664e9acedd414131d36829248560eedc18084e79447d8f",
+  "operators": [
+    {
+      "node_type": "cst.BaseNumber",
+      "operator": "operator_number",
+      "doc": ""
+    },
+    {
+      "node_type": "cst.BaseString",
+      "operator": "operator_string",
+      "doc": ""
+    },
+    {
+      "node_type": "cst.Name",
+      "operator": "operator_name",
+      "doc": ""
+    },
+    {
+      "node_type": "cst.Assign",
+      "operator": "operator_assignment",
+      "doc": "mutate `a = b` to `a = None` and `a = None` to `a = \"\"`"
+    },
+    {
+      "node_type": "cst.AnnAssign",
+      "operator": "operator_assignment",
+      "doc": "mutate `a = b` to `a = None` and `a = None` to `a = \"\"`"
+    },
+    {
+      "node_type": "cst.AugAssign",
+      "operator": "operator_augmented_assignment",
+      "doc": "mutate all augmented assignments (+=, *=, |=, etc.) to normal = assignments"
+    },
+    {
+      "node_type": "cst.UnaryOperation",
+      "operator": "operator_remove_unary_ops",
+      "doc": ""
+    },
+    {
+      "node_type": "cst.Call",
+      "operator": "operator_dict_arguments",
+      "doc": "mutate dict(a=b, c=d) to dict(aXX=b, c=d) and dict(a=b, cXX=d)"
+    },
+    {
+      "node_type": "cst.Call",
+      "operator": "operator_arg_removal",
+      "doc": "try to drop each arg in a function call, e.g. foo(a, b) -> foo(b), foo(a)"
+    },
+    {
+      "node_type": "cst.Call",
+      "operator": "operator_symmetric_string_methods_swap",
+      "doc": "try to swap string method to opposite e.g. a.lower() -> a.upper()"
+    },
+    {
+      "node_type": "cst.Call",
+      "operator": "operator_unsymmetrical_string_methods_swap",
+      "doc": "Try to handle specific mutations of string, which useful only in specific args combination."
+    },
+    {
+      "node_type": "cst.Lambda",
+      "operator": "operator_lambda",
+      "doc": ""
+    },
+    {
+      "node_type": "cst.CSTNode",
+      "operator": "operator_keywords",
+      "doc": ""
+    },
+    {
+      "node_type": "cst.CSTNode",
+      "operator": "operator_swap_op",
+      "doc": ""
+    },
+    {
+      "node_type": "cst.Match",
+      "operator": "operator_match",
+      "doc": "Drop the case statements in a match."
+    },
+    {
+      "node_type": "cst.IfExp",
+      "operator": "operator_if_exp",
+      "doc": "Force a ternary down each branch by neutralising its condition."
+    }
+  ],
+  "operator_swap_table": [
+    "cst.Plus -> cst.Minus",
+    "cst.Add -> cst.Subtract",
+    "cst.Minus -> cst.Plus",
+    "cst.Subtract -> cst.Add",
+    "cst.Multiply -> cst.Divide",
+    "cst.Divide -> cst.Multiply",
+    "cst.FloorDivide -> cst.Divide",
+    "cst.Modulo -> cst.Divide",
+    "cst.LeftShift -> cst.RightShift",
+    "cst.RightShift -> cst.LeftShift",
+    "cst.BitAnd -> cst.BitOr",
+    "cst.BitOr -> cst.BitAnd",
+    "cst.BitXor -> cst.BitAnd",
+    "cst.Power -> cst.Multiply",
+    "cst.AddAssign -> cst.SubtractAssign",
+    "cst.SubtractAssign -> cst.AddAssign",
+    "cst.MultiplyAssign -> cst.DivideAssign",
+    "cst.DivideAssign -> cst.MultiplyAssign",
+    "cst.FloorDivideAssign -> cst.DivideAssign",
+    "cst.ModuloAssign -> cst.DivideAssign",
+    "cst.LeftShiftAssign -> cst.RightShiftAssign",
+    "cst.RightShiftAssign -> cst.LeftShiftAssign",
+    "cst.BitAndAssign -> cst.BitOrAssign",
+    "cst.BitOrAssign -> cst.BitAndAssign",
+    "cst.BitXorAssign -> cst.BitAndAssign",
+    "cst.PowerAssign -> cst.MultiplyAssign",
+    "cst.LessThan -> cst.LessThanEqual",
+    "cst.LessThanEqual -> cst.LessThan",
+    "cst.GreaterThan -> cst.GreaterThanEqual",
+    "cst.GreaterThanEqual -> cst.GreaterThan",
+    "cst.Equal -> cst.NotEqual",
+    "cst.NotEqual -> cst.Equal",
+    "cst.And -> cst.Or",
+    "cst.Or -> cst.And"
+  ],
+  "status_mapping_used": {
+    "killed": "killed",
+    "timeout": "killed",
+    "segfault": "killed",
+    "suspicious": "killed",
+    "survived": "survived",
+    "no_tests": "survived"
+  }
+}

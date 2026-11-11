@@ -53,7 +53,9 @@ mutation:
     suspicious: killed
     survived: survived
     no_tests: survived
-  fresh_mutants_dir_per_evaluation: false  # set true if mutmut's result caching proves unreliable (D14)
+  # Every evaluation runs mutmut in a fresh temp copy (D14): verified in M2 that re-running mutmut in the
+  # same dir after tests change keeps stale "survived" results (cache keyed by function hash).
+  max_children: null   # mutmut --max-children; null = mutmut default (CPU count)
 
 validation:
   flaky_reruns: 3

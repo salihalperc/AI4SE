@@ -43,6 +43,13 @@ python -m mgtg.subjects.humaneval        # builds workspaces/humaneval/HumanEval
 The dataset is committed at `data/humaneval/HumanEval.jsonl.gz` (MIT license, OpenAI). Its SHA-256 is checked
 against `config.yaml` before use. If the file is missing, it is downloaded again from the URL in the config.
 
+## Mutation runner pilot (milestone M2)
+
+```bash
+python -m mgtg.mutation.pilot --n 5      # mutmut on HumanEval_0..4 with M0 tests
+                                         # -> results/m2_pilot.json, results/mutation_tool.json
+```
+
 ## Repository layout
 
 | Path | Contents |

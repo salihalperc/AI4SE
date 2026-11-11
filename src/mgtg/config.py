@@ -88,7 +88,7 @@ class Mutation(_Strict):
     tool: Literal["mutmut"]
     version: str
     status_mapping: dict[str, MutantOutcome]
-    fresh_mutants_dir_per_evaluation: bool
+    max_children: int | None = Field(default=None, gt=0)
 
     @model_validator(mode="after")
     def _all_statuses_mapped(self) -> "Mutation":

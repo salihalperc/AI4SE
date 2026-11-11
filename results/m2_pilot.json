@@ -1,0 +1,671 @@
+{
+  "generated_at": "2026-11-11T11:09:16+00:00",
+  "command": "python -m mgtg.mutation.pilot --n 5",
+  "versions": {
+    "python": "3.11.0",
+    "mutmut": "3.8.1",
+    "platform": "macOS-26.5.2-arm64-arm-64bit"
+  },
+  "cpu_count": 8,
+  "max_children": null,
+  "summary": {
+    "n_workspaces": 5,
+    "n_mutmut_ok": 5,
+    "mutmut_wall_clock_s_per_workspace": {
+      "min": 0.606,
+      "max": 0.939,
+      "mean": 0.6866
+    },
+    "all_repeat_runs_stable": true,
+    "all_single_mutant_checks_agree": true
+  },
+  "workspaces": [
+    {
+      "workspace": "HumanEval_0",
+      "mutmut_status": "ok",
+      "wall_clock_s": 0.657,
+      "n_mutants": 9,
+      "n_killed": 8,
+      "ms_m0_without_equivalence_filter": 0.8888888888888888,
+      "status_counts": {
+        "killed": 8,
+        "survived": 1
+      },
+      "mutants": [
+        {
+          "name": "solution.x_has_close_elements__mutmut_1",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.037537,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -6,7 +6,7 @@\n     >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n     True\n     \"\"\"\n-    for idx, elem in enumerate(numbers):\n+    for idx, elem in enumerate(None):\n         for idx2, elem2 in enumerate(numbers):\n             if idx != idx2:\n                 distance = abs(elem - elem2)"
+        },
+        {
+          "name": "solution.x_has_close_elements__mutmut_2",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.03784,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -7,7 +7,7 @@\n     True\n     \"\"\"\n     for idx, elem in enumerate(numbers):\n-        for idx2, elem2 in enumerate(numbers):\n+        for idx2, elem2 in enumerate(None):\n             if idx != idx2:\n                 distance = abs(elem - elem2)\n                 if distance < threshold:"
+        },
+        {
+          "name": "solution.x_has_close_elements__mutmut_3",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.028866,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -8,7 +8,7 @@\n     \"\"\"\n     for idx, elem in enumerate(numbers):\n         for idx2, elem2 in enumerate(numbers):\n-            if idx != idx2:\n+            if idx == idx2:\n                 distance = abs(elem - elem2)\n                 if distance < threshold:\n                     return True"
+        },
+        {
+          "name": "solution.x_has_close_elements__mutmut_4",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.026685,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -9,7 +9,7 @@\n     for idx, elem in enumerate(numbers):\n         for idx2, elem2 in enumerate(numbers):\n             if idx != idx2:\n-                distance = abs(elem - elem2)\n+                distance = None\n                 if distance < threshold:\n                     return True\n "
+        },
+        {
+          "name": "solution.x_has_close_elements__mutmut_5",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.03696,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -9,7 +9,7 @@\n     for idx, elem in enumerate(numbers):\n         for idx2, elem2 in enumerate(numbers):\n             if idx != idx2:\n-                distance = abs(elem - elem2)\n+                distance = abs(None)\n                 if distance < threshold:\n                     return True\n "
+        },
+        {
+          "name": "solution.x_has_close_elements__mutmut_6",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.03104,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -9,7 +9,7 @@\n     for idx, elem in enumerate(numbers):\n         for idx2, elem2 in enumerate(numbers):\n             if idx != idx2:\n-                distance = abs(elem - elem2)\n+                distance = abs(elem + elem2)\n                 if distance < threshold:\n                     return True\n "
+        },
+        {
+          "name": "solution.x_has_close_elements__mutmut_7",
+          "status": "survived",
+          "outcome": "survived",
+          "exit_code": 0,
+          "duration_s": 0.033855,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -10,7 +10,7 @@\n         for idx2, elem2 in enumerate(numbers):\n             if idx != idx2:\n                 distance = abs(elem - elem2)\n-                if distance < threshold:\n+                if distance <= threshold:\n                     return True\n \n     return False"
+        },
+        {
+          "name": "solution.x_has_close_elements__mutmut_8",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.03368,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -11,6 +11,6 @@\n             if idx != idx2:\n                 distance = abs(elem - elem2)\n                 if distance < threshold:\n-                    return True\n+                    return False\n \n     return False"
+        },
+        {
+          "name": "solution.x_has_close_elements__mutmut_9",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.025461,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -13,4 +13,4 @@\n                 if distance < threshold:\n                     return True\n \n-    return False\n+    return True"
+        }
+      ],
+      "repeat_run": {
+        "mutmut_status": "ok",
+        "wall_clock_s": 0.704,
+        "same_ids_and_diffs": true,
+        "same_statuses": true
+      },
+      "single_mutant_cross_check": {
+        "n_checked": 5,
+        "n_agree": 5,
+        "wall_clock_s": 0.791,
+        "checks": [
+          {
+            "mutant": "<original>",
+            "mutmut_status": "original",
+            "expected": "passed",
+            "observed": "passed",
+            "agrees": true
+          },
+          {
+            "mutant": "solution.x_has_close_elements__mutmut_7",
+            "mutmut_status": "survived",
+            "expected": "passed",
+            "observed": "passed",
+            "agrees": true
+          },
+          {
+            "mutant": "solution.x_has_close_elements__mutmut_1",
+            "mutmut_status": "killed",
+            "expected": "failed",
+            "observed": "failed",
+            "agrees": true
+          },
+          {
+            "mutant": "solution.x_has_close_elements__mutmut_2",
+            "mutmut_status": "killed",
+            "expected": "failed",
+            "observed": "failed",
+            "agrees": true
+          },
+          {
+            "mutant": "solution.x_has_close_elements__mutmut_3",
+            "mutmut_status": "killed",
+            "expected": "failed",
+            "observed": "failed",
+            "agrees": true
+          }
+        ]
+      }
+    },
+    {
+      "workspace": "HumanEval_1",
+      "mutmut_status": "ok",
+      "wall_clock_s": 0.939,
+      "n_mutants": 21,
+      "n_killed": 21,
+      "ms_m0_without_equivalence_filter": 1.0,
+      "status_counts": {
+        "killed": 21
+      },
+      "mutants": [
+        {
+          "name": "solution.x_separate_paren_groups__mutmut_1",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.048962,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -6,7 +6,7 @@\n     >>> separate_paren_groups('( ) (( )) (( )( ))')\n     ['()', '(())', '(()())']\n     \"\"\"\n-    result = []\n+    result = None\n     current_string = []\n     current_depth = 0\n "
+        },
+        {
+          "name": "solution.x_separate_paren_groups__mutmut_2",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.043506,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -7,7 +7,7 @@\n     ['()', '(())', '(()())']\n     \"\"\"\n     result = []\n-    current_string = []\n+    current_string = None\n     current_depth = 0\n \n     for c in paren_string:"
+        },
+        {
+          "name": "solution.x_separate_paren_groups__mutmut_3",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.028249,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -8,7 +8,7 @@\n     \"\"\"\n     result = []\n     current_string = []\n-    current_depth = 0\n+    current_depth = None\n \n     for c in paren_string:\n         if c == '(':"
+        },
+        {
+          "name": "solution.x_separate_paren_groups__mutmut_4",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.036307,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -8,7 +8,7 @@\n     \"\"\"\n     result = []\n     current_string = []\n-    current_depth = 0\n+    current_depth = 1\n \n     for c in paren_string:\n         if c == '(':"
+        },
+        {
+          "name": "solution.x_separate_paren_groups__mutmut_5",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.0293,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -11,7 +11,7 @@\n     current_depth = 0\n \n     for c in paren_string:\n-        if c == '(':\n+        if c != '(':\n             current_depth += 1\n             current_string.append(c)\n         elif c == ')':"
+        },
+        {
+          "name": "solution.x_separate_paren_groups__mutmut_6",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.037035,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -11,7 +11,7 @@\n     current_depth = 0\n \n     for c in paren_string:\n-        if c == '(':\n+        if c == 'XX(XX':\n             current_depth += 1\n             current_string.append(c)\n         elif c == ')':"
+        },
+        {
+          "name": "solution.x_separate_paren_groups__mutmut_7",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.031158,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -12,7 +12,7 @@\n \n     for c in paren_string:\n         if c == '(':\n-            current_depth += 1\n+            current_depth = 1\n             current_string.append(c)\n         elif c == ')':\n             current_depth -= 1"
+        },
+        {
+          "name": "solution.x_separate_paren_groups__mutmut_8",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.037515,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -12,7 +12,7 @@\n \n     for c in paren_string:\n         if c == '(':\n-            current_depth += 1\n+            current_depth -= 1\n             current_string.append(c)\n         elif c == ')':\n             current_depth -= 1"
+        },
+        {
+          "name": "solution.x_separate_paren_groups__mutmut_9",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.028537,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -12,7 +12,7 @@\n \n     for c in paren_string:\n         if c == '(':\n-            current_depth += 1\n+            current_depth += 2\n             current_string.append(c)\n         elif c == ')':\n             current_depth -= 1"
+        },
+        {
+          "name": "solution.x_separate_paren_groups__mutmut_10",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.028918,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -13,7 +13,7 @@\n     for c in paren_string:\n         if c == '(':\n             current_depth += 1\n-            current_string.append(c)\n+            current_string.append(None)\n         elif c == ')':\n             current_depth -= 1\n             current_string.append(c)"
+        },
+        {
+          "name": "solution.x_separate_paren_groups__mutmut_11",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.039861,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -14,7 +14,7 @@\n         if c == '(':\n             current_depth += 1\n             current_string.append(c)\n-        elif c == ')':\n+        elif c != ')':\n             current_depth -= 1\n             current_string.append(c)\n "
+        },
+        {
+          "name": "solution.x_separate_paren_groups__mutmut_12",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.032187,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -14,7 +14,7 @@\n         if c == '(':\n             current_depth += 1\n             current_string.append(c)\n-        elif c == ')':\n+        elif c == 'XX)XX':\n             current_depth -= 1\n             current_string.append(c)\n "
+        },
+        {
+          "name": "solution.x_separate_paren_groups__mutmut_13",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.038334,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -15,7 +15,7 @@\n             current_depth += 1\n             current_string.append(c)\n         elif c == ')':\n-            current_depth -= 1\n+            current_depth = 1\n             current_string.append(c)\n \n             if current_depth == 0:"
+        },
+        {
+          "name": "solution.x_separate_paren_groups__mutmut_14",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.029443,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -15,7 +15,7 @@\n             current_depth += 1\n             current_string.append(c)\n         elif c == ')':\n-            current_depth -= 1\n+            current_depth += 1\n             current_string.append(c)\n \n             if current_depth == 0:"
+        },
+        {
+          "name": "solution.x_separate_paren_groups__mutmut_15",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.028709,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -15,7 +15,7 @@\n             current_depth += 1\n             current_string.append(c)\n         elif c == ')':\n-            current_depth -= 1\n+            current_depth -= 2\n             current_string.append(c)\n \n             if current_depth == 0:"
+        },
+        {
+          "name": "solution.x_separate_paren_groups__mutmut_16",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.02776,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -16,7 +16,7 @@\n             current_string.append(c)\n         elif c == ')':\n             current_depth -= 1\n-            current_string.append(c)\n+            current_string.append(None)\n \n             if current_depth == 0:\n                 result.append(''.join(current_string))"
+        },
+        {
+          "name": "solution.x_separate_paren_groups__mutmut_17",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.030738,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -18,7 +18,7 @@\n             current_depth -= 1\n             current_string.append(c)\n \n-            if current_depth == 0:\n+            if current_depth != 0:\n                 result.append(''.join(current_string))\n                 current_string.clear()\n "
+        },
+        {
+          "name": "solution.x_separate_paren_groups__mutmut_18",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.030812,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -18,7 +18,7 @@\n             current_depth -= 1\n             current_string.append(c)\n \n-            if current_depth == 0:\n+            if current_depth == 1:\n                 result.append(''.join(current_string))\n                 current_string.clear()\n "
+        },
+        {
+          "name": "solution.x_separate_paren_groups__mutmut_19",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.025598,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -19,7 +19,7 @@\n             current_string.append(c)\n \n             if current_depth == 0:\n-                result.append(''.join(current_string))\n+                result.append(None)\n                 current_string.clear()\n \n     return result"
+        },
+        {
+          "name": "solution.x_separate_paren_groups__mutmut_20",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.025385,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -19,7 +19,7 @@\n             current_string.append(c)\n \n             if current_depth == 0:\n-                result.append(''.join(current_string))\n+                result.append(''.join(None))\n                 current_string.clear()\n \n     return result"
+        },
+        {
+          "name": "solution.x_separate_paren_groups__mutmut_21",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.022005,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -19,7 +19,7 @@\n             current_string.append(c)\n \n             if current_depth == 0:\n-                result.append(''.join(current_string))\n+                result.append('XXXX'.join(current_string))\n                 current_string.clear()\n \n     return result"
+        }
+      ],
+      "repeat_run": {
+        "mutmut_status": "ok",
+        "wall_clock_s": 0.915,
+        "same_ids_and_diffs": true,
+        "same_statuses": true
+      },
+      "single_mutant_cross_check": {
+        "n_checked": 4,
+        "n_agree": 4,
+        "wall_clock_s": 0.649,
+        "checks": [
+          {
+            "mutant": "<original>",
+            "mutmut_status": "original",
+            "expected": "passed",
+            "observed": "passed",
+            "agrees": true
+          },
+          {
+            "mutant": "solution.x_separate_paren_groups__mutmut_1",
+            "mutmut_status": "killed",
+            "expected": "failed",
+            "observed": "failed",
+            "agrees": true
+          },
+          {
+            "mutant": "solution.x_separate_paren_groups__mutmut_2",
+            "mutmut_status": "killed",
+            "expected": "failed",
+            "observed": "failed",
+            "agrees": true
+          },
+          {
+            "mutant": "solution.x_separate_paren_groups__mutmut_3",
+            "mutmut_status": "killed",
+            "expected": "failed",
+            "observed": "failed",
+            "agrees": true
+          }
+        ]
+      }
+    },
+    {
+      "workspace": "HumanEval_2",
+      "mutmut_status": "ok",
+      "wall_clock_s": 0.606,
+      "n_mutants": 2,
+      "n_killed": 2,
+      "ms_m0_without_equivalence_filter": 1.0,
+      "status_counts": {
+        "killed": 2
+      },
+      "mutants": [
+        {
+          "name": "solution.x_truncate_number__mutmut_1",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.020949,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -7,4 +7,4 @@\n     >>> truncate_number(3.5)\n     0.5\n     \"\"\"\n-    return number % 1.0\n+    return number / 1.0"
+        },
+        {
+          "name": "solution.x_truncate_number__mutmut_2",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.020681,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -7,4 +7,4 @@\n     >>> truncate_number(3.5)\n     0.5\n     \"\"\"\n-    return number % 1.0\n+    return number % 2.0"
+        }
+      ],
+      "repeat_run": {
+        "mutmut_status": "ok",
+        "wall_clock_s": 0.575,
+        "same_ids_and_diffs": true,
+        "same_statuses": true
+      },
+      "single_mutant_cross_check": {
+        "n_checked": 3,
+        "n_agree": 3,
+        "wall_clock_s": 0.45,
+        "checks": [
+          {
+            "mutant": "<original>",
+            "mutmut_status": "original",
+            "expected": "passed",
+            "observed": "passed",
+            "agrees": true
+          },
+          {
+            "mutant": "solution.x_truncate_number__mutmut_1",
+            "mutmut_status": "killed",
+            "expected": "failed",
+            "observed": "failed",
+            "agrees": true
+          },
+          {
+            "mutant": "solution.x_truncate_number__mutmut_2",
+            "mutmut_status": "killed",
+            "expected": "failed",
+            "observed": "failed",
+            "agrees": true
+          }
+        ]
+      }
+    },
+    {
+      "workspace": "HumanEval_3",
+      "mutmut_status": "ok",
+      "wall_clock_s": 0.622,
+      "n_mutants": 8,
+      "n_killed": 8,
+      "ms_m0_without_equivalence_filter": 1.0,
+      "status_counts": {
+        "killed": 8
+      },
+      "mutants": [
+        {
+          "name": "solution.x_below_zero__mutmut_1",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.026599,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -7,7 +7,7 @@\n     >>> below_zero([1, 2, -4, 5])\n     True\n     \"\"\"\n-    balance = 0\n+    balance = None\n \n     for op in operations:\n         balance += op"
+        },
+        {
+          "name": "solution.x_below_zero__mutmut_2",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.0281,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -7,7 +7,7 @@\n     >>> below_zero([1, 2, -4, 5])\n     True\n     \"\"\"\n-    balance = 0\n+    balance = 1\n \n     for op in operations:\n         balance += op"
+        },
+        {
+          "name": "solution.x_below_zero__mutmut_3",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.030555,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -10,7 +10,7 @@\n     balance = 0\n \n     for op in operations:\n-        balance += op\n+        balance = op\n         if balance < 0:\n             return True\n "
+        },
+        {
+          "name": "solution.x_below_zero__mutmut_4",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.037292,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -10,7 +10,7 @@\n     balance = 0\n \n     for op in operations:\n-        balance += op\n+        balance -= op\n         if balance < 0:\n             return True\n "
+        },
+        {
+          "name": "solution.x_below_zero__mutmut_5",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.025446,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -11,7 +11,7 @@\n \n     for op in operations:\n         balance += op\n-        if balance < 0:\n+        if balance <= 0:\n             return True\n \n     return False"
+        },
+        {
+          "name": "solution.x_below_zero__mutmut_6",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.032711,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -11,7 +11,7 @@\n \n     for op in operations:\n         balance += op\n-        if balance < 0:\n+        if balance < 1:\n             return True\n \n     return False"
+        },
+        {
+          "name": "solution.x_below_zero__mutmut_7",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.030111,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -12,6 +12,6 @@\n     for op in operations:\n         balance += op\n         if balance < 0:\n-            return True\n+            return False\n \n     return False"
+        },
+        {
+          "name": "solution.x_below_zero__mutmut_8",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.032121,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -14,4 +14,4 @@\n         if balance < 0:\n             return True\n \n-    return False\n+    return True"
+        }
+      ],
+      "repeat_run": {
+        "mutmut_status": "ok",
+        "wall_clock_s": 0.624,
+        "same_ids_and_diffs": true,
+        "same_statuses": true
+      },
+      "single_mutant_cross_check": {
+        "n_checked": 4,
+        "n_agree": 4,
+        "wall_clock_s": 0.619,
+        "checks": [
+          {
+            "mutant": "<original>",
+            "mutmut_status": "original",
+            "expected": "passed",
+            "observed": "passed",
+            "agrees": true
+          },
+          {
+            "mutant": "solution.x_below_zero__mutmut_1",
+            "mutmut_status": "killed",
+            "expected": "failed",
+            "observed": "failed",
+            "agrees": true
+          },
+          {
+            "mutant": "solution.x_below_zero__mutmut_2",
+            "mutmut_status": "killed",
+            "expected": "failed",
+            "observed": "failed",
+            "agrees": true
+          },
+          {
+            "mutant": "solution.x_below_zero__mutmut_3",
+            "mutmut_status": "killed",
+            "expected": "failed",
+            "observed": "failed",
+            "agrees": true
+          }
+        ]
+      }
+    },
+    {
+      "workspace": "HumanEval_4",
+      "mutmut_status": "ok",
+      "wall_clock_s": 0.609,
+      "n_mutants": 7,
+      "n_killed": 7,
+      "ms_m0_without_equivalence_filter": 1.0,
+      "status_counts": {
+        "killed": 7
+      },
+      "mutants": [
+        {
+          "name": "solution.x_mean_absolute_deviation__mutmut_1",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.026422,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -7,5 +7,5 @@\n     >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n     1.0\n     \"\"\"\n-    mean = sum(numbers) / len(numbers)\n+    mean = None\n     return sum(abs(x - mean) for x in numbers) / len(numbers)"
+        },
+        {
+          "name": "solution.x_mean_absolute_deviation__mutmut_2",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.02517,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -7,5 +7,5 @@\n     >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n     1.0\n     \"\"\"\n-    mean = sum(numbers) / len(numbers)\n+    mean = sum(numbers) * len(numbers)\n     return sum(abs(x - mean) for x in numbers) / len(numbers)"
+        },
+        {
+          "name": "solution.x_mean_absolute_deviation__mutmut_3",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.026072,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -7,5 +7,5 @@\n     >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n     1.0\n     \"\"\"\n-    mean = sum(numbers) / len(numbers)\n+    mean = sum(None) / len(numbers)\n     return sum(abs(x - mean) for x in numbers) / len(numbers)"
+        },
+        {
+          "name": "solution.x_mean_absolute_deviation__mutmut_4",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.031015,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -8,4 +8,4 @@\n     1.0\n     \"\"\"\n     mean = sum(numbers) / len(numbers)\n-    return sum(abs(x - mean) for x in numbers) / len(numbers)\n+    return sum(abs(x - mean) for x in numbers) * len(numbers)"
+        },
+        {
+          "name": "solution.x_mean_absolute_deviation__mutmut_5",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.03063,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -8,4 +8,4 @@\n     1.0\n     \"\"\"\n     mean = sum(numbers) / len(numbers)\n-    return sum(abs(x - mean) for x in numbers) / len(numbers)\n+    return sum(None) / len(numbers)"
+        },
+        {
+          "name": "solution.x_mean_absolute_deviation__mutmut_6",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.02911,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -8,4 +8,4 @@\n     1.0\n     \"\"\"\n     mean = sum(numbers) / len(numbers)\n-    return sum(abs(x - mean) for x in numbers) / len(numbers)\n+    return sum(abs(None) for x in numbers) / len(numbers)"
+        },
+        {
+          "name": "solution.x_mean_absolute_deviation__mutmut_7",
+          "status": "killed",
+          "outcome": "killed",
+          "exit_code": 1,
+          "duration_s": 0.022797,
+          "diff": "--- solution.py\n+++ solution.py\n@@ -8,4 +8,4 @@\n     1.0\n     \"\"\"\n     mean = sum(numbers) / len(numbers)\n-    return sum(abs(x - mean) for x in numbers) / len(numbers)\n+    return sum(abs(x + mean) for x in numbers) / len(numbers)"
+        }
+      ],
+      "repeat_run": {
+        "mutmut_status": "ok",
+        "wall_clock_s": 0.612,
+        "same_ids_and_diffs": true,
+        "same_statuses": true
+      },
+      "single_mutant_cross_check": {
+        "n_checked": 4,
+        "n_agree": 4,
+        "wall_clock_s": 0.638,
+        "checks": [
+          {
+            "mutant": "<original>",
+            "mutmut_status": "original",
+            "expected": "passed",
+            "observed": "passed",
+            "agrees": true
+          },
+          {
+            "mutant": "solution.x_mean_absolute_deviation__mutmut_1",
+            "mutmut_status": "killed",
+            "expected": "failed",
+            "observed": "failed",
+            "agrees": true
+          },
+          {
+            "mutant": "solution.x_mean_absolute_deviation__mutmut_2",
+            "mutmut_status": "killed",
+            "expected": "failed",
+            "observed": "failed",
+            "agrees": true
+          },
+          {
+            "mutant": "solution.x_mean_absolute_deviation__mutmut_3",
+            "mutmut_status": "killed",
+            "expected": "failed",
+            "observed": "failed",
+            "agrees": true
+          }
+        ]
+      }
+    }
+  ]
+}

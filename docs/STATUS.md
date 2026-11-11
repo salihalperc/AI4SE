@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-11-11 (end of milestone M1).
+Last updated: 2026-11-11 (end of milestone M2).
 
 ## Milestones
 
@@ -8,8 +8,8 @@ Last updated: 2026-11-11 (end of milestone M1).
 |---|---|
 | Prompt 0 — kick-off review | done |
 | M0 — project skeleton | done (commit 389742f) |
-| M1 — HumanEval workspaces | done |
-| M2 — mutation runner | not started |
+| M1 — HumanEval workspaces | done (8abe732, follow-up 925ff18) |
+| M2 — mutation runner | done |
 | M3 — LLM layer | not started |
 | M4 — validation and safety | not started |
 | M5 — generators M1/M2 | not started |
@@ -59,6 +59,49 @@ Last updated: 2026-11-11 (end of milestone M1).
   100,000 tokens. These are standard API prices: no Batch API discount, no prompt caching, and no 1.1x
   US-only inference multiplier.
 
+## M2 — what was done
+
+- `src/mgtg/mutation/runner.py`:
+  - `run_mutmut(workspace, test_paths, timeout, status_mapping)` copies `solution.py` and the given tests
+    into a **fresh temp dir** and writes a `[tool.mutmut]` pyproject. It runs `python -m mutmut run`
+    there, in its own process group with a hard timeout and the sandbox's minimal environment.
+  - It returns, for each mutant: name, mutmut status, mapped outcome (D7), diff, exit code and duration.
+    It also returns the trampolined source.
+  - Statuses and diffs come from mutmut's own `status_by_exit_code` and `get_diff_for_mutant`. They are
+    read by `_mutmut_dump.py`, which runs as a subprocess inside the mutmut dir, because importing mutmut
+    loads its config from the cwd.
+- `run_tests_on_mutant(workspace, test_paths, mutated_source, mutant_name, timeout)` runs the given tests
+  against one mutant through the sandbox. It uses mutmut's own mechanism: the trampolined `solution.py`
+  plus `MUTANT_UNDER_TEST`, where `""` means the original. No diffs are applied by hand.
+- `src/mgtg/mutation/score.py`:
+  - `mutation_score(outcomes, equivalent)` computes MS = K/(M−E). The result is undefined (None) when
+    M−E = 0.
+  - It raises an error if a mutant in E was killed or is unknown.
+  - `map_statuses` raises an error on any mutmut status that the config doesn't map.
+- `src/mgtg/mutation/tool_info.py` writes `results/mutation_tool.json`: mutmut version, SHA-256 of
+  `mutators.py`, the operator list and the operator-swap table. These are parsed with `ast` from the
+  installed mutmut source.
+- `src/mgtg/mutation/pilot.py` → `results/m2_pilot.json`: 5 HumanEval workspaces (HumanEval_0–4) with
+  M0 tests. It records per-mutant results, runtime, a repeat run (are ids and diffs stable?), and a
+  cross-check of the single-mutant mechanism against mutmut's statuses. All numbers are in that file.
+- **mutmut 3.8.1 facts verified in M2** (D14 resolved):
+  - Re-running `mutmut run` in the same dir after adding a killing test kept the stale `survived`
+    result. A fresh dir gave `killed`. → Every evaluation runs in a fresh temp copy. The config flag
+    `fresh_mutants_dir_per_evaluation` was removed because it is always on.
+  - Test files must be listed in `also_copy`, or they are not copied into `mutants/`. `tests_dir` is
+    deprecated, so test selection uses `pytest_add_cli_args_test_selection`.
+  - `also_copy` cannot copy a single file inside a subdirectory, because it doesn't create the parent
+    dir. The runner stages only the listed files and puts their top-level dir in `also_copy`.
+  - Mutant ids and diffs are identical across fresh runs on the same source. This is needed to compare
+    suites and to compute E.
+- Runtime estimate (mutmut and test execution only; the inputs are the pilot's measured means in
+  `results/m2_pilot.json`, the formula is in the M2 report): about 0.6 h (M2 stops after one round) to
+  about 3 h (M2 uses all 15 budget-bounded rounds) of mutmut time. Plus at most about 1.3 h of
+  single-test checks for 164 CUTs × 2 models × 3 seeds × {M1, M2}.
+  - **LLM time is not included and is TBD.** It will be measured in the M3/M5 pilots and will probably
+    dominate.
+  - The 5 pilot CUTs are small, so larger HumanEval functions will take longer per mutmut run.
+
 ## Decisions and deviations from the midterm report
 
 Decided on 2026-11-11 after the kick-off review. They override Section VIII of the report where they differ.
@@ -86,6 +129,9 @@ Decided on 2026-11-11 after the kick-off review. They override Section VIII of t
 - `analysis.min_mutants_N = 5` is a placeholder default; revisit after the M2 pilot.
 - Ollama 0.40.16 is installed, but the server was not running at M0 time and `qwen2.5-coder:7b` has not
   been pulled yet (needed by M3).
-- Check mutmut 3.8.1 result caching after tests change, and its timeout behaviour (M2).
+- Ceiling effect already visible in the pilot: most of the 5 pilot CUTs have MS(M0) = 1 (see
+  `results/m2_pilot.json`). This is expected (D5). The subset analysis will matter.
+- mutmut's per-mutant timeout is internal (based on measured test durations). Our hard limit is the whole
+  run (`timeouts_s.mutmut_run`). No mutant timed out in the pilot. To revisit if timeouts appear.
 - HumanEval/129 is in wrapped mode only because its `check()` contains a bare `print` statement.
   Harmless; no change.

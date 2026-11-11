@@ -22,6 +22,9 @@ addopts = "-ra"
 [tool.coverage.run]
 source = ["src/mgtg"]
 branch = true
+# Runs only as a subprocess inside a mutmut project dir, so coverage cannot see it.
+# It is exercised end to end by tests/test_mutation_runner.py.
+omit = ["src/mgtg/mutation/_mutmut_dump.py"]
 
 [tool.coverage.report]
 show_missing = true
