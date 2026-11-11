@@ -22,14 +22,20 @@ models:
     ctx_warn_ratio: 0.9     # warn when prompt + response tokens exceed this share of num_ctx
   closed:
     provider: anthropic
-    model: TBD              # fixed and reported before the experiments; paid calls need explicit go-ahead
+    model: claude-haiku-5-5 # default closed model (decided 2026-11-11); paid calls need explicit go-ahead
     max_tokens: 4096
 
-# Prices in USD per 1M tokens, used only for the closed model (D9). TBD until the model is fixed.
+# Prices in USD per 1M tokens, used only for the closed model (D9).
+# Source: https://platform.claude.com/docs/en/about-claude/pricing (retrieved 2026-11-11), row
+# "Claude Haiku 5.5". Standard API, no batch discount, no prompt caching, global (not US-only) inference.
+# Haiku 5.5 charges higher prices when a request's prompt exceeds 100,000 tokens.
 prices_usd_per_mtok:
   closed:
-    input: TBD
-    output: TBD
+    input: 0.10
+    output: 0.50
+    long_context_threshold_tokens: 100000
+    input_long_context: 0.50
+    output_long_context: 2.50
 
 timeouts_s:
   llm_request: 300
@@ -61,6 +67,12 @@ analysis:
   alpha: 0.05
   min_mutants_N: 5   # subset "CUTs with >= N mutants" (D5); default, revisit after the M2 pilot
   # E (possibly equivalent) is computed only at analysis time over all final runs incl. M0 (D8).
+
+subjects:
+  humaneval:
+    url: https://github.com/openai/human-eval/raw/master/data/HumanEval.jsonl.gz
+    path: data/humaneval/HumanEval.jsonl.gz   # committed copy (MIT license, OpenAI)
+    sha256: b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef  # of the file downloaded 2026-11-11
 
 paths:
   workspaces: workspaces

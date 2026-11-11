@@ -1,14 +1,14 @@
 # Project Status
 
-Last updated: 2026-11-11 (end of milestone M0).
+Last updated: 2026-11-11 (end of milestone M1).
 
 ## Milestones
 
 | Milestone | State |
 |---|---|
 | Prompt 0 — kick-off review | done |
-| M0 — project skeleton | done |
-| M1 — HumanEval workspaces | not started |
+| M0 — project skeleton | done (commit 389742f) |
+| M1 — HumanEval workspaces | done |
 | M2 — mutation runner | not started |
 | M3 — LLM layer | not started |
 | M4 — validation and safety | not started |
@@ -30,6 +30,34 @@ Last updated: 2026-11-11 (end of milestone M0).
   rejected, every mutmut status must be mapped, undecided values are the string `TBD`).
 - `.env.example`, `.gitignore`, `README.md`, package skeleton under `src/mgtg/`, `docs/SRS.md` and
   `docs/SDD.md` (skeletons; SDD has the M2 loop as a Mermaid diagram).
+
+## M1 — what was done
+
+- `data/humaneval/HumanEval.jsonl.gz` downloaded from
+  https://github.com/openai/human-eval/raw/master/data/HumanEval.jsonl.gz on 2026-11-11 and committed
+  (MIT license). SHA-256 `b796127e…979ef` is pinned in `config.yaml`, and `ensure_dataset` refuses a file
+  that doesn't match.
+- `src/mgtg/subjects/humaneval.py`: loader (Pydantic `Problem`), `check()` → pytest converter, workspace
+  builder, verifier, CLI (`python -m mgtg.subjects.humaneval`).
+  - Workspace dir name is `HumanEval_<N>` (the `/` in the task id would otherwise create nested dirs).
+  - **split** mode: if `check()` contains only asserts (plus docstrings or `pass`), each assert becomes its own
+    test function with `candidate = <entry_point>`.
+  - **wrapped** mode: otherwise, the original `check()` is kept verbatim and called from one `test_check`.
+  - Helpers defined in the prompt that the check uses (`poly`, `encode_cyclic`, `encode_shift`) are
+    imported from `solution.py`.
+- `src/mgtg/subjects/workspace.py`: shared `Workspace` description. `realworld.py`: interface plus TODO(M9).
+- `src/mgtg/validate/sandbox.py` (minimal, pulled forward from M4 because verification has to execute
+  tests): copies the workspace to a temp dir and runs pytest in its own process group with a hard timeout
+  (the whole group is killed). The environment is rebuilt from scratch (no proxy vars or API keys,
+  plugin autoload off). Results come per test from JUnit XML. `extra_env` passes `MUTANT_UNDER_TEST`
+  through (D14). M4 adds the AST filter and `checks.py`.
+- Package installed editable (`pip install --no-deps -e .`).
+- Result of the real run is in `results/m1_workspaces.json`. Numbers are in that file, not repeated here.
+- **Closed model:** `claude-haiku-5-5`. Prices in `config.yaml` come from
+  https://platform.claude.com/docs/en/about-claude/pricing (retrieved 2026-11-11), row "Claude Haiku 5.5":
+  base input and output per MTok for prompts up to 100,000 tokens, plus the higher tier for prompts over
+  100,000 tokens. These are standard API prices: no Batch API discount, no prompt caching, and no 1.1x
+  US-only inference multiplier.
 
 ## Decisions and deviations from the midterm report
 
@@ -54,11 +82,13 @@ Decided on 2026-11-11 after the kick-off review. They override Section VIII of t
 
 ## Open items
 
-- Closed model id and its prices: `TBD` in `config.yaml` (to be fixed before experiments, needs approval).
 - `analysis.min_mutants_N = 5` is a placeholder default; revisit after the M2 pilot.
 - Ollama 0.40.16 is installed, but the server was not running at M0 time and `qwen2.5-coder:7b` has not
   been pulled yet (needed by M3).
 - Check mutmut 3.8.1 result caching after tests change, and its timeout behaviour (M2).
-- HumanEval source: plan is to download `HumanEval.jsonl.gz` from the openai/human-eval repository and
-  record its SHA-256, instead of adding the heavy `datasets` dependency (M1).
-- First git commit: not made yet. Waiting for your go-ahead.
+- HumanEval/38, /50, /53: `check()` uses unseeded `random`, so their M0 tests use different inputs on every
+  run. They pass on the canonical solution, but in M2 their kill results on mutants may vary between runs.
+  They are listed in `results/m1_workspaces.json` (`nondeterministic_checks`). Decision needed before the
+  experiment: keep as-is (current), seed them, or exclude them from M0 comparisons.
+- HumanEval/129 is in wrapped mode only because its `check()` contains a bare `print` statement.
+  Harmless; no change.

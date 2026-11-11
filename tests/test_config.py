@@ -73,3 +73,18 @@ def test_config_is_immutable():
     cfg = load_config(REPO_CONFIG)
     with pytest.raises(ValidationError):
         cfg.budget.B = 99
+
+
+def test_partial_long_context_pricing_is_rejected(tmp_path, raw):
+    price = raw["prices_usd_per_mtok"]["closed"]
+    price.pop("output_long_context", None)
+    price["long_context_threshold_tokens"] = 1000
+    price["input_long_context"] = 1.0
+    with pytest.raises(ValidationError, match="long-context"):
+        load_config(_write(tmp_path, raw))
+
+
+def test_bad_dataset_checksum_format_is_rejected(tmp_path, raw):
+    raw["subjects"]["humaneval"]["sha256"] = "not-a-hash"
+    with pytest.raises(ValidationError):
+        load_config(_write(tmp_path, raw))

@@ -17,6 +17,7 @@ source .venv/bin/activate
 pip install -r requirements.txt        # direct deps, pinned
 # or, for the exact environment used in the experiments:
 pip install -r requirements.lock
+pip install --no-deps -e .              # makes `python -m mgtg...` work without PYTHONPATH
 
 cp .env.example .env                   # only needed for the closed (paid) model; never commit .env
 
@@ -31,6 +32,17 @@ pytest                    # unit tests of our own code
 pytest --cov              # with line + branch coverage
 ```
 
+## Building the HumanEval subjects (milestone M1)
+
+```bash
+python -m mgtg.subjects.humaneval        # builds workspaces/humaneval/HumanEval_<N>/ for all 164 problems,
+                                         # runs the M0 tests on each canonical solution in the sandbox and
+                                         # writes results/m1_workspaces.json
+```
+
+The dataset is committed at `data/humaneval/HumanEval.jsonl.gz` (MIT license, OpenAI). Its SHA-256 is checked
+against `config.yaml` before use. If the file is missing, it is downloaded again from the URL in the config.
+
 ## Repository layout
 
 | Path | Contents |
@@ -38,6 +50,7 @@ pytest --cov              # with line + branch coverage
 | `config.yaml` | budget (B, k, r), temperature, seeds, models, timeouts, mutation status mapping, AST allowlist |
 | `src/mgtg/` | `subjects/`, `mutation/`, `llm/`, `validate/`, `generators/`, `experiment/`, `analysis/` |
 | `tests/` | unit tests for our own code |
+| `data/` | HumanEval dataset (checksummed) |
 | `docs/` | midterm report, milestone prompts, STATUS, SRS, SDD |
 | `workspaces/` | generated per-CUT directories (git-ignored) |
 | `results/` | `runs/` (raw JSONL logs, git-ignored), `tables/`, `figures/` |

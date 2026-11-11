@@ -61,6 +61,17 @@ class Models(_Strict):
 class Price(_Strict):
     input: float | Literal["TBD"]
     output: float | Literal["TBD"]
+    # Optional tiered pricing (e.g. Haiku 5.5 charges more when the prompt exceeds a token threshold).
+    long_context_threshold_tokens: int | None = Field(default=None, gt=0)
+    input_long_context: float | None = None
+    output_long_context: float | None = None
+
+    @model_validator(mode="after")
+    def _long_context_complete(self) -> "Price":
+        fields = (self.long_context_threshold_tokens, self.input_long_context, self.output_long_context)
+        if any(f is not None for f in fields) and any(f is None for f in fields):
+            raise ValueError("long-context pricing needs threshold, input and output together")
+        return self
 
 
 class Prices(_Strict):
@@ -100,6 +111,16 @@ class Analysis(_Strict):
     min_mutants_N: int = Field(ge=1)
 
 
+class HumanEvalSource(_Strict):
+    url: str
+    path: str
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+
+
+class Subjects(_Strict):
+    humaneval: HumanEvalSource
+
+
 class Paths(_Strict):
     workspaces: str
     results: str
@@ -114,6 +135,7 @@ class Config(_Strict):
     mutation: Mutation
     validation: Validation
     analysis: Analysis
+    subjects: Subjects
     paths: Paths
 
 
