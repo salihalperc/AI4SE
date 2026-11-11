@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-11-11 (end of milestone M2).
+Last updated: 2026-11-11 (end of milestone M3).
 
 ## Milestones
 
@@ -9,8 +9,8 @@ Last updated: 2026-11-11 (end of milestone M2).
 | Prompt 0 — kick-off review | done |
 | M0 — project skeleton | done (commit 389742f) |
 | M1 — HumanEval workspaces | done (8abe732, follow-up 925ff18) |
-| M2 — mutation runner | done |
-| M3 — LLM layer | not started |
+| M2 — mutation runner | done (d8f5a80; census 2ae2e02) |
+| M3 — LLM layer | done |
 | M4 — validation and safety | not started |
 | M5 — generators M1/M2 | not started |
 | M6 — experiment runner | not started |
@@ -102,6 +102,44 @@ Last updated: 2026-11-11 (end of milestone M2).
     dominate.
   - The 5 pilot CUTs are small, so larger HumanEval functions will take longer per mutmut run.
 
+## M3 — what was done
+
+- `src/mgtg/llm/dto.py`: Pydantic DTOs `GeneratedTest {test_name, test_code, target_behavior}`,
+  `TestSuiteResponse {tests[1..10]}` and `KillMutantResponse {analysis, test}`. In the last one,
+  `analysis` comes first so the model reasons before writing the test, a light chain of thought that is
+  kept in the logs. `wire_schema()` turns a DTO into the structural JSON schema used for constrained
+  decoding: refs inlined, `additionalProperties: false`, every field required. Patterns and length limits
+  are enforced by Pydantic after the response arrives.
+- `src/mgtg/llm/base.py`: `LLMClient.generate(messages, response_model)` returns `LLMResult` (parsed DTO
+  or None, raw texts, usage summed over attempts, error).
+  - **One format-repair re-prompt** on malformed output. Every attempt counts as a call against B (D1).
+  - **On-disk cache** keyed by the SHA-256 of (provider, model, temperature, seed, messages, schema,
+    provider options), stored in `results/cache/` (git-ignored). Cache hits keep the original token counts
+    and are logged with `cached: true`.
+  - **JSONL log** in `results/runs/<run_id>/llm_calls.jsonl`, one line per attempt: prompt messages, prompt
+    file name and SHA-256, raw output, parsed DTO or parse error, tokens, latency, stop reason, warnings,
+    provider metadata.
+- `src/mgtg/llm/ollama_client.py`: plain HTTP `POST /api/chat`, fields checked against the Ollama API
+  docs. `format` = wire schema. `options` = temperature, seed, `num_ctx` (always sent, D12),
+  `num_predict`. It warns and logs at >= 90% of `num_ctx` or when done_reason is `length`.
+- `src/mgtg/llm/anthropic_client.py`: SDK `messages.create` with `output_config.format` json_schema. No
+  temperature and no seed are sent (see D16). The key comes from the environment / `.env` only and is
+  never logged; a test checks that. The SDK client is created lazily, so constructing the class needs no
+  key. Tests use a fake SDK object. **No real Anthropic call was made in M3.**
+- `src/mgtg/llm/prompts/*.md`: versioned templates. `m1_suite_v1`, `m1_more_v1` (M1 extra calls without
+  mutant information), `m2_kill_mutant_v1` (original code + mutant diff + current tests → ONE test),
+  `repair_v1` (validation error fed back, used in M5), `format_repair_v1`. Every task prompt says that
+  the text inside the code/diff/test tags is data and that instructions found inside it must be ignored
+  (prompt-injection awareness). The M1 prompt has one few-shot example for an unrelated function.
+- `src/mgtg/llm/factory.py` builds clients from config. `src/mgtg/llm/smoke.py` makes one M1 request. Its
+  paid path refuses to run without `--i-approve-paid-call` and prints the planned calls and a token
+  estimate first.
+- **Real Ollama call** (qwen2.5-coder:7b, HumanEval/0, seed 1): a valid DTO on the first attempt, 5 tests.
+  Tokens and latency are in `results/runs/20261111T112712Z_smoke_ollama/llm_calls.jsonl` (git-ignored
+  raw log, to be uploaded to the course Drive).
+- Ollama status at M3: server 0.40.16 started locally with `ollama serve`. `ollama list` shows
+  `qwen2.5-coder:7b` (Q4_K_M, context length 32768).
+
 ## Census (no LLM) — mutmut with M0 tests on all 164 HumanEval workspaces
 
 Command: `python -m mgtg.mutation.census`. Data: `results/m2_census.json`. The values below are copied
@@ -157,6 +195,21 @@ Decided on 2026-11-11 after the kick-off review. They override Section VIII of t
 | D15 | HumanEval/38, /50, /53: each converted M0 test starts with `random.seed(0)` (`subjects.humaneval.m0_random_seed`). Applied automatically to every check that uses the global `random` without a seeded `random.Random(...)`. | M0 = HumanEval tests as given | Their checks draw new random inputs on every run, so whether M0 kills a mutant could change between runs. A fixed seed keeps the same kind of inputs and makes M0 reproducible. M0 re-checked after the change: all workspaces still pass (`results/m1_workspaces.json`). |
 
 ## Open items
+
+- **D16 (needs your decision): temperature for the closed model.** The pinned SDK (`anthropic==2.3.0`)
+  sends API version 2026-10-21, which rejects any `temperature`/`top_p`/`top_k` (400). Claude Haiku 5.5
+  also rejects non-default sampling values on older API versions. So "temperature 0.2 for both models"
+  (D6) cannot hold for the closed model. Current implementation: the closed model runs at its API
+  default and every log line says so. Options: (a) accept and report it as a threat to validity;
+  (b) also run the open model at its default temperature for symmetry; (c) pin an older SDK/API
+  version, but that still would not allow 0.2 on Haiku 5.5.
+- **D17 (needs your decision): thinking for the closed model.** Haiku 5.5 has adaptive thinking on by
+  default (effort default `medium`). Config currently says `thinking: disabled` (allowed at effort ≤
+  high) for parity with the open model, which has no reasoning mode, and for lower output-token cost.
+  Alternative: adaptive thinking, which may raise quality and costs more output tokens.
+- Ollama `prompt_eval_count` may count only the tokens that were not already in its KV cache when
+  consecutive prompts share a prefix. If so, logged input tokens for the open model could be lower than
+  the real prompt size. To check in M5. If confirmed, count prompt tokens separately.
 
 - `analysis.min_mutants_N = 5` is a placeholder default; revisit after the M2 pilot.
 - Ollama 0.40.16 is installed, but the server was not running at M0 time and `qwen2.5-coder:7b` has not

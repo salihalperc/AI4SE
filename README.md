@@ -50,6 +50,15 @@ python -m mgtg.mutation.pilot --n 5      # mutmut on HumanEval_0..4 with M0 test
                                          # -> results/m2_pilot.json, results/mutation_tool.json
 ```
 
+## LLM layer smoke test (milestone M3)
+
+```bash
+python -m mgtg.llm.smoke --provider ollama --task HumanEval/0      # local, free
+python -m mgtg.llm.smoke --provider anthropic --i-approve-paid-call # paid; needs ANTHROPIC_API_KEY in .env
+```
+
+Every call is logged to `results/runs/<run_id>/llm_calls.jsonl`.
+
 ## Repository layout
 
 | Path | Contents |

@@ -20,10 +20,15 @@ models:
     base_url: http://localhost:11434
     num_ctx: 16384          # set explicitly to avoid silent truncation (D12)
     ctx_warn_ratio: 0.9     # warn when prompt + response tokens exceed this share of num_ctx
+    num_predict: 4096       # max output tokens per call
   closed:
     provider: anthropic
     model: claude-haiku-5-5 # default closed model (decided 2026-11-11); paid calls need explicit go-ahead
     max_tokens: 4096
+    # Claude Haiku 5.5 has adaptive thinking on by default; "disabled" is allowed at effort <= high.
+    # PROPOSED (needs approval, see STATUS.md open items): disabled, for parity with the open model.
+    thinking: disabled
+    effort: null            # null = API default (medium on Haiku 5.5)
 
 # Prices in USD per 1M tokens, used only for the closed model (D9).
 # Source: https://platform.claude.com/docs/en/about-claude/pricing (retrieved 2026-11-11), row
@@ -80,3 +85,4 @@ subjects:
 paths:
   workspaces: workspaces
   results: results
+  cache: results/cache   # on-disk LLM response cache (git-ignored)

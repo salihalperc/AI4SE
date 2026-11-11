@@ -45,12 +45,15 @@ class OpenModel(_Strict):
     base_url: str
     num_ctx: int = Field(gt=0)
     ctx_warn_ratio: float = Field(gt=0.0, le=1.0)
+    num_predict: int | None = Field(default=None, gt=0)
 
 
 class ClosedModel(_Strict):
     provider: Literal["anthropic"]
     model: str  # may be "TBD"
     max_tokens: int = Field(gt=0)
+    thinking: Literal["disabled", "adaptive"] = "disabled"
+    effort: Literal["low", "medium", "high", "xhigh", "max"] | None = None
 
 
 class Models(_Strict):
@@ -125,6 +128,7 @@ class Subjects(_Strict):
 class Paths(_Strict):
     workspaces: str
     results: str
+    cache: str = "results/cache"
 
 
 class Config(_Strict):
