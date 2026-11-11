@@ -216,7 +216,9 @@ def _mini_repo(tmp_path: Path, problems: list[he.Problem]) -> Path:
     import yaml
 
     cfg = yaml.safe_load(repo_cfg.read_text())
-    cfg["subjects"]["humaneval"] = {"url": "http://unused.invalid", "path": "data/he.jsonl.gz", "sha256": sha}
+    cfg["subjects"]["humaneval"] = {
+        "url": "http://unused.invalid", "path": "data/he.jsonl.gz", "sha256": sha, "m0_random_seed": 0,
+    }
     cfg_path = tmp_path / "config.yaml"
     cfg_path.write_text(yaml.safe_dump(cfg))
     return cfg_path
@@ -242,3 +244,83 @@ def test_main_limit_and_success_exit_code(tmp_path):
     assert rc == 0
     assert report["summary"]["n_workspaces"] == 1
     assert report["dataset"]["n_problems_in_file"] == 2
+
+
+# ------------------------------------------------------------------------- determinism of M0 (D15)
+
+# The solution always fails and puts its argument into the error message, so the junit failure messages
+# reveal exactly which random inputs the converted test drew.
+SOL_ECHO = "def echo(x):\n    raise ValueError(f'input={x}')\n"
+TEST_RANDOM_WRAPPED = (
+    "def check(candidate):\n"
+    "    from random import randint\n"
+    "    for _ in range(3):\n"
+    "        assert candidate(randint(0, 10**12)) == 0\n"
+)
+TEST_RANDOM_SPLIT = "def check(candidate):\n    assert candidate(__import__('random').random()) == 0\n"
+
+
+def _drawn_inputs(tmp_path: Path, test_src: str, seed: int | None, run_id: int) -> list[str]:
+    from mgtg.validate.sandbox import run_pytest
+
+    root = tmp_path / f"ws{run_id}"
+    (root / "tests_m0").mkdir(parents=True)
+    (root / "solution.py").write_text(SOL_ECHO)
+    conv = he.convert_check_to_pytest(test_src, "echo", SOL_ECHO, random_seed=seed)
+    (root / "tests_m0" / "test_reference.py").write_text(conv.code)
+    run = run_pytest(root, ["tests_m0"], timeout_s=60)
+    assert run.status == "failed"
+    return [t.message for t in run.tests]
+
+
+@pytest.mark.parametrize("test_src", [TEST_RANDOM_WRAPPED, TEST_RANDOM_SPLIT])
+def test_seeded_conversion_draws_identical_inputs_across_runs(tmp_path, test_src):
+    first = _drawn_inputs(tmp_path, test_src, seed=0, run_id=1)
+    second = _drawn_inputs(tmp_path, test_src, seed=0, run_id=2)
+    assert first == second
+    assert all("input=" in m for m in first)
+
+
+def test_unseeded_conversion_draws_different_inputs(tmp_path):
+    # Control for the test above: without the seed the inputs differ between runs
+    # (two equal draws from 0..10**12 are practically impossible).
+    first = _drawn_inputs(tmp_path, TEST_RANDOM_WRAPPED, seed=None, run_id=1)
+    second = _drawn_inputs(tmp_path, TEST_RANDOM_WRAPPED, seed=None, run_id=2)
+    assert first != second
+
+
+def test_seed_is_first_statement_of_every_test():
+    conv = he.convert_check_to_pytest(TEST_SPLIT, "add", SOL_SIMPLE, random_seed=7)
+    mod = ast.parse(conv.code)
+    tests = [n for n in mod.body if isinstance(n, ast.FunctionDef) and n.name.startswith("test_")]
+    assert tests
+    assert all(ast.unparse(t.body[0]) == "random.seed(7)" for t in tests)
+    assert any(isinstance(n, ast.Import) and n.names[0].name == "random" for n in mod.body)
+
+
+def test_no_seed_means_no_random_import():
+    conv = he.convert_check_to_pytest(TEST_SPLIT, "add", SOL_SIMPLE)
+    assert "random" not in conv.code
+
+
+def test_build_workspace_seeds_only_nondeterministic_checks(tmp_path):
+    det = _problem(task_id="HumanEval/0")
+    nondet = he.Problem(task_id="HumanEval/1", prompt="", canonical_solution=SOL_ECHO,
+                        test=TEST_RANDOM_WRAPPED, entry_point="echo")
+    ws_det, conv_det = he.build_workspace(det, tmp_path, "ab" * 32, m0_random_seed=3)
+    ws_nd, conv_nd = he.build_workspace(nondet, tmp_path, "ab" * 32, m0_random_seed=3)
+    assert "random.seed" not in conv_det.code
+    assert "random.seed(3)" in conv_nd.code
+    assert json.loads((ws_det.root / "meta.json").read_text())["m0_random_seed"] is None
+    assert json.loads((ws_nd.root / "meta.json").read_text())["m0_random_seed"] == 3
+
+
+def test_every_unseeded_humaneval_check_gets_seeded(tmp_path):
+    """On the real dataset: each problem detected as nondeterministic is converted with a seed."""
+    data = Path(__file__).resolve().parents[1] / "data" / "humaneval" / "HumanEval.jsonl.gz"
+    problems = [p for p in he.load_problems(data) if he.check_is_nondeterministic(p.test)]
+    assert problems  # the dataset does contain such checks
+    for p in problems:
+        _, conv = he.build_workspace(p, tmp_path, "ab" * 32, m0_random_seed=0)
+        tests = [n for n in ast.parse(conv.code).body if isinstance(n, ast.FunctionDef) and n.name.startswith("test_")]
+        assert all(ast.unparse(t.body[0]) == "random.seed(0)" for t in tests), p.task_id

@@ -115,6 +115,7 @@ class HumanEvalSource(_Strict):
     url: str
     path: str
     sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    m0_random_seed: int  # D15: seed for M0 checks that use unseeded `random`
 
 
 class Subjects(_Strict):

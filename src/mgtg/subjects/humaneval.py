@@ -13,6 +13,9 @@ Conversion of check(candidate):
   original check() is kept verbatim and called from a single pytest function.
 Helper functions that the check uses but that are defined in the prompt (e.g. `poly`, `encode_cyclic`)
 are imported from solution.py.
+If check() draws from the global `random` state without a seeded random.Random(...) (HumanEval/38, /50,
+/53), every converted test starts with `random.seed(<m0_random_seed>)` so M0 is deterministic (deviation
+D15 in docs/STATUS.md).
 
 Usage:
     python -m mgtg.subjects.humaneval [--config config.yaml] [--limit N] [--workers N]
@@ -138,8 +141,14 @@ def _is_noop(stmt: ast.stmt) -> bool:
     )
 
 
-def convert_check_to_pytest(test_src: str, entry_point: str, solution_src: str) -> Conversion:
-    """Turn HumanEval's `check(candidate)` source into a pytest module importing from solution.py."""
+def convert_check_to_pytest(
+    test_src: str, entry_point: str, solution_src: str, random_seed: int | None = None
+) -> Conversion:
+    """Turn HumanEval's `check(candidate)` source into a pytest module importing from solution.py.
+
+    If `random_seed` is given, `import random` is added and each test calls `random.seed(random_seed)`
+    before anything else, which fixes the inputs drawn from the global random state.
+    """
     test_mod = ast.parse(test_src)
     sol_mod = ast.parse(solution_src)
     check = _find_check(test_mod)
@@ -157,9 +166,11 @@ def convert_check_to_pytest(test_src: str, entry_point: str, solution_src: str) 
 
     preamble = [ast.unparse(n) for n in test_mod.body if n is not check]
     body = [s for s in check.body if not _is_noop(s)]
+    seed_line = "" if random_seed is None else f"    random.seed({int(random_seed)})\n"
     header = [
         '"""HumanEval reference tests (M0), converted from check(candidate) by mgtg.subjects.humaneval."""',
         "",
+        *(["import random", ""] if random_seed is not None else []),
         f"from solution import {', '.join(imported)}",
         "",
         *preamble,
@@ -168,7 +179,7 @@ def convert_check_to_pytest(test_src: str, entry_point: str, solution_src: str) 
     if body and all(isinstance(s, ast.Assert) for s in body):
         tests = []
         for i, stmt in enumerate(body, start=1):
-            tests.append(f"def test_case_{i:03d}():\n    {cand} = {entry_point}\n    {ast.unparse(stmt)}\n")
+            tests.append(f"def test_case_{i:03d}():\n{seed_line}    {cand} = {entry_point}\n    {ast.unparse(stmt)}\n")
         code = "\n".join(header) + "\n\n\n" + "\n\n".join(tests)
         mode: ConversionMode = "split"
         n_tests = len(tests)
@@ -176,7 +187,7 @@ def convert_check_to_pytest(test_src: str, entry_point: str, solution_src: str) 
         code = (
             "\n".join(header)
             + "\n\n\n" + ast.unparse(check) + "\n\n\n"
-            + f"def test_check():\n    check({entry_point})\n"
+            + f"def test_check():\n{seed_line}    check({entry_point})\n"
         )
         mode = "wrapped"
         n_tests = 1
@@ -204,13 +215,18 @@ def check_is_nondeterministic(test_src: str) -> bool:
 
 # ----------------------------------------------------------------------------------- build and verify
 
-def build_workspace(problem: Problem, out_root: Path, dataset_sha256: str) -> tuple[Workspace, Conversion]:
+def build_workspace(
+    problem: Problem, out_root: Path, dataset_sha256: str, m0_random_seed: int | None = 0
+) -> tuple[Workspace, Conversion]:
+    """Create the workspace. `m0_random_seed` is applied only to checks that use unseeded `random`."""
     root = out_root / workspace_dirname(problem.task_id)
     if root.exists():
         shutil.rmtree(root)
     (root / M0_TESTS_DIR).mkdir(parents=True)
     sol = solution_source(problem)
-    conv = convert_check_to_pytest(problem.test, problem.entry_point, sol)
+    nondet = check_is_nondeterministic(problem.test)
+    seed = m0_random_seed if nondet else None
+    conv = convert_check_to_pytest(problem.test, problem.entry_point, sol, random_seed=seed)
     (root / SOLUTION_FILE).write_text(sol, encoding="utf-8")
     (root / M0_TESTS_DIR / M0_TEST_FILE).write_text(conv.code, encoding="utf-8")
     meta = {
@@ -219,7 +235,8 @@ def build_workspace(problem: Problem, out_root: Path, dataset_sha256: str) -> tu
         "conversion_mode": conv.mode,
         "n_m0_tests": conv.n_tests,
         "imported_names": list(conv.imported_names),
-        "nondeterministic_check": check_is_nondeterministic(problem.test),
+        "nondeterministic_check": nondet,
+        "m0_random_seed": seed,
         "dataset_sha256": dataset_sha256,
     }
     (root / META_FILE).write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
@@ -277,7 +294,7 @@ def build_all(config_path: Path, limit: int | None, workers: int) -> dict:
     out_root = base / cfg.paths.workspaces / "humaneval"
     out_root.mkdir(parents=True, exist_ok=True)
 
-    built = [(p, *build_workspace(p, out_root, src.sha256)) for p in problems]
+    built = [(p, *build_workspace(p, out_root, src.sha256, src.m0_random_seed)) for p in problems]
 
     def _verify(item: tuple[Problem, Workspace, Conversion]) -> VerifyResult:
         p, ws, conv = item
@@ -302,6 +319,8 @@ def build_all(config_path: Path, limit: int | None, workers: int) -> dict:
             "n_wrapped": sum(r.conversion_mode == "wrapped" for r in results),
             "n_m0_tests_total": sum(r.n_tests_expected for r in results),
             "nondeterministic_checks": [r.task_id for r in results if r.nondeterministic_check],
+            "m0_random_seed_applied_to": [r.task_id for r in results if r.nondeterministic_check],
+            "m0_random_seed": src.m0_random_seed,
             "verify_wall_clock_s_sum": round(sum(r.duration_s for r in results), 3),
         },
         "not_passed": [
@@ -333,7 +352,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"workspaces built: {s['n_workspaces']}  M0 passing on canonical solution: {s['n_passed']}"
           f"  not passing: {s['n_not_passed']}")
     print(f"conversion: split={s['n_split']} wrapped={s['n_wrapped']}  M0 tests total: {s['n_m0_tests_total']}")
-    print(f"checks using unseeded random: {', '.join(s['nondeterministic_checks']) or 'none'}")
+    print(f"checks using unseeded random (seeded with random.seed({s['m0_random_seed']})): "
+          f"{', '.join(s['nondeterministic_checks']) or 'none'}")
     for item in report["not_passed"]:
         print(f"  NOT PASSED {item['task_id']}: {item['status']}")
         for f in item["failures"][:3]:

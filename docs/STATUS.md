@@ -79,6 +79,7 @@ Decided on 2026-11-11 after the kick-off review. They override Section VIII of t
 | D12 | Ollama `num_ctx` set explicitly (16384). Prompt and response tokens are logged, with a warning near the limit. | Not discussed | Ollama's default context silently truncates long M2 prompts. |
 | D13 | Python 3.11 (`/Library/Frameworks/Python.framework/Versions/3.11`, reports 3.11.0). Git repo initialised. | Python 3.11 | The machine's default `python3` is 3.15.2, so the venv must be created with `python3.11`. |
 | D14 | mutmut==3.8.1. Single-mutant checks run pytest inside `mutants/` with `MUTANT_UNDER_TEST=<name>`, which the sandbox passes through explicitly. Result caching is tested in M2, with a fallback to a fresh `mutants/` dir per evaluation. | mutmut, version unspecified | 3.x has no 2.x-style CLI flags. Config lives in `[tool.mutmut]`, and the mutant to run is chosen with an env var (verified on a toy project). |
+| D15 | HumanEval/38, /50, /53: each converted M0 test starts with `random.seed(0)` (`subjects.humaneval.m0_random_seed`). Applied automatically to every check that uses the global `random` without a seeded `random.Random(...)`. | M0 = HumanEval tests as given | Their checks draw new random inputs on every run, so whether M0 kills a mutant could change between runs. A fixed seed keeps the same kind of inputs and makes M0 reproducible. M0 re-checked after the change: all workspaces still pass (`results/m1_workspaces.json`). |
 
 ## Open items
 
@@ -86,9 +87,5 @@ Decided on 2026-11-11 after the kick-off review. They override Section VIII of t
 - Ollama 0.40.16 is installed, but the server was not running at M0 time and `qwen2.5-coder:7b` has not
   been pulled yet (needed by M3).
 - Check mutmut 3.8.1 result caching after tests change, and its timeout behaviour (M2).
-- HumanEval/38, /50, /53: `check()` uses unseeded `random`, so their M0 tests use different inputs on every
-  run. They pass on the canonical solution, but in M2 their kill results on mutants may vary between runs.
-  They are listed in `results/m1_workspaces.json` (`nondeterministic_checks`). Decision needed before the
-  experiment: keep as-is (current), seed them, or exclude them from M0 comparisons.
 - HumanEval/129 is in wrapped mode only because its `check()` contains a bare `print` statement.
   Harmless; no change.
