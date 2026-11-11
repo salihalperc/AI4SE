@@ -146,3 +146,32 @@ def test_pyproject_lists_tests_in_also_copy_and_selection():
 @pytest.mark.parametrize(("raw", "norm"), [("no tests", "no_tests"), ("killed", "killed"), (" timeout ", "timeout")])
 def test_normalize_status(raw, norm):
     assert normalize_status(raw) == norm
+
+
+def test_source_without_mutants_is_no_mutants_not_error(tmp_path):
+    ws = tmp_path / "ws"
+    (ws / "tests_m0").mkdir(parents=True)
+    (ws / "solution.py").write_text("def strlen(s):\n    return len(s)\n")  # mutmut 3.8.1: 0 mutants
+    (ws / "tests_m0" / "test_a.py").write_text("from solution import strlen\n\ndef test_x():\n    assert strlen('ab') == 2\n")
+    run = run_mutmut(ws, ["tests_m0"], timeout_s=120, status_mapping=MAPPING)
+    assert run.status == "no_mutants"
+    assert run.mutants == [] and "no mutants" in run.note
+
+
+def test_tests_reaching_no_mutant_give_no_tests_status(tmp_path):
+    ws = _workspace(tmp_path, {"test_a.py": "def test_unrelated():\n    assert True\n"})
+    run = run_mutmut(ws, ["tests_m0"], timeout_s=120, status_mapping=MAPPING)
+    assert run.status == "ok"
+    assert run.mutants and all(m.status == "no_tests" and m.outcome == "survived" for m in run.mutants)
+    assert "no_tests" in run.note
+
+
+def test_partially_reached_mutants_use_mutmut_no_tests_status(tmp_path):
+    ws = tmp_path / "ws"
+    (ws / "tests_m0").mkdir(parents=True)
+    (ws / "solution.py").write_text("def f(a):\n    return a + 1\n\ndef g():\n    return 2\n")
+    (ws / "tests_m0" / "test_a.py").write_text("from solution import g\n\ndef test_g():\n    assert g() == 2\n")
+    run = run_mutmut(ws, ["tests_m0"], timeout_s=120, status_mapping=MAPPING)
+    assert run.status == "ok" and run.note == ""
+    assert {m.status for m in run.mutants if "x_f__" in m.name} == {"no_tests"}
+    assert {m.status for m in run.mutants if "x_g__" in m.name} == {"killed"}

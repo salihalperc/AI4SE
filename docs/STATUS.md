@@ -102,6 +102,38 @@ Last updated: 2026-11-11 (end of milestone M2).
     dominate.
   - The 5 pilot CUTs are small, so larger HumanEval functions will take longer per mutmut run.
 
+## Census (no LLM) — mutmut with M0 tests on all 164 HumanEval workspaces
+
+Command: `python -m mgtg.mutation.census`. Data: `results/m2_census.json`. The values below are copied
+from its `summary`. Run on 2026-11-11, 8 CPUs, mutmut default `--max-children`.
+
+| Quantity | Value |
+|---|---|
+| Mutants per CUT (min / median / mean / max) | 0 / 13 / 16.7 / 64 |
+| Mutants in total | 2736 (killed 2423, timeout 34, survived 279) |
+| CUTs with 0 mutants (MS undefined) | 4 (HumanEval_16, _22, _23, _27) |
+| CUTs with MS(M0) < 1 | 75 of 164 |
+| CUTs with >= 5 mutants (of these, MS(M0) < 1) | 138 (74) |
+| CUTs with >= 10 mutants (of these, MS(M0) < 1) | 108 (68) |
+| Total runtime | 324 s (about 2.0 s per CUT on average; CUTs with timing-out mutants take 15–31 s) |
+
+Findings while running it:
+- **mutmut 3.8.1 generates no mutants** for four one-line solutions (`return len(string)` and similar).
+  It then exits with code 1 and "could not find any test case for any mutant". The runner now reports
+  this case as status `no_mutants`, not as an error. If mutants exist but no selected test reaches any of
+  them, mutmut exits the same way with every result `null`. The runner reports those mutants as
+  `no_tests`, which is mutmut's own status for unreached mutants, and D7 maps that to survived.
+- The number of `timeout` mutants changed between two census runs (38, then 34). The survivor count stayed
+  the same (279), so mutants only moved between timeout and killed, which both count as killed under D7.
+- Runtime per CUT is about 3× the pilot mean, because the first 5 workspaces are small. Updated mutmut-only
+  estimate for the full HumanEval experiment: about 1.7 h (M2 stops after one round) to about 8.7 h
+  (M2 uses all its budget-bounded rounds), using the 3,116 to 15,908 mutmut runs from the M2 estimate.
+- **Proposed N = 10** for the subset "CUTs with >= N mutants" (D5). The current config value 5 stays until
+  approved. Reasons: it keeps 108 CUTs (66%) and 68 of the 75 CUTs with MS(M0) < 1. One mutant moves MS
+  by at most 0.1, compared with up to 0.2 at N = 5 and 0.33 at N = 3. N = 15 would keep only 79 CUTs.
+- The 4 zero-mutant CUTs have no defined MS. They are excluded from every MS comparison and reported as
+  a count.
+
 ## Decisions and deviations from the midterm report
 
 Decided on 2026-11-11 after the kick-off review. They override Section VIII of the report where they differ.

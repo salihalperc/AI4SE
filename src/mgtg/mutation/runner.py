@@ -8,6 +8,11 @@ Facts this module relies on, checked against mutmut 3.8.1 (see docs/STATUS.md, M
   `solution.x_<func>__mutmut_<n>`.
 - Re-running `mutmut run` in the same dir after tests change keeps stale results (cached by function
   hash). **Every evaluation therefore runs in a fresh temporary copy** (D14).
+- When no selected test reaches any mutated code, or mutmut generates no mutants at all (e.g. HumanEval/23
+  `return len(string)`), `mutmut run` "stops early" with exit code 1. With zero mutants the meta file is
+  empty, so we report status "no_mutants". If mutants exist but none is reached, all exit codes are
+  null ("not checked"). We report them as "no_tests", which is what mutmut assigns (exit code 33) when
+  only *some* mutants are unreached. D7 maps no_tests to survived.
 - Mutant selection at test time is done by the trampoline in `mutants/solution.py`, through the
   env var `MUTANT_UNDER_TEST` (empty string = original code).
 
@@ -32,7 +37,8 @@ from typing import Literal, Mapping
 from mgtg.subjects.workspace import SOLUTION_FILE
 from mgtg.validate.sandbox import PytestRun, build_env, run_pytest
 
-RunStatus = Literal["ok", "error", "timeout"]
+RunStatus = Literal["ok", "no_mutants", "error", "timeout"]
+STOPPED_EARLY_MSG = "could not find any test case for any mutant"
 _DUMP_SCRIPT = Path(__file__).with_name("_mutmut_dump.py")
 _OUTPUT_TAIL_CHARS = 4000
 
@@ -60,6 +66,7 @@ class MutmutRun:
     mutated_source: str | None = None   # trampolined solution.py, needed for single-mutant checks
     mutmut_version: str | None = None
     output_tail: str = ""
+    note: str = ""
 
     def by_name(self) -> dict[str, Mutant]:
         return {m.name: m for m in self.mutants}
@@ -150,7 +157,8 @@ def run_mutmut(
         tail = (out + err)[-_OUTPUT_TAIL_CHARS:]
         if rc is None:
             return MutmutRun(status="timeout", wall_clock_s=time.monotonic() - start, output_tail=tail)
-        if rc != 0:
+        stopped_early = rc != 0 and STOPPED_EARLY_MSG in (out + err)
+        if rc != 0 and not stopped_early:
             return MutmutRun(status="error", wall_clock_s=time.monotonic() - start, output_tail=tail)
 
         remaining = max(10.0, timeout_s - (time.monotonic() - start))
@@ -159,9 +167,16 @@ def run_mutmut(
             return MutmutRun(status="error", wall_clock_s=time.monotonic() - start,
                              output_tail=(tail + "\n--- dump ---\n" + out2 + err2)[-_OUTPUT_TAIL_CHARS:])
         dump = json.loads(out2)
+        if stopped_early and not dump["mutants"]:
+            return MutmutRun(status="no_mutants", wall_clock_s=time.monotonic() - start,
+                             mutmut_version=dump["mutmut_version"], output_tail=tail,
+                             note="mutmut generated no mutants for this source")
+        if stopped_early and any(m["exit_code"] is not None for m in dump["mutants"]):
+            return MutmutRun(status="error", wall_clock_s=time.monotonic() - start, output_tail=tail,
+                             note="mutmut stopped early but some mutants have results")
         mutants = []
         for m in dump["mutants"]:
-            status = normalize_status(m["status"])
+            status = "no_tests" if stopped_early else normalize_status(m["status"])
             mutants.append(Mutant(
                 name=m["name"], status=status, outcome=status_mapping.get(status), diff=m["diff"],
                 exit_code=m["exit_code"], duration_s=m["duration_s"],
@@ -170,6 +185,7 @@ def run_mutmut(
         return MutmutRun(
             status="ok", wall_clock_s=time.monotonic() - start, mutants=mutants,
             mutated_source=mutated_source, mutmut_version=dump["mutmut_version"], output_tail=tail,
+            note="no selected test reaches any mutant; all reported as no_tests" if stopped_early else "",
         )
 
 
