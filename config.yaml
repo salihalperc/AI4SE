@@ -7,8 +7,8 @@ budget:
   r: 1             # max repair retries per generated test, M1 and M2 alike (D1, D2)
 
 generation:
-  temperature: 0.2 # same for both models (D6)
-  seeds: [1, 2, 3] # passed to Ollama; Anthropic has no seed parameter, which is logged (D6)
+  temperature: null # D16: provider default sampling for both models (no temperature sent); deviation from D6
+  seeds: [1, 2, 3]  # passed to Ollama; Anthropic has no seed parameter, which is logged (D6)
   survivor_selection: seeded_random   # (D4)
   mutmut_rerun: per_round             # re-run mutmut once per M2 round, not per test (D4)
   keep_missed_target_tests: true      # passes on original but misses target -> kept, logged (D3)
@@ -26,7 +26,7 @@ models:
     model: claude-haiku-5-5 # default closed model (decided 2026-11-11); paid calls need explicit go-ahead
     max_tokens: 4096
     # Claude Haiku 5.5 has adaptive thinking on by default; "disabled" is allowed at effort <= high.
-    # PROPOSED (needs approval, see STATUS.md open items): disabled, for parity with the open model.
+    # D17 (approved 2026-11-11): disabled. "adaptive" is a possible small ablation later.
     thinking: disabled
     effort: null            # null = API default (medium on Haiku 5.5)
 
@@ -67,12 +67,23 @@ validation:
   # AST allowlist of importable modules (D11). Everything else is rejected.
   allowed_imports: [pytest, solution, math, re, itertools, functools, collections, string, typing,
                     decimal, fractions]
-  blocked_calls: [open, eval, exec, compile, __import__]
+  # Names that may not appear at all (D11 list + D11 refinement in M4: globals/locals/vars give access to
+  # __builtins__ without attribute syntax; breakpoint/input/exit/quit make no sense in a test).
+  blocked_calls: [open, eval, exec, compile, __import__, globals, locals, vars, breakpoint, input, exit, quit]
   block_dunder_access: true
+  allowed_dunder_names: [__name__]   # only for an `if __name__ == "__main__":` guard
+  # Attribute names that write to the filesystem or import/run things (D11 refinement, M4).
+  blocked_attributes: [write_text, write_bytes, unlink, rmdir, mkdir, makedirs, touch, rename, chmod, chown,
+                       symlink_to, hardlink_to, open, system, popen, importorskip]
+  # pytest fixtures giving filesystem, environment or config access (D11 refinement, M4).
+  blocked_fixtures: [tmp_path, tmpdir, tmp_path_factory, tmpdir_factory, monkeypatch, request, pytestconfig,
+                     pytester, testdir]
+  sandbox_max_file_mb: 64        # RLIMIT_FSIZE for the pytest subprocess
+  sandbox_cpu_margin_s: 5        # RLIMIT_CPU = test timeout + margin
 
 analysis:
   alpha: 0.05
-  min_mutants_N: 5   # subset "CUTs with >= N mutants" (D5); default, revisit after the M2 pilot
+  min_mutants_N: 10  # subset "CUTs with >= N mutants" (D5); set from the census (results/m2_census.json)
   # E (possibly equivalent) is computed only at analysis time over all final runs incl. M0 (D8).
 
 subjects:

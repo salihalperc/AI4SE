@@ -3,9 +3,15 @@
 Isolation (CLAUDE.md rule 6):
 - the workspace is copied to a fresh temporary directory; the original is never touched;
 - pytest runs in a separate process group with a hard timeout (the whole group is killed on timeout);
+- resource limits are set in the child before exec: RLIMIT_CPU (CPU seconds) and RLIMIT_FSIZE (largest file
+  it may write), so a runaway test is stopped even if wall-clock timing fails;
 - the environment is rebuilt from scratch: no proxy variables, no API keys, HOME/TMPDIR point into the
   temp dir, plugin autoloading is off. Only variables passed in `extra_env` are added
   (e.g. MUTANT_UNDER_TEST for mutmut, decision D14).
+
+Not covered at the OS level: network access is not blocked (macOS has no supported per-process network
+sandbox; `sandbox-exec` is deprecated). Network modules are kept out by the AST import allowlist, and
+the environment carries no proxy settings or credentials.
 
 This module does not decide whether code is safe to run; the AST filter (validate/ast_filter.py, M4) must
 be applied to generated tests before they reach this function. The sandbox is the last line of defence,
@@ -14,7 +20,9 @@ not the only one.
 
 from __future__ import annotations
 
+import math
 import os
+import resource
 import shutil
 import signal
 import subprocess
@@ -37,6 +45,7 @@ _EXIT_STATUS: dict[int, RunStatus] = {0: "passed", 1: "failed", 5: "no_tests"}
 
 @dataclass(frozen=True)
 class TestOutcome:
+    __test__ = False  # not a pytest test class despite the name
     nodeid: str
     outcome: TestOutcomeKind
     message: str = ""
@@ -77,6 +86,14 @@ def build_env(tmp_home: Path, extra_env: dict[str, str] | None = None, python: s
     return env
 
 
+def _limits(cpu_seconds: int, max_file_bytes: int):
+    """preexec_fn for the child: apply CPU and file-size limits (soft = hard)."""
+    def apply() -> None:  # pragma: no cover - runs in the child process
+        resource.setrlimit(resource.RLIMIT_CPU, (cpu_seconds, cpu_seconds))
+        resource.setrlimit(resource.RLIMIT_FSIZE, (max_file_bytes, max_file_bytes))
+    return apply
+
+
 def _parse_junit(path: Path) -> list[TestOutcome]:
     if not path.exists():
         return []
@@ -102,8 +119,15 @@ def run_pytest(
     timeout_s: float,
     extra_env: dict[str, str] | None = None,
     python: str = sys.executable,
+    max_file_bytes: int = 64 * 1024 * 1024,
+    cpu_margin_s: int = 5,
 ) -> PytestRun:
-    """Copy `workspace` to a temp dir and run pytest on `test_paths` (relative to the workspace)."""
+    """Copy `workspace` to a temp dir and run pytest on `test_paths` (relative to the workspace).
+
+    Limits: wall clock `timeout_s` (process group killed), CPU time `ceil(timeout_s) + cpu_margin_s`,
+    largest written file `max_file_bytes`. A child killed by a limit (SIGXCPU / SIGXFSZ) ends with a
+    negative return code and is reported as status "error".
+    """
     workspace = Path(workspace)
     with tempfile.TemporaryDirectory(prefix="mgtg_sandbox_") as tmp_str:
         tmp = Path(tmp_str)
@@ -124,6 +148,7 @@ def run_pytest(
             cmd, cwd=work, env=build_env(home, extra_env, python),
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
             start_new_session=True,
+            preexec_fn=_limits(math.ceil(timeout_s) + cpu_margin_s, max_file_bytes),
         )
         try:
             out, _ = proc.communicate(timeout=timeout_s)

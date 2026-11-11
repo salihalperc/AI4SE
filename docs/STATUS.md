@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-11-11 (end of milestone M3).
+Last updated: 2026-11-11 (end of milestone M4).
 
 ## Milestones
 
@@ -10,8 +10,8 @@ Last updated: 2026-11-11 (end of milestone M3).
 | M0 — project skeleton | done (commit 389742f) |
 | M1 — HumanEval workspaces | done (8abe732, follow-up 925ff18) |
 | M2 — mutation runner | done (d8f5a80; census 2ae2e02) |
-| M3 — LLM layer | done |
-| M4 — validation and safety | not started |
+| M3 — LLM layer | done (59f0068) |
+| M4 — validation and safety | done |
 | M5 — generators M1/M2 | not started |
 | M6 — experiment runner | not started |
 | M7 — analysis | not started |
@@ -102,6 +102,42 @@ Last updated: 2026-11-11 (end of milestone M3).
     dominate.
   - The 5 pilot CUTs are small, so larger HumanEval functions will take longer per mutmut run.
 
+## M4 — what was done
+
+- `src/mgtg/validate/ast_filter.py`: the allowlist filter (D11 plus the refinement row below).
+  `check_code(code, policy)` returns `FilterResult` with every violation (rule id, detail, line) and a
+  `reason` string that M5 feeds back to the model on repair. The policy comes from `config.yaml`
+  (`validation.*`). Rules: syntax, import allowlist (no relative imports), blocked names (used at all, not
+  only called, so `f = eval` is caught too), dunder names, dunder attributes, string constants containing
+  `__word__`, getattr/setattr/delattr/hasattr with non-constant names, blocked attribute names,
+  blocked fixtures, and module-level statements that would run at import time.
+- `src/mgtg/validate/sandbox.py` (extended): the child process now also gets `RLIMIT_CPU` (test timeout
+  plus a margin) and `RLIMIT_FSIZE` (64 MB) through `preexec_fn`, on top of the temp copy, the hard
+  wall-clock timeout that kills the process group, and the minimal environment. **Not covered at OS
+  level:** network access. Network modules are kept out by the import allowlist, and the environment has
+  no proxy or credential variables. macOS has no supported per-process network sandbox.
+- `src/mgtg/validate/checks.py`:
+  - `static_check` (filter + "defines `def <test_name>`")
+  - `passes_on_original` (the named test ran and passed on the real `solution.py`)
+  - `fails_on_mutant` (via mutmut's trampoline and `MUTANT_UNDER_TEST`; a timeout on the mutant counts
+    as a kill, consistent with D7)
+  - `is_flaky` (n = 3 runs on the original; flaky if per-test outcomes differ)
+
+  Every check runs the static filter first and **never executes code that fails it**. Failed checks
+  return a short `reason` for the repair prompt.
+- Tests:
+  - 9 realistic good tests pass the filter.
+  - 35 malicious or unsafe tests are rejected, each with the expected rule. Examples: os/subprocess/
+    socket/shutil/pathlib/requests/urllib/ctypes/importlib/builtins imports, `__import__`, eval/exec/
+    compile/open, `globals()['__builtins__']`, the `().__class__.__bases__` escape, `getattr` with
+    dunder or computed names, format-string leaks, `tmp_path`/`monkeypatch`, `pytest.importorskip`,
+    top-level code.
+  - A malicious test is blocked before execution: its side-effect marker file is never created.
+  - An infinite loop is killed by the timeout.
+  - The file-size limit stops a large write.
+  - The CPU and file-size limits are visible inside the child.
+  - Kill and no-kill checks run on real mutmut mutants.
+
 ## M3 — what was done
 
 - `src/mgtg/llm/dto.py`: Pydantic DTOs `GeneratedTest {test_name, test_code, target_behavior}`,
@@ -166,8 +202,7 @@ Findings while running it:
 - Runtime per CUT is about 3× the pilot mean, because the first 5 workspaces are small. Updated mutmut-only
   estimate for the full HumanEval experiment: about 1.7 h (M2 stops after one round) to about 8.7 h
   (M2 uses all its budget-bounded rounds), using the 3,116 to 15,908 mutmut runs from the M2 estimate.
-- **Proposed N = 10** for the subset "CUTs with >= N mutants" (D5). The current config value 5 stays until
-  approved. Reasons: it keeps 108 CUTs (66%) and 68 of the 75 CUTs with MS(M0) < 1. One mutant moves MS
+- **N = 10** for the subset "CUTs with >= N mutants" (D5), approved 2026-11-11 and set in config. Reasons: it keeps 108 CUTs (66%) and 68 of the 75 CUTs with MS(M0) < 1. One mutant moves MS
   by at most 0.1, compared with up to 0.2 at N = 5 and 0.33 at N = 3. N = 15 would keep only 79 CUTs.
 - The 4 zero-mutant CUTs have no defined MS. They are excluded from every MS comparison and reported as
   a count.
@@ -193,25 +228,17 @@ Decided on 2026-11-11 after the kick-off review. They override Section VIII of t
 | D13 | Python 3.11 (`/Library/Frameworks/Python.framework/Versions/3.11`, reports 3.11.0). Git repo initialised. | Python 3.11 | The machine's default `python3` is 3.15.2, so the venv must be created with `python3.11`. |
 | D14 | mutmut==3.8.1. Single-mutant checks run pytest inside `mutants/` with `MUTANT_UNDER_TEST=<name>`, which the sandbox passes through explicitly. Result caching is tested in M2, with a fallback to a fresh `mutants/` dir per evaluation. | mutmut, version unspecified | 3.x has no 2.x-style CLI flags. Config lives in `[tool.mutmut]`, and the mutant to run is chosen with an env var (verified on a toy project). |
 | D15 | HumanEval/38, /50, /53: each converted M0 test starts with `random.seed(0)` (`subjects.humaneval.m0_random_seed`). Applied automatically to every check that uses the global `random` without a seeded `random.Random(...)`. | M0 = HumanEval tests as given | Their checks draw new random inputs on every run, so whether M0 kills a mutant could change between runs. A fixed seed keeps the same kind of inputs and makes M0 reproducible. M0 re-checked after the change: all workspaces still pass (`results/m1_workspaces.json`). |
+| D16 | **No temperature is sent to either model** (`generation.temperature: null`). Both run at their provider's default sampling. Logs record `sampling: provider default` and what each API reports: Ollama `/api/show` gives no Modelfile parameters for qwen2.5-coder:7b, so its runtime defaults apply and their values are not reported; the Anthropic API reports no defaults. Seeds 1–3 are still sent to Ollama. | D6: temperature 0.2 for both models | The pinned SDK (`anthropic==2.3.0`, API version 2026-10-21) rejects any temperature, and Claude Haiku 5.5 rejects non-default sampling values. A shared setting is only possible at the providers' defaults. **Threat to validity:** the two defaults are unknown and may differ, so part of any open-vs-closed difference (RQ3) may come from sampling, not the model. Within one model, M1 and M2 still use identical settings, so RQ1 is unaffected. |
+| D17 | Thinking **disabled** for the closed model (`models.closed.thinking: disabled`; allowed on Haiku 5.5 at effort ≤ high, effort left at the API default). | Not specified | Parity with the open model, which has no reasoning mode, and lower output-token cost. "Thinking enabled" is a possible small ablation later. |
+| D11 (refinement, M4) | Same allowlist, plus: blocked names `globals, locals, vars, breakpoint, input, exit, quit`; no string constant containing `__word__`; getattr/setattr/delattr/hasattr only with a constant name; blocked attribute names (`write_text, write_bytes, unlink, rmdir, mkdir, makedirs, touch, rename, chmod, chown, symlink_to, hardlink_to, open, system, popen, importorskip`); blocked fixtures (`tmp_path, tmpdir, tmp_path_factory, tmpdir_factory, monkeypatch, request, pytestconfig, pytester, testdir`); only imports, definitions, assignments, docstrings and an `if __name__ == "__main__"` guard at module level. All lists are in `config.yaml`. | Denylist of os/subprocess/socket/shutil, write-mode open | Closes known bypasses of a plain import/dunder filter: `globals()['__builtins__']`, `getattr(x, '__class__')`, format strings, string annotations evaluated by `typing.get_type_hints`, pytest fixtures that give filesystem access without any import, and `pytest.importorskip('os')`. |
+| D5 (update) | N = 10 for the subset "CUTs with >= N mutants" (`analysis.min_mutants_N`). CUTs with zero mutants are excluded from MS comparisons and reported as a count. | — | Chosen from the census (`results/m2_census.json`): keeps 108 of 164 CUTs, including 68 of the 75 with MS(M0) < 1. One mutant moves MS by at most 0.1. |
 
 ## Open items
 
-- **D16 (needs your decision): temperature for the closed model.** The pinned SDK (`anthropic==2.3.0`)
-  sends API version 2026-10-21, which rejects any `temperature`/`top_p`/`top_k` (400). Claude Haiku 5.5
-  also rejects non-default sampling values on older API versions. So "temperature 0.2 for both models"
-  (D6) cannot hold for the closed model. Current implementation: the closed model runs at its API
-  default and every log line says so. Options: (a) accept and report it as a threat to validity;
-  (b) also run the open model at its default temperature for symmetry; (c) pin an older SDK/API
-  version, but that still would not allow 0.2 on Haiku 5.5.
-- **D17 (needs your decision): thinking for the closed model.** Haiku 5.5 has adaptive thinking on by
-  default (effort default `medium`). Config currently says `thinking: disabled` (allowed at effort ≤
-  high) for parity with the open model, which has no reasoning mode, and for lower output-token cost.
-  Alternative: adaptive thinking, which may raise quality and costs more output tokens.
 - Ollama `prompt_eval_count` may count only the tokens that were not already in its KV cache when
   consecutive prompts share a prefix. If so, logged input tokens for the open model could be lower than
   the real prompt size. To check in M5. If confirmed, count prompt tokens separately.
 
-- `analysis.min_mutants_N = 5` is a placeholder default; revisit after the M2 pilot.
 - Ollama 0.40.16 is installed, but the server was not running at M0 time and `qwen2.5-coder:7b` has not
   been pulled yet (needed by M3).
 - Ceiling effect already visible in the pilot: most of the 5 pilot CUTs have MS(M0) = 1 (see

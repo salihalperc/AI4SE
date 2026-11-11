@@ -215,10 +215,16 @@ class FakeResponse:
 
 
 class FakeSession:
-    def __init__(self, responses):
-        self.responses, self.calls = list(responses), []
+    def __init__(self, responses, show=None):
+        self.responses, self.calls, self.show_calls = list(responses), [], []
+        self.show = show if show is not None else FakeResponse(200, {"parameters": None})
 
     def post(self, url, json=None, timeout=None):
+        if url.endswith("/api/show"):
+            self.show_calls.append(json)
+            if isinstance(self.show, Exception):
+                raise self.show
+            return self.show
         self.calls.append({"url": url, "json": json, "timeout": timeout})
         r = self.responses.pop(0)
         if isinstance(r, Exception):
@@ -230,6 +236,37 @@ def _ollama_reply(content=GOOD_SUITE, prompt=500, out=80, done="stop"):
     return FakeResponse(200, {"model": "qwen2.5-coder:7b", "message": {"role": "assistant", "content": content},
                               "done_reason": done, "prompt_eval_count": prompt, "eval_count": out,
                               "total_duration": 123})
+
+
+def test_ollama_default_sampling_sends_no_temperature(tmp_path):
+    """D16: temperature None -> not sent; the Modelfile parameters reported by /api/show are logged."""
+    sess = FakeSession([_ollama_reply()])
+    c = OllamaClient("qwen2.5-coder:7b", None, num_ctx=16384, session=sess, logger=RunLogger(tmp_path))
+    c.generate(MSGS, TestSuiteResponse, seed=3)
+    assert sess.calls[0]["json"]["options"] == {"num_ctx": 16384, "seed": 3}
+    line = _log_lines(tmp_path)[0]
+    assert line["temperature"] is None and line["sampling"] == "provider default"
+    assert "none set in Modelfile" in line["model_parameters_api_show"]
+    assert sess.show_calls == [{"model": "qwen2.5-coder:7b"}]
+
+
+def test_ollama_reports_modelfile_parameters_once(tmp_path):
+    sess = FakeSession([_ollama_reply(), _ollama_reply()],
+                       show=FakeResponse(200, {"parameters": "temperature 0.7\ntop_p 0.8"}))
+    c = OllamaClient("m", None, session=sess, logger=RunLogger(tmp_path))
+    c.generate(MSGS, TestSuiteResponse)
+    c.generate(MSGS, TestSuiteResponse)
+    assert len(sess.show_calls) == 1
+    assert all(l["model_parameters_api_show"] == "temperature 0.7\ntop_p 0.8" for l in _log_lines(tmp_path))
+
+
+def test_ollama_show_failure_is_recorded_not_fatal(tmp_path):
+    import requests
+
+    sess = FakeSession([_ollama_reply()], show=requests.ConnectionError("x"))
+    c = OllamaClient("m", None, session=sess, logger=RunLogger(tmp_path))
+    assert c.generate(MSGS, TestSuiteResponse).parsed is not None
+    assert _log_lines(tmp_path)[0]["model_parameters_api_show"].startswith("unavailable")
 
 
 def test_ollama_request_payload_and_usage(tmp_path):
@@ -250,7 +287,7 @@ def test_ollama_request_payload_and_usage(tmp_path):
 def test_ollama_warns_near_context_limit_and_on_truncation(tmp_path):
     sess = FakeSession([_ollama_reply(prompt=950, out=60, done="length"), _ollama_reply()])
     c = OllamaClient("m", 0.2, num_ctx=1000, ctx_warn_ratio=0.9, session=sess, logger=RunLogger(tmp_path))
-    with pytest.warns(RuntimeWarning, match="context near limit"):
+    with pytest.warns(RuntimeWarning, match="context near limit|done_reason=length"):
         c.generate(MSGS, TestSuiteResponse)
     w = _log_lines(tmp_path)[0]["warnings"]
     assert any("near limit" in x for x in w) and any("done_reason=length" in x for x in w)
@@ -302,6 +339,7 @@ def test_anthropic_request_has_no_temperature_and_separates_system(tmp_path, mon
     raw_log = (tmp_path / "llm_calls.jsonl").read_text()
     line = json.loads(raw_log)
     assert line["temperature"] is None and "not sent" in line["temperature_note"]
+    assert line["sampling"] == "provider default" and "does not report" in line["sampling_defaults_note"]
     assert line["provider_meta"]["request_id"] == "req_1"
     assert "sk-test-secret-value" not in raw_log
 

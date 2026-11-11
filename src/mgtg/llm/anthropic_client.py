@@ -26,7 +26,9 @@ from typing import Any
 
 from mgtg.llm.base import Completion, LLMClient, LLMError, Message
 
-TEMPERATURE_NOTE = "not sent: API version 2026-10-21 / Claude Haiku 5.5 reject sampling parameters"
+TEMPERATURE_NOTE = ("not sent (D16: provider default sampling for both models; API version 2026-10-21 and "
+                    "Claude Haiku 5.5 reject sampling parameters anyway)")
+DEFAULTS_NOTE = "the Anthropic API does not report its default sampling values"
 SEED_NOTE = "not supported by the Anthropic API; logged only"
 
 
@@ -61,7 +63,8 @@ class AnthropicClient(LLMClient):
         return self._sdk
 
     def request_settings(self) -> dict[str, Any]:
-        return {"temperature": None, "temperature_note": TEMPERATURE_NOTE, "seed_note": SEED_NOTE,
+        return {"temperature": None, "sampling": "provider default", "temperature_note": TEMPERATURE_NOTE,
+                "sampling_defaults_note": DEFAULTS_NOTE, "seed_note": SEED_NOTE,
                 "thinking": self.thinking, "effort": self.effort, "max_tokens": self.max_tokens}
 
     def _cache_payload(self, messages, schema, seed):

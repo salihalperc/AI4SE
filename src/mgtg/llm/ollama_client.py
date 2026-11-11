@@ -5,6 +5,11 @@ Request fields used (from the Ollama API docs, docs/api.md, checked 2026-11-11):
 `num_ctx` and `num_predict`. Response fields used: `message.content`, `done_reason`, `prompt_eval_count`,
 `eval_count`, `total_duration`, `load_duration`.
 
+`temperature` is sent only if it is not None. With D16 it is None, so Ollama's runtime default sampling
+applies. On the first request the client calls POST /api/show and logs the model's `parameters` (the
+Modelfile settings). For qwen2.5-coder:7b they are empty, so the runtime defaults apply; the API does not
+report their values.
+
 `num_ctx` is always sent explicitly (D12). If prompt + output tokens reach `ctx_warn_ratio * num_ctx`, or
 generation stopped with done_reason "length", a warning is attached to the completion and logged.
 """
@@ -26,7 +31,7 @@ class OllamaClient(LLMClient):
     def __init__(
         self,
         model: str,
-        temperature: float,
+        temperature: float | None,
         base_url: str = "http://localhost:11434",
         num_ctx: int = 16384,
         ctx_warn_ratio: float = 0.9,
@@ -42,9 +47,13 @@ class OllamaClient(LLMClient):
         self.num_predict = num_predict
         self.timeout_s = timeout_s
         self.session = session or requests.Session()
+        self._model_parameters: str | None = None
+        self._model_parameters_fetched = False
 
     def _options(self, seed: int | None) -> dict[str, Any]:
-        opts: dict[str, Any] = {"temperature": self.temperature, "num_ctx": self.num_ctx}
+        opts: dict[str, Any] = {"num_ctx": self.num_ctx}
+        if self.temperature is not None:
+            opts["temperature"] = self.temperature
         if seed is not None:
             opts["seed"] = seed
         if self.num_predict is not None:
@@ -54,8 +63,24 @@ class OllamaClient(LLMClient):
     def _cache_payload(self, messages, schema, seed):
         return {**super()._cache_payload(messages, schema, seed), "options": self._options(seed)}
 
+    def model_parameters(self) -> str:
+        """Modelfile `parameters` as reported by POST /api/show (fetched once)."""
+        if not self._model_parameters_fetched:
+            self._model_parameters_fetched = True
+            try:
+                resp = self.session.post(f"{self.base_url}/api/show", json={"model": self.model},
+                                         timeout=self.timeout_s)
+                params = resp.json().get("parameters") if resp.status_code == 200 else None
+                self._model_parameters = params if params else "none set in Modelfile (Ollama runtime defaults apply; values not reported by the API)"
+            except (requests.RequestException, ValueError) as exc:
+                self._model_parameters = f"unavailable ({type(exc).__name__})"
+        return self._model_parameters or ""
+
     def request_settings(self) -> dict[str, Any]:
-        return {"temperature": self.temperature, "num_ctx": self.num_ctx, "num_predict": self.num_predict}
+        return {"temperature": self.temperature,
+                "sampling": "provider default" if self.temperature is None else "explicit",
+                "model_parameters_api_show": self.model_parameters(),
+                "num_ctx": self.num_ctx, "num_predict": self.num_predict}
 
     def _complete(self, messages: list[Message], schema: dict[str, Any], seed: int | None) -> Completion:
         body = {"model": self.model, "messages": messages, "stream": False, "format": schema,

@@ -33,9 +33,15 @@ Decisions D1-D14 (2026-11-11) override the midterm report where they differ; rea
 - D3: A test that passes on the original but misses its target mutant is kept and logged as "missed target".
 - D4: Survivors are picked seeded-random; mutmut is re-run once per M2 round, not after every test.
 - D5: Accept the HumanEval ceiling effect; analysis also reports the subsets "M0 MS < 100%" and
-  "CUTs with >= N mutants" (N = `analysis.min_mutants_N`).
-- D6: temperature = 0.2 and the same prompts for both models; each configuration runs with seeds 1, 2, 3.
-  The seed is passed to Ollama; Anthropic has no seed parameter, which is logged.
+  "CUTs with >= N mutants" (N = `analysis.min_mutants_N` = 10, chosen from the census). CUTs with zero
+  mutants are excluded from MS comparisons and reported as a count.
+- D6 (sampling part replaced by D16): the same prompts for both models; each configuration runs with
+  seeds 1, 2, 3. The seed is passed to Ollama; Anthropic has no seed parameter, which is logged.
+- D16: no temperature is sent to either model (`generation.temperature: null`): both run at their
+  provider's default sampling. Log what each API reports about its defaults (Ollama `/api/show`
+  parameters; Anthropic reports none). Reported as a deviation from D6 and a threat to validity.
+- D17: thinking disabled for the closed model (`models.closed.thinking: disabled`). "Thinking enabled" is a
+  possible small ablation later.
 - D7: mutmut status mapping: killed / timeout / segfault / suspicious -> killed (timeout and suspicious
   also reported separately); no_tests -> survived.
 - D8: Mutation score MS = K / (M - E). E = "possibly equivalent" = mutants that survive every suite from

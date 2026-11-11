@@ -32,7 +32,7 @@ class Budget(_Strict):
 
 
 class Generation(_Strict):
-    temperature: float = Field(ge=0.0, le=2.0)
+    temperature: float | None = Field(default=None, ge=0.0, le=2.0)  # None = provider default (D16)
     seeds: list[int] = Field(min_length=1)
     survivor_selection: Literal["seeded_random"]
     mutmut_rerun: Literal["per_round"]
@@ -107,6 +107,11 @@ class Validation(_Strict):
     allowed_imports: list[str] = Field(min_length=1)
     blocked_calls: list[str]
     block_dunder_access: bool
+    allowed_dunder_names: list[str] = Field(default_factory=lambda: ["__name__"])
+    blocked_attributes: list[str] = Field(default_factory=list)
+    blocked_fixtures: list[str] = Field(default_factory=list)
+    sandbox_max_file_mb: int = Field(default=64, gt=0)
+    sandbox_cpu_margin_s: int = Field(default=5, ge=0)
 
 
 class Analysis(_Strict):
