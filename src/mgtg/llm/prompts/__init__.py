@@ -26,7 +26,7 @@ _USER = "### USER"
 
 @dataclass(frozen=True)
 class PromptTemplate:
-    name: str          # e.g. "m1_suite_v1"
+    name: str          # e.g. "m1_suite_v2"
     system: str
     user: str
     sha256: str

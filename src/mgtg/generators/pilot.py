@@ -1,0 +1,342 @@
+"""M5 pilot: M0, M1 and M2 on a seeded-random sample of HumanEval tasks with the open model (Ollama).
+
+    python -m mgtg.generators.pilot                 # run (resumable: finished cells are skipped) + report
+    python -m mgtg.generators.pilot --report-only   # rebuild table/projections from the saved files
+
+Task selection (pilot rule): candidates are the census CUTs (results/m2_census.json) with MS(M0) < 1 and
+at least N = analysis.min_mutants_N mutants; `--n-tasks` of them are drawn with random.Random(select_seed)
+from the candidates in natural order. The selection is saved to <out>/selection.json.
+
+Outputs under <out> (default results/m5_pilot/):
+  selection.json, manifest.json, cells/<workspace>__<M0|M1|M2>.json, suites/<workspace>/<label>/*.py,
+  summary.json (table rows + projections), table.md.
+Raw logs (prompts, outputs, validation, rounds) go to results/runs/<run_id>/<cell>/*.jsonl.
+
+Only the open model is used here; this script never calls the paid API.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import platform
+import random
+import shutil
+import statistics
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from mgtg.config import load_config
+from mgtg.generators.common import GenContext, GenSettings, score_run
+from mgtg.generators.m1_baseline import run_m1
+from mgtg.generators.m2_mutation_guided import run_m2
+from mgtg.llm.base import RunLogger
+from mgtg.llm.factory import make_client
+from mgtg.mutation.runner import run_mutmut
+from mgtg.subjects.humaneval import workspace_dirname
+from mgtg.subjects.workspace import M0_TESTS_DIR
+from mgtg.validate.ast_filter import FilterPolicy
+
+METHODS = ("M0", "M1", "M2")
+
+
+# ------------------------------------------------------------------------------------------ selection
+
+def select_tasks(census: dict, min_mutants: int, n_tasks: int, select_seed: int) -> dict[str, Any]:
+    cuts = sorted(census["cuts"], key=lambda c: int(c["workspace"].rsplit("_", 1)[1]))
+    cands = [c["workspace"] for c in cuts if c.get("mutmut_status") == "ok" and c.get("ms_m0") is not None
+             and c["ms_m0"] < 1 and c["n_mutants"] >= min_mutants]
+    if len(cands) < n_tasks:
+        raise ValueError(f"only {len(cands)} candidates for {n_tasks} tasks")
+    chosen = random.Random(select_seed).sample(cands, n_tasks)
+    return {"rule": f"census CUTs with ms_m0 < 1 and n_mutants >= {min_mutants}",
+            "select_seed": select_seed, "n_candidates": len(cands), "candidates": cands, "chosen": chosen}
+
+
+def task_id_of(workspace_name: str) -> str:
+    return "HumanEval/" + workspace_name.rsplit("_", 1)[1]
+
+
+# ------------------------------------------------------------------------------------------- running
+
+def _git_commit(base: Path) -> str | None:
+    try:
+        return subprocess.run(["git", "rev-parse", "HEAD"], cwd=base, capture_output=True, text=True,
+                              check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):  # pragma: no cover
+        return None
+
+
+def _ollama_version(base_url: str) -> str | None:
+    import requests
+    try:
+        return requests.get(f"{base_url}/api/version", timeout=10).json().get("version")
+    except Exception:  # pragma: no cover - recorded as unknown
+        return None
+
+
+def run_m0_cell(ws: Path, cfg) -> tuple[dict[str, Any], Any]:
+    start = time.monotonic()
+    run = run_mutmut(ws, [M0_TESTS_DIR], cfg.timeouts_s.mutmut_run, cfg.mutation.status_mapping,
+                     cfg.mutation.max_children)
+    final = score_run(run, dict(cfg.mutation.status_mapping))
+    return {"method": "M0", "final": final, "timing": {"wall_clock_s": round(time.monotonic() - start, 3)}}, run
+
+
+def run_gen_cell(method: str, ws: Path, meta: dict, cfg, base: Path, seed: int, run_dir: Path,
+                 B: int | None, reference, use_cache: bool) -> dict[str, Any]:
+    label = f"{method.lower()}_open_s{seed}"
+    logger = RunLogger(run_dir / f"{ws.name}__{method}")
+    client = make_client(cfg, "open", logger, base, use_cache=use_cache)
+    ctx = GenContext(workspace=ws, cut_id=meta["task_id"], entry_point=meta["entry_point"], client=client,
+                     policy=FilterPolicy.from_config(cfg.validation), settings=GenSettings.from_config(cfg, seed, B),
+                     logger=logger, label=label, reference_run=reference)
+    return (run_m1 if method == "M1" else run_m2)(ctx)
+
+
+def run_pilot(cfg, base: Path, out: Path, selection: dict, seed: int, B: int | None, use_cache: bool,
+              force: bool = False, log=print) -> None:
+    cells_dir = out / "cells"
+    cells_dir.mkdir(parents=True, exist_ok=True)
+    run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_m5_pilot"
+    run_dir = base / cfg.paths.results / "runs" / run_id
+    ws_root = base / cfg.paths.workspaces / "humaneval"
+    for i, name in enumerate(selection["chosen"], 1):
+        ws = ws_root / name
+        meta = json.loads((ws / "meta.json").read_text(encoding="utf-8"))
+        reference = None
+        for method in METHODS:
+            path = cells_dir / f"{name}__{method}.json"
+            if path.exists() and not force:
+                log(f"[{i}/{len(selection['chosen'])}] {name} {method}: exists, skipped")
+                continue
+            t0 = time.monotonic()
+            if method == "M0":
+                cell, reference = run_m0_cell(ws, cfg)
+                cell.update(cut_id=meta["task_id"], cell="m0")
+            else:
+                cell = run_gen_cell(method, ws, meta, cfg, base, seed, run_dir, B, reference, use_cache)
+                dest = out / "suites" / name / cell["cell"]
+                if dest.exists():
+                    shutil.rmtree(dest)
+                shutil.copytree(ws / cell["suite_dir"], dest)
+            cell["run_id"] = run_id if method != "M0" else None
+            cell["finished_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+            path.write_text(json.dumps(cell, indent=2, default=str), encoding="utf-8")
+            f = cell["final"]
+            log(f"[{i}/{len(selection['chosen'])}] {name} {method}: ms={f.get('ms')} "
+                f"calls={cell.get('llm', {}).get('calls', '-')} {time.monotonic() - t0:.0f}s")
+
+
+# -------------------------------------------------------------------------------------------- report
+
+def load_cells(out: Path) -> dict[str, dict[str, dict]]:
+    cells: dict[str, dict[str, dict]] = {}
+    for p in sorted((out / "cells").glob("*.json")):
+        ws, method = p.stem.split("__")
+        cells.setdefault(ws, {})[method] = json.loads(p.read_text(encoding="utf-8"))
+    return cells
+
+
+def _ms_text(final: dict | None) -> str:
+    if not final or final.get("mutmut_status") not in ("ok", "no_mutants"):
+        return "n/a" if not final else f"({final.get('mutmut_status')})"
+    if final.get("ms") is None:
+        return "undefined"
+    return f"{final['n_killed']}/{final['n_mutants']} = {final['ms']:.3f}"
+
+
+def table_rows(cells: dict[str, dict[str, dict]], order: list[str]) -> list[dict[str, Any]]:
+    rows = []
+    for ws in order:
+        c = cells.get(ws, {})
+        row: dict[str, Any] = {"workspace": ws, "task_id": task_id_of(ws)}
+        for m in METHODS:
+            cell = c.get(m)
+            row[f"ms_{m}"] = cell["final"].get("ms") if cell else None
+            row[f"ms_{m}_text"] = _ms_text(cell["final"] if cell else None)
+        for m in ("M1", "M2"):
+            cell = c.get(m)
+            if cell is None:
+                continue
+            t = cell["tests"]
+            row[f"{m}_calls"] = cell["llm"]["calls"]
+            row[f"{m}_accepted"] = t["accepted"]
+            row[f"{m}_missed_target"] = t["accepted_missed_target"]
+            row[f"{m}_rejected"] = t["rejected"]
+            row[f"{m}_first_valid"] = t["first_attempt_valid"]
+            row[f"{m}_generated"] = t["generated"]
+            row[f"{m}_stop"] = cell["stop_reason"]
+            row[f"{m}_time_s"] = cell["timing"]["uncached_equivalent_s"]
+        rows.append(row)
+    return rows
+
+
+def _stats(values: list[float]) -> dict[str, float | None]:
+    if not values:
+        return {"n": 0, "mean": None, "median": None, "min": None, "max": None}
+    return {"n": len(values), "mean": statistics.fmean(values), "median": statistics.median(values),
+            "min": min(values), "max": max(values)}
+
+
+def projections(cells: dict[str, dict[str, dict]], census: dict, cfg) -> dict[str, Any]:
+    """Full-experiment estimates from the measured pilot cells. Every input is a saved measurement."""
+    n_cuts = census["summary"]["n_cuts"]
+    n_seeds = len(cfg.generation.seeds)
+    per_method: dict[str, Any] = {}
+    for m in ("M1", "M2"):
+        cs = [c[m] for c in cells.values() if m in c]
+        calls = sum(c["llm"]["calls"] for c in cs)
+        lat = sum(c["llm"]["model_latency_s"] for c in cs)
+        time_s = [c["timing"]["uncached_equivalent_s"] for c in cs]
+        per_method[m] = {
+            "n_cells": len(cs),
+            "cell_time_s": _stats(time_s),
+            "calls_per_cell": _stats([c["llm"]["calls"] for c in cs]),
+            "input_tokens_per_cell": _stats([c["llm"]["input_tokens"] for c in cs]),
+            "output_tokens_per_cell": _stats([c["llm"]["output_tokens"] for c in cs]),
+            "model_latency_per_call_s": (lat / calls) if calls else None,
+            "mutmut_s_per_cell": _stats([c["timing"]["mutmut_s"] for c in cs]),
+            "validation_s_per_cell": _stats([c["timing"]["validation_s"] for c in cs]),
+        }
+    cells_per_method = n_cuts * n_seeds
+    open_h = {m: (per_method[m]["cell_time_s"]["mean"] or 0) * cells_per_method / 3600 for m in per_method}
+    price = cfg.prices_usd_per_mtok.closed
+    closed_cost = {}
+    for m in per_method:
+        pin = per_method[m]["input_tokens_per_cell"]["mean"]
+        pout = per_method[m]["output_tokens_per_cell"]["mean"]
+        if pin is None or isinstance(price.input, str):
+            closed_cost[m] = None
+            continue
+        closed_cost[m] = cells_per_method * (pin * price.input + pout * price.output) / 1e6
+    return {
+        "basis": "means over the pilot cells (uncached-equivalent wall clock: measured wall clock with LLM time "
+                 "replaced by the model latency logged for each call, so cache hits do not shorten it)",
+        "caveat": "pilot tasks come from the subset MS(M0) < 1 and >= N mutants (larger functions, more "
+                  "survivors), so per-cell times are likely above the average over all 164 CUTs",
+        "humaneval_cuts": n_cuts, "seeds": n_seeds, "cells_per_method_per_model": cells_per_method,
+        "per_method": per_method,
+        "open_model_hours": {**open_h, "M1+M2": sum(open_h.values())},
+        "m0_mutmut_hours_from_census": census["summary"]["mutmut_wall_clock_s_total"] / 3600,
+        "closed_model": {
+            "calls": {m: (per_method[m]["calls_per_cell"]["mean"] or 0) * cells_per_method for m in per_method},
+            "usd_proxy": closed_cost,
+            "usd_proxy_note": "open-model token counts used as a proxy for Claude Haiku 5.5 (different tokenizer "
+                              "and answer lengths); prices from config.yaml; latency TBD (not measured)",
+        },
+    }
+
+
+def _fmt_h(x: float | None) -> str:
+    return "TBD" if x is None else f"{x:.1f} h"
+
+
+def render_table(rows: list[dict[str, Any]], proj: dict[str, Any], selection: dict) -> str:
+    head = ("| Task | MS M0 | MS M1 | MS M2 | M1 calls | M2 calls | M1 acc / rej | M2 acc + missed / rej "
+            "| M2 stop | M1 time | M2 time |")
+    lines = [f"Pilot: {len(rows)} tasks, {selection['rule']}, select_seed={selection['select_seed']} "
+             f"({selection['n_candidates']} candidates).", "", head, "|" + "---|" * 11]
+    for r in rows:
+        lines.append(
+            f"| {r['task_id']} | {r['ms_M0_text']} | {r['ms_M1_text']} | {r['ms_M2_text']} "
+            f"| {r.get('M1_calls', '-')} | {r.get('M2_calls', '-')} "
+            f"| {r.get('M1_accepted', '-')} / {r.get('M1_rejected', '-')} "
+            f"| {r.get('M2_accepted', '-')} + {r.get('M2_missed_target', '-')} / {r.get('M2_rejected', '-')} "
+            f"| {r.get('M2_stop', '-')} | {_sec(r.get('M1_time_s'))} | {_sec(r.get('M2_time_s'))} |")
+    pm = proj["per_method"]
+    lines += ["", "Measured per cell (mean over pilot cells):", ""]
+    for m in pm:
+        p = pm[m]
+        lines.append(f"- {m}: time {_sec(p['cell_time_s']['mean'])}, calls {_num(p['calls_per_cell']['mean'])}, "
+                     f"model latency per call {_sec(p['model_latency_per_call_s'])}, input tokens "
+                     f"{_num(p['input_tokens_per_cell']['mean'])}, output tokens {_num(p['output_tokens_per_cell']['mean'])}")
+    oh = proj["open_model_hours"]
+    lines += ["", f"Projection, open model, {proj['humaneval_cuts']} CUTs x {proj['seeds']} seeds: "
+                  f"M1 {_fmt_h(oh.get('M1'))}, M2 {_fmt_h(oh.get('M2'))}, total {_fmt_h(oh.get('M1+M2'))} "
+                  f"(sequential). {proj['caveat']}."]
+    cc = proj["closed_model"]
+    usd = cc["usd_proxy"]
+    lines.append(f"Projection, closed model: calls M1 {_num(cc['calls'].get('M1'))}, M2 {_num(cc['calls'].get('M2'))}; "
+                 f"cost proxy M1 {_usd(usd.get('M1'))}, M2 {_usd(usd.get('M2'))} ({cc['usd_proxy_note']}).")
+    return "\n".join(lines) + "\n"
+
+
+def _sec(x) -> str:
+    return "-" if x is None else f"{x:.0f} s"
+
+
+def _num(x) -> str:
+    return "-" if x is None else f"{x:,.0f}"
+
+
+def _usd(x) -> str:
+    return "TBD" if x is None else f"${x:.2f}"
+
+
+def report(cfg, base: Path, out: Path) -> str:
+    selection = json.loads((out / "selection.json").read_text(encoding="utf-8"))
+    census = json.loads((base / cfg.paths.results / "m2_census.json").read_text(encoding="utf-8"))
+    cells = load_cells(out)
+    rows = table_rows(cells, selection["chosen"])
+    proj = projections(cells, census, cfg)
+    text = render_table(rows, proj, selection)
+    (out / "summary.json").write_text(json.dumps({"generated_from": "results files under " + str(out.relative_to(base)),
+                                                  "rows": rows, "projections": proj}, indent=2), encoding="utf-8")
+    (out / "table.md").write_text(text, encoding="utf-8")
+    return text
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--config", type=Path, default=Path("config.yaml"))
+    ap.add_argument("--out", type=Path, default=None, help="default: <results>/m5_pilot")
+    ap.add_argument("--n-tasks", type=int, default=10)
+    ap.add_argument("--select-seed", type=int, default=1)
+    ap.add_argument("--seed", type=int, default=1, help="generation seed sent to Ollama")
+    ap.add_argument("--tasks", nargs="*", help="explicit task ids instead of the seeded selection (dry runs)")
+    ap.add_argument("--B", type=int, default=None, help="override the budget (dry runs only)")
+    ap.add_argument("--no-cache", action="store_true")
+    ap.add_argument("--force", action="store_true", help="re-run cells that already exist")
+    ap.add_argument("--report-only", action="store_true")
+    args = ap.parse_args(argv)
+
+    cfg = load_config(args.config)
+    base = args.config.resolve().parent
+    out = (args.out if args.out else base / cfg.paths.results / "m5_pilot").resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    if not args.report_only:
+        if args.tasks:
+            selection = {"rule": "explicit --tasks", "select_seed": None, "n_candidates": len(args.tasks),
+                         "candidates": [workspace_dirname(t) for t in args.tasks],
+                         "chosen": [workspace_dirname(t) for t in args.tasks]}
+        else:
+            census = json.loads((base / cfg.paths.results / "m2_census.json").read_text(encoding="utf-8"))
+            selection = select_tasks(census, cfg.analysis.min_mutants_N, args.n_tasks, args.select_seed)
+        (out / "selection.json").write_text(json.dumps(selection, indent=2), encoding="utf-8")
+        manifest = {
+            "started_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "command": "python -m mgtg.generators.pilot " + " ".join(argv if argv is not None else sys.argv[1:]),
+            "git_commit": _git_commit(base),
+            "config_sha256": hashlib.sha256(args.config.read_bytes()).hexdigest(),
+            "python": platform.python_version(), "platform": platform.platform(),
+            "model": cfg.models.open.model, "ollama_version": _ollama_version(cfg.models.open.base_url),
+            "seed": args.seed, "B": args.B if args.B is not None else cfg.budget.B, "k": cfg.budget.k,
+            "r": cfg.budget.r, "tests_per_call": cfg.generation.tests_per_call, "cache": not args.no_cache,
+        }
+        mpath = out / "manifest.json"   # one entry per invocation, so resumed runs stay traceable
+        history = json.loads(mpath.read_text(encoding="utf-8"))["runs"] if mpath.exists() else []
+        mpath.write_text(json.dumps({"runs": history + [manifest]}, indent=2), encoding="utf-8")
+        run_pilot(cfg, base, out, selection, args.seed, args.B, use_cache=not args.no_cache, force=args.force,
+                  log=lambda s: print(s, flush=True))
+    print(report(cfg, base, out))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

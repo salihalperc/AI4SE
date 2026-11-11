@@ -26,7 +26,7 @@ from mgtg.subjects.humaneval import workspace_dirname
 
 
 def build_m1_messages(cfg, workspace: Path, entry_point: str, n_tests: int = 5) -> tuple[list[dict], object]:
-    tpl = load_prompt("m1_suite_v1")
+    tpl = load_prompt("m1_suite_v2")
     msgs = tpl.render(
         allowed_imports=", ".join(cfg.validation.allowed_imports),
         entry_point=entry_point,

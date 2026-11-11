@@ -4,9 +4,11 @@ Every check first runs the static filter (parse, AST allowlist, structure) and *
 that fails it. Code that passes runs only through the sandbox: a subprocess in a temp copy, with timeout,
 CPU and file-size limits and a minimal environment.
 
-- `static_check(code, test_name, policy)`: AST filter plus "defines a top-level `def <test_name>`".
+- `static_check(code, test_name, policy)`: AST filter plus structure: the file defines a top-level
+  `def <test_name>` and no other function or class pytest would collect (`test*` functions, `Test*`
+  classes). One generated file is therefore exactly one test (possibly parametrized).
 - `passes_on_original(...)`: the test file passes on the original `solution.py`, and `<test_name>` ran
-  and passed.
+  and passed (for a parametrized test: every case ran and passed).
 - `fails_on_mutant(...)`: the test file fails on one mutant. It uses mutmut's trampolined source and
   `MUTANT_UNDER_TEST` through `run_tests_on_mutant`. A timeout on the mutant also counts as a kill,
   consistent with D7 (timeout → killed). Callers check `passes_on_original` first: a test that also fails
@@ -67,10 +69,19 @@ def static_check(code: str, test_name: str, policy: FilterPolicy) -> FilterResul
     if not result.ok:
         return result
     tree = ast.parse(code)
-    names = {n.name for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))}
-    if test_name not in names:
+    funcs = [n for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]
+    if test_name not in {n.name for n in funcs}:
         return FilterResult((Violation("structure", f"no top-level function named '{test_name}'"),))
-    return result
+    extra: list[Violation] = []
+    for n in funcs:
+        if n.name.startswith("test") and n.name != test_name:
+            extra.append(Violation("structure", f"second test function '{n.name}': put exactly one test "
+                                                f"('{test_name}') in the file", n.lineno))
+    for n in tree.body:
+        if isinstance(n, ast.ClassDef) and n.name.startswith("Test"):
+            extra.append(Violation("structure", f"test class '{n.name}': write a plain function "
+                                                f"'{test_name}' instead", n.lineno))
+    return FilterResult(tuple(extra)) if extra else result
 
 
 def _stage(workspace: Path, code: str, test_name: str, dest: Path) -> str:
@@ -91,11 +102,17 @@ def _reason_from_run(run: PytestRun) -> str:
     return text[-_REASON_CHARS:].strip()
 
 
+def base_test_name(nodeid: str) -> str:
+    """'tests_gen.test_x::test_x[1-2]' -> 'test_x' (strips the module part and parametrize ids)."""
+    return nodeid.split("::")[-1].split("[", 1)[0]
+
+
 def _outcome_of(run: PytestRun, test_name: str) -> str | None:
-    for t in run.tests:
-        if t.nodeid.split("::")[-1] == test_name:
-            return t.outcome
-    return None
+    """'passed' only if every case of `test_name` passed; None if it did not run at all."""
+    outcomes = [t.outcome for t in run.tests if base_test_name(t.nodeid) == test_name]
+    if not outcomes:
+        return None
+    return "passed" if all(o == "passed" for o in outcomes) else next(o for o in outcomes if o != "passed")
 
 
 def passes_on_original(workspace: str | Path, code: str, test_name: str, policy: FilterPolicy,

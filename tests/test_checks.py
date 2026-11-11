@@ -83,10 +83,34 @@ def test_infinite_loop_is_killed_by_timeout(ws):
 
 def test_file_without_the_named_test_running_is_rejected(ws):
     code = ("import pytest\nfrom solution import add_if_pos\n\n"
-            "@pytest.mark.skip(reason='x')\ndef test_one():\n    assert add_if_pos(1, 3) == 4\n\n"
-            "def test_two():\n    assert add_if_pos(1, 3) == 4\n")
+            "@pytest.mark.skip(reason='x')\ndef test_one():\n    assert add_if_pos(1, 3) == 4\n")
     res = checks.passes_on_original(ws, code, "test_one", POLICY, timeout_s=60)
     assert not res.ok and res.status == "test_missing"
+
+
+def test_second_test_function_or_test_class_is_rejected_statically():
+    two = GOOD + "\ndef test_two():\n    assert add_if_pos(1, 1) == 2\n"
+    res = checks.static_check(two, "test_one", POLICY)
+    assert not res.ok and "[structure]" in res.reason and "test_two" in res.reason
+    cls = GOOD + "\nclass TestMore:\n    def test_x(self):\n        pass\n"
+    assert "TestMore" in checks.static_check(cls, "test_one", POLICY).reason
+    helper = GOOD + "\ndef _helper():\n    return 1\n"
+    assert checks.static_check(helper, "test_one", POLICY).ok
+
+
+def test_parametrized_test_counts_as_the_named_test(ws):
+    code = ("import pytest\nfrom solution import add_if_pos\n\n"
+            "@pytest.mark.parametrize('a,b,r', [(1, 3, 4), (-1, 3, 3)])\n"
+            "def test_one(a, b, r):\n    assert add_if_pos(a, b) == r\n")
+    assert checks.passes_on_original(ws, code, "test_one", POLICY, timeout_s=60).ok
+    bad = code.replace("(-1, 3, 3)", "(-1, 3, 99)")
+    res = checks.passes_on_original(ws, bad, "test_one", POLICY, timeout_s=60)
+    assert not res.ok and res.status == "failed"
+
+
+def test_base_test_name_strips_module_and_params():
+    assert checks.base_test_name("tests_gen.test_x::test_x[1-2]") == "test_x"
+    assert checks.base_test_name("m::test_y") == "test_y"
 
 
 def test_original_workspace_is_not_modified(ws):

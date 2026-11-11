@@ -18,6 +18,7 @@ from __future__ import annotations
 import hashlib
 import json
 import threading
+import time
 import uuid
 from abc import ABC, abstractmethod
 from dataclasses import asdict, dataclass, field
@@ -55,9 +56,17 @@ class Usage:
     output_tokens: int = 0
     latency_s: float = 0.0
     tokens_unknown: bool = False  # True if a provider did not report a count for some attempt
+    n_cached: int = 0             # attempts replayed from the response cache (still counted as calls)
+    n_warnings: int = 0           # attempts that carried a provider warning (e.g. near the context limit)
+    n_truncated: int = 0          # attempts cut off at the output token limit
+    n_timeouts: int = 0           # attempts that timed out (counted as calls, no tokens reported)
 
-    def add(self, c: Completion) -> None:
+    def add(self, c: Completion, cached: bool = False) -> None:
         self.n_calls += 1
+        self.n_truncated += int(c.stop_reason in TRUNCATED_STOP_REASONS)
+        self.n_timeouts += int(c.stop_reason == "timeout")
+        self.n_cached += int(cached)
+        self.n_warnings += int(bool(c.warnings))
         self.latency_s += c.latency_s
         if c.input_tokens is None or c.output_tokens is None:
             self.tokens_unknown = True
@@ -80,6 +89,15 @@ class LLMResult(Generic[T]):
 
 class LLMError(RuntimeError):
     """Transport or provider failure (not a malformed answer, which is reported in LLMResult.error)."""
+
+
+class LLMTimeout(LLMError):
+    """The request was sent but no answer arrived in time. `generate` turns this into a failed attempt
+    that counts as a call (the model did work), instead of raising."""
+
+
+TRUNCATED_STOP_REASONS = ("length", "max_tokens")
+_TRUNCATED_ECHO_CHARS = 1200
 
 
 class RunLogger:
@@ -174,7 +192,11 @@ class LLMClient(ABC):
         prompt_name: str = "",
         prompt_sha256: str = "",
         context: dict[str, Any] | None = None,
+        max_format_repairs: int | None = None,
     ) -> LLMResult[T]:
+        """`max_format_repairs` overrides the client default for this request (the generators lower it
+        to 0 when only one call is left in the budget, so B is never exceeded)."""
+        repairs = self.max_format_repairs if max_format_repairs is None else max(0, max_format_repairs)
         schema = wire_schema(response_model)
         convo = list(messages)
         usage = Usage()
@@ -182,22 +204,39 @@ class LLMClient(ABC):
         call_ids: list[str] = []
         error: str | None = None
 
-        for attempt in range(1, self.max_format_repairs + 2):
+        for attempt in range(1, repairs + 2):
             payload = self._cache_payload(convo, schema, seed)
             key = self.cache.key(payload) if self.cache else None
             cached = self.cache.get(key) if (self.cache and key) else None
-            completion = cached if cached is not None else self._complete(convo, schema, seed)
-            if self.cache and key and cached is None:
+            timed_out = False
+            if cached is not None:
+                completion = cached
+            else:
+                start = time.monotonic()
+                try:
+                    completion = self._complete(convo, schema, seed)
+                except LLMTimeout as exc:
+                    timed_out = True
+                    completion = Completion(text="", input_tokens=None, output_tokens=None,
+                                            latency_s=time.monotonic() - start, model=self.model,
+                                            stop_reason="timeout", warnings=(str(exc)[:300],))
+            if self.cache and key and cached is None and not timed_out:
                 self.cache.put(key, completion)
-            usage.add(completion)
+            usage.add(completion, cached=cached is not None)
             raw_texts.append(completion.text)
 
             parsed: T | None = None
-            try:
-                parsed = response_model.model_validate_json(completion.text)
-                error = None
-            except (ValidationError, ValueError) as exc:
-                error = _short_error(exc)
+            if timed_out:
+                error = "request timed out"
+            else:
+                try:
+                    parsed = response_model.model_validate_json(completion.text)
+                    error = None
+                except (ValidationError, ValueError) as exc:
+                    error = _short_error(exc)
+                if parsed is None and completion.stop_reason in TRUNCATED_STOP_REASONS:
+                    error = ("the answer was cut off at the output token limit (it may have been repeating "
+                             "itself); give a shorter answer. Parser said: " + (error or ""))[:1500]
 
             call_id = uuid.uuid4().hex
             call_ids.append(call_id)
@@ -230,7 +269,12 @@ class LLMClient(ABC):
                 })
             if parsed is not None:
                 return LLMResult(parsed=parsed, raw_texts=raw_texts, usage=usage, call_ids=call_ids)
-            if attempt <= self.max_format_repairs:
-                convo = convo + [{"role": "assistant", "content": completion.text}] + \
+            if timed_out:   # re-sending would most likely time out again
+                break
+            if attempt <= repairs:
+                echo = completion.text
+                if completion.stop_reason in TRUNCATED_STOP_REASONS and len(echo) > _TRUNCATED_ECHO_CHARS:
+                    echo = echo[:_TRUNCATED_ECHO_CHARS] + " ... [truncated]"
+                convo = convo + [{"role": "assistant", "content": echo}] + \
                     self._format_repair.render(error=error or "")
         return LLMResult(parsed=None, raw_texts=raw_texts, usage=usage, error=error, call_ids=call_ids)

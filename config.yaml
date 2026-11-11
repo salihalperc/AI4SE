@@ -12,6 +12,8 @@ generation:
   survivor_selection: seeded_random   # (D4)
   mutmut_rerun: per_round             # re-run mutmut once per M2 round, not per test (D4)
   keep_missed_target_tests: true      # passes on original but misses target -> kept, logged (D3)
+  tests_per_call: 5                   # tests requested per M1 call (initial suite and "more" calls) (D20)
+  max_targets_per_mutant: 1           # M2 targets each survivor at most once (+ r repairs) (D18)
 
 models:
   open:
@@ -20,11 +22,11 @@ models:
     base_url: http://localhost:11434
     num_ctx: 16384          # set explicitly to avoid silent truncation (D12)
     ctx_warn_ratio: 0.9     # warn when prompt + response tokens exceed this share of num_ctx
-    num_predict: 4096       # max output tokens per call
+    num_predict: 2048       # max output tokens per call; same cap as models.closed.max_tokens (D21)
   closed:
     provider: anthropic
     model: claude-haiku-5-5 # default closed model (decided 2026-11-11); paid calls need explicit go-ahead
-    max_tokens: 4096
+    max_tokens: 2048        # same output cap as the open model (D21)
     # Claude Haiku 5.5 has adaptive thinking on by default; "disabled" is allowed at effort <= high.
     # D17 (approved 2026-11-11): disabled. "adaptive" is a possible small ablation later.
     thinking: disabled
@@ -43,7 +45,7 @@ prices_usd_per_mtok:
     output_long_context: 2.50
 
 timeouts_s:
-  llm_request: 300
+  llm_request: 600  # 2048 output tokens at ~13 tok/s plus a long prompt can exceed 300 s (M5)
   test_run: 30       # one pytest subprocess in the sandbox
   mutmut_run: 900    # one full mutmut run on one workspace
 

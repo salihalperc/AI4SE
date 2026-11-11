@@ -24,7 +24,7 @@ from __future__ import annotations
 import time
 from typing import Any
 
-from mgtg.llm.base import Completion, LLMClient, LLMError, Message
+from mgtg.llm.base import Completion, LLMClient, LLMError, LLMTimeout, Message
 
 TEMPERATURE_NOTE = ("not sent (D16: provider default sampling for both models; API version 2026-10-21 and "
                     "Claude Haiku 5.5 reject sampling parameters anyway)")
@@ -94,6 +94,8 @@ class AnthropicClient(LLMClient):
             resp = self._client().messages.create(**req)
         except anthropic.APIStatusError as exc:
             raise LLMError(f"anthropic HTTP {exc.status_code}: {getattr(exc, 'message', exc)}") from exc
+        except anthropic.APITimeoutError as exc:   # subclass of APIConnectionError, so it comes first
+            raise LLMTimeout(f"anthropic request timed out: {exc}") from exc
         except anthropic.APIConnectionError as exc:
             raise LLMError(f"anthropic connection error: {exc}") from exc
         latency = time.monotonic() - start

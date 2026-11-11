@@ -37,6 +37,8 @@ class Generation(_Strict):
     survivor_selection: Literal["seeded_random"]
     mutmut_rerun: Literal["per_round"]
     keep_missed_target_tests: bool
+    tests_per_call: int = Field(default=5, ge=1, le=10)        # tests asked for per M1 suite/more call
+    max_targets_per_mutant: int = Field(default=1, ge=1)        # M2: how often one survivor may be targeted
 
 
 class OpenModel(_Strict):

@@ -1,18 +1,18 @@
 # Project Status
 
-Last updated: 2026-11-11 (end of milestone M4).
+Last updated: 2026-11-11 (M5 paused: generators implemented, pilot not run yet; see "M5 — state").
 
 ## Milestones
 
 | Milestone | State |
 |---|---|
 | Prompt 0 — kick-off review | done |
-| M0 — project skeleton | done (commit 389742f) |
-| M1 — HumanEval workspaces | done (8abe732, follow-up 925ff18) |
-| M2 — mutation runner | done (d8f5a80; census 2ae2e02) |
-| M3 — LLM layer | done (59f0068) |
-| M4 — validation and safety | done |
-| M5 — generators M1/M2 | not started |
+| M0 — project skeleton | done (commit 17762f6) |
+| M1 — HumanEval workspaces | done (e9b1032, follow-up 54c94dc) |
+| M2 — mutation runner | done (86eb62d; census fce8751) |
+| M3 — LLM layer | done (47d20ce) |
+| M4 — validation and safety | done (eb0bf59) |
+| M5 — generators M1/M2 | **paused**: code done, 10-task pilot not started (laptop overheated) |
 | M6 — experiment runner | not started |
 | M7 — analysis | not started |
 | M8 — own code quality + docs | not started |
@@ -101,6 +101,81 @@ Last updated: 2026-11-11 (end of milestone M4).
   - **LLM time is not included and is TBD.** It will be measured in the M3/M5 pilots and will probably
     dominate.
   - The 5 pilot CUTs are small, so larger HumanEval functions will take longer per mutmut run.
+
+Commit hashes above are the ones after the 2026-11-11 history rewrite (author/committer email changed
+to the GitHub noreply address with `git filter-repo --mailmap`; trees verified identical for all 7
+commits, force-pushed with a lease). The old hashes were 389742f, 8abe732, 925ff18, d8f5a80, 2ae2e02,
+59f0068, 9b869aa.
+
+## M5 — state (paused 2026-11-11, committed locally, not pushed)
+
+**Finished (code):**
+- `src/mgtg/generators/common.py`: call budget (every call counts, format repairs only while they fit in
+  B), per-test validation + repair pipeline shared by M1 and M2 (static check, passes on original, for
+  M2 fails on the target; up to r repairs with the error fed back; D3 keep rule), duplicate-name
+  renaming, suite files in `<workspace>/gen/<label>/`, final fresh mutmut evaluation, per-cell summary
+  (tests accepted / missed target / rejected with reason / repaired; calls, tokens, cache hits,
+  truncated and timed-out calls; wall clock, validation and mutmut time).
+- `src/mgtg/generators/m1_baseline.py`: initial suite + "more" calls until B is spent (D19).
+- `src/mgtg/generators/m2_mutation_guided.py`: initial suite as M1, then rounds of mutmut → up to k
+  seeded-random survivors not targeted before (D18) → one kill call each → validation/repair; stops on no
+  survivors, all survivors targeted, or B used up. An empty suite counts as "all mutants survive" (mutmut
+  itself refuses to run without tests, verified).
+- `src/mgtg/generators/pilot.py`: seeded task selection, resumable M0/M1/M2 cells, table + projections
+  built only from the saved cell files.
+- LLM layer: a timed-out request counts as one call and is logged instead of crashing the cell; a
+  truncated answer is echoed shortened in the format repair; per-call seeds (D22).
+- Validation: one generated file = exactly one test (other `test*` functions / `Test*` classes rejected
+  statically); parametrized tests are recognised (before, `test_x[1-2]` was reported as missing).
+- Prompts bumped to `m1_suite_v2`, `m1_more_v2`, `m2_kill_mutant_v2` (short-test rule: at most 5 asserts,
+  short literals, no series of growing inputs); `repair_v1` now names the rejected test and asks for one
+  corrected test. v1 stays in git history (the M3 smoke log references its SHA).
+- Tests: `tests/test_generators.py` (17 tests, scripted fake LLM, real sandbox and mutmut) passed; the
+  full suite passed (208) before the generator tests and the v2 prompt rename. **The full suite has not
+  been re-run after the last changes** (stopped because of the overheating); re-run it first.
+
+**Facts measured in M5 (from logs under `results/runs/`, git-ignored):**
+- Ollama `prompt_eval_count` is **not** reduced by its prompt-prefix cache: the same 1138-token prompt
+  reported 1138 tokens cold and warm (only `prompt_eval_duration` dropped, 7.9 s → 0.06 s). Open item closed.
+- qwen2.5-coder:7b at default sampling sometimes degenerates into a series of asserts with growing
+  literals until the output cap (seen 4 times on HumanEval/80 with the v1 prompts: 3792 tokens before a
+  300 s timeout, then three answers cut at 2048 tokens taking 197–224 s each). Generation speed in the
+  Ollama log: about 12.8 tokens/s. The v2 prompt rule targets this; whether it helps is not measured yet.
+
+**How far the pilot got:** the 10-task pilot (`results/m5_pilot/`) was **never started**; there are no
+pilot results. Only two dry runs on HumanEval/80 with `--B 4`, output in the session scratchpad (not
+kept), both with the v1 prompts and the old single seed:
+- run `20261111T130936Z_m5_pilot`: M1 made 2 calls, the 3rd timed out after 300 s and crashed the run
+  (led to the timeout handling above);
+- run `20261111T131947Z_m5_pilot`: M0 cell and M1 cell finished (4 of 4 calls, 6 tests: 4 accepted,
+  2 rejected; 444 s), M2 stopped by me after 3 calls (2 of them cache hits).
+- The interrupted command ran the test suite before a third dry run and was killed during the tests.
+Because the prompts are now v2 and seeds are derived per call, **none of these calls can be replayed from
+the cache**. The pilot will start from zero.
+
+**Selected pilot tasks** (`select_tasks`, census subset MS(M0) < 1 and >= 10 mutants: 68 candidates,
+`random.Random(1)`): HumanEval/64, 32, 96, 51, 154, 131, 89, 94, 116, 80.
+
+**To resume** (from the repo root, with `ollama serve` running and `qwen2.5-coder:7b` present):
+```
+.venv/bin/python -m pytest -q                       # re-check first (not re-run after the last changes)
+.venv/bin/python -m mgtg.generators.pilot           # 10 tasks, select seed 1, run seed 1, Ollama only
+.venv/bin/python -m mgtg.generators.pilot --report-only   # rebuild table + projections from saved files
+```
+The pilot is resumable: every finished cell is saved to `results/m5_pilot/cells/<task>__<method>.json`
+and skipped on the next start. Calls inside an unfinished cell are replayed from the response cache
+(`results/cache/open/`, keyed by prompt, seed and options) at no model time, so after an interruption
+the same command continues where it stopped. Expect a long run: about 13 tokens/s and B = 15 calls per
+cell; time and projections will come from the pilot files.
+
+**Decisions taken in M5, for your review** (values in `config.yaml`):
+| ID | Decision | Reason |
+|---|---|---|
+| D18 | M2 targets each surviving mutant at most once (+ r repairs), `generation.max_targets_per_mutant: 1`; M2 also stops when every survivor has been targeted. | Without it, (possibly) equivalent mutants would absorb the remaining budget with identical attempts. |
+| D19 | M1 always spends the whole budget B. | M1 has no stop signal that does not use mutation information; using mutmut to stop it would leak mutants into the baseline. Consequence: M1 often makes more calls than M2, which is reported in cost per killed mutant. |
+| D20 | 5 tests requested per M1 call (`generation.tests_per_call: 5`). | Same as the M3 smoke test; keeps answers well below the output cap. |
+| D21 | Output cap 2048 tokens for both models (`num_predict`, `max_tokens`, was 4096); LLM request timeout 600 s (was 300). | Normal 5-test answers were 452 tokens; runaway answers took over 300 s at 4096. Same cap for both models for fairness. |
+| D22 | Per-call seed `run_seed * 1000 + call_seq` (run seeds stay 1, 2, 3). | With one fixed seed, a repeated identical prompt gets the identical answer, so M1's "more" calls after a failure would repeat it until B is gone. Still reproducible; M1 and M2 send the same first request. |
 
 ## M4 — what was done
 
@@ -235,9 +310,9 @@ Decided on 2026-11-11 after the kick-off review. They override Section VIII of t
 
 ## Open items
 
-- Ollama `prompt_eval_count` may count only the tokens that were not already in its KV cache when
-  consecutive prompts share a prefix. If so, logged input tokens for the open model could be lower than
-  the real prompt size. To check in M5. If confirmed, count prompt tokens separately.
+- (closed in M5) Ollama `prompt_eval_count` is not reduced by its prefix cache (measured; see M5).
+- M5 pilot not run yet; resume command in "M5 — state". The Anthropic smoke call (1 call, approved) is
+  still pending until `.env` is ready.
 
 - Ollama 0.40.16 is installed, but the server was not running at M0 time and `qwen2.5-coder:7b` has not
   been pulled yet (needed by M3).

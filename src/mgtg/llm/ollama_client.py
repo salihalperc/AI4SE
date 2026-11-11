@@ -22,7 +22,7 @@ from typing import Any
 
 import requests
 
-from mgtg.llm.base import Completion, LLMClient, LLMError, Message
+from mgtg.llm.base import Completion, LLMClient, LLMError, LLMTimeout, Message
 
 
 class OllamaClient(LLMClient):
@@ -88,6 +88,8 @@ class OllamaClient(LLMClient):
         start = time.monotonic()
         try:
             resp = self.session.post(f"{self.base_url}/api/chat", json=body, timeout=self.timeout_s)
+        except requests.ReadTimeout as exc:
+            raise LLMTimeout(f"ollama request timed out after {self.timeout_s:.0f}s") from exc
         except requests.RequestException as exc:
             raise LLMError(f"ollama request failed: {type(exc).__name__}: {exc}") from exc
         latency = time.monotonic() - start

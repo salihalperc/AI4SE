@@ -89,7 +89,7 @@ def test_wire_schema_for_list_items():
 
 # --------------------------------------------------------------------------------------------- prompts
 
-@pytest.mark.parametrize("name", ["m1_suite_v1", "m1_more_v1", "m2_kill_mutant_v1"])
+@pytest.mark.parametrize("name", ["m1_suite_v2", "m1_more_v2", "m2_kill_mutant_v2"])
 def test_task_prompts_render_with_injection_guard(name):
     tpl = load_prompt(name)
     msgs = tpl.render(allowed_imports="pytest, solution", entry_point="add", code="def add(a, b):\n    return a + b",
@@ -101,25 +101,26 @@ def test_task_prompts_render_with_injection_guard(name):
 
 
 def test_kill_prompt_contains_diff_and_current_tests():
-    msgs = load_prompt("m2_kill_mutant_v1").render(allowed_imports="pytest", entry_point="f", code="c",
+    msgs = load_prompt("m2_kill_mutant_v2").render(allowed_imports="pytest", entry_point="f", code="c",
                                                    mutant_diff="+    if a >= 0:", current_tests="def test_old(): ...")
     assert "+    if a >= 0:" in msgs[1]["content"] and "def test_old" in msgs[1]["content"]
     assert "ONE new test" in msgs[0]["content"]
 
 
 def test_repair_prompts_are_single_user_turns():
-    msgs = load_prompt("repair_v1").render(error="AssertionError", mutant_clause=" and fails on the mutant")
+    msgs = load_prompt("repair_v1").render(error="AssertionError", test_name="test_x",
+                                           mutant_clause=" and fails on the mutant")
     assert [m["role"] for m in msgs] == ["user"] and "AssertionError" in msgs[0]["content"]
     assert [m["role"] for m in load_prompt("format_repair_v1").render(error="x")] == ["user"]
 
 
 def test_missing_placeholder_raises():
     with pytest.raises(KeyError):
-        load_prompt("m1_suite_v1").render(entry_point="f")
+        load_prompt("m1_suite_v2").render(entry_point="f")
 
 
 def test_braces_in_code_do_not_break_rendering():
-    msgs = load_prompt("m1_suite_v1").render(allowed_imports="pytest", entry_point="f", n_tests="1",
+    msgs = load_prompt("m1_suite_v2").render(allowed_imports="pytest", entry_point="f", n_tests="1",
                                              code="def f():\n    return {'a': {1, 2}}  # ${not_a_var}")
     assert "{'a': {1, 2}}" in msgs[1]["content"]
 
@@ -139,7 +140,7 @@ def test_prompt_files_are_versioned():
 
 def test_valid_first_answer_uses_one_call_and_is_logged(tmp_path):
     llm = FakeLLM([GOOD_SUITE], logger=RunLogger(tmp_path))
-    res = llm.generate(MSGS, TestSuiteResponse, seed=1, purpose="m1", prompt_name="m1_suite_v1",
+    res = llm.generate(MSGS, TestSuiteResponse, seed=1, purpose="m1", prompt_name="m1_suite_v2",
                        prompt_sha256="ab", context={"task_id": "HumanEval/0"})
     assert res.parsed is not None and res.n_calls == 1 and res.error is None
     (line,) = _log_lines(tmp_path)
@@ -440,7 +441,7 @@ def test_smoke_ollama_path_logs_and_reports(tmp_path, monkeypatch, capsys):
     assert rc == 0 and "parsed=yes" in out and "test_add" in out
     (log,) = list((tmp_path / "results" / "runs").glob("*/llm_calls.jsonl"))
     line = json.loads(log.read_text().splitlines()[0])
-    assert line["prompt_name"] == "m1_suite_v1" and "def add" in line["messages"][1]["content"]
+    assert line["prompt_name"] == "m1_suite_v2" and "def add" in line["messages"][1]["content"]
 
 
 def test_smoke_reports_llm_error(tmp_path, monkeypatch, capsys):
