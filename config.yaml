@@ -1,0 +1,67 @@
+# Experiment configuration. Decisions D1-D14 are recorded in docs/STATUS.md
+# ("Deviations from the midterm report") and in CLAUDE.md ("Fixed experimental rules").
+
+budget:
+  B: 15            # max LLM calls per CUT, identical for M1 and M2; repair calls count (D1)
+  k: 2             # max surviving mutants targeted per M2 round (D1)
+  r: 1             # max repair retries per generated test, M1 and M2 alike (D1, D2)
+
+generation:
+  temperature: 0.2 # same for both models (D6)
+  seeds: [1, 2, 3] # passed to Ollama; Anthropic has no seed parameter, which is logged (D6)
+  survivor_selection: seeded_random   # (D4)
+  mutmut_rerun: per_round             # re-run mutmut once per M2 round, not per test (D4)
+  keep_missed_target_tests: true      # passes on original but misses target -> kept, logged (D3)
+
+models:
+  open:
+    provider: ollama
+    model: qwen2.5-coder:7b
+    base_url: http://localhost:11434
+    num_ctx: 16384          # set explicitly to avoid silent truncation (D12)
+    ctx_warn_ratio: 0.9     # warn when prompt + response tokens exceed this share of num_ctx
+  closed:
+    provider: anthropic
+    model: TBD              # fixed and reported before the experiments; paid calls need explicit go-ahead
+    max_tokens: 4096
+
+# Prices in USD per 1M tokens, used only for the closed model (D9). TBD until the model is fixed.
+prices_usd_per_mtok:
+  closed:
+    input: TBD
+    output: TBD
+
+timeouts_s:
+  llm_request: 300
+  test_run: 30       # one pytest subprocess in the sandbox
+  mutmut_run: 900    # one full mutmut run on one workspace
+
+mutation:
+  tool: mutmut
+  version: 3.8.1
+  # How mutmut statuses enter MS = K / (M - E) (D7). timeout and suspicious are also reported separately.
+  status_mapping:
+    killed: killed
+    timeout: killed
+    segfault: killed
+    suspicious: killed
+    survived: survived
+    no_tests: survived
+  fresh_mutants_dir_per_evaluation: false  # set true if mutmut's result caching proves unreliable (D14)
+
+validation:
+  flaky_reruns: 3
+  # AST allowlist of importable modules (D11). Everything else is rejected.
+  allowed_imports: [pytest, solution, math, re, itertools, functools, collections, string, typing,
+                    decimal, fractions]
+  blocked_calls: [open, eval, exec, compile, __import__]
+  block_dunder_access: true
+
+analysis:
+  alpha: 0.05
+  min_mutants_N: 5   # subset "CUTs with >= N mutants" (D5); default, revisit after the M2 pilot
+  # E (possibly equivalent) is computed only at analysis time over all final runs incl. M0 (D8).
+
+paths:
+  workspaces: workspaces
+  results: results

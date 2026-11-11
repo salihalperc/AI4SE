@@ -1,0 +1,98 @@
+# Mutation-Guided LLM Unit Test Generation (COM4541, Project #27)
+
+Course project for AI-Assisted Software Engineering (Ankara University). The midterm report
+(`docs/Midterm_Report.pdf`) defines the method; this repo implements and evaluates it.
+Final deliverables: working code, experiment results, an IEEE conference paper, a live demo.
+
+## Research questions (from the report, Section VIII-H)
+- RQ1: Does mutation feedback (M2) raise the mutation score over the LLM-only baseline (M1) under the same budget?
+- RQ2: What share of generated tests is valid, and how much does the repair step raise it?
+- RQ3: How do the open and the closed model differ in mutation score and cost per killed mutant?
+- RQ4: Do HumanEval results carry over to real-world modules?
+
+## Methods compared on the same code under test (CUT)
+- M0: human-written tests (HumanEval `check()` converted to pytest; existing tests of real modules).
+- M1: LLM-only baseline. Model sees function source + docstring, never sees mutants.
+- M2: mutation-guided loop (this project):
+  1. initial suite exactly as M1
+  2. run mutmut, collect surviving mutants
+  3. for each survivor (max k per round): send original code + mutant diff + current tests, ask for ONE test
+     that passes on the original and fails on that mutant
+  4. validate: parses, passes AST safety filter, passes on original, fails on targeted mutant
+  5. on failure: feed the error back, retry at most r times
+  6. add accepted tests, repeat from 2 until no survivors or budget B exhausted
+- M3 (optional, HumanEval only): Pynguin.
+
+## Fixed experimental rules
+Decisions D1-D14 (2026-11-11) override the midterm report where they differ; reasons are in
+`docs/STATUS.md` ("Decisions and deviations from the midterm report"). All values live in config.yaml.
+- D1: Same budget B of LLM calls per CUT for M1 and M2, and **every call counts, including repair calls**.
+  B = 15, k = 2, r = 1.
+- D2: M1 gets the same validation (AST filter + pass-on-original) and the same repair loop as M2; failing
+  tests are dropped individually. Log first-attempt validity and post-repair validity per test (RQ2).
+- D3: A test that passes on the original but misses its target mutant is kept and logged as "missed target".
+- D4: Survivors are picked seeded-random; mutmut is re-run once per M2 round, not after every test.
+- D5: Accept the HumanEval ceiling effect; analysis also reports the subsets "M0 MS < 100%" and
+  "CUTs with >= N mutants" (N = `analysis.min_mutants_N`).
+- D6: temperature = 0.2 and the same prompts for both models; each configuration runs with seeds 1, 2, 3.
+  The seed is passed to Ollama; Anthropic has no seed parameter, which is logged.
+- D7: mutmut status mapping: killed / timeout / segfault / suspicious -> killed (timeout and suspicious
+  also reported separately); no_tests -> survived.
+- D8: Mutation score MS = K / (M - E). E = "possibly equivalent" = mutants that survive every suite from
+  every method (including M0), computed **only at analysis time** over all final runs. Report MS with and
+  without them.
+- D9: Calls and tokens per killed mutant for both models; dollar cost only for the closed model.
+- D10: Real-world CUT unit = function; selection rule decided in M9.
+- D11: AST filter = import allowlist (pytest, solution, math, re, itertools, functools, collections,
+  string, typing, decimal, fractions) + block dunder access, getattr with dunder strings, open, eval, exec,
+  compile, __import__. The sandbox remains the real security boundary.
+- D12: Ollama num_ctx set explicitly (16384); log prompt/response tokens and warn near the limit.
+- D13: Python 3.11 (create the venv with `python3.11`; the machine default `python3` is 3.15).
+- D14: mutmut==3.8.1; single-mutant checks run pytest in `mutants/` with `MUTANT_UNDER_TEST=<name>`
+  passed explicitly through the sandbox env. Fall back to a fresh mutants dir per evaluation if mutmut's
+  result caching proves unreliable.
+- Metrics: mutation score (primary), line + branch coverage (coverage.py), test validity rate,
+  flakiness (3 reruns), LLM calls, input/output tokens, wall-clock time, cost per killed mutant.
+- Statistics: per-CUT paired Wilcoxon signed-rank test (alpha 0.05) + effect size.
+
+## Hard rules for the coding agent
+1. **No invented numbers.** Every number in results, tables, figures or docs must come from a file the
+   code wrote under `results/`. If something is unknown, write TBD and say so.
+2. **Never hardcode results** in scripts, tests or docs. Tests must check behaviour, not compare a value
+   with itself.
+3. **Stop after each milestone** in `docs/PROMPTS.md`, show files changed + test output, and wait.
+4. **Spending:** never call the closed (paid) API without my explicit go-ahead for that run. Before a paid
+   run, print the estimated number of calls and tokens. Default provider for development is Ollama.
+5. **Secrets** only in `.env` (git-ignored). Never print API keys.
+6. **Generated tests are untrusted code.** Always run them through the AST filter and in a subprocess with
+   a timeout, a temp working directory, and no network-related env vars. Never `exec()` them in-process.
+7. **Log everything for the course Drive:** every prompt, raw model output, parsed DTO, validation result
+   and token count goes to `results/runs/<run_id>/*.jsonl`.
+8. Verify tool CLIs (mutmut, Pynguin, Ollama) with `--help` / docs before scripting them; do not assume
+   flags from memory. Pin every dependency with `==`.
+9. Keep `docs/STATUS.md` updated at the end of each milestone (done, open items, decisions).
+
+## Layout (target)
+```
+ai4se/
+├── CLAUDE.md, README.md, pyproject.toml, requirements.txt, requirements.lock, config.yaml, .env.example
+├── docs/        Midterm_Report.pdf, PROMPTS.md, STATUS.md, SRS.md, SDD.md (Mermaid diagrams)
+├── src/mgtg/
+│   ├── subjects/     humaneval.py, realworld.py      -> per-CUT workspaces
+│   ├── mutation/     runner.py (mutmut wrapper), score.py
+│   ├── llm/          base.py, ollama_client.py, anthropic_client.py, dto.py, prompts/
+│   ├── validate/     ast_filter.py, sandbox.py, checks.py
+│   ├── generators/   m1_baseline.py, m2_mutation_guided.py
+│   ├── experiment/   runner.py, metrics.py, coverage_tool.py
+│   └── analysis/     stats.py, figures.py, tables.py
+├── tests/       unit tests for our own code (target >= 80% coverage)
+├── workspaces/  generated per-CUT dirs (git-ignored)
+└── results/     runs/, tables/, figures/ (raw logs git-ignored, summaries kept)
+```
+
+## Course jury rubric (final grade) — keep in mind
+- Architecture & SDLC docs (25%): SRS/SDD in IEEE 830 spirit, Mermaid/UML diagrams.
+- Prompt engineering & integration (20%): structured output with Pydantic DTOs, few-shot/CoT where useful.
+- Security (20%): AST static filter, sandboxed execution, prompt-injection awareness.
+- Testing (20%): >= 80% coverage of our own code, mutation testing (mutmut) of our own core modules.
+- SPACE metrics & live defense (15%): efficiency metrics reported; a live demo must run.

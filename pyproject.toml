@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mgtg"
+version = "0.1.0"
+description = "Mutation-guided LLM unit test generation (COM4541, Project #27, Ankara University)"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+authors = [{ name = "Salih Alper Cetin" }]
+# Runtime dependencies are pinned in requirements.txt (direct) and requirements.lock (transitive).
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["src/mgtg"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
