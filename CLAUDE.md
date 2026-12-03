@@ -24,7 +24,7 @@ Final deliverables: working code, experiment results, an IEEE conference paper, 
 - M3 (optional, HumanEval only): Pynguin.
 
 ## Fixed experimental rules
-Decisions D1-D14 (2026-11-11) override the midterm report where they differ; reasons are in
+Decisions D1-D22 (2026-11-11) override the midterm report where they differ; reasons are in
 `docs/STATUS.md` ("Decisions and deviations from the midterm report"). All values live in config.yaml.
 - D1: Same budget B of LLM calls per CUT for M1 and M2, and **every call counts, including repair calls**.
   B = 15, k = 2, r = 1.

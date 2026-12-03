@@ -293,7 +293,7 @@ Decided on 2026-11-11 after the kick-off review. They override Section VIII of t
 | D3 | A test that passes on the original but does not kill its target mutant is **kept** and logged as `missed target`. | Unspecified | It is still a valid regression test and may kill other mutants. Dropping it would throw away budget already spent. |
 | D4 | Survivors are chosen seeded-random. mutmut runs again once per round, not after every test. | Unspecified | Reproducible selection, and bounded mutmut cost. |
 | D5 | Accept the HumanEval ceiling effect. The analysis also reports the subsets "M0 MS < 100%" and "CUTs with >= N mutants" (`analysis.min_mutants_N`). | Not discussed | Short functions give few mutants and many CUTs reach 100% without feedback. Ties lower the power of the Wilcoxon test. |
-| D6 | temperature = 0.2, seeds 1–3. The seed goes to Ollama. Anthropic has no seed parameter, and this is logged. | "fixed temperature" | At temperature 0 the three runs would be near-identical and say nothing about variance. |
+| D6 | **Superseded by D16 (sampling part).** temperature = 0.2, seeds 1–3. The seed goes to Ollama. Anthropic has no seed parameter, and this is logged. | "fixed temperature" | At temperature 0 the three runs would be near-identical and say nothing about variance. |
 | D7 | Status mapping: killed / timeout / segfault / suspicious → killed (timeout and suspicious also reported separately). no_tests → survived. | Not specified | mutmut 3.8.1 reports six statuses. MS needs a fixed binary mapping. |
 | D8 | E (possibly equivalent mutants) is computed only at analysis time, across all final runs including M0. | "survives every suite of every method" | E changes as runs are added, so computing it earlier would give inconsistent scores. |
 | D9 | Calls and tokens per killed mutant are reported for both models. Dollars only for the closed model. | "cost per killed mutant" | The local model has no dollar cost. |
@@ -314,8 +314,6 @@ Decided on 2026-11-11 after the kick-off review. They override Section VIII of t
 - M5 pilot not run yet; resume command in "M5 — state". The Anthropic smoke call (1 call, approved) is
   still pending until `.env` is ready.
 
-- Ollama 0.40.16 is installed, but the server was not running at M0 time and `qwen2.5-coder:7b` has not
-  been pulled yet (needed by M3).
 - Ceiling effect already visible in the pilot: most of the 5 pilot CUTs have MS(M0) = 1 (see
   `results/m2_pilot.json`). This is expected (D5). The subset analysis will matter.
 - mutmut's per-mutant timeout is internal (based on measured test durations). Our hard limit is the whole
