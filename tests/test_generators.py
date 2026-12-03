@@ -17,7 +17,7 @@ from mgtg.generators.common import (BudgetExhausted, CallBudget, GenContext, Gen
                                     unique_name)
 from mgtg.generators.m1_baseline import run_m1
 from mgtg.generators.m2_mutation_guided import pick_survivors, run_m2, survivor_rng
-from mgtg.llm.base import Completion, LLMClient, LLMTimeout, RunLogger
+from mgtg.llm.base import Completion, LLMClient, LLMTimeout, ResponseCache, RunLogger
 from mgtg.validate.ast_filter import FilterPolicy
 
 CFG = load_config(Path(__file__).resolve().parents[1] / "config.yaml")
@@ -84,14 +84,14 @@ def ws(tmp_path) -> Path:
     return w
 
 
-def make_ctx(ws, client, B=6, label="m_fake_s1", **over) -> GenContext:
+def make_ctx(ws, client, B=6, label="m_fake_s1", run_id="run1", **over) -> GenContext:
     settings = GenSettings.from_config(CFG, seed=1, B=B)
     if over:
         settings = GenSettings(**{**settings.__dict__, **over})
     logger = RunLogger(ws.parent / "logs" / label)
     client.logger = logger
     return GenContext(workspace=ws, cut_id="T/0", entry_point="add_if_pos", client=client, policy=POLICY,
-                      settings=settings, logger=logger, label=label)
+                      settings=settings, logger=logger, label=label, run_id=run_id)
 
 
 def suite(*tests) -> dict:
@@ -126,7 +126,7 @@ def test_m1_spends_exactly_B_and_repair_calls_count(ws):
     assert s["tests"]["valid_after_repair"] == 1
     # the second "more" answer reuses the name test_more -> renamed, not rejected
     assert s["tests"]["renamed"] == 1
-    files = sorted(p.name for p in (ws / "gen" / "m_fake_s1").glob("*.py"))
+    files = sorted(p.name for p in (ws / "gen" / "run1" / "m_fake_s1").glob("*.py"))
     assert files == sorted(Path(f).name for f in s["suite_files"]) and len(files) == 4
     assert s["final"]["mutmut_status"] == "ok" and s["final"]["n_mutants"] > 0
 
@@ -144,7 +144,7 @@ def test_rejected_test_is_dropped_with_reason_after_r_repairs(ws):
     rec = s["test_records"][0]
     assert rec["status"] == "rejected" and rec["n_repairs"] == CFG.budget.r
     assert rec["final_reason"].startswith("rejected_static") and "[import]" in rec["final_reason"]
-    assert not (ws / "gen" / "m_fake_s1" / "test_bad.py").exists()
+    assert not (ws / "gen" / "run1" / "m_fake_s1" / "test_bad.py").exists()
     assert s["tests"]["reject_reasons"] == {"rejected_static": 1}
 
 
@@ -271,3 +271,94 @@ def test_each_call_gets_its_own_reproducible_seed(ws):
     assert call_seed(2, 1) != call_seed(1, 1)
     with pytest.raises(ValueError):
         call_seed(1, 1000)
+
+
+# ----------------------------------------------------------------------------- cache hits and timing
+
+def test_cache_hits_count_at_their_logged_latency_and_as_calls(ws, tmp_path):
+    """M2's first call is replayed from M1's cache entry: no live time, but full latency and one call of B."""
+    cache = ResponseCache(tmp_path / "cache")
+    m1 = ScriptedLLM({"initial": [suite(GOOD)]}, cache=cache)
+    s1 = run_m1(make_ctx(ws, m1, B=1, label="m1_x"))
+    m2 = ScriptedLLM({"kill": [kill(KILLER)], "repair": [KILLER]}, cache=cache)   # no "initial" reply: must hit
+    s2 = run_m2(make_ctx(ws, m2, B=3, label="m2_x"))
+
+    assert s1["llm"]["cached_calls"] == 0 and s1["llm"]["cached_latency_s"] == 0
+    assert s1["timing"]["uncached_equivalent_s"] == s1["timing"]["wall_clock_s"]
+
+    logged = [json.loads(l) for l in (ws.parent / "logs" / "m2_x" / "llm_calls.jsonl").read_text().splitlines()]
+    hits = [l for l in logged if l["cached"]]
+    live = [l for l in logged if not l["cached"]]
+    assert len(hits) == s2["llm"]["cached_calls"] == 1 and len(live) == len(m2.requests) > 0
+    assert s2["llm"]["cached_latency_s"] == pytest.approx(sum(l["latency_s"] for l in hits))
+    assert s2["llm"]["cached_latency_s"] > 0
+    assert s2["llm"]["live_latency_s"] == pytest.approx(sum(l["latency_s"] for l in live))
+    assert s2["llm"]["model_latency_s"] == pytest.approx(s2["llm"]["live_latency_s"] + s2["llm"]["cached_latency_s"])
+    assert s2["timing"]["uncached_equivalent_s"] == pytest.approx(
+        s2["timing"]["wall_clock_s"] + s2["llm"]["cached_latency_s"], abs=0.002)
+    # the hit is charged to the budget like any other call
+    assert s2["budget"]["calls_used"] == s2["llm"]["calls"] == len(logged)
+
+
+# --------------------------------------------------------------------------------- suite dir isolation
+
+def test_two_runs_on_the_same_task_keep_separate_suites(ws):
+    other = t("test_other", "    assert add_if_pos(0, 4) == 4\n")
+    s1 = run_m1(make_ctx(ws, ScriptedLLM({"initial": [suite(GOOD)]}), B=1, run_id="run1"))
+    before = {f: (ws / f).read_text() for f in s1["suite_files"]}
+    s2 = run_m1(make_ctx(ws, ScriptedLLM({"initial": [suite(other)]}), B=1, run_id="run2"))
+    assert before and s1["cell"] == s2["cell"] and s1["suite_dir"] != s2["suite_dir"]
+    assert {f: (ws / f).read_text() for f in s1["suite_files"]} == before
+    assert [Path(f).name for f in s2["suite_files"]] == ["test_other.py"]
+
+
+def test_existing_suite_dir_is_never_overwritten(ws):
+    s1 = run_m1(make_ctx(ws, ScriptedLLM({"initial": [suite(GOOD)]}), B=1))
+    llm = ScriptedLLM({"initial": [suite(GOOD)]})
+    with pytest.raises(FileExistsError):
+        run_m1(make_ctx(ws, llm, B=1))
+    assert llm.requests == []                       # refused before any call was spent
+    assert all((ws / f).exists() for f in s1["suite_files"])
+
+
+@pytest.mark.parametrize("bad", ["", "..", "a/b", "/abs"])
+def test_run_id_must_be_a_plain_directory_name(ws, bad):
+    with pytest.raises(ValueError):
+        make_ctx(ws, ScriptedLLM({}), run_id=bad)
+
+
+def test_pilot_runs_with_different_out_do_not_share_suites(tmp_path, monkeypatch):
+    from mgtg.generators import pilot
+    ws = tmp_path / CFG.paths.workspaces / "humaneval" / "HumanEval_0"
+    (ws / "tests_m0").mkdir(parents=True)
+    (ws / "solution.py").write_text(SOLUTION)
+    (ws / "tests_m0" / "test_ref.py").write_text("from solution import add_if_pos\n\ndef test_ref():\n"
+                                                  "    assert add_if_pos(2, 3) == 5\n")
+    (ws / "meta.json").write_text(json.dumps({"task_id": "HumanEval/0", "entry_point": "add_if_pos"}))
+
+    def fake_client(cfg, which, logger, base, use_cache=True):
+        assert which == "open"
+        return ScriptedLLM({"initial": [suite(GOOD)], "more": [suite(GOOD)], "*": [kill(KILLER)],
+                            "repair": [KILLER]}, logger=logger)
+
+    monkeypatch.setattr(pilot, "make_client", fake_client)
+    cells = []
+    for out in (tmp_path / "out_a", tmp_path / "out_b"):
+        pilot.run_pilot(CFG, tmp_path, out, {"chosen": ["HumanEval_0"]}, 1, 2, use_cache=False, log=lambda s: None)
+        cells.append(pilot.load_cells(out)["HumanEval_0"])
+    for m in ("M1", "M2"):
+        a, b = cells[0][m], cells[1][m]
+        assert a["suite_dir"] != b["suite_dir"] and a["run_id"] != b["run_id"]
+        for cell, out in ((a, "out_a"), (b, "out_b")):
+            assert cell["suite_files"] and all((ws / f).exists() for f in cell["suite_files"])
+            copied = tmp_path / out / "suites" / "HumanEval_0" / cell["cell"]
+            assert sorted(p.name for p in copied.glob("*.py")) == sorted(Path(f).name for f in cell["suite_files"])
+
+    # both times appear in the rows and table built from the saved cells
+    sel = {"rule": "r", "select_seed": 1, "n_candidates": 1}
+    rows = pilot.table_rows({"HumanEval_0": cells[0]}, ["HumanEval_0"])
+    assert rows[0]["M2_wall_s"] == cells[0]["M2"]["timing"]["wall_clock_s"]
+    assert rows[0]["M2_time_s"] == cells[0]["M2"]["timing"]["uncached_equivalent_s"]
+    census = {"summary": {"n_cuts": 1, "mutmut_wall_clock_s_total": 1.0}}
+    text = pilot.render_table(rows, pilot.projections({"HumanEval_0": cells[0]}, census, CFG), sel)
+    assert "M2 time (wall)" in text

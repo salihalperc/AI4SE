@@ -1,6 +1,7 @@
 # Project Status
 
-Last updated: 2026-11-11 (M5 paused: generators implemented, pilot not run yet; see "M5 — state").
+Last updated: 2026-12-03 (M5 resumed: tests and environment re-checked, reduced pilot prepared but not started; see
+"M5 — state").
 
 ## Milestones
 
@@ -12,7 +13,7 @@ Last updated: 2026-11-11 (M5 paused: generators implemented, pilot not run yet; 
 | M2 — mutation runner | done (86eb62d; census fce8751) |
 | M3 — LLM layer | done (47d20ce) |
 | M4 — validation and safety | done (eb0bf59) |
-| M5 — generators M1/M2 | **paused**: code done, 10-task pilot not started (laptop overheated) |
+| M5 — generators M1/M2 | **in progress**: code done, 3-task pilot ready to start (by the user); it replaces the 10-task pilot |
 | M6 — experiment runner | not started |
 | M7 — analysis | not started |
 | M8 — own code quality + docs | not started |
@@ -113,7 +114,7 @@ commits, force-pushed with a lease). The old hashes were 389742f, 8abe732, 925ff
 - `src/mgtg/generators/common.py`: call budget (every call counts, format repairs only while they fit in
   B), per-test validation + repair pipeline shared by M1 and M2 (static check, passes on original, for
   M2 fails on the target; up to r repairs with the error fed back; D3 keep rule), duplicate-name
-  renaming, suite files in `<workspace>/gen/<label>/`, final fresh mutmut evaluation, per-cell summary
+  renaming, suite files in `<workspace>/gen/<run_id>/<label>/`, final fresh mutmut evaluation, per-cell summary
   (tests accepted / missed target / rejected with reason / repaired; calls, tokens, cache hits,
   truncated and timed-out calls; wall clock, validation and mutmut time).
 - `src/mgtg/generators/m1_baseline.py`: initial suite + "more" calls until B is spent (D19).
@@ -131,8 +132,7 @@ commits, force-pushed with a lease). The old hashes were 389742f, 8abe732, 925ff
   short literals, no series of growing inputs); `repair_v1` now names the rejected test and asks for one
   corrected test. v1 stays in git history (the M3 smoke log references its SHA).
 - Tests: `tests/test_generators.py` (17 tests, scripted fake LLM, real sandbox and mutmut) passed; the
-  full suite passed (208) before the generator tests and the v2 prompt rename. **The full suite has not
-  been re-run after the last changes** (stopped because of the overheating); re-run it first.
+  full suite was re-run on 2026-12-03 after all changes: 225 passed.
 
 **Facts measured in M5 (from logs under `results/runs/`, git-ignored):**
 - Ollama `prompt_eval_count` is **not** reduced by its prompt-prefix cache: the same 1138-token prompt
@@ -156,17 +156,10 @@ the cache**. The pilot will start from zero.
 **Selected pilot tasks** (`select_tasks`, census subset MS(M0) < 1 and >= 10 mutants: 68 candidates,
 `random.Random(1)`): HumanEval/64, 32, 96, 51, 154, 131, 89, 94, 116, 80.
 
-**To resume** (from the repo root, with `ollama serve` running and `qwen2.5-coder:7b` present):
-```
-.venv/bin/python -m pytest -q                       # re-check first (not re-run after the last changes)
-.venv/bin/python -m mgtg.generators.pilot           # 10 tasks, select seed 1, run seed 1, Ollama only
-.venv/bin/python -m mgtg.generators.pilot --report-only   # rebuild table + projections from saved files
-```
-The pilot is resumable: every finished cell is saved to `results/m5_pilot/cells/<task>__<method>.json`
-and skipped on the next start. Calls inside an unfinished cell are replayed from the response cache
-(`results/cache/open/`, keyed by prompt, seed and options) at no model time, so after an interruption
-the same command continues where it stopped. Expect a long run: about 13 tokens/s and B = 15 calls per
-cell; time and projections will come from the pilot files.
+**To run** (from the repo root, with `ollama serve` running): the 3-task command below. It is resumable: every
+finished cell is saved to `<out>/cells/<task>__<method>.json` and skipped on the next start; calls inside an
+unfinished cell are replayed from the response cache (`results/cache/open/`, keyed by prompt, seed and
+options). Add `--report-only` to rebuild table and projections from the saved files.
 
 **Decisions taken in M5, for your review** (values in `config.yaml`):
 | ID | Decision | Reason |
@@ -176,6 +169,39 @@ cell; time and projections will come from the pilot files.
 | D20 | 5 tests requested per M1 call (`generation.tests_per_call: 5`). | Same as the M3 smoke test; keeps answers well below the output cap. |
 | D21 | Output cap 2048 tokens for both models (`num_predict`, `max_tokens`, was 4096); LLM request timeout 600 s (was 300). | Normal 5-test answers were 452 tokens; runaway answers took over 300 s at 4096. Same cap for both models for fairness. |
 | D22 | Per-call seed `run_seed * 1000 + call_seq` (run seeds stay 1, 2, 3). | With one fixed seed, a repeated identical prompt gets the identical answer, so M1's "more" calls after a failure would repeat it until B is gone. Still reproducible; M1 and M2 send the same first request. |
+
+**Re-check on 2026-12-03** (no pilot generation, no paid calls):
+- Full test suite: 225 passed (235 after the changes below).
+- Ollama 0.40.16, one tiny request with the pilot's `num_ctx` = 16384. `ollama ps`: 5.5 GB,
+  PROCESSOR `100% GPU`, context 16384. Machine: Apple M2, 16 GB; with the model loaded 21% memory free and
+  1760 of 2048 MB swap used. No thermal warning was recorded at that moment (idle, not under load).
+- Ollama's documented defaults (https://docs.ollama.com/modelfile, PARAMETER table, read 2026-12-03):
+  temperature 0.8, top_p 0.9, top_k 40. `DefaultOptions()` in
+  https://raw.githubusercontent.com/ollama/ollama/v0.40.16/api/types.go gives the same three values.
+  `/api/show` reports no Modelfile parameters for qwen2.5-coder:7b. These are documented values; the running
+  server does not report the values it uses. See D16.
+
+**The 10-task pilot is dropped (decided 2026-12-03).** The 3-task pilot replaces it as the end-to-end check and
+timing measurement before M6. Text about the 10-task pilot in this section is history.
+
+**3-task pilot (prepared, not started):** 3 tasks, B = 15, run seed 1, Ollama. `--n-tasks` and `--out`
+already exist, so no code changed. `--n-tasks 3 --select-seed 1` was checked to pick HumanEval/64, 32, 96,
+the first three of the 10. (`random.sample` does not guarantee a shared prefix for different sizes; this
+was checked by running `select_tasks`.)
+```
+.venv/bin/python -m mgtg.generators.pilot --n-tasks 3 --select-seed 1 --seed 1 --out results/m5_pilot_small
+```
+Planned: 9 cells (3 x M0/M1/M2). M0: 0 calls. M1: 45 calls (15 per task, D19). M2: at most 45. Total at
+most 90 budgeted calls. M2's initial phase per task (first call, plus its repairs if the prompts match) equals M1's, so
+it is replayed from the cache (it still counts toward B).
+
+**Changes before the 3-task pilot (2026-12-03):**
+- Timing: `timing.wall_clock_s` is the measured time. `timing.uncached_equivalent_s` = wall clock + the originally
+  logged latency of every cache hit (before: wall clock with LLM time replaced by model latency). The LLM
+  block also has `live_latency_s` and `cached_latency_s`. Table, summary and projections report both times;
+  projections use the uncached equivalent. Budget counting is unchanged (a cache hit is one call).
+- Suite dirs are now `<workspace>/gen/<run_id>/<label>/` with a unique run id per invocation. An existing
+  dir is refused (`FileExistsError`), never deleted. The response cache is still shared between runs.
 
 ## M4 — what was done
 
@@ -303,7 +329,7 @@ Decided on 2026-11-11 after the kick-off review. They override Section VIII of t
 | D13 | Python 3.11 (`/Library/Frameworks/Python.framework/Versions/3.11`, reports 3.11.0). Git repo initialised. | Python 3.11 | The machine's default `python3` is 3.15.2, so the venv must be created with `python3.11`. |
 | D14 | mutmut==3.8.1. Single-mutant checks run pytest inside `mutants/` with `MUTANT_UNDER_TEST=<name>`, which the sandbox passes through explicitly. Result caching is tested in M2, with a fallback to a fresh `mutants/` dir per evaluation. | mutmut, version unspecified | 3.x has no 2.x-style CLI flags. Config lives in `[tool.mutmut]`, and the mutant to run is chosen with an env var (verified on a toy project). |
 | D15 | HumanEval/38, /50, /53: each converted M0 test starts with `random.seed(0)` (`subjects.humaneval.m0_random_seed`). Applied automatically to every check that uses the global `random` without a seeded `random.Random(...)`. | M0 = HumanEval tests as given | Their checks draw new random inputs on every run, so whether M0 kills a mutant could change between runs. A fixed seed keeps the same kind of inputs and makes M0 reproducible. M0 re-checked after the change: all workspaces still pass (`results/m1_workspaces.json`). |
-| D16 | **No temperature is sent to either model** (`generation.temperature: null`). Both run at their provider's default sampling. Logs record `sampling: provider default` and what each API reports: Ollama `/api/show` gives no Modelfile parameters for qwen2.5-coder:7b, so its runtime defaults apply and their values are not reported; the Anthropic API reports no defaults. Seeds 1–3 are still sent to Ollama. | D6: temperature 0.2 for both models | The pinned SDK (`anthropic==2.3.0`, API version 2026-10-21) rejects any temperature, and Claude Haiku 5.5 rejects non-default sampling values. A shared setting is only possible at the providers' defaults. **Threat to validity:** the two defaults are unknown and may differ, so part of any open-vs-closed difference (RQ3) may come from sampling, not the model. Within one model, M1 and M2 still use identical settings, so RQ1 is unaffected. |
+| D16 | **No temperature is sent to either model** (`generation.temperature: null`). Both run at their provider's default sampling. Logs record `sampling: provider default` and what each API reports: Ollama `/api/show` gives no Modelfile parameters for qwen2.5-coder:7b, so its runtime defaults apply and the API does not report their values; the Anthropic API reports no defaults. Seeds 1–3 are still sent to Ollama. | D6: temperature 0.2 for both models | The pinned SDK (`anthropic==2.3.0`, API version 2026-10-21) rejects any temperature, and Claude Haiku 5.5 rejects non-default sampling values. A shared setting is only possible at the providers' defaults. **Documented defaults** (retrieved 2026-12-03, in `config.yaml` `models.*.documented_sampling_defaults`, logged with every call and, for the open model, in the pilot manifest): Ollama temperature 0.8, top_p 0.9, top_k 40 (https://docs.ollama.com/modelfile). Anthropic: **no default stated**; the Messages API reference (https://platform.claude.com/docs/en/api/messages/create) does not list temperature, top_p or top_k, and https://platform.claude.com/docs/en/models/haiku-5-5/whats-new-haiku-5-5 says to omit them. **Threat to validity:** the open model's defaults are documented (but not reported by the running server), the closed model's are not, so it cannot be checked whether both models sample alike. Part of any open-vs-closed difference (RQ3) may come from sampling, not the model. Within one model, M1 and M2 still use identical settings, so RQ1 is unaffected. |
 | D17 | Thinking **disabled** for the closed model (`models.closed.thinking: disabled`; allowed on Haiku 5.5 at effort ≤ high, effort left at the API default). | Not specified | Parity with the open model, which has no reasoning mode, and lower output-token cost. "Thinking enabled" is a possible small ablation later. |
 | D11 (refinement, M4) | Same allowlist, plus: blocked names `globals, locals, vars, breakpoint, input, exit, quit`; no string constant containing `__word__`; getattr/setattr/delattr/hasattr only with a constant name; blocked attribute names (`write_text, write_bytes, unlink, rmdir, mkdir, makedirs, touch, rename, chmod, chown, symlink_to, hardlink_to, open, system, popen, importorskip`); blocked fixtures (`tmp_path, tmpdir, tmp_path_factory, tmpdir_factory, monkeypatch, request, pytestconfig, pytester, testdir`); only imports, definitions, assignments, docstrings and an `if __name__ == "__main__"` guard at module level. All lists are in `config.yaml`. | Denylist of os/subprocess/socket/shutil, write-mode open | Closes known bypasses of a plain import/dunder filter: `globals()['__builtins__']`, `getattr(x, '__class__')`, format strings, string annotations evaluated by `typing.get_type_hints`, pytest fixtures that give filesystem access without any import, and `pytest.importorskip('os')`. |
 | D5 (update) | N = 10 for the subset "CUTs with >= N mutants" (`analysis.min_mutants_N`). CUTs with zero mutants are excluded from MS comparisons and reported as a count. | — | Chosen from the census (`results/m2_census.json`): keeps 108 of 164 CUTs, including 68 of the 75 with MS(M0) < 1. One mutant moves MS by at most 0.1. |
@@ -311,7 +337,7 @@ Decided on 2026-11-11 after the kick-off review. They override Section VIII of t
 ## Open items
 
 - (closed in M5) Ollama `prompt_eval_count` is not reduced by its prefix cache (measured; see M5).
-- M5 pilot not run yet; resume command in "M5 — state". The Anthropic smoke call (1 call, approved) is
+- M5 3-task pilot not run yet; command in "M5 — state". The Anthropic smoke call (1 call, approved) is
   still pending until `.env` is ready.
 
 - Ceiling effect already visible in the pilot: most of the 5 pilot CUTs have MS(M0) = 1 (see

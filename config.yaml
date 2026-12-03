@@ -1,4 +1,4 @@
-# Experiment configuration. Decisions D1-D14 are recorded in docs/STATUS.md
+# Experiment configuration. Decisions D1-D22 are recorded in docs/STATUS.md
 # ("Deviations from the midterm report") and in CLAUDE.md ("Fixed experimental rules").
 
 budget:
@@ -23,6 +23,14 @@ models:
     num_ctx: 16384          # set explicitly to avoid silent truncation (D12)
     ctx_warn_ratio: 0.9     # warn when prompt + response tokens exceed this share of num_ctx
     num_predict: 2048       # max output tokens per call; same cap as models.closed.max_tokens (D21)
+    # D16: logged only, never sent. What the provider documents as its defaults (not measured by us).
+    documented_sampling_defaults:
+      temperature: 0.8
+      top_p: 0.9
+      top_k: 40
+      source: https://docs.ollama.com/modelfile
+      retrieved: "2026-12-03"
+      note: documented runtime defaults; the running server does not report the values it uses
   closed:
     provider: anthropic
     model: claude-haiku-5-5 # default closed model (decided 2026-11-11); paid calls need explicit go-ahead
@@ -31,6 +39,16 @@ models:
     # D17 (approved 2026-11-11): disabled. "adaptive" is a possible small ablation later.
     thinking: disabled
     effort: null            # null = API default (medium on Haiku 5.5)
+    # D16: logged only, never sent. null = the documentation states no default.
+    documented_sampling_defaults:
+      temperature: null
+      top_p: null
+      top_k: null
+      source: https://platform.claude.com/docs/en/api/messages/create
+      retrieved: "2026-12-03"
+      note: >-
+        no default stated; the Messages API reference does not list these parameters, and
+        https://platform.claude.com/docs/en/models/haiku-5-5/whats-new-haiku-5-5 says to omit them
 
 # Prices in USD per 1M tokens, used only for the closed model (D9).
 # Source: https://platform.claude.com/docs/en/about-claude/pricing (retrieved 2026-11-11), row

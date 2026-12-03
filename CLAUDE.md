@@ -37,11 +37,19 @@ Decisions D1-D22 (2026-11-11) override the midterm report where they differ; rea
   mutants are excluded from MS comparisons and reported as a count.
 - D6 (sampling part replaced by D16): the same prompts for both models; each configuration runs with
   seeds 1, 2, 3. The seed is passed to Ollama; Anthropic has no seed parameter, which is logged.
+- D15: converted M0 tests whose check uses unseeded `random` (HumanEval/38, /50, /53) start with
+  `random.seed(0)` (`subjects.humaneval.m0_random_seed`).
 - D16: no temperature is sent to either model (`generation.temperature: null`): both run at their
   provider's default sampling. Log what each API reports about its defaults (Ollama `/api/show`
-  parameters; Anthropic reports none). Reported as a deviation from D6 and a threat to validity.
+  parameters; Anthropic reports none) and the documented defaults (`models.*.documented_sampling_defaults`). Reported as a deviation from D6 and a threat to validity.
 - D17: thinking disabled for the closed model (`models.closed.thinking: disabled`). "Thinking enabled" is a
   possible small ablation later.
+- D18: M2 targets each surviving mutant at most once (+ r repairs; `generation.max_targets_per_mutant: 1`)
+  and also stops when every survivor has been targeted.
+- D19: M1 always spends the whole budget B (it has no stop signal that does not use mutants).
+- D20: 5 tests requested per M1 call (`generation.tests_per_call: 5`).
+- D21: output cap 2048 tokens for both models (`num_predict`, `max_tokens`); LLM request timeout 600 s.
+- D22: per-call seed = `run_seed * 1000 + call_seq`; run seeds stay 1, 2, 3.
 - D7: mutmut status mapping: killed / timeout / segfault / suspicious -> killed (timeout and suspicious
   also reported separately); no_tests -> survived.
 - D8: Mutation score MS = K / (M - E). E = "possibly equivalent" = mutants that survive every suite from

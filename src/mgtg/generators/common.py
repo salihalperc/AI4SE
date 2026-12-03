@@ -22,7 +22,7 @@ Every attempt and the final per-test record are logged (`validation.jsonl`, `tes
 from __future__ import annotations
 
 import ast
-import shutil
+import re
 import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -40,7 +40,7 @@ from mgtg.validate import checks
 from mgtg.validate.ast_filter import FilterPolicy
 
 T = TypeVar("T", bound=BaseModel)
-GEN_ROOT = "gen"   # final suites live in <workspace>/gen/<label>/
+GEN_ROOT = "gen"   # final suites live in <workspace>/gen/<run_id>/<label>/
 
 
 class BudgetExhausted(RuntimeError):
@@ -141,7 +141,8 @@ class GenContext:
     policy: FilterPolicy
     settings: GenSettings
     logger: RunLogger
-    label: str                                  # e.g. "m1_open_s1"; suite dir = gen/<label>
+    label: str                                  # e.g. "m1_open_s1"; suite dir = gen/<run_id>/<label>
+    run_id: str                                 # unique per run, so runs never share a suite dir
     reference_run: MutmutRun | None = None      # mutant universe for an empty suite (from the M0 run)
     budget: CallBudget = field(init=False)
     usage: Usage = field(default_factory=Usage)
@@ -154,25 +155,24 @@ class GenContext:
 
     def __post_init__(self) -> None:
         self.workspace = Path(self.workspace)
+        for part in (self.run_id, self.label):
+            if not re.fullmatch(r"[A-Za-z0-9_-]+", part):
+                raise ValueError(f"run_id and label must be plain directory names, got {part!r}")
         self.budget = CallBudget(self.settings.B)
         self._repair = load_prompt("repair_v1")
 
     # -------------------------------------------------------------------------------------- suite dir
     @property
     def suite_rel(self) -> str:
-        return f"{GEN_ROOT}/{self.label}"
+        return f"{GEN_ROOT}/{self.run_id}/{self.label}"
 
     @property
     def suite_dir(self) -> Path:
         return self.workspace / self.suite_rel
 
-    def reset_suite_dir(self) -> None:
-        d = self.suite_dir
-        if d.exists():
-            if d.parent != self.workspace / GEN_ROOT:  # pragma: no cover - defensive
-                raise RuntimeError(f"refusing to delete {d}")
-            shutil.rmtree(d)
-        d.mkdir(parents=True)
+    def create_suite_dir(self) -> None:
+        """Create this cell's suite dir. Raises FileExistsError instead of reusing or deleting an old one."""
+        self.suite_dir.mkdir(parents=True, exist_ok=False)
 
     def suite_files(self) -> list[str]:
         return [f"{self.suite_rel}/{name}.py" for name in sorted(self.accepted)]
@@ -205,6 +205,7 @@ class GenContext:
         self.usage.input_tokens += u.input_tokens
         self.usage.output_tokens += u.output_tokens
         self.usage.latency_s += u.latency_s
+        self.usage.cached_latency_s += u.cached_latency_s
         self.usage.tokens_unknown |= u.tokens_unknown
         self.usage.n_cached += u.n_cached
         self.usage.n_warnings += u.n_warnings
@@ -409,12 +410,14 @@ def cell_summary(ctx: GenContext, method: str, stop_reason: str, wall_s: float, 
         "llm": {"calls": u.n_calls, "input_tokens": u.input_tokens, "output_tokens": u.output_tokens,
                 "tokens_unknown": u.tokens_unknown, "cached_calls": u.n_cached, "calls_with_warnings": u.n_warnings,
                 "truncated_calls": u.n_truncated, "timed_out_calls": u.n_timeouts,
-                "model_latency_s": round(u.latency_s, 3), "measured_elapsed_s": round(ctx.llm_elapsed_s, 3)},
+                "model_latency_s": round(u.latency_s, 3),   # live + cached
+                "live_latency_s": round(u.latency_s - u.cached_latency_s, 3),
+                "cached_latency_s": round(u.cached_latency_s, 3), "measured_elapsed_s": round(ctx.llm_elapsed_s, 3)},
         "timing": {
             "wall_clock_s": round(wall_s, 3), "validation_s": round(ctx.validation_s, 3),
             "mutmut_s": round(ctx.mutmut_s, 3),
-            # Wall clock as if no call had been a cache hit: replace measured LLM time by model latency.
-            "uncached_equivalent_s": round(wall_s - ctx.llm_elapsed_s + u.latency_s, 3),
+            # Wall clock as if no call had been a cache hit: each hit adds its originally logged latency.
+            "uncached_equivalent_s": round(wall_s + u.cached_latency_s, 3),
         },
         "suite_dir": ctx.suite_rel, "suite_files": ctx.suite_files(),
         "final": final,

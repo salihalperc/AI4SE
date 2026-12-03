@@ -454,3 +454,30 @@ def test_smoke_reports_llm_error(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(smoke, "make_client", lambda *a, **k: Down([]))
     assert smoke.main(["--config", str(_smoke_repo(tmp_path))]) == 2
     assert "LLM error" in capsys.readouterr().out
+
+
+def test_documented_sampling_defaults_are_logged_but_not_sent(tmp_path):
+    """D16: the documented defaults reach every log line; they never enter the request or the cache key."""
+    cfg = load_config(REPO / "config.yaml")
+    sess = FakeSession([_ollama_reply()])
+    doc = cfg.models.open.documented_sampling_defaults.model_dump()
+    c = OllamaClient("m", None, session=sess, logger=RunLogger(tmp_path / "o"), documented_defaults=doc)
+    c.generate(MSGS, TestSuiteResponse, seed=1)
+    assert _log_lines(tmp_path / "o")[0]["documented_sampling_defaults"] == doc
+    assert not {"temperature", "top_p", "top_k"} & set(sess.calls[0]["json"]["options"])
+    plain = OllamaClient("m", None, session=FakeSession([]))
+    assert c._cache_payload(MSGS, {}, 1) == plain._cache_payload(MSGS, {}, 1)
+
+    fake = SimpleNamespace(messages=FakeMessages([_anthropic_reply()]))
+    doc = cfg.models.closed.documented_sampling_defaults.model_dump()
+    a = AnthropicClient("claude-haiku-5-5", sdk_client=fake, logger=RunLogger(tmp_path / "a"), documented_defaults=doc)
+    a.generate(MSGS, TestSuiteResponse)
+    assert _log_lines(tmp_path / "a")[0]["documented_sampling_defaults"] == doc
+    assert not {"temperature", "top_p", "top_k"} & set(fake.messages.calls[0])
+
+
+def test_factory_passes_documented_defaults_to_both_clients(tmp_path):
+    cfg = load_config(REPO / "config.yaml")
+    for which, m in (("open", cfg.models.open), ("closed", cfg.models.closed)):
+        client = make_client(cfg, which, None, tmp_path, sdk_client=object())
+        assert client.documented_defaults == m.documented_sampling_defaults.model_dump()

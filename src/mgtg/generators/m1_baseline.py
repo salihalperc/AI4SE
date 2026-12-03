@@ -48,9 +48,9 @@ def more_tests(ctx: GenContext) -> None:
 
 
 def run_m1(ctx: GenContext) -> dict[str, Any]:
-    """Generate the M1 suite into <workspace>/gen/<label>/ and return the cell summary (with final MS)."""
+    """Generate the M1 suite into <workspace>/gen/<run_id>/<label>/ and return the cell summary (with final MS)."""
     start = time.monotonic()
-    ctx.reset_suite_dir()
+    ctx.create_suite_dir()
     initial_suite(ctx)
     while ctx.budget.remaining > 0:
         more_tests(ctx)

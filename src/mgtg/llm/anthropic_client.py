@@ -43,12 +43,14 @@ class AnthropicClient(LLMClient):
         effort: str | None = None,
         timeout_s: float = 300.0,
         sdk_client: Any | None = None,
+        documented_defaults: dict[str, Any] | None = None,
         **kwargs: Any,
     ):
         kwargs.pop("temperature", None)  # never sent, see module docstring
         super().__init__(model=model, temperature=None, **kwargs)
         if thinking not in ("disabled", "adaptive"):
             raise ValueError("thinking must be 'disabled' or 'adaptive'")
+        self.documented_defaults = documented_defaults   # logged only (D16); not sent, not in the cache key
         self.max_tokens = max_tokens
         self.thinking = thinking
         self.effort = effort
@@ -64,7 +66,8 @@ class AnthropicClient(LLMClient):
 
     def request_settings(self) -> dict[str, Any]:
         return {"temperature": None, "sampling": "provider default", "temperature_note": TEMPERATURE_NOTE,
-                "sampling_defaults_note": DEFAULTS_NOTE, "seed_note": SEED_NOTE,
+                "sampling_defaults_note": DEFAULTS_NOTE,
+                "documented_sampling_defaults": self.documented_defaults, "seed_note": SEED_NOTE,
                 "thinking": self.thinking, "effort": self.effort, "max_tokens": self.max_tokens}
 
     def _cache_payload(self, messages, schema, seed):

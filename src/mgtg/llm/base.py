@@ -54,7 +54,8 @@ class Usage:
     n_calls: int = 0
     input_tokens: int = 0
     output_tokens: int = 0
-    latency_s: float = 0.0
+    latency_s: float = 0.0        # all attempts; a cache hit counts with its originally logged latency
+    cached_latency_s: float = 0.0 # share of latency_s that came from cache hits (no time spent in this run)
     tokens_unknown: bool = False  # True if a provider did not report a count for some attempt
     n_cached: int = 0             # attempts replayed from the response cache (still counted as calls)
     n_warnings: int = 0           # attempts that carried a provider warning (e.g. near the context limit)
@@ -68,6 +69,7 @@ class Usage:
         self.n_cached += int(cached)
         self.n_warnings += int(bool(c.warnings))
         self.latency_s += c.latency_s
+        self.cached_latency_s += c.latency_s if cached else 0.0
         if c.input_tokens is None or c.output_tokens is None:
             self.tokens_unknown = True
         self.input_tokens += c.input_tokens or 0

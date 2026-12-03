@@ -27,6 +27,7 @@ import statistics
 import subprocess
 import sys
 import time
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -36,7 +37,7 @@ from mgtg.generators.common import GenContext, GenSettings, score_run
 from mgtg.generators.m1_baseline import run_m1
 from mgtg.generators.m2_mutation_guided import run_m2
 from mgtg.llm.base import RunLogger
-from mgtg.llm.factory import make_client
+from mgtg.llm.factory import documented_defaults, make_client
 from mgtg.mutation.runner import run_mutmut
 from mgtg.subjects.humaneval import workspace_dirname
 from mgtg.subjects.workspace import M0_TESTS_DIR
@@ -80,6 +81,11 @@ def _ollama_version(base_url: str) -> str | None:
         return None
 
 
+def new_run_id() -> str:
+    """Timestamp plus a random part, so two runs started in the same second still differ."""
+    return f"{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}_m5_pilot_{uuid.uuid4().hex[:8]}"
+
+
 def run_m0_cell(ws: Path, cfg) -> tuple[dict[str, Any], Any]:
     start = time.monotonic()
     run = run_mutmut(ws, [M0_TESTS_DIR], cfg.timeouts_s.mutmut_run, cfg.mutation.status_mapping,
@@ -95,7 +101,7 @@ def run_gen_cell(method: str, ws: Path, meta: dict, cfg, base: Path, seed: int, 
     client = make_client(cfg, "open", logger, base, use_cache=use_cache)
     ctx = GenContext(workspace=ws, cut_id=meta["task_id"], entry_point=meta["entry_point"], client=client,
                      policy=FilterPolicy.from_config(cfg.validation), settings=GenSettings.from_config(cfg, seed, B),
-                     logger=logger, label=label, reference_run=reference)
+                     logger=logger, label=label, run_id=run_dir.name, reference_run=reference)
     return (run_m1 if method == "M1" else run_m2)(ctx)
 
 
@@ -103,7 +109,7 @@ def run_pilot(cfg, base: Path, out: Path, selection: dict, seed: int, B: int | N
               force: bool = False, log=print) -> None:
     cells_dir = out / "cells"
     cells_dir.mkdir(parents=True, exist_ok=True)
-    run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_m5_pilot"
+    run_id = new_run_id()
     run_dir = base / cfg.paths.results / "runs" / run_id
     ws_root = base / cfg.paths.workspaces / "humaneval"
     for i, name in enumerate(selection["chosen"], 1):
@@ -172,6 +178,7 @@ def table_rows(cells: dict[str, dict[str, dict]], order: list[str]) -> list[dict
             row[f"{m}_first_valid"] = t["first_attempt_valid"]
             row[f"{m}_generated"] = t["generated"]
             row[f"{m}_stop"] = cell["stop_reason"]
+            row[f"{m}_wall_s"] = cell["timing"]["wall_clock_s"]
             row[f"{m}_time_s"] = cell["timing"]["uncached_equivalent_s"]
         rows.append(row)
     return rows
@@ -193,10 +200,13 @@ def projections(cells: dict[str, dict[str, dict]], census: dict, cfg) -> dict[st
         cs = [c[m] for c in cells.values() if m in c]
         calls = sum(c["llm"]["calls"] for c in cs)
         lat = sum(c["llm"]["model_latency_s"] for c in cs)
+        wall_s = [c["timing"]["wall_clock_s"] for c in cs]
         time_s = [c["timing"]["uncached_equivalent_s"] for c in cs]
         per_method[m] = {
             "n_cells": len(cs),
             "cell_time_s": _stats(time_s),
+            "cell_wall_clock_s": _stats(wall_s),
+            "cached_latency_s_per_cell": _stats([c["llm"]["cached_latency_s"] for c in cs]),
             "calls_per_cell": _stats([c["llm"]["calls"] for c in cs]),
             "input_tokens_per_cell": _stats([c["llm"]["input_tokens"] for c in cs]),
             "output_tokens_per_cell": _stats([c["llm"]["output_tokens"] for c in cs]),
@@ -216,8 +226,8 @@ def projections(cells: dict[str, dict[str, dict]], census: dict, cfg) -> dict[st
             continue
         closed_cost[m] = cells_per_method * (pin * price.input + pout * price.output) / 1e6
     return {
-        "basis": "means over the pilot cells (uncached-equivalent wall clock: measured wall clock with LLM time "
-                 "replaced by the model latency logged for each call, so cache hits do not shorten it)",
+        "basis": "means over the pilot cells (uncached-equivalent time: measured wall clock plus the originally "
+                 "logged latency of every cache hit, so cache hits do not shorten it)",
         "caveat": "pilot tasks come from the subset MS(M0) < 1 and >= N mutants (larger functions, more "
                   "survivors), so per-cell times are likely above the average over all 164 CUTs",
         "humaneval_cuts": n_cuts, "seeds": n_seeds, "cells_per_method_per_model": cells_per_method,
@@ -239,7 +249,7 @@ def _fmt_h(x: float | None) -> str:
 
 def render_table(rows: list[dict[str, Any]], proj: dict[str, Any], selection: dict) -> str:
     head = ("| Task | MS M0 | MS M1 | MS M2 | M1 calls | M2 calls | M1 acc / rej | M2 acc + missed / rej "
-            "| M2 stop | M1 time | M2 time |")
+            "| M2 stop | M1 time (wall) | M2 time (wall) |")
     lines = [f"Pilot: {len(rows)} tasks, {selection['rule']}, select_seed={selection['select_seed']} "
              f"({selection['n_candidates']} candidates).", "", head, "|" + "---|" * 11]
     for r in rows:
@@ -248,12 +258,16 @@ def render_table(rows: list[dict[str, Any]], proj: dict[str, Any], selection: di
             f"| {r.get('M1_calls', '-')} | {r.get('M2_calls', '-')} "
             f"| {r.get('M1_accepted', '-')} / {r.get('M1_rejected', '-')} "
             f"| {r.get('M2_accepted', '-')} + {r.get('M2_missed_target', '-')} / {r.get('M2_rejected', '-')} "
-            f"| {r.get('M2_stop', '-')} | {_sec(r.get('M1_time_s'))} | {_sec(r.get('M2_time_s'))} |")
+            f"| {r.get('M2_stop', '-')} | {_sec(r.get('M1_time_s'))} ({_sec(r.get('M1_wall_s'))}) "
+            f"| {_sec(r.get('M2_time_s'))} ({_sec(r.get('M2_wall_s'))}) |")
     pm = proj["per_method"]
+    lines += ["", "time = uncached-equivalent (cache hits counted at their logged latency); (wall) = measured wall "
+                  "clock, where cache hits take almost no time."]
     lines += ["", "Measured per cell (mean over pilot cells):", ""]
     for m in pm:
         p = pm[m]
-        lines.append(f"- {m}: time {_sec(p['cell_time_s']['mean'])}, calls {_num(p['calls_per_cell']['mean'])}, "
+        lines.append(f"- {m}: time {_sec(p['cell_time_s']['mean'])} (wall "
+                     f"{_sec(p['cell_wall_clock_s']['mean'])}), calls {_num(p['calls_per_cell']['mean'])}, "
                      f"model latency per call {_sec(p['model_latency_per_call_s'])}, input tokens "
                      f"{_num(p['input_tokens_per_cell']['mean'])}, output tokens {_num(p['output_tokens_per_cell']['mean'])}")
     oh = proj["open_model_hours"]
@@ -328,6 +342,8 @@ def main(argv: list[str] | None = None) -> int:
             "model": cfg.models.open.model, "ollama_version": _ollama_version(cfg.models.open.base_url),
             "seed": args.seed, "B": args.B if args.B is not None else cfg.budget.B, "k": cfg.budget.k,
             "r": cfg.budget.r, "tests_per_call": cfg.generation.tests_per_call, "cache": not args.no_cache,
+            "temperature": cfg.generation.temperature,
+            "documented_sampling_defaults": documented_defaults(cfg.models.open),
         }
         mpath = out / "manifest.json"   # one entry per invocation, so resumed runs stay traceable
         history = json.loads(mpath.read_text(encoding="utf-8"))["runs"] if mpath.exists() else []

@@ -38,6 +38,7 @@ class OllamaClient(LLMClient):
         num_predict: int | None = None,
         timeout_s: float = 300.0,
         session: requests.Session | None = None,
+        documented_defaults: dict[str, Any] | None = None,
         **kwargs: Any,
     ):
         super().__init__(model=model, temperature=temperature, **kwargs)
@@ -47,6 +48,7 @@ class OllamaClient(LLMClient):
         self.num_predict = num_predict
         self.timeout_s = timeout_s
         self.session = session or requests.Session()
+        self.documented_defaults = documented_defaults   # logged only (D16); not sent, not in the cache key
         self._model_parameters: str | None = None
         self._model_parameters_fetched = False
 
@@ -80,6 +82,7 @@ class OllamaClient(LLMClient):
         return {"temperature": self.temperature,
                 "sampling": "provider default" if self.temperature is None else "explicit",
                 "model_parameters_api_show": self.model_parameters(),
+                "documented_sampling_defaults": self.documented_defaults,
                 "num_ctx": self.num_ctx, "num_predict": self.num_predict}
 
     def _complete(self, messages: list[Message], schema: dict[str, Any], seed: int | None) -> Completion:

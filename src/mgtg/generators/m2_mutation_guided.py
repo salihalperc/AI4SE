@@ -42,7 +42,7 @@ def pick_survivors(survivors: list[str], targeted: dict[str, int], max_targets: 
 
 def run_m2(ctx: GenContext) -> dict[str, Any]:
     start = time.monotonic()
-    ctx.reset_suite_dir()
+    ctx.create_suite_dir()
     initial_suite(ctx)
     tpl = load_prompt("m2_kill_mutant_v2")
     code = solution_code(ctx.workspace)
