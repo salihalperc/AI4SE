@@ -202,6 +202,17 @@ it is replayed from the cache (it still counts toward B).
   projections use the uncached equivalent. Budget counting is unchanged (a cache hit is one call).
 - Suite dirs are now `<workspace>/gen/<run_id>/<label>/` with a unique run id per invocation. An existing
   dir is refused (`FileExistsError`), never deleted. The response cache is still shared between runs.
+- Interruption and resume (same command, same `--out`): every start gets a new run id (in `manifest.json`).
+  Finished cells are skipped. The unfinished cell restarts from the beginning under the new run id; its
+  answered calls replay from the cache. Its partial suite dir is moved to
+  `<workspace>/gen/_interrupted/<old run_id>/<label>/`, based on `<out>/attempts.jsonl` (also works after a
+  crash or `kill -9`). The old logs stay in `results/runs/<old run_id>/`, and the finished cell lists them
+  in `interrupted_attempts`. Cell, manifest and selection files are written atomically. Ctrl+C now kills the running
+  pytest/mutmut process group (`kill -9` on the pilot cannot). A lock refuses a second pilot on the same `--out`.
+  - A request in flight at the interruption is neither cached nor logged; it is sent again and does not count toward B
+    of the restarted cell.
+  - Replay needs identical prompts. A repair prompt containing unstable text (e.g. an object address in an
+    assertion message) misses the cache, and that call and those depending on it run live.
 
 ## M4 — what was done
 

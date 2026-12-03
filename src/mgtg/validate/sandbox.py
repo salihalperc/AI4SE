@@ -162,6 +162,14 @@ def run_pytest(
                 status="timeout", returncode=None, duration_s=time.monotonic() - start,
                 output_tail=out.decode("utf-8", "replace")[-_OUTPUT_TAIL_CHARS:],
             )
+        except BaseException:
+            # Ctrl+C does not reach the child (own session), so kill its group before re-raising.
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except ProcessLookupError:  # pragma: no cover
+                pass
+            proc.communicate()
+            raise
         duration = time.monotonic() - start
         return PytestRun(
             status=_EXIT_STATUS.get(proc.returncode, "error"),

@@ -362,3 +362,201 @@ def test_pilot_runs_with_different_out_do_not_share_suites(tmp_path, monkeypatch
     census = {"summary": {"n_cuts": 1, "mutmut_wall_clock_s_total": 1.0}}
     text = pilot.render_table(rows, pilot.projections({"HumanEval_0": cells[0]}, census, CFG), sel)
     assert "M2 time (wall)" in text
+
+
+# ------------------------------------------------------------------------- interruption and resume (pilot)
+
+OTHER = t("test_other", "    assert add_if_pos(0, 4) == 4\n")
+
+
+class InterruptingLLM(ScriptedLLM):
+    """Raises KeyboardInterrupt instead of answering live request number `stop_after` + 1."""
+    stop_after: int | None = None
+
+    def _complete(self, messages, schema, seed):
+        if self.stop_after is not None and len(self.requests) >= self.stop_after:
+            raise KeyboardInterrupt
+        return super()._complete(messages, schema, seed)
+
+
+class PilotHarness:
+    """Runs `pilot.main` with the same command line; only the LLM client is fake (with a real cache)."""
+
+    def __init__(self, root: Path, monkeypatch):
+        from mgtg.generators import pilot
+        self.pilot, self.root, self.mp = pilot, root, monkeypatch
+        self.ws = root / CFG.paths.workspaces / "humaneval" / "HumanEval_0"
+        (self.ws / "tests_m0").mkdir(parents=True)
+        (self.ws / "solution.py").write_text(SOLUTION)
+        (self.ws / "tests_m0" / "test_ref.py").write_text("from solution import add_if_pos\n\ndef test_ref():\n"
+                                                           "    assert add_if_pos(2, 3) == 5\n")
+        (self.ws / "meta.json").write_text(json.dumps({"task_id": "HumanEval/0", "entry_point": "add_if_pos"}))
+        (root / "config.yaml").write_text((Path(__file__).resolve().parents[1] / "config.yaml").read_text())
+        (root / CFG.paths.results).mkdir()
+        (root / CFG.paths.results / "m2_census.json").write_text(
+            json.dumps({"summary": {"n_cuts": 1, "mutmut_wall_clock_s_total": 1.0}}))
+        self.out = root / CFG.paths.results / "small"
+        self.argv = ["--config", str(root / "config.yaml"), "--tasks", "HumanEval/0", "--B", "4",
+                     "--out", str(self.out)]
+        monkeypatch.setattr(pilot, "_ollama_version", lambda url: None)
+
+    def start(self, stop_method=None, stop_after=None) -> dict[str, InterruptingLLM]:
+        clients: list[InterruptingLLM] = []
+
+        def fake_client(cfg, which, logger, base, use_cache=True):
+            assert which == "open"
+            # initial: one good test + one wrong test (so a repair prompt must replay too)
+            c = InterruptingLLM({"initial": [suite(GOOD, WRONG)], "repair": [FIXED], "more": [suite(OTHER)],
+                                 "kill": [kill(KILLER)]}, logger=logger,
+                                cache=ResponseCache(base / cfg.paths.cache / which))
+            c.method = logger.run_dir.name.rsplit("__", 1)[1]
+            if c.method == stop_method:
+                c.stop_after = stop_after
+            clients.append(c)
+            return c
+
+        self.mp.setattr(self.pilot, "make_client", fake_client)
+        try:
+            self.pilot.main(self.argv)
+        finally:
+            self.clients = {c.method: c for c in clients}
+        return self.clients
+
+    def cells(self):
+        return self.pilot.load_cells(self.out).get("HumanEval_0", {})
+
+    def run_ids(self):
+        return [r["run_id"] for r in json.loads((self.out / "manifest.json").read_text())["runs"]]
+
+    def log_lines(self, run_id, method):
+        p = self.root / CFG.paths.results / "runs" / run_id / f"HumanEval_0__{method}" / "llm_calls.jsonl"
+        return [json.loads(l) for l in p.read_text().splitlines()]
+
+
+# M1 spends 4 calls (initial, repair, 2 x more). M2 replays initial + repair from M1's cache, so its first
+# live call is a kill call: stop_after=0 interrupts it there.
+@pytest.mark.parametrize("method,stop_after,label", [("M1", 2, "m1_open_s1"), ("M2", 0, "m2_open_s1")])
+def test_interrupted_cell_restarts_cleanly_with_the_same_command(tmp_path, monkeypatch, method, stop_after, label):
+    h = PilotHarness(tmp_path / "a", monkeypatch)
+    with pytest.raises(KeyboardInterrupt):
+        h.start(method, stop_after)
+    assert method not in h.cells()                       # no cell file for the unfinished cell
+    finished = {m: (h.out / "cells" / f"HumanEval_0__{m}.json").read_bytes() for m in h.cells()}
+    assert "M0" in finished
+    [run1] = h.run_ids()
+    partial = h.ws / "gen" / run1 / label
+    partial_files = {p.name: p.read_text() for p in partial.glob("*.py")}
+    assert partial_files                                  # interrupted after tests were already written
+    (partial / "test_stale.py").write_text("def test_stale():\n    assert False\n")   # must not leak
+    first_log = h.log_lines(run1, method)
+
+    clients = h.start()
+    run1b, run2 = h.run_ids()
+    assert run1b == run1 != run2
+    # finished cells untouched
+    assert {m: (h.out / "cells" / f"HumanEval_0__{m}.json").read_bytes() for m in finished} == finished
+    assert all(m not in clients for m in finished)
+    # partial dir moved aside, nothing lost, nothing mixed into the new suite
+    assert not partial.exists()
+    aside = h.ws / "gen" / "_interrupted" / run1 / label
+    assert {p.name for p in aside.glob("*.py")} == set(partial_files) | {"test_stale.py"}
+    cell = h.cells()[method]
+    assert cell["run_id"] == run2 and cell["suite_dir"] == f"gen/{run2}/{label}"
+    for d in (h.ws / cell["suite_dir"], h.out / "suites" / "HumanEval_0" / label):
+        assert sorted(p.name for p in d.glob("*.py")) == sorted(Path(f).name for f in cell["suite_files"])
+        assert not (d / "test_stale.py").exists()
+    # every call answered before the interruption is replayed, in order; only the rest is live
+    second_log = h.log_lines(run2, method)
+    n = len(first_log)
+    assert n > 0 and all(l["cached"] for l in second_log[:n])
+    assert [l["messages"] for l in second_log[:n]] == [l["messages"] for l in first_log]
+    assert [l["raw_output"] for l in second_log[:n]] == [l["raw_output"] for l in first_log]
+    assert cell["llm"]["cached_calls"] == n and len(clients[method].requests) == len(second_log) - n > 0
+    assert cell["budget"]["calls_used"] == len(second_log) <= 4
+    # traceability: first log unchanged; cell and attempts.jsonl name both starts
+    assert h.log_lines(run1, method) == first_log
+    assert [a["run_id"] for a in cell["interrupted_attempts"]] == [run1]
+    assert (h.root / cell["interrupted_attempts"][0]["log_dir"] / "llm_calls.jsonl").exists()
+    assert (h.root / cell["log_dir"] / "llm_calls.jsonl").exists()
+    events = [json.loads(l) for l in (h.out / "attempts.jsonl").read_text().splitlines()]
+    assert [(e["event"], e["run_id"]) for e in events if e["cell_key"] == f"HumanEval_0__{method}"] == [
+        ("started", run1), ("started", run2), ("finished", run2)]
+
+    # same suite, budget and score as a run that was never interrupted
+    control = PilotHarness(tmp_path / "b", monkeypatch)
+    control.start()
+    ref = control.cells()[method]
+    read = lambda ws, c: {Path(f).name: (ws / f).read_text() for f in c["suite_files"]}
+    assert read(h.ws, cell) == read(control.ws, ref)
+    assert cell["budget"] == ref["budget"] and cell["final"]["mutant_status"] == ref["final"]["mutant_status"]
+
+
+def test_two_interruptions_are_both_set_aside(tmp_path, monkeypatch):
+    h = PilotHarness(tmp_path, monkeypatch)
+    for extra_live_calls in (2, 1):                        # 2nd start replays 2 calls, then 1 live one
+        with pytest.raises(KeyboardInterrupt):
+            h.start("M1", extra_live_calls)
+    h.start()
+    ids = h.run_ids()
+    assert len(set(ids)) == 3
+    assert [a["run_id"] for a in h.cells()["M1"]["interrupted_attempts"]] == ids[:2]
+    assert sorted(p.name for p in (h.ws / "gen" / "_interrupted").iterdir()) == sorted(ids[:2])
+    assert h.cells()["M1"]["llm"]["cached_calls"] == 3
+
+
+def test_interrupted_cell_write_is_not_taken_as_finished(tmp_path, monkeypatch):
+    h = PilotHarness(tmp_path, monkeypatch)
+    real = h.pilot.os.replace
+
+    def interrupted(src, dst):
+        if Path(dst).name == "HumanEval_0__M1.json":
+            raise KeyboardInterrupt
+        return real(src, dst)
+
+    with monkeypatch.context() as m:
+        m.setattr(h.pilot.os, "replace", interrupted)
+        with pytest.raises(KeyboardInterrupt):
+            h.start()
+    assert "M1" not in h.cells()
+    clients = h.start()
+    assert clients["M1"].requests == []                     # everything replayed
+    assert h.cells()["M1"]["llm"]["cached_calls"] == h.cells()["M1"]["llm"]["calls"]
+
+
+def test_second_pilot_on_the_same_out_is_refused_while_one_runs(tmp_path, monkeypatch):
+    h = PilotHarness(tmp_path, monkeypatch)
+    h.out.mkdir(parents=True)
+    with h.pilot.OutLock(h.out):
+        with pytest.raises(RuntimeError, match="another pilot"):
+            h.start()
+    assert h.cells() == {}
+    with h.pilot.OutLock(h.out):                            # released again
+        pass
+
+
+@pytest.mark.parametrize("which", ["sandbox", "mutmut"])
+def test_ctrl_c_kills_the_running_child_process(ws, monkeypatch, which):
+    import os
+    import subprocess
+    from mgtg.mutation.runner import run_mutmut
+    from mgtg.validate.sandbox import run_pytest
+
+    started = []
+    real = subprocess.Popen.communicate
+
+    def communicate(self, *a, **k):
+        if not started:
+            started.append(self)
+            assert self.poll() is None                      # child is really running
+            raise KeyboardInterrupt
+        return real(self, *a, **k)
+
+    (ws / "tests_m0" / "test_ref.py").write_text("import time\n\ndef test_slow():\n    time.sleep(60)\n")
+    monkeypatch.setattr(subprocess.Popen, "communicate", communicate)
+    with pytest.raises(KeyboardInterrupt):
+        if which == "sandbox":
+            run_pytest(ws, ["tests_m0"], timeout_s=60)
+        else:
+            run_mutmut(ws, ["tests_m0"], 60, CFG.mutation.status_mapping)
+    with pytest.raises(ProcessLookupError):
+        os.killpg(started[0].pid, 0)

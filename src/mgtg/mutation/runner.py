@@ -129,6 +129,14 @@ def _run(cmd: list[str], cwd: Path, env: dict[str, str], timeout_s: float) -> tu
             pass
         out, err = proc.communicate()
         return None, out.decode("utf-8", "replace"), err.decode("utf-8", "replace")
+    except BaseException:
+        # Ctrl+C does not reach the child (own session), so kill its group before re-raising.
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:  # pragma: no cover
+            pass
+        proc.communicate()
+        raise
 
 
 def run_mutmut(

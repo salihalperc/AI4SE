@@ -9,8 +9,14 @@ from the candidates in natural order. The selection is saved to <out>/selection.
 
 Outputs under <out> (default results/m5_pilot/):
   selection.json, manifest.json, cells/<workspace>__<M0|M1|M2>.json, suites/<workspace>/<label>/*.py,
+  attempts.jsonl (one "started"/"finished" line per M1/M2 cell attempt with its run_id, log dir and suite dir),
   summary.json (table rows + projections), table.md.
 Raw logs (prompts, outputs, validation, rounds) go to results/runs/<run_id>/<cell>/*.jsonl.
+
+Interruption (Ctrl+C, kill, crash): re-run the same command. Finished cells are skipped. An unfinished cell
+starts again under the new run_id; its calls replay from the response cache, and its partial suite dir is
+moved to <workspace>/gen/_interrupted/<old run_id>/<label>/. The old logs stay in results/runs/<old run_id>/.
+A lock on <out> refuses a second pilot running at the same time.
 
 Only the open model is used here; this script never calls the paid API.
 """
@@ -18,8 +24,10 @@ Only the open model is used here; this script never calls the paid API.
 from __future__ import annotations
 
 import argparse
+import fcntl
 import hashlib
 import json
+import os
 import platform
 import random
 import shutil
@@ -33,7 +41,7 @@ from pathlib import Path
 from typing import Any
 
 from mgtg.config import load_config
-from mgtg.generators.common import GenContext, GenSettings, score_run
+from mgtg.generators.common import GEN_ROOT, GenContext, GenSettings, score_run
 from mgtg.generators.m1_baseline import run_m1
 from mgtg.generators.m2_mutation_guided import run_m2
 from mgtg.llm.base import RunLogger
@@ -81,6 +89,10 @@ def _ollama_version(base_url: str) -> str | None:
         return None
 
 
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
 def new_run_id() -> str:
     """Timestamp plus a random part, so two runs started in the same second still differ."""
     return f"{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}_m5_pilot_{uuid.uuid4().hex[:8]}"
@@ -94,9 +106,61 @@ def run_m0_cell(ws: Path, cfg) -> tuple[dict[str, Any], Any]:
     return {"method": "M0", "final": final, "timing": {"wall_clock_s": round(time.monotonic() - start, 3)}}, run
 
 
+def write_atomic(path: Path, text: str) -> None:
+    """An interrupted write must never leave a truncated file that looks finished."""
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, path)
+
+
+class OutLock:
+    """Exclusive lock on an output dir. The OS releases it when the process ends, however it ends."""
+
+    def __init__(self, out: Path):
+        self.path = out / ".lock"
+
+    def __enter__(self) -> "OutLock":
+        self._fh = open(self.path, "a", encoding="utf-8")
+        try:
+            fcntl.flock(self._fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            self._fh.close()
+            raise RuntimeError(f"another pilot is running with --out {self.path.parent}") from None
+        return self
+
+    def __exit__(self, *exc) -> None:
+        self._fh.close()
+
+
+def cell_label(method: str, seed: int) -> str:
+    return f"{method.lower()}_open_s{seed}"
+
+
+def unfinished_attempts(attempts: Path, cell_key: str) -> list[dict[str, Any]]:
+    """Started but not finished attempts of one cell, oldest first."""
+    if not attempts.exists():
+        return []
+    events = [json.loads(line) for line in attempts.read_text(encoding="utf-8").splitlines() if line]
+    done = {e["run_id"] for e in events if e["cell_key"] == cell_key and e["event"] == "finished"}
+    return [e for e in events if e["cell_key"] == cell_key and e["event"] == "started" and e["run_id"] not in done]
+
+
+def set_aside_partial(ws: Path, attempt: dict[str, Any]) -> Path | None:
+    """Move the partial suite dir of an interrupted attempt to gen/_interrupted/. Never deletes anything."""
+    src = ws / attempt["suite_dir"]
+    dest = ws / GEN_ROOT / "_interrupted" / attempt["run_id"] / attempt["label"]
+    if not src.exists() or dest.exists():
+        return None
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    src.rename(dest)
+    if not any(src.parent.iterdir()):
+        src.parent.rmdir()
+    return dest
+
+
 def run_gen_cell(method: str, ws: Path, meta: dict, cfg, base: Path, seed: int, run_dir: Path,
                  B: int | None, reference, use_cache: bool) -> dict[str, Any]:
-    label = f"{method.lower()}_open_s{seed}"
+    label = cell_label(method, seed)
     logger = RunLogger(run_dir / f"{ws.name}__{method}")
     client = make_client(cfg, "open", logger, base, use_cache=use_cache)
     ctx = GenContext(workspace=ws, cut_id=meta["task_id"], entry_point=meta["entry_point"], client=client,
@@ -106,10 +170,12 @@ def run_gen_cell(method: str, ws: Path, meta: dict, cfg, base: Path, seed: int, 
 
 
 def run_pilot(cfg, base: Path, out: Path, selection: dict, seed: int, B: int | None, use_cache: bool,
-              force: bool = False, log=print) -> None:
+              force: bool = False, log=print, run_id: str | None = None) -> None:
     cells_dir = out / "cells"
     cells_dir.mkdir(parents=True, exist_ok=True)
-    run_id = new_run_id()
+    run_id = run_id or new_run_id()
+    attempts = out / "attempts.jsonl"
+    attempt_log = RunLogger(out)
     run_dir = base / cfg.paths.results / "runs" / run_id
     ws_root = base / cfg.paths.workspaces / "humaneval"
     for i, name in enumerate(selection["chosen"], 1):
@@ -126,14 +192,29 @@ def run_pilot(cfg, base: Path, out: Path, selection: dict, seed: int, B: int | N
                 cell, reference = run_m0_cell(ws, cfg)
                 cell.update(cut_id=meta["task_id"], cell="m0")
             else:
+                label = cell_label(method, seed)
+                cell_key = f"{name}__{method}"
+                previous = unfinished_attempts(attempts, cell_key)
+                for old in previous:
+                    moved = set_aside_partial(ws, old)
+                    if moved:
+                        log(f"{cell_key}: partial suite of interrupted run {old['run_id']} moved to {moved}")
+                event = {"cell_key": cell_key, "run_id": run_id, "label": label,
+                         "suite_dir": f"{GEN_ROOT}/{run_id}/{label}",
+                         "log_dir": (run_dir / cell_key).relative_to(base).as_posix()}
+                attempt_log.log("attempts", {"event": "started", **event, "ts": _now()})
                 cell = run_gen_cell(method, ws, meta, cfg, base, seed, run_dir, B, reference, use_cache)
                 dest = out / "suites" / name / cell["cell"]
                 if dest.exists():
                     shutil.rmtree(dest)
                 shutil.copytree(ws / cell["suite_dir"], dest)
+                cell["log_dir"] = event["log_dir"]
+                cell["interrupted_attempts"] = [{"run_id": o["run_id"], "log_dir": o["log_dir"]} for o in previous]
             cell["run_id"] = run_id if method != "M0" else None
-            cell["finished_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-            path.write_text(json.dumps(cell, indent=2, default=str), encoding="utf-8")
+            cell["finished_at"] = _now()
+            write_atomic(path, json.dumps(cell, indent=2, default=str))
+            if method != "M0":
+                attempt_log.log("attempts", {"event": "finished", **event, "ts": _now()})
             f = cell["final"]
             log(f"[{i}/{len(selection['chosen'])}] {name} {method}: ms={f.get('ms')} "
                 f"calls={cell.get('llm', {}).get('calls', '-')} {time.monotonic() - t0:.0f}s")
@@ -306,6 +387,35 @@ def report(cfg, base: Path, out: Path) -> str:
     return text
 
 
+def _run(args, argv, cfg, base: Path, out: Path) -> None:
+    run_id = new_run_id()
+    if args.tasks:
+        selection = {"rule": "explicit --tasks", "select_seed": None, "n_candidates": len(args.tasks),
+                     "candidates": [workspace_dirname(t) for t in args.tasks],
+                     "chosen": [workspace_dirname(t) for t in args.tasks]}
+    else:
+        census = json.loads((base / cfg.paths.results / "m2_census.json").read_text(encoding="utf-8"))
+        selection = select_tasks(census, cfg.analysis.min_mutants_N, args.n_tasks, args.select_seed)
+    write_atomic(out / "selection.json", json.dumps(selection, indent=2))
+    manifest = {
+        "run_id": run_id, "started_at": _now(),
+        "command": "python -m mgtg.generators.pilot " + " ".join(argv if argv is not None else sys.argv[1:]),
+        "git_commit": _git_commit(base),
+        "config_sha256": hashlib.sha256(args.config.read_bytes()).hexdigest(),
+        "python": platform.python_version(), "platform": platform.platform(),
+        "model": cfg.models.open.model, "ollama_version": _ollama_version(cfg.models.open.base_url),
+        "seed": args.seed, "B": args.B if args.B is not None else cfg.budget.B, "k": cfg.budget.k,
+        "r": cfg.budget.r, "tests_per_call": cfg.generation.tests_per_call, "cache": not args.no_cache,
+        "temperature": cfg.generation.temperature,
+        "documented_sampling_defaults": documented_defaults(cfg.models.open),
+    }
+    mpath = out / "manifest.json"   # one entry per invocation, so resumed runs stay traceable
+    history = json.loads(mpath.read_text(encoding="utf-8"))["runs"] if mpath.exists() else []
+    write_atomic(mpath, json.dumps({"runs": history + [manifest]}, indent=2))
+    run_pilot(cfg, base, out, selection, args.seed, args.B, use_cache=not args.no_cache, force=args.force,
+              log=lambda s: print(s, flush=True), run_id=run_id)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", type=Path, default=Path("config.yaml"))
@@ -325,31 +435,8 @@ def main(argv: list[str] | None = None) -> int:
     out = (args.out if args.out else base / cfg.paths.results / "m5_pilot").resolve()
     out.mkdir(parents=True, exist_ok=True)
     if not args.report_only:
-        if args.tasks:
-            selection = {"rule": "explicit --tasks", "select_seed": None, "n_candidates": len(args.tasks),
-                         "candidates": [workspace_dirname(t) for t in args.tasks],
-                         "chosen": [workspace_dirname(t) for t in args.tasks]}
-        else:
-            census = json.loads((base / cfg.paths.results / "m2_census.json").read_text(encoding="utf-8"))
-            selection = select_tasks(census, cfg.analysis.min_mutants_N, args.n_tasks, args.select_seed)
-        (out / "selection.json").write_text(json.dumps(selection, indent=2), encoding="utf-8")
-        manifest = {
-            "started_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "command": "python -m mgtg.generators.pilot " + " ".join(argv if argv is not None else sys.argv[1:]),
-            "git_commit": _git_commit(base),
-            "config_sha256": hashlib.sha256(args.config.read_bytes()).hexdigest(),
-            "python": platform.python_version(), "platform": platform.platform(),
-            "model": cfg.models.open.model, "ollama_version": _ollama_version(cfg.models.open.base_url),
-            "seed": args.seed, "B": args.B if args.B is not None else cfg.budget.B, "k": cfg.budget.k,
-            "r": cfg.budget.r, "tests_per_call": cfg.generation.tests_per_call, "cache": not args.no_cache,
-            "temperature": cfg.generation.temperature,
-            "documented_sampling_defaults": documented_defaults(cfg.models.open),
-        }
-        mpath = out / "manifest.json"   # one entry per invocation, so resumed runs stay traceable
-        history = json.loads(mpath.read_text(encoding="utf-8"))["runs"] if mpath.exists() else []
-        mpath.write_text(json.dumps({"runs": history + [manifest]}, indent=2), encoding="utf-8")
-        run_pilot(cfg, base, out, selection, args.seed, args.B, use_cache=not args.no_cache, force=args.force,
-                  log=lambda s: print(s, flush=True))
+        with OutLock(out):
+            _run(args, argv, cfg, base, out)
     print(report(cfg, base, out))
     return 0
 
