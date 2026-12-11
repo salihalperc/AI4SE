@@ -15,7 +15,8 @@ from mgtg.llm.base import Completion, LLMClient, LLMError, ResponseCache, RunLog
 from mgtg.llm.dto import GeneratedTest, KillMutantResponse, TestSuiteResponse, wire_schema
 from mgtg.llm.factory import make_client
 from mgtg.llm.ollama_client import OllamaClient
-from mgtg.llm.prompts import PROMPT_DIR, load_prompt
+from mgtg.llm.prompts import (FORMAT_REPAIR_PROMPT, KILL_PROMPT, MORE_PROMPT, PROMPT_DIR, REPAIR_PROMPT,
+                               SUITE_PROMPT, TASK_PROMPTS, load_prompt)
 
 REPO = Path(__file__).resolve().parents[1]
 GOOD_TEST = {"test_name": "test_add", "test_code": "from solution import add\n\ndef test_add():\n    assert add(1, 2) == 3\n",
@@ -89,7 +90,7 @@ def test_wire_schema_for_list_items():
 
 # --------------------------------------------------------------------------------------------- prompts
 
-@pytest.mark.parametrize("name", ["m1_suite_v2", "m1_more_v2", "m2_kill_mutant_v2"])
+@pytest.mark.parametrize("name", [SUITE_PROMPT, MORE_PROMPT, KILL_PROMPT])
 def test_task_prompts_render_with_injection_guard(name):
     tpl = load_prompt(name)
     msgs = tpl.render(allowed_imports="pytest, solution", entry_point="add", code="def add(a, b):\n    return a + b",
@@ -101,27 +102,60 @@ def test_task_prompts_render_with_injection_guard(name):
 
 
 def test_kill_prompt_contains_diff_and_current_tests():
-    msgs = load_prompt("m2_kill_mutant_v2").render(allowed_imports="pytest", entry_point="f", code="c",
-                                                   mutant_diff="+    if a >= 0:", current_tests="def test_old(): ...")
+    msgs = load_prompt(KILL_PROMPT).render(allowed_imports="pytest", entry_point="f", code="c",
+                                           mutant_diff="+    if a >= 0:", current_tests="def test_old(): ...")
     assert "+    if a >= 0:" in msgs[1]["content"] and "def test_old" in msgs[1]["content"]
     assert "ONE new test" in msgs[0]["content"]
 
 
 def test_repair_prompts_are_single_user_turns():
-    msgs = load_prompt("repair_v1").render(error="AssertionError", test_name="test_x",
-                                           mutant_clause=" and fails on the mutant")
+    msgs = load_prompt(REPAIR_PROMPT).render(error="AssertionError", test_name="test_x",
+                                             mutant_clause=" and fails on the mutant", entry_point="f")
     assert [m["role"] for m in msgs] == ["user"] and "AssertionError" in msgs[0]["content"]
-    assert [m["role"] for m in load_prompt("format_repair_v1").render(error="x")] == ["user"]
+    assert [m["role"] for m in load_prompt(FORMAT_REPAIR_PROMPT).render(error="x")] == ["user"]
+
+
+# D23: every task template shows the same example structure, with the import of the function under test.
+_ALL_VALUES = dict(allowed_imports="pytest, solution", entry_point="vowels_count", code="def vowels_count(s): ...",
+                   n_tests="3", current_tests="(no tests yet)", mutant_diff="- a\n+ b", error="boom",
+                   test_name="test_x", mutant_clause="")
+
+
+def _render_all(name: str) -> str:
+    tpl = load_prompt(name)
+    used = {k: v for k, v in _ALL_VALUES.items() if f"${k}" in tpl.system + tpl.user}
+    return "\n".join(m["content"] for m in tpl.render(**used))
+
+
+@pytest.mark.parametrize("name", TASK_PROMPTS)
+def test_d23_task_templates_render_the_import_line(name):
+    text = _render_all(name)
+    assert "from solution import vowels_count\\n\\ndef test_<behaviour>():" in text
+    assert "$entry_point" not in text and name.endswith("_v3")
+
+
+def test_d23_example_structure_is_identical_across_templates():
+    examples = set()
+    for name in TASK_PROMPTS:
+        line = next(l for l in _render_all(name).splitlines() if '"test_code":' in l)
+        examples.add(line.strip())
+    assert len(examples) == 1
+
+
+def test_d23_v2_templates_are_gone_from_the_tree():
+    names = {p.stem for p in PROMPT_DIR.glob("*.md")}
+    assert not names & {"m1_suite_v2", "m1_more_v2", "m2_kill_mutant_v2", "repair_v1"}
+    assert set(TASK_PROMPTS) <= names
 
 
 def test_missing_placeholder_raises():
     with pytest.raises(KeyError):
-        load_prompt("m1_suite_v2").render(entry_point="f")
+        load_prompt(SUITE_PROMPT).render(entry_point="f")
 
 
 def test_braces_in_code_do_not_break_rendering():
-    msgs = load_prompt("m1_suite_v2").render(allowed_imports="pytest", entry_point="f", n_tests="1",
-                                             code="def f():\n    return {'a': {1, 2}}  # ${not_a_var}")
+    msgs = load_prompt(SUITE_PROMPT).render(allowed_imports="pytest", entry_point="f", n_tests="1",
+                                            code="def f():\n    return {'a': {1, 2}}  # ${not_a_var}")
     assert "{'a': {1, 2}}" in msgs[1]["content"]
 
 
@@ -140,7 +174,7 @@ def test_prompt_files_are_versioned():
 
 def test_valid_first_answer_uses_one_call_and_is_logged(tmp_path):
     llm = FakeLLM([GOOD_SUITE], logger=RunLogger(tmp_path))
-    res = llm.generate(MSGS, TestSuiteResponse, seed=1, purpose="m1", prompt_name="m1_suite_v2",
+    res = llm.generate(MSGS, TestSuiteResponse, seed=1, purpose="m1", prompt_name=SUITE_PROMPT,
                        prompt_sha256="ab", context={"task_id": "HumanEval/0"})
     assert res.parsed is not None and res.n_calls == 1 and res.error is None
     (line,) = _log_lines(tmp_path)
@@ -163,7 +197,7 @@ def test_malformed_then_repaired_counts_two_calls(tmp_path):
     lines = _log_lines(tmp_path)
     assert [l["kind"] for l in lines] == ["initial", "format_repair"]
     assert lines[0]["parse_error"] and lines[1]["parse_error"] is None
-    assert lines[1]["prompt_name"] == "format_repair_v1"
+    assert lines[1]["prompt_name"] == FORMAT_REPAIR_PROMPT
 
 
 def test_only_one_repair_is_allowed(tmp_path):
@@ -365,6 +399,47 @@ def test_anthropic_refusal_is_logged_and_not_parsed(tmp_path):
     assert any("refusal" in w for w in _log_lines(tmp_path)[0]["warnings"])
 
 
+# D24: an answer stopped at the output cap gets no format repair (both providers).
+
+def test_d24_truncated_unparsable_answer_gets_no_format_repair_ollama(tmp_path):
+    sess = FakeSession([_ollama_reply(content='{"tests": [{"test_name": "test_a", "test_code": "x', done="length"),
+                        _ollama_reply()])
+    c = OllamaClient("m", None, session=sess, logger=RunLogger(tmp_path), max_format_repairs=1)
+    with pytest.warns(RuntimeWarning, match="done_reason=length"):
+        res = c.generate(MSGS, TestSuiteResponse)
+    assert res.parsed is None and res.truncated is True and res.n_calls == 1
+    assert res.usage.n_truncated == 1 and len(sess.calls) == 1 and len(sess.responses) == 1
+    assert "cut off at the output token limit" in res.error and "D24" in res.error
+    (line,) = _log_lines(tmp_path)
+    assert line["truncated"] is True and line["stop_reason"] == "length" and line["kind"] == "initial"
+
+
+def test_d24_truncated_unparsable_answer_gets_no_format_repair_anthropic(tmp_path):
+    fake = SimpleNamespace(messages=FakeMessages([_anthropic_reply(text='{"tests": [', stop="max_tokens"),
+                                                  _anthropic_reply()]))
+    c = AnthropicClient("m", sdk_client=fake, logger=RunLogger(tmp_path), max_format_repairs=1)
+    res = c.generate(MSGS, TestSuiteResponse)
+    assert res.parsed is None and res.truncated is True and res.n_calls == 1
+    assert len(fake.messages.calls) == 1
+    (line,) = _log_lines(tmp_path)
+    assert line["truncated"] is True and line["stop_reason"] == "max_tokens"
+
+
+def test_d24_parseable_answer_at_the_cap_is_used(tmp_path):
+    sess = FakeSession([_ollama_reply(done="length")])
+    c = OllamaClient("m", None, session=sess, logger=RunLogger(tmp_path))
+    with pytest.warns(RuntimeWarning):
+        res = c.generate(MSGS, TestSuiteResponse)
+    assert res.parsed is not None and res.truncated is False
+    assert _log_lines(tmp_path)[0]["truncated"] is False
+
+
+def test_d24_malformed_but_complete_answer_still_gets_a_format_repair(tmp_path):
+    llm = FakeLLM(["not json", GOOD_SUITE], logger=RunLogger(tmp_path))
+    res = llm.generate(MSGS, TestSuiteResponse)
+    assert res.parsed is not None and res.truncated is False and res.n_calls == 2
+
+
 def test_anthropic_constructor_needs_no_key(monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     AnthropicClient("claude-haiku-5-5")  # SDK client is created lazily, only on a real call
@@ -441,7 +516,7 @@ def test_smoke_ollama_path_logs_and_reports(tmp_path, monkeypatch, capsys):
     assert rc == 0 and "parsed=yes" in out and "test_add" in out
     (log,) = list((tmp_path / "results" / "runs").glob("*/llm_calls.jsonl"))
     line = json.loads(log.read_text().splitlines()[0])
-    assert line["prompt_name"] == "m1_suite_v2" and "def add" in line["messages"][1]["content"]
+    assert line["prompt_name"] == SUITE_PROMPT and "def add" in line["messages"][1]["content"]
 
 
 def test_smoke_reports_llm_error(tmp_path, monkeypatch, capsys):

@@ -1,8 +1,8 @@
 """M1: LLM-only baseline. The model sees the function source and docstring, never mutants.
 
 Algorithm (CLAUDE.md, D1, D2):
-  1. initial call: `m1_suite_v2` asks for `tests_per_call` tests (identical to M2 step 1);
-  2. while calls are left: `m1_more_v2` shows the tests kept so far and asks for `tests_per_call`
+  1. initial call: `m1_suite_v3` asks for `tests_per_call` tests (identical to M2 step 1);
+  2. while calls are left: `m1_more_v3` shows the tests kept so far and asks for `tests_per_call`
      additional tests, again without any mutant information;
   3. every test goes through the shared validation + repair pipeline (generators/common.py), and every
      call (generation, repair, format repair) counts toward B.
@@ -14,16 +14,16 @@ from __future__ import annotations
 import time
 from typing import Any
 
-from mgtg.generators.common import GenContext, score_run, cell_summary, solution_code
+from mgtg.generators.common import GenContext, score_run, cell_summary, solution_code, unparsed_status
 from mgtg.llm.dto import TestSuiteResponse
-from mgtg.llm.prompts import load_prompt
+from mgtg.llm.prompts import MORE_PROMPT, SUITE_PROMPT, load_prompt
 
 METHOD = "M1"
 
 
 def initial_suite(ctx: GenContext, origin: str = "initial") -> None:
-    """One `m1_suite_v2` call plus validation/repair of each test. Shared by M1 and M2 (step 1)."""
-    tpl = load_prompt("m1_suite_v2")
+    """One `m1_suite_v3` call plus validation/repair of each test. Shared by M1 and M2 (step 1)."""
+    tpl = load_prompt(SUITE_PROMPT)
     msgs = tpl.render(allowed_imports=ctx.settings.allowed_imports, entry_point=ctx.entry_point,
                       code=solution_code(ctx.workspace), n_tests=str(ctx.settings.tests_per_call))
     _suite_call(ctx, tpl, msgs, origin)
@@ -33,14 +33,14 @@ def _suite_call(ctx: GenContext, tpl, msgs, origin: str) -> None:
     res = ctx.call(msgs, TestSuiteResponse, purpose=f"{origin}_suite", prompt=tpl)
     seq = ctx.call_seq
     if res.parsed is None:
-        ctx.record_unparsed_call(origin, seq, res.error or "")
+        ctx.record_unparsed_call(origin, seq, res.error or "", status=unparsed_status(res))
         return
     for test in res.parsed.tests:
         ctx.process_test(test, msgs, res.raw_texts[-1], origin, seq)
 
 
 def more_tests(ctx: GenContext) -> None:
-    tpl = load_prompt("m1_more_v2")
+    tpl = load_prompt(MORE_PROMPT)
     msgs = tpl.render(allowed_imports=ctx.settings.allowed_imports, entry_point=ctx.entry_point,
                       code=solution_code(ctx.workspace), n_tests=str(ctx.settings.tests_per_call),
                       current_tests=ctx.current_tests_text())

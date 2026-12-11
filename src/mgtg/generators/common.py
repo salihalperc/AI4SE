@@ -2,7 +2,9 @@
 
 Budget (D1): `CallBudget` counts every request sent to the model: initial calls, "more" calls, kill-mutant
 calls, repair calls and format-repair re-prompts. Before a request the generator checks that at least one
-call is left. Format repairs are allowed only while that keeps the total <= B, so B is never exceeded.
+call is left. Format repairs are allowed only while that keeps the total <= B, so B is never exceeded. An answer
+cut off at the output cap gets no format repair (D24): it counts as one call, is logged as `truncated`, and the
+generator moves on.
 
 Seeds (D22): each request gets its own seed, `call_seed = run_seed * 1000 + call_seq`. With one fixed
 seed, a repeated identical prompt (e.g. an M1 "more" call after a failed one) would get the identical
@@ -32,7 +34,7 @@ from pydantic import BaseModel
 
 from mgtg.llm.base import LLMClient, LLMResult, RunLogger, Usage
 from mgtg.llm.dto import GeneratedTest
-from mgtg.llm.prompts import PromptTemplate, load_prompt
+from mgtg.llm.prompts import REPAIR_PROMPT, PromptTemplate, load_prompt
 from mgtg.mutation.runner import MutmutRun, run_mutmut
 from mgtg.mutation.score import map_statuses, mutation_score
 from mgtg.subjects.workspace import M0_TESTS_DIR, SOLUTION_FILE
@@ -104,7 +106,7 @@ class Target:
 class Attempt:
     attempt: int                  # 0 = first answer, 1..r = repairs
     test_name: str
-    status: str                   # accepted | rejected_static | original_<status> | missed_target | no_parse
+    status: str                   # accepted | rejected_static | original_<status> | missed_target | no_parse | truncated
     reason: str = ""
     passes_original: bool = False
     kills_target: bool | None = None
@@ -159,7 +161,7 @@ class GenContext:
             if not re.fullmatch(r"[A-Za-z0-9_-]+", part):
                 raise ValueError(f"run_id and label must be plain directory names, got {part!r}")
         self.budget = CallBudget(self.settings.B)
-        self._repair = load_prompt("repair_v1")
+        self._repair = load_prompt(REPAIR_PROMPT)
 
     # -------------------------------------------------------------------------------------- suite dir
     @property
@@ -262,13 +264,13 @@ class GenContext:
                 break
             clause = " and fails on the mutant shown before" if target else ""
             msgs = convo + self._repair.render(error=att.reason or att.status, test_name=att.test_name,
-                                               mutant_clause=clause)
+                                               mutant_clause=clause, entry_point=self.entry_point)
             rec.n_repairs += 1
             res = self.call(msgs, GeneratedTest, purpose=f"repair_{origin}", prompt=self._repair,
                             context={"test_seq": rec.seq, "repair": i + 1,
                                      "target_mutant": target.name if target else None})
-            if res.parsed is None:
-                rec.attempts.append(Attempt(i + 1, att.test_name, "no_parse", res.error or ""))
+            if res.parsed is None:   # D24: a truncated repair answer is not format-repaired either
+                rec.attempts.append(Attempt(i + 1, att.test_name, unparsed_status(res), res.error or ""))
                 break
             convo = msgs + [{"role": "assistant", "content": res.raw_texts[-1]}]
             current = res.parsed
@@ -292,13 +294,15 @@ class GenContext:
         self.logger.log("tests", {"cell": self.label, "cut_id": self.cut_id, **asdict(rec)})
         return rec
 
-    def record_unparsed_call(self, origin: str, call_seq: int, error: str, target: Target | None = None) -> None:
-        """A generating call whose answer never matched the schema (after format repair)."""
+    def record_unparsed_call(self, origin: str, call_seq: int, error: str, target: Target | None = None,
+                             status: str = "no_parse") -> None:
+        """A generating call whose answer never matched the schema: `no_parse` (after format repair) or
+        `truncated` (stopped at the output cap; D24, no format repair). The generator then moves on."""
         rec = TestRecord(seq=len(self.records) + 1, origin=origin, call_seq=call_seq,
                          target_mutant=target.name if target else None, status="rejected",
-                         final_reason=f"no_parse: {error}",
+                         final_reason=f"{status}: {error}",
                          final_kills_target=False if target else None,
-                         attempts=[Attempt(0, "", "no_parse", error)])
+                         attempts=[Attempt(0, "", status, error)])
         self.records.append(rec)
         self.logger.log("tests", {"cell": self.label, "cut_id": self.cut_id, **asdict(rec)})
 
@@ -326,6 +330,11 @@ class GenContext:
             self.reference_run = run_mutmut(self.workspace, [M0_TESTS_DIR], s.mutmut_timeout_s,
                                             s.status_mapping, s.max_children)
         return self.reference_run
+
+
+def unparsed_status(res: LLMResult) -> str:
+    """Attempt status for an answer that could not be used: `truncated` if it stopped at the output cap."""
+    return "truncated" if res.truncated else "no_parse"
 
 
 def call_seed(run_seed: int, call_seq: int) -> int:

@@ -21,12 +21,12 @@ from mgtg.config import load_config
 from mgtg.llm.base import LLMError, RunLogger
 from mgtg.llm.dto import TestSuiteResponse
 from mgtg.llm.factory import make_client
-from mgtg.llm.prompts import load_prompt
+from mgtg.llm.prompts import SUITE_PROMPT, load_prompt
 from mgtg.subjects.humaneval import workspace_dirname
 
 
 def build_m1_messages(cfg, workspace: Path, entry_point: str, n_tests: int = 5) -> tuple[list[dict], object]:
-    tpl = load_prompt("m1_suite_v2")
+    tpl = load_prompt(SUITE_PROMPT)
     msgs = tpl.render(
         allowed_imports=", ".join(cfg.validation.allowed_imports),
         entry_point=entry_point,

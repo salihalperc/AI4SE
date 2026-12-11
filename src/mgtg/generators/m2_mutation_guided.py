@@ -5,7 +5,7 @@
   3. pick up to k survivors seeded-random among those not yet targeted `max_targets_per_mutant` times
      (D18). Before prompting for the 2nd..k-th pick, the tests added earlier in the same round are run
      against it; if they already kill it, no call is spent on it;
-  4. per pick: `m2_kill_mutant_v2` (code + mutant diff + current tests) -> one test, validated by the
+  4. per pick: `m2_kill_mutant_v3` (code + mutant diff + current tests) -> one test, validated by the
      shared pipeline (static, passes on original, fails on the target);
   5. on failure: up to r repair calls with the error fed back; a test that passes on the original but
      misses its target is kept (D3, "accepted_missed_target");
@@ -19,10 +19,10 @@ import random
 import time
 from typing import Any
 
-from mgtg.generators.common import GenContext, Target, cell_summary, score_run, solution_code
+from mgtg.generators.common import GenContext, Target, cell_summary, score_run, solution_code, unparsed_status
 from mgtg.generators.m1_baseline import initial_suite
 from mgtg.llm.dto import KillMutantResponse
-from mgtg.llm.prompts import load_prompt
+from mgtg.llm.prompts import KILL_PROMPT, load_prompt
 from mgtg.mutation.runner import run_tests_on_mutant
 
 METHOD = "M2"
@@ -44,7 +44,7 @@ def run_m2(ctx: GenContext) -> dict[str, Any]:
     start = time.monotonic()
     ctx.create_suite_dir()
     initial_suite(ctx)
-    tpl = load_prompt("m2_kill_mutant_v2")
+    tpl = load_prompt(KILL_PROMPT)
     code = solution_code(ctx.workspace)
     rng = survivor_rng(ctx.settings.seed, ctx.cut_id)
     targeted: dict[str, int] = {}
@@ -93,7 +93,7 @@ def run_m2(ctx: GenContext) -> dict[str, Any]:
                            context={"target_mutant": name, "round": rnd["round"]})
             seq = ctx.call_seq
             if res.parsed is None:
-                ctx.record_unparsed_call("kill", seq, res.error or "", target)
+                ctx.record_unparsed_call("kill", seq, res.error or "", target, status=unparsed_status(res))
                 continue
             ctx.logger.log("analysis", {"cell": ctx.label, "cut_id": ctx.cut_id, "target_mutant": name,
                                         "call_seq": seq, "analysis": res.parsed.analysis})

@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-11 (M5: 3-task pilot finished and analysed from the saved files; see
+Last updated: 2026-12-11 (M5: pilot analysed; D23 and D24 applied, D25 measured and waiting for approval; see
 "M5 — 3-task pilot results").
 
 ## Milestones
@@ -149,12 +149,29 @@ tests in `tests/test_pilot_analysis.py`). Mutant diffs there are rebuilt with mu
 - Time projection in `table.md` (117.5 h sequential for the open model, 164 CUTs x 3 seeds) is based on these
   3 cells, including the cap hits.
 
-**Open decisions before M6** (not changed in this milestone):
-1. `m1_more_v2`: add the same worked example (with the import line) as `m1_suite_v2`? Without it the M1 baseline
-   loses most follow-up calls to a formatting slip, which weakens RQ1 (M2 would beat a handicapped baseline).
-2. Format repair after a length stop: it used the same seed and degenerated 3 of 3 times. Options: no format
-   repair after `done_reason = length` (saves one budget unit per hit), or a different seed for the retry.
-3. Whether the prompts need a stronger anti-repetition measure (cap hits cost 21 min of the M2 time here).
+**Decisions after the pilot (2026-12-11): D23, D24 applied; D25 measured, awaiting approval.**
+- D23 applied: `m1_suite_v3`, `m1_more_v3`, `m2_kill_mutant_v3`, `repair_v3` (v2 / repair v1 are in git history)
+  all end with the same example structure, whose `test_code` starts with `from solution import $entry_point`.
+  m1_suite's earlier `clamp` example (different module) is replaced by it; no other rule changed. Template names
+  live in `mgtg.llm.prompts` (`SUITE_PROMPT`, `MORE_PROMPT`, `KILL_PROMPT`, `REPAIR_PROMPT`). The repair prompt
+  now also needs `entry_point`. Not yet run against a model.
+- D24 applied in `LLMClient.generate` (shared by Ollama and Anthropic): a parse failure with stop reason
+  `length`/`max_tokens` returns at once with `truncated=True`, no format repair. Logged per call
+  (`"truncated": true` in llm_calls.jsonl), per test (attempt status `truncated`, reject reason `truncated`),
+  and per cell (`llm.truncated_calls`). A parseable answer that happens to end at the cap is still used.
+  The echo-shortening of truncated answers in the format repair is removed (it can no longer happen).
+- D25 report: `results/m5_pilot_small/output_tokens.md` (`python -m mgtg.analysis.output_tokens --out
+  results/m5_pilot_small`). Live calls only, successful = parsed and not capped, nearest-rank percentiles.
+  m2 kill: 8 successful, median 161, p90 268, p95 268, max 268 → proposed cap 576.
+  repair: 41 successful, median 77, p90 87, p95 95, max 106 → proposed cap 192.
+  Suite calls keep 2048. **Not applied; waiting for approval.**
+- Anti-repetition beyond D23/D24: no change.
+
+**Next step (not started):** re-run the 3-task pilot with the v3 prompts and D24 into a new folder (same tasks,
+same seeds). The prompt text changed, so no call can be replayed from the cache; it runs live.
+```
+.venv/bin/python -m mgtg.generators.pilot --n-tasks 3 --select-seed 1 --seed 1 --out results/m5_pilot_small_v3
+```
 
 ## M5 — state (paused 2026-11-11, committed locally, not pushed)
 
@@ -217,6 +234,9 @@ options). Add `--report-only` to rebuild table and projections from the saved fi
 | D20 | 5 tests requested per M1 call (`generation.tests_per_call: 5`). | Same as the M3 smoke test; keeps answers well below the output cap. |
 | D21 | Output cap 2048 tokens for both models (`num_predict`, `max_tokens`, was 4096); LLM request timeout 600 s (was 300). | Normal 5-test answers were 452 tokens; runaway answers took over 300 s at 4096. Same cap for both models for fairness. |
 | D22 | Per-call seed `run_seed * 1000 + call_seq` (run seeds stay 1, 2, 3). | With one fixed seed, a repeated identical prompt gets the identical answer, so M1's "more" calls after a failure would repeat it until B is gone. Still reproducible; M1 and M2 send the same first request. |
+| D23 | The four task templates (`*_v3`) show the same example structure, including `from solution import <entry_point>`. No other new rules. | Pilot: 25 of 40 M1 follow-up tests failed with NameError (missing import); only `m1_suite_v2` had an example with the import. A handicapped M1 would bias RQ1. |
+| D24 | No format repair after an answer stops at the output cap; the call counts toward B, is logged as `truncated`, the generator moves on. Both providers, both methods. | Pilot: 3 of 3 format repairs after a cap hit degenerated again (same seed), wasting one budget unit and 140-258 s each. |
+| D25 | Per-purpose output caps only after approval; numbers and proposal first (2 x p95 of successful calls, single-test purposes, same for both models). | Cap hits cost most of M2's time in the pilot; a cap must be based on measured successful-answer lengths. |
 
 **Re-check on 2026-12-03** (no pilot generation, no paid calls):
 - Full test suite: 225 passed (235 after the changes below).
@@ -397,8 +417,9 @@ Decided on 2026-11-11 after the kick-off review. They override Section VIII of t
 
 - (closed in M5) Ollama `prompt_eval_count` is not reduced by its prefix cache (measured; see M5).
 - (closed 2026-12-11) M5 3-task pilot run and analysed; see "M5 — 3-task pilot results".
-- Decisions before M6: `m1_more_v2` import example, format repair after a length stop, anti-repetition
-  (see "Open decisions before M6").
+- D25 per-purpose caps: proposal in `results/m5_pilot_small/output_tokens.md`, waiting for approval.
+- Re-run the 3-task pilot with v3 prompts + D24 into `results/m5_pilot_small_v3` (command in "M5 — 3-task pilot
+  results"), then compare with the v2 pilot before M6.
 - The Anthropic smoke call (1 call, approved) is still pending until `.env` is ready.
 
 - Ceiling effect already visible in the pilot: most of the 5 pilot CUTs have MS(M0) = 1 (see

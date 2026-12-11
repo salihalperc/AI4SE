@@ -260,6 +260,8 @@ def reason_category(status: str, reason: str) -> str:
         return f"fails on original: {m.group(1) if m else 'other'}"
     if status == "original_timeout":
         return "timeout on original"
+    if status == "truncated":
+        return "truncated at output cap (no format repair, D24)"
     if status == "no_parse":
         return "no parse (output cut at token cap)" if "token limit" in reason else "no parse"
     return status

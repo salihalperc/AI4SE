@@ -7,6 +7,7 @@ repair, D3 keep rule, survivor targeting, empty-suite handling) rather than fixe
 from __future__ import annotations
 
 import json
+from dataclasses import dataclass
 from pathlib import Path
 
 import pytest
@@ -50,6 +51,13 @@ def kind_of(messages: list[dict]) -> str:
     return "initial"
 
 
+@dataclass(frozen=True)
+class Capped:
+    """A scripted answer that stopped at the output cap (D24)."""
+    text: str = '{"tests": [{"test_name": "test_x", "test_code": "assert f(1) == 1\\n    assert f(11) == 11'
+    stop_reason: str = "length"
+
+
 class ScriptedLLM(LLMClient):
     """Answers by prompt kind. `script[kind]` is a list of replies (str, dict, or an Exception to raise)."""
     provider = "fake"
@@ -70,6 +78,9 @@ class ScriptedLLM(LLMClient):
         reply = queue.pop(0) if len(queue) > 1 else queue[0]
         if isinstance(reply, Exception):
             raise reply
+        if isinstance(reply, Capped):
+            return Completion(text=reply.text, input_tokens=100, output_tokens=2048, latency_s=0.5, model="fake-1",
+                              stop_reason=reply.stop_reason)
         text = reply if isinstance(reply, str) else json.dumps(reply)
         return Completion(text=text, input_tokens=100, output_tokens=50, latency_s=0.5, model="fake-1")
 
@@ -238,22 +249,47 @@ def test_timeout_counts_as_one_call_without_format_repair(tmp_path):
     assert line["stop_reason"] == "timeout"
 
 
-def test_truncated_answer_is_shortened_in_format_repair(tmp_path):
-    class Trunc(ScriptedLLM):
-        def _complete(self, messages, schema, seed):
-            self.requests.append(("x", messages))
-            if len(self.requests) == 1:
-                return Completion(text='{"tests": [' + "x" * 5000, input_tokens=1, output_tokens=2048,
-                                  latency_s=1.0, model="f", stop_reason="length")
-            return Completion(text=json.dumps(suite(GOOD)), input_tokens=1, output_tokens=1, latency_s=1.0, model="f")
+def _logged_calls(ws, label="m_fake_s1") -> list[dict]:
+    path = ws.parent / "logs" / label / "llm_calls.jsonl"
+    return [json.loads(l) for l in path.read_text().splitlines()]
 
-    from mgtg.llm.dto import TestSuiteResponse
-    llm = Trunc({})
-    res = llm.generate([{"role": "user", "content": "x"}], TestSuiteResponse)
-    assert res.parsed is not None and res.n_calls == 2
-    echo = llm.requests[1][1][-2]["content"]
-    assert echo.endswith("[truncated]") and len(echo) < 2000
-    assert "cut off at the output token limit" in llm.requests[1][1][-1]["content"]
+
+@pytest.mark.parametrize("stop", ["length", "max_tokens"])
+def test_d24_m1_truncated_call_counts_is_logged_and_m1_moves_on(ws, stop):
+    llm = ScriptedLLM({"initial": [Capped(stop_reason=stop)], "more": [suite(GOOD)]})
+    s = run_m1(make_ctx(ws, llm, B=3))
+    kinds = [k for k, _ in llm.requests]
+    assert kinds == ["initial", "more", "more"]                      # no format repair; next "more" call
+    assert s["budget"]["calls_used"] == 3 == s["llm"]["calls"]       # the truncated call counted toward B
+    assert s["llm"]["truncated_calls"] == 1
+    rec = s["test_records"][0]
+    assert rec["status"] == "rejected" and rec["attempts"][0]["status"] == "truncated"
+    assert rec["final_reason"].startswith("truncated") and s["tests"]["reject_reasons"].get("truncated") == 1
+    first = _logged_calls(ws)[0]
+    assert first["truncated"] is True and first["stop_reason"] == stop and first["kind"] == "initial"
+    assert any(r["status"] == "accepted" for r in s["test_records"])
+
+
+def test_d24_m2_truncated_kill_call_moves_on_to_the_next_target(ws):
+    llm = ScriptedLLM({"initial": [suite(GOOD)], "kill": [Capped(), kill(KILLER)]})
+    s = run_m2(make_ctx(ws, llm, B=8, r=0))
+    kinds = [k for k, _ in llm.requests]
+    assert "format_repair" not in kinds and kinds[:3] == ["initial", "kill", "kill"]
+    kills = [r for r in s["test_records"] if r["origin"] == "kill"]
+    assert kills[0]["attempts"][0]["status"] == "truncated" and kills[0]["status"] == "rejected"
+    assert kills[1]["target_mutant"] != kills[0]["target_mutant"]   # next target, not a retry
+    assert s["llm"]["truncated_calls"] == 1 and s["budget"]["calls_used"] == len(llm.requests)
+    assert sum(1 for c in _logged_calls(ws) if c["truncated"]) == 1
+
+
+def test_d24_truncated_repair_answer_is_not_format_repaired(ws):
+    llm = ScriptedLLM({"initial": [suite(WRONG)], "repair": [Capped()], "more": [suite(GOOD)]})
+    s = run_m1(make_ctx(ws, llm, B=3))
+    kinds = [k for k, _ in llm.requests]
+    assert kinds == ["initial", "repair", "more"]
+    rec = s["test_records"][0]
+    assert [a["status"] for a in rec["attempts"]] == ["original_failed", "truncated"]
+    assert rec["status"] == "rejected" and s["llm"]["truncated_calls"] == 1
 
 
 def test_all_survive_marks_reference_mutants_no_tests(ws):

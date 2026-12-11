@@ -24,7 +24,7 @@ Final deliverables: working code, experiment results, an IEEE conference paper, 
 - M3 (optional, HumanEval only): Pynguin.
 
 ## Fixed experimental rules
-Decisions D1-D22 (2026-11-11) override the midterm report where they differ; reasons are in
+Decisions D1-D25 (D1-D14 2026-11-11, D15-D22 2026-12-03, D23-D25 2026-12-11) override the midterm report where they differ; reasons are in
 `docs/STATUS.md` ("Decisions and deviations from the midterm report"). All values live in config.yaml.
 - D1: Same budget B of LLM calls per CUT for M1 and M2, and **every call counts, including repair calls**.
   B = 15, k = 2, r = 1.
@@ -50,6 +50,13 @@ Decisions D1-D22 (2026-11-11) override the midterm report where they differ; rea
 - D20: 5 tests requested per M1 call (`generation.tests_per_call: 5`).
 - D21: output cap 2048 tokens for both models (`num_predict`, `max_tokens`); LLM request timeout 600 s.
 - D22: per-call seed = `run_seed * 1000 + call_seq`; run seeds stay 1, 2, 3.
+- D23: the four task templates (m1_suite, m1_more, m2_kill_mutant, repair; now `*_v3`) show the same example
+  structure, including the `from solution import <entry_point>` line. No other new rules. v2 stays in git history.
+- D24: an answer that stops at the output cap (`done_reason=length` / `max_tokens`) gets **no format repair**.
+  It counts toward B, is logged as `truncated`, and the generator moves on (M1: next "more" call; M2: next
+  target). Same for both providers and both methods.
+- D25: per-purpose output caps only after approval. Measured from the pilot and proposed (2 x p95, rounded up
+  to 64) in `results/m5_pilot_small/output_tokens.md`; **not applied** (cap stays 2048 for every call, D21).
 - D7: mutmut status mapping: killed / timeout / segfault / suspicious -> killed (timeout and suspicious
   also reported separately); no_tests -> survived.
 - D8: Mutation score MS = K / (M - E). E = "possibly equivalent" = mutants that survive every suite from

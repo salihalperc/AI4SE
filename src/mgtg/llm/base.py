@@ -29,7 +29,7 @@ from typing import Any, Generic, TypeVar
 from pydantic import BaseModel, ValidationError
 
 from mgtg.llm.dto import wire_schema
-from mgtg.llm.prompts import load_prompt
+from mgtg.llm.prompts import FORMAT_REPAIR_PROMPT, load_prompt
 
 T = TypeVar("T", bound=BaseModel)
 Message = dict[str, str]  # {"role": "system"|"user"|"assistant", "content": str}
@@ -83,6 +83,7 @@ class LLMResult(Generic[T]):
     usage: Usage
     error: str | None = None   # last parse/validation error if parsed is None
     call_ids: list[str] = field(default_factory=list)
+    truncated: bool = False    # D24: unparsed because the answer stopped at the output cap; no format repair sent
 
     @property
     def n_calls(self) -> int:
@@ -99,7 +100,6 @@ class LLMTimeout(LLMError):
 
 
 TRUNCATED_STOP_REASONS = ("length", "max_tokens")
-_TRUNCATED_ECHO_CHARS = 1200
 
 
 class RunLogger:
@@ -167,7 +167,7 @@ class LLMClient(ABC):
         self.logger = logger
         self.cache = cache
         self.max_format_repairs = max_format_repairs
-        self._format_repair = load_prompt("format_repair_v1")
+        self._format_repair = load_prompt(FORMAT_REPAIR_PROMPT)
 
     # ------------------------------------------------------------------ provider hook
     @abstractmethod
@@ -228,6 +228,7 @@ class LLMClient(ABC):
             raw_texts.append(completion.text)
 
             parsed: T | None = None
+            truncated = False
             if timed_out:
                 error = "request timed out"
             else:
@@ -236,9 +237,10 @@ class LLMClient(ABC):
                     error = None
                 except (ValidationError, ValueError) as exc:
                     error = _short_error(exc)
-                if parsed is None and completion.stop_reason in TRUNCATED_STOP_REASONS:
-                    error = ("the answer was cut off at the output token limit (it may have been repeating "
-                             "itself); give a shorter answer. Parser said: " + (error or ""))[:1500]
+            truncated = parsed is None and completion.stop_reason in TRUNCATED_STOP_REASONS
+            if truncated:
+                error = (f"the answer was cut off at the output token limit (stop_reason={completion.stop_reason}); "
+                         "no format repair is sent (D24). Parser said: " + (error or ""))[:1500]
 
             call_id = uuid.uuid4().hex
             call_ids.append(call_id)
@@ -264,6 +266,7 @@ class LLMClient(ABC):
                     "output_tokens": completion.output_tokens,
                     "latency_s": round(completion.latency_s, 3),
                     "stop_reason": completion.stop_reason,
+                    "truncated": truncated,
                     "warnings": list(completion.warnings),
                     "cached": cached is not None,
                     "provider_meta": completion.provider_meta,
@@ -273,10 +276,10 @@ class LLMClient(ABC):
                 return LLMResult(parsed=parsed, raw_texts=raw_texts, usage=usage, call_ids=call_ids)
             if timed_out:   # re-sending would most likely time out again
                 break
+            if truncated:   # D24: no format repair after the output cap; the caller moves on
+                return LLMResult(parsed=None, raw_texts=raw_texts, usage=usage, error=error, call_ids=call_ids,
+                                 truncated=True)
             if attempt <= repairs:
-                echo = completion.text
-                if completion.stop_reason in TRUNCATED_STOP_REASONS and len(echo) > _TRUNCATED_ECHO_CHARS:
-                    echo = echo[:_TRUNCATED_ECHO_CHARS] + " ... [truncated]"
-                convo = convo + [{"role": "assistant", "content": echo}] + \
+                convo = convo + [{"role": "assistant", "content": completion.text}] + \
                     self._format_repair.render(error=error or "")
         return LLMResult(parsed=None, raw_texts=raw_texts, usage=usage, error=error, call_ids=call_ids)

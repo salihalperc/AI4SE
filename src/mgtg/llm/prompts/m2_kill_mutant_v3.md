@@ -15,7 +15,13 @@ Rules:
 A mutant is a copy of the code with one small change. The current tests do not detect the mutant below.
 First write a short analysis: which input makes the original and the mutant return different results,
 and what the original returns for it. Then write ONE new test that passes on the original code and
-fails on the mutant. Answer only with JSON matching the given schema.
+fails on the mutant.
+
+Answer only with JSON matching the given schema. Example structure:
+{"analysis": "<an input where original and mutant return different results, and what the original returns>",
+ "test": {"test_name": "test_<behaviour>",
+          "test_code": "from solution import $entry_point\n\ndef test_<behaviour>():\n    assert $entry_point(<input>) == <expected>\n",
+          "target_behavior": "<one sentence: which behaviour this test checks>"}}
 
 ### USER
 Function under test: `$entry_point`
