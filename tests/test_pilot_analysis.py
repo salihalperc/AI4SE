@@ -265,3 +265,81 @@ def test_purpose_rows_count_truncation_caps_and_placeholders():
     assert rows["kill_mutant"]["tests"] == 1 and rows["kill_mutant"]["placeholder_tests"] == 1
     assert rows["repair_kill"]["truncated"] == 1 and rows["repair_kill"]["caps"] == [512]
     assert rows["initial_suite"]["tests"] == 2 and rows["initial_suite"]["placeholder_tests"] == 1
+
+
+# ------------------------------------------------------------------- 7. kill attempts / 8. comparison
+
+def _kill_fixture(tmp_path):
+    diff = "--- solution.py\n+++ solution.py\n-x\n+y\n"
+    rec = {"seq": 2, "origin": "kill", "call_seq": 2, "target_mutant": "solution.x_f__mutmut_3",
+           "status": "accepted_missed_target", "final_name": "test_k", "file": "gen/r/m2/test_k.py", "n_repairs": 1,
+           "first_attempt_valid": True, "final_valid": True, "first_attempt_kills_target": False,
+           "attempts": [{"attempt": 0, "test_name": "test_k", "status": "missed_target", "reason": "passed on mutant"},
+                        {"attempt": 1, "test_name": "test_k", "status": "original_failed", "reason": "assert 1 == 2"}]}
+    m2 = {"final": {"mutant_status": {"solution.x_f__mutmut_3": "survived"}},
+          "rounds": [{"round": 1, "picks": ["solution.x_f__mutmut_3"]}],
+          "test_records": [{"seq": 1, "origin": "initial", "call_seq": 1, "target_mutant": None}, rec]}
+    code0, code1 = "def test_k():\n    assert f(1) == 1\n", "def test_k():\n    assert f(1) == 2\n"
+    calls = [
+        {"purpose": "initial_suite", "kind": "initial", "context": {"call_seq": 1}},
+        {"purpose": "kill_mutant", "kind": "initial", "context": {"call_seq": 2, "target_mutant": rec["target_mutant"]},
+         "messages": [{"role": "user", "content": f"<mutant_diff>\n{diff}</mutant_diff>"}], "parsed": None,
+         "stop_reason": "stop", "output_tokens": 9},
+        {"purpose": "kill_mutant", "kind": "format_repair", "context": {"call_seq": 2},
+         "messages": [{"role": "user", "content": "fix the format"}], "stop_reason": "stop", "output_tokens": 8,
+         "parsed": {"analysis": "f(1) differs", "test": {"test_name": "test_k", "test_code": code0}}},
+        {"purpose": "repair_kill", "kind": "initial", "context": {"call_seq": 3, "test_seq": 2, "repair": 1},
+         "messages": [{"role": "user", "content": "x"}, {"role": "assistant", "content": "y"},
+                      {"role": "user", "content": "rejected:\n<error>\npassed on mutant\n</error>\nFix"}],
+         "parsed": {"test_name": "test_k", "test_code": code1}, "stop_reason": "stop", "output_tokens": 5},
+        {"purpose": "kill_mutant", "kind": "initial", "context": {"call_seq": 4, "target_mutant": "solution.x_f__mutmut_4"}},
+    ]
+    suite = tmp_path / "suite"
+    suite.mkdir()
+    (suite / "test_k.py").write_text(code0)
+    return m2, calls, suite, diff
+
+
+def test_kill_attempts_reconstructs_attempts_feedback_kept_version_and_next_call(tmp_path):
+    m2, calls, suite, diff = _kill_fixture(tmp_path)
+    [r] = pa.kill_attempts(m2, calls, suite)
+    assert r["round"] == 1 and r["diff"] == diff and r["analysis"] == "f(1) differs"   # answer from the format repair
+    assert [s["status"] for s in r["steps"]] == ["missed_target", "original_failed"]
+    assert r["steps"][0]["feedback"] is None and r["steps"][1]["feedback"] == "passed on mutant"
+    assert r["steps"][1]["call_seq"] == 3 and "== 2" in r["steps"][1]["test_code"]
+    assert r["kept_attempt"] == 0 and r["target_final"] == "survived"
+    assert r["next"] == {"call_seq": 4, "purpose": "kill_mutant", "target": "solution.x_f__mutmut_4"}
+
+
+def test_kill_attempts_kept_none_without_suite_and_last_target_has_no_next(tmp_path):
+    m2, calls, _, _ = _kill_fixture(tmp_path)
+    [r] = pa.kill_attempts(m2, calls[:-1], None)
+    assert r["kept_attempt"] is None and r["next"] is None
+
+
+def test_validity_by_purpose_counts_first_final_and_kills():
+    recs = [_record(1, "initial", 1, "accepted"), _record(2, "more", 2, "rejected", attempts=[
+                {"attempt": 0, "test_name": "t", "status": "original_failed", "reason": ""}]),
+            {**_record(3, "kill", 3, "accepted", target="m"), "first_attempt_kills_target": True},
+            {**_record(4, "kill", 4, "accepted_missed_target", target="m2", attempts=[
+                {"attempt": 0, "test_name": "t4", "status": "missed_target", "reason": ""}]),
+             "first_attempt_kills_target": False}]
+    rows = pa.validity_by_purpose({"T": {"M2": {"test_records": recs}}})
+    by = {r["origin"]: r for r in rows}
+    assert all(r["method"] == "M2" for r in rows)
+    assert (by["more"]["tests"], by["more"]["first_valid"], by["more"]["final_valid"]) == (1, 0, 0)
+    assert (by["kill"]["first_valid"], by["kill"]["final_valid"]) == (2, 2)
+    assert (by["kill"]["first_kills"], by["kill"]["final_kills"]) == (1, 1) and "first_kills" not in by["initial"]
+    assert pa._pct(1, 4) == "1/4 (25%)" and pa._pct(0, 0) == "—"
+
+
+def test_build_with_comparison_and_manual_section_is_kept(tmp_path, monkeypatch):
+    base, out, ws_root, _ = _toy_pilot(tmp_path)
+    text = pa.build(base, out, ws_root, compare=out)
+    assert "## 7. Every M2 kill attempt" in text and "## 8. Comparison with `results/pilot`" in text
+    assert "(1 invocation(s))." in text
+    monkeypatch.setattr(pa, "load_config", lambda p: type("C", (), {"paths": type("P", (), {"workspaces": "workspaces"})})())
+    (out / "analysis.md").write_text("old generated part\n\n" + pa.MANUAL_MARKER + "\nmy notes\n")
+    assert pa.main(["--config", str(base / "config.yaml"), "--out", str(out), "--compare-with", str(out)]) == 0
+    new = (out / "analysis.md").read_text()
+    assert "old generated part" not in new and new.rstrip().endswith(pa.MANUAL_MARKER + "\nmy notes")

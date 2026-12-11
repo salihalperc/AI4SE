@@ -10,7 +10,7 @@ Mutant diffs: the cells store only mutant ids and statuses. The diffs are rebuil
 `<workspaces>/humaneval/<ws>/solution.py` with mutmut's own mutant generator and diff function (mutants
 are generated, no test is run, no outcome is recomputed). They are cross-checked against the diffs that
 were sent in the M2 kill-mutant prompts.
-Output: <out>/analysis.md.
+Output: <out>/analysis.md. Text below MANUAL_MARKER in an existing analysis.md is kept.
 """
 
 from __future__ import annotations
@@ -31,6 +31,7 @@ from mgtg.config import load_config
 
 KILLED_STATUSES = ("killed", "timeout", "segfault", "suspicious")   # D7: these count as killed
 METHODS = ("M0", "M1", "M2")
+MANUAL_MARKER = "<!-- manual review below: kept when this file is regenerated -->"
 
 
 # ----------------------------------------------------------------------------------------- loading
@@ -405,6 +406,114 @@ def latency_summary(calls: list[dict]) -> dict[str, Any]:
             "tok_per_s": out_tok / eval_s if eval_s else None}
 
 
+
+# ------------------------------------------------------------------------------ 7. kill attempts
+
+def _feedback_text(call: dict) -> str:
+    """The rejection reason a repair request fed back (the text between <error> tags of its last user turn)."""
+    user = [m["content"] for m in call.get("messages", []) if m["role"] == "user"]
+    m = re.search(r"<error>\n?(.*?)\n?</error>", user[-1] if user else "", re.S)
+    return m.group(1).strip() if m else ""
+
+
+def _answer_test(call: dict) -> dict:
+    parsed = call.get("parsed")
+    if not isinstance(parsed, dict):
+        return {}
+    return parsed["test"] if isinstance(parsed.get("test"), dict) else parsed
+
+
+def _kept_attempt(rec: dict, codes: list[str | None], suite_file: Path | None) -> int | None:
+    """Index of the attempt whose code is the kept file (exact text, or text with the logged rename applied)."""
+    if suite_file is None or not suite_file.exists():
+        return None
+    text = suite_file.read_text(encoding="utf-8")
+    for i, (att, code) in enumerate(zip(rec["attempts"], codes)):
+        if code is None:
+            continue
+        variants = [code]
+        if att.get("renamed_from"):
+            variants.append(code.replace(att["renamed_from"], att["test_name"]))
+        if any(v.strip() == text.strip() for v in variants):
+            return i
+    return None
+
+
+def kill_attempts(m2: dict, calls: list[dict], suite_dir: Path | None = None) -> list[dict[str, Any]]:
+    """Every M2 kill attempt: target, the prompt diff, the model's analysis, each attempt's code, validation
+    status and reason, the feedback each repair request carried, which version was kept, and the next call."""
+    final = m2["final"]["mutant_status"]
+    # the prompt is in the first request of a call; its answer in the last one (a format repair, if any)
+    kill_first = {(c.get("context") or {}).get("call_seq"): c for c in reversed(calls)
+                  if c.get("purpose") == "kill_mutant"}
+    kill_last = {(c.get("context") or {}).get("call_seq"): c for c in calls if c.get("purpose") == "kill_mutant"}
+    repairs = {((c.get("context") or {}).get("test_seq"), (c.get("context") or {}).get("repair")): c
+               for c in calls if str(c.get("purpose", "")).startswith("repair")}
+    seq_order = sorted({(c.get("context") or {}).get("call_seq") for c in calls
+                        if c.get("kind") == "initial" and (c.get("context") or {}).get("call_seq") is not None})
+    by_seq = {(c.get("context") or {}).get("call_seq"): c for c in calls if c.get("kind") == "initial"}
+    rounds = {p: r["round"] for r in m2.get("rounds", []) for p in r.get("picks") or []}
+    rows = []
+    for rec in m2["test_records"]:
+        if not rec.get("target_mutant"):
+            continue
+        kc = kill_last.get(rec["call_seq"])
+        prompt = "\n".join(m["content"] for m in (kill_first.get(rec["call_seq"]) or {}).get("messages", [])
+                           if m["role"] == "user")
+        dm = re.search(r"<mutant_diff>\n(.*?)</mutant_diff>", prompt, re.S)
+        steps, codes, last_seq = [], [], rec["call_seq"]
+        for i, att in enumerate(rec["attempts"]):
+            call = kc if i == 0 else repairs.get((rec["seq"], i))
+            if call is not None:
+                last_seq = (call.get("context") or {}).get("call_seq", last_seq)
+            t = _answer_test(call or {})
+            codes.append(t.get("test_code"))
+            steps.append({"attempt": i, "call_seq": ((call or {}).get("context") or {}).get("call_seq"),
+                          "purpose": (call or {}).get("purpose"), "feedback": _feedback_text(call) if i and call else None,
+                          "test_name": att["test_name"], "test_code": t.get("test_code"),
+                          "target_behavior": t.get("target_behavior"), "status": att["status"],
+                          "reason": att.get("reason", ""), "stop_reason": (call or {}).get("stop_reason"),
+                          "output_tokens": (call or {}).get("output_tokens")})
+        sf = (suite_dir / Path(rec["file"]).name) if (suite_dir is not None and rec.get("file")) else None
+        later = [s for s in seq_order if s > last_seq]
+        nxt = by_seq[later[0]] if later else None
+        rows.append({"seq": rec["seq"], "target": rec["target_mutant"], "round": rounds.get(rec["target_mutant"]),
+                     "diff": dm.group(1) if dm else None,
+                     "analysis": ((kc or {}).get("parsed") or {}).get("analysis") if kc else None,
+                     "steps": steps, "status": rec["status"], "final_name": rec.get("final_name"),
+                     "kept_attempt": _kept_attempt(rec, codes, sf),
+                     "target_final": final.get(rec["target_mutant"]),
+                     "next": None if nxt is None else {
+                         "call_seq": (nxt.get("context") or {}).get("call_seq"), "purpose": nxt.get("purpose"),
+                         "target": (nxt.get("context") or {}).get("target_mutant")}})
+    return rows
+
+
+# ------------------------------------------------------------------------- 8. pilot comparison
+
+def validity_by_purpose(cells: dict[str, dict[str, dict]]) -> list[dict[str, Any]]:
+    """Per method and generating purpose (origin of the test): first-attempt and final validity (passes on
+    the original), and for kill tests also whether the target was killed."""
+    rows = []
+    for m in ("M1", "M2"):
+        tests = [t for d in cells.values() if m in d for t in d[m]["test_records"]]
+        for origin in sorted({t["origin"] for t in tests}):
+            ts = [t for t in tests if t["origin"] == origin]
+            row = {"method": m, "origin": origin, "tests": len(ts),
+                   "first_valid": sum(bool(t["first_attempt_valid"]) for t in ts),
+                   "final_valid": sum(bool(t["final_valid"]) for t in ts),
+                   "repaired": sum(1 for t in ts if t["n_repairs"] > 0)}
+            if origin == "kill":
+                row["first_kills"] = sum(bool(t.get("first_attempt_kills_target")) for t in ts)
+                row["final_kills"] = sum(t["status"] == "accepted" for t in ts)
+            rows.append(row)
+    return rows
+
+
+def _pct(a: int, n: int) -> str:
+    return f"{a}/{n} ({a / n:.0%})" if n else "—"
+
+
 # ----------------------------------------------------------------------------------------- render
 
 def _fmt(x: Any, nd: int = 1) -> str:
@@ -419,7 +528,7 @@ def _table(head: list[str], rows: list[list[Any]]) -> list[str]:
     return out
 
 
-def build(base: Path, out: Path, workspaces: Path) -> str:
+def build(base: Path, out: Path, workspaces: Path, compare: Path | None = None) -> str:
     selection = json.loads((out / "selection.json").read_text(encoding="utf-8"))
     manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
     cells = load_cells(out)
@@ -434,8 +543,9 @@ def build(base: Path, out: Path, workspaces: Path) -> str:
           "",
           "Inputs:",
           f"- `{out.relative_to(base)}/cells/*.json` (final per-mutant mutmut statuses, per-test records, M2 rounds),",
-          f"  `selection.json`, `manifest.json` ({len(manifest['runs'])} invocations; the pilot was resumed after "
-          "interruptions, finished cells were kept).",
+          f"  `selection.json`, `manifest.json` ({len(manifest['runs'])} invocation(s)"
+          + ("; the pilot was resumed after interruptions, finished cells were kept)." if len(manifest["runs"]) > 1
+             else ")."),
           "- per-call logs (`llm_calls.jsonl`, git-ignored) of the run that produced each M1/M2 cell:"]
     for (ws, m), cs in sorted(calls.items()):
         L.append(f"  - {ws} {m}: `{cells[ws][m]['log_dir']}` ({len(cs)} records; cell reports "
@@ -613,7 +723,7 @@ def build(base: Path, out: Path, workspaces: Path) -> str:
     hits = [(ws, m, c) for (ws, m), cs in sorted(calls.items()) for c in cs if c.get("stop_reason") == "length"]
     L += [f"Calls with `stop_reason = length` in the logs of the final cells: **{len(hits)}** "
           f"requests from {len({(ws, m, c['context'].get('call_seq')) for ws, m, c in hits})} call sequence numbers: "
-          "each first answer was followed by a format-repair request with the same seed, which also hit the cap. "
+          f"{sum(1 for *_, c in hits if c.get('kind') == 'format_repair')} of them are format-repair requests. "
           "Every request counts toward B, so these took "
           f"{len(hits)} budget units and {sum(c['latency_s'] or 0 for *_, c in hits):.0f} s of model time. Summary:", ""]
     hrows = []
@@ -670,8 +780,8 @@ def build(base: Path, out: Path, workspaces: Path) -> str:
     # latency
     L += ["## Per-call latency, M1 vs M2", "",
           "From the `latency_s` of every call record in the final cells' logs. Cache hits carry the latency "
-          "logged when the call was made live (they are M2's replays of M1's initial calls, and M1 HumanEval/64 "
-          "replays of its own interrupted attempts). Output tokens/s = output tokens / Ollama `eval_duration`.", ""]
+          "logged when the call was made live (e.g. M2's replays of M1's initial calls). "
+          "Output tokens/s = output tokens / Ollama `eval_duration`.", ""]
     lrows = []
     for m in ("M1", "M2"):
         cs = [c for ws in order for c in calls.get((ws, m), [])]
@@ -711,6 +821,98 @@ def build(base: Path, out: Path, workspaces: Path) -> str:
                 tag = " (targeted by M2)" if n in d["M2"].get("targeted", {}) else ""
                 L += [f"**{short_id(n)}**{tag} — M0 {st['M0'][n]}, M1 {st['M1'][n]}, M2 {st['M2'][n]}", "",
                       "```diff", all_diffs[ws32][n].rstrip(), "```", ""]
+
+    # 7. kill attempts
+    L += ["## 7. Every M2 kill attempt", "",
+          "From the M2 cells' test records and the kill / repair call logs. Diff = the text sent in the kill "
+          "prompt. Validation per attempt as logged (`missed_target` = passes on the original, passes on the "
+          "target mutant too). \"Feedback\" = the rejection reason the repair request carried between its "
+          "<error> tags. \"Kept\" = the attempt whose code is byte-identical to the file saved in the suite "
+          "(after the logged rename, if any).", ""]
+    summary = Counter()
+    for ws in order:
+        m2 = cells[ws]["M2"]
+        rows = kill_attempts(m2, calls.get((ws, "M2"), []), out / "suites" / ws / m2["cell"])
+        L += [f"### {m2['cut_id']} ({len(rows)} targets, stop: {m2['stop_reason']})", ""]
+        for r in rows:
+            summary[(r["status"], len(r["steps"]))] += 1
+            L += [f"#### {m2['cut_id']} · round {r['round']} · target {short_id(r['target'])} (test seq {r['seq']})", "",
+                  "```diff", (r["diff"] or "(diff not found in the prompt)").rstrip(), "```", "",
+                  f"Model analysis (kill call {r['steps'][0]['call_seq'] if r['steps'] else '—'}): "
+                  f"{(r['analysis'] or '—').strip()}", ""]
+            for st in r["steps"]:
+                head = (f"Attempt {st['attempt']} — call {st['call_seq']} ({st['purpose']}), "
+                        f"{st['output_tokens']} output tokens, stop `{st['stop_reason']}`")
+                L += [f"**{head}**", ""]
+                if st["feedback"] is not None:
+                    L += [f"Feedback sent: \"{st['feedback']}\"", ""]
+                L += ["```python", (st["test_code"] or "(no parsed code)").rstrip(), "```", "",
+                      f"Validation: `{st['status']}`" + (f" — {st['reason']}" if st["reason"] else ""), ""]
+            kept = "none" if r["kept_attempt"] is None and not r["final_name"] else (
+                f"attempt {r['kept_attempt']}" if r["kept_attempt"] is not None else "not matched to an attempt")
+            nxt = r["next"]
+            nxt_text = ("no further call in this cell (stop: " + m2["stop_reason"] + ")" if nxt is None else
+                        f"call {nxt['call_seq']} ({nxt['purpose']}"
+                        + (f", target {short_id(nxt['target'])}" if nxt["target"] else "") + ")")
+            L += [f"Outcome: **{r['status']}**; kept: {kept}"
+                  + (f" as `{r['final_name']}.py`" if r["final_name"] else "")
+                  + f"; target in the final M2 run: {r['target_final']}. Next: {nxt_text}.", ""]
+    L += ["Summary over all targets (record status, number of attempts): "
+          + "; ".join(f"{st} with {n} attempt(s): {v}" for (st, n), v in sorted(summary.items())) + ".", ""]
+
+    # 8. comparison with an earlier pilot
+    if compare is not None:
+        prev = load_cells(compare)
+        prev_calls = {(ws, m): load_calls(base, c) for ws, d in prev.items() for m, c in d.items() if m != "M0"}
+        cur_v, prev_v = validity_by_purpose(cells), validity_by_purpose(prev)
+        L += [f"## 8. Comparison with `{compare.relative_to(base)}` (same tasks, same seed)", "",
+              "Validity per method and generating purpose, from the test records of both pilots. Valid = passes "
+              "on the original (for kill tests, a test that misses its target is valid). First = as generated; "
+              "final = after the repair step (r = 1). For kill tests also: kills its target.", ""]
+        keys = sorted({(r["method"], r["origin"]) for r in cur_v + prev_v})
+        vrows = []
+        for k in keys:
+            a = next((r for r in prev_v if (r["method"], r["origin"]) == k), None)
+            b = next((r for r in cur_v if (r["method"], r["origin"]) == k), None)
+            def cell(r, f):
+                return _pct(r[f], r["tests"]) if r and f in r else "—"
+            vrows.append([k[0], k[1], a["tests"] if a else 0, b["tests"] if b else 0,
+                          cell(a, "first_valid"), cell(b, "first_valid"), cell(a, "final_valid"), cell(b, "final_valid"),
+                          cell(a, "first_kills"), cell(b, "first_kills"), cell(a, "final_kills"), cell(b, "final_kills")])
+        L += _table(["Method", "Purpose", "Tests (prev)", "Tests (this)", "First valid (prev)", "First valid (this)",
+                     "Final valid (prev)", "Final valid (this)", "First kills target (prev)",
+                     "First kills target (this)", "Final kills target (prev)", "Final kills target (this)"], vrows)
+        pa_rows = purpose_rows({m: [c for (ws, mm), cs in sorted(prev_calls.items()) if mm == m for c in cs]
+                                for m in ("M1", "M2")})
+        pb_rows = purpose_rows(by_method)
+        L += ["", "Truncated calls and unfilled placeholders per purpose (call records of the final cells; "
+              "Cap = output cap logged with the calls):", ""]
+        pk = sorted({(r["method"], r["purpose"]) for r in pa_rows + pb_rows})
+        trows = []
+        for k in pk:
+            a = next((r for r in pa_rows if (r["method"], r["purpose"]) == k), None)
+            b = next((r for r in pb_rows if (r["method"], r["purpose"]) == k), None)
+            def f(r, key):
+                if r is None:
+                    return "—"
+                return ", ".join(map(str, r[key])) or "—" if key == "caps" else r[key]
+            trows.append([k[0], k[1], f(a, "calls"), f(b, "calls"), f(a, "caps"), f(b, "caps"),
+                          f(a, "truncated"), f(b, "truncated"),
+                          f"{f(a, 'placeholder_tests')} of {f(a, 'tests')}" if a else "—",
+                          f"{f(b, 'placeholder_tests')} of {f(b, 'tests')}" if b else "—"])
+        L += _table(["Method", "Purpose", "Calls (prev)", "Calls (this)", "Cap (prev)", "Cap (this)",
+                     "Truncated (prev)", "Truncated (this)", "Placeholder tests (prev)", "Placeholder tests (this)"],
+                    trows) + [""]
+        mrows = []
+        for ws in order:
+            if ws in prev:
+                mrows.append([cells[ws]["M0"]["cut_id"],
+                              *(ms_text(prev[ws][m]["final"]["n_killed"], prev[ws][m]["final"]["n_mutants"]) + " → "
+                                + ms_text(cells[ws][m]["final"]["n_killed"], cells[ws][m]["final"]["n_mutants"])
+                                for m in ("M1", "M2")),
+                              f"{prev[ws]['M2']['llm']['calls']} → {cells[ws]['M2']['llm']['calls']}"])
+        L += ["Final MS (prev → this):", ""]
+        L += _table(["Task", "M1", "M2", "M2 calls"], mrows) + [""]
     return "\n".join(L).rstrip() + "\n"
 
 
@@ -718,12 +920,19 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", type=Path, default=Path("config.yaml"))
     ap.add_argument("--out", type=Path, required=True, help="pilot output dir, e.g. results/m5_pilot_small")
+    ap.add_argument("--compare-with", type=Path, default=None,
+                    help="an earlier pilot dir over the same tasks (adds section 8)")
     args = ap.parse_args(argv)
     cfg = load_config(args.config)
     base = args.config.resolve().parent
     out = args.out.resolve()
-    text = build(base, out, base / cfg.paths.workspaces / "humaneval")
-    (out / "analysis.md").write_text(text, encoding="utf-8")
+    compare = args.compare_with.resolve() if args.compare_with else None
+    text = build(base, out, base / cfg.paths.workspaces / "humaneval", compare)
+    target = out / "analysis.md"
+    old = target.read_text(encoding="utf-8") if target.exists() else ""
+    if MANUAL_MARKER in old:   # hand-written review below the marker survives regeneration
+        text = text.rstrip() + "\n\n" + old[old.index(MANUAL_MARKER):]
+    target.write_text(text, encoding="utf-8")
     print(f"wrote {out / 'analysis.md'} ({len(text.splitlines())} lines)")
     return 0
 

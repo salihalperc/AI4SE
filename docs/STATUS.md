@@ -1,7 +1,7 @@
 # Project Status
 
-Last updated: 2026-12-11 (M5: pilot analysed; D23, D24 and D25 applied; v3 pilot not started; see
-"M5 — 3-task pilot results").
+Last updated: 2026-12-12 (M5: v3 pilot run and analysed; M2 killed 0 of 12 targets; decisions open; see
+"M5 — v3 pilot results").
 
 ## Milestones
 
@@ -13,7 +13,7 @@ Last updated: 2026-12-11 (M5: pilot analysed; D23, D24 and D25 applied; v3 pilot
 | M2 — mutation runner | done (86eb62d; census fce8751) |
 | M3 — LLM layer | done (47d20ce) |
 | M4 — validation and safety | done (eb0bf59) |
-| M5 — generators M1/M2 | done: code, 3-task pilot run (2026-12-03 to 12-11) and analysed; open decisions before M6 listed below |
+| M5 — generators M1/M2 | done: code, 3-task pilot v2 (2026-12-03 to 12-11) and v3 (2026-12-11) run and analysed; open decisions before M6 listed below |
 | M6 — experiment runner | not started |
 | M7 — analysis | not started |
 | M8 — own code quality + docs | not started |
@@ -107,6 +107,47 @@ Commit hashes above are the ones after the 2026-11-11 history rewrite (author/co
 to the GitHub noreply address with `git filter-repo --mailmap`; trees verified identical for all 7
 commits, force-pushed with a lease). The old hashes were 389742f, 8abe732, 925ff18, d8f5a80, 2ae2e02,
 59f0068, 9b869aa.
+
+## M5 — v3 pilot results (2026-12-12)
+
+Run: `results/m5_pilot_small_v3/` (same 3 tasks, run seed 1, qwen2.5-coder:7b; v3 prompts (D23), D24, D25 caps;
+one invocation at commit e132c4a). Analysis from saved files only (no model calls, no test runs):
+`results/m5_pilot_small_v3/analysis.md`, by
+`python -m mgtg.analysis.pilot_analysis --out results/m5_pilot_small_v3 --compare-with results/m5_pilot_small`,
+and `output_tokens.md` by `python -m mgtg.analysis.output_tokens --out results/m5_pilot_small_v3`. Diff check 18/18.
+
+**Facts measured** (3 tasks, one seed, so no statistics):
+- MS (M0 / M1 / M2): HumanEval/64 20/21 / 20/21 / **16/21**; HumanEval/32 41/48 / 38/48 / 36/48; HumanEval/96 19/20 for
+  all three. Calls M1 / M2: 15/15, 15/12 (64), 15/15 (32), 15/4 (96).
+- **M2 killed 0 of 12 targets** (v2: 1 of 11): 10 tests kept as `accepted_missed_target`, 2 rejected. M2's MS did not
+  move from its initial suite on any task.
+- v2 → v3 validity (section 8): M1 `more` tests valid on first attempt 3/40 (8%) → 46/75 (61%), final 10/40 → 51/75
+  (68%): the D23 import line fixed the NameErrors. M2 kill tests valid on first attempt 0/11 → 6/12, final 5/11 →
+  10/12, but kill their target 1/11 → 0/12.
+- Truncation: 0 calls cut off in v3 (v2: 6). Largest answers: kill 257 tokens (cap 1024), repair 106 (cap 512),
+  m1 more 1397 (cap 2048). D25 re-check for the open model: no change needed. Placeholders: 0 of 160 tests.
+- **A missed target gets a repair call** (`common.py` `process_test`: only status `accepted` stops before r; the
+  feedback is the fixed text "the test passed on the mutant, so it does not distinguish the mutant from the
+  original", `checks.py:149`). If the repair does not kill, the first version that passed on the original is kept
+  (D3). The feedback carries no input or observed values.
+- HumanEval/64: all 4 mutants M1 kills and M2 misses (#9, #10, #12, #13) change the `s[-1] == 'y'` disjunct. All 5 M2
+  kill answers used `'ACEDY'` (docstring example, already in the suite), which ends in uppercase `Y`, so the other
+  disjunct masks the change. M1 kills them with inputs ending in lowercase `y` (e.g. `'bcdy'`; derived by reading
+  the code, not executed). v2's M2 had killed them with `'ACEDy'`.
+- HumanEval/32: all 6 first kill answers compare the float root with 1.0 (`==`, `>=`, `>`) and fail on the original
+  (0.9999999999417923); repairs either repeat that (2 rejected) or weaken the assertion until it passes on both
+  versions (4 kept, missed).
+- Report tooling: `pilot_analysis` gained section 7 (every M2 kill attempt: diff, analysis, code per attempt,
+  validation, feedback sent, kept version, next call), section 8 (`--compare-with`, validity / truncation /
+  placeholders / MS against an earlier pilot), and keeps hand-written text below a marker when regenerating.
+  `output_tokens` reports the cap logged with the calls instead of a fixed 2048. v2 reports regenerated with the
+  same code. 296 tests pass.
+
+**Open decisions (not acted on):**
+1. Missed-target feedback: add the observed behaviour (input and returned value on the mutant)? Changes M2's repair
+   message only; would be a new rule (D26).
+2. Repair after `missed_target`: keep (costs 1 call per target, kept version is usually the first) or drop?
+3. Run seeds 2 and 3 on the 3 pilot tasks before M6 to see whether HumanEval/64 16/21 vs 20/21 is sampling noise.
 
 ## M5 — 3-task pilot results (2026-12-11)
 
@@ -431,9 +472,10 @@ Decided on 2026-11-11 after the kick-off review. They override Section VIII of t
 
 - (closed in M5) Ollama `prompt_eval_count` is not reduced by its prefix cache (measured; see M5).
 - (closed 2026-12-11) M5 3-task pilot run and analysed; see "M5 — 3-task pilot results".
-- D25 caps (kill 1024, repair 512, suite 2048): re-check after the v3 pilot and the first Haiku calls.
-- Re-run the 3-task pilot with v3 prompts + D24 into `results/m5_pilot_small_v3` (command in "M5 — 3-task pilot
-  results"), then compare with the v2 pilot before M6.
+- D25 caps (kill 1024, repair 512, suite 2048): open-model re-check done on the v3 pilot (no truncation); re-check
+  after the first Haiku calls.
+- (closed 2026-12-12) v3 pilot run and compared with v2; see "M5 — v3 pilot results".
+- M2 kill rate 0/12 in v3: decisions 1-3 in "M5 — v3 pilot results" before M6.
 - The Anthropic smoke call (1 call, approved) is still pending until `.env` is ready.
 
 - Ceiling effect already visible in the pilot: most of the 5 pilot CUTs have MS(M0) = 1 (see

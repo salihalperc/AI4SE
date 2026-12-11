@@ -61,5 +61,14 @@ def test_report_from_manifest_counts_live_calls_only(tmp_path, capsys):
     assert len(hits) == 2 and all(h["group"] == "m2 kill" for h in hits)
     assert hits[0]["est_seconds_saved"] == pytest.approx((2048 - 640) / 10)
     md = (out / "output_tokens.md").read_text()
-    assert "| m2 kill | 4 | 3 | 1 | 200 |" in md and "the first answers alone account for 141 s over 1 hits" in md
+    assert "| m2 kill | 2048 | 4 | 3 | 1 | 200 |" in md and "the first answers alone account for 141 s over 1 hits" in md
     assert "Small samples" in md and "D25" in capsys.readouterr().out
+
+
+def test_cap_in_effect_is_read_from_the_call_logs():
+    calls = [{**_call("kill_mutant", 100), "num_predict": 1024}, {**_call("repair_kill", 50), "max_tokens": 512},
+             _call("initial_suite", 400)]
+    s = ot.summarise(calls, 2048)
+    assert s["groups"]["m2 kill"]["logged_caps"] == [1024] and s["groups"]["repair"]["logged_caps"] == [512]
+    md = ot.render(s, "results/x")
+    assert "| m2 kill | 1024 |" in md and "| repair | 512 |" in md and "| m1 suite | 2048 |" in md
