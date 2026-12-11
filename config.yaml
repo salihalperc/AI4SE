@@ -1,4 +1,4 @@
-# Experiment configuration. Decisions D1-D22 are recorded in docs/STATUS.md
+# Experiment configuration. Decisions D1-D25 are recorded in docs/STATUS.md
 # ("Deviations from the midterm report") and in CLAUDE.md ("Fixed experimental rules").
 
 budget:
@@ -14,6 +14,12 @@ generation:
   keep_missed_target_tests: true      # passes on original but misses target -> kept, logged (D3)
   tests_per_call: 5                   # tests requested per M1 call (initial suite and "more" calls) (D20)
   max_targets_per_mutant: 1           # M2 targets each survivor at most once (+ r repairs) (D18)
+  # D25 (approved 2026-12-11): output-token cap per call purpose, identical for both models. Format repairs use
+  # the cap of the call they repair. Re-check after the v3 pilot and the first Haiku calls.
+  output_caps:
+    suite: 2048      # m1 suite and m1 more calls (5 tests each)
+    kill: 1024       # m2 kill-mutant calls (analysis + one test)
+    repair: 512      # repair calls (one test)
 
 models:
   open:
@@ -22,7 +28,7 @@ models:
     base_url: http://localhost:11434
     num_ctx: 16384          # set explicitly to avoid silent truncation (D12)
     ctx_warn_ratio: 0.9     # warn when prompt + response tokens exceed this share of num_ctx
-    num_predict: 2048       # max output tokens per call; same cap as models.closed.max_tokens (D21)
+    num_predict: 2048       # default output cap when a request names none (D21); generators use generation.output_caps (D25)
     # D16: logged only, never sent. What the provider documents as its defaults (not measured by us).
     documented_sampling_defaults:
       temperature: 0.8
@@ -34,7 +40,7 @@ models:
   closed:
     provider: anthropic
     model: claude-haiku-5-5 # default closed model (decided 2026-11-11); paid calls need explicit go-ahead
-    max_tokens: 2048        # same output cap as the open model (D21)
+    max_tokens: 2048        # default output cap when a request names none (D21); generators use generation.output_caps (D25)
     # Claude Haiku 5.5 has adaptive thinking on by default; "disabled" is allowed at effort <= high.
     # D17 (approved 2026-11-11): disabled. "adaptive" is a possible small ablation later.
     thinking: disabled

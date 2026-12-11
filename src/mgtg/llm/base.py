@@ -168,6 +168,7 @@ class LLMClient(ABC):
         self.cache = cache
         self.max_format_repairs = max_format_repairs
         self._format_repair = load_prompt(FORMAT_REPAIR_PROMPT)
+        self._request_cap: int | None = None   # D25: output cap of the request in progress (None = client default)
 
     # ------------------------------------------------------------------ provider hook
     @abstractmethod
@@ -195,9 +196,28 @@ class LLMClient(ABC):
         prompt_sha256: str = "",
         context: dict[str, Any] | None = None,
         max_format_repairs: int | None = None,
+        max_output_tokens: int | None = None,
     ) -> LLMResult[T]:
         """`max_format_repairs` overrides the client default for this request (the generators lower it
-        to 0 when only one call is left in the budget, so B is never exceeded)."""
+        to 0 when only one call is left in the budget, so B is never exceeded). `max_output_tokens` (D25)
+        overrides the client's default output cap for this request and its format repairs; it is part of
+        the cache key and logged with every call."""
+        if max_output_tokens is not None and max_output_tokens <= 0:
+            raise ValueError("max_output_tokens must be positive")
+        self._request_cap = max_output_tokens
+        try:
+            return self._generate(messages, response_model, seed=seed, purpose=purpose, prompt_name=prompt_name,
+                                  prompt_sha256=prompt_sha256, context=context,
+                                  max_format_repairs=max_format_repairs)
+        finally:
+            self._request_cap = None
+
+    def output_cap(self, default: int | None) -> int | None:
+        """Cap for the request in progress: the per-request value (D25) or the client's default."""
+        return self._request_cap if self._request_cap is not None else default
+
+    def _generate(self, messages, response_model, *, seed, purpose, prompt_name, prompt_sha256, context,
+                  max_format_repairs) -> LLMResult[T]:
         repairs = self.max_format_repairs if max_format_repairs is None else max(0, max_format_repairs)
         schema = wire_schema(response_model)
         convo = list(messages)

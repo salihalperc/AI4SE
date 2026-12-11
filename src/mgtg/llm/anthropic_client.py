@@ -68,11 +68,11 @@ class AnthropicClient(LLMClient):
         return {"temperature": None, "sampling": "provider default", "temperature_note": TEMPERATURE_NOTE,
                 "sampling_defaults_note": DEFAULTS_NOTE,
                 "documented_sampling_defaults": self.documented_defaults, "seed_note": SEED_NOTE,
-                "thinking": self.thinking, "effort": self.effort, "max_tokens": self.max_tokens}
+                "thinking": self.thinking, "effort": self.effort, "max_tokens": self.output_cap(self.max_tokens)}
 
     def _cache_payload(self, messages, schema, seed):
         return {**super()._cache_payload(messages, schema, seed), "thinking": self.thinking,
-                "effort": self.effort, "max_tokens": self.max_tokens}
+                "effort": self.effort, "max_tokens": self.output_cap(self.max_tokens)}
 
     def build_request(self, messages: list[Message], schema: dict[str, Any]) -> dict[str, Any]:
         system = "\n\n".join(m["content"] for m in messages if m["role"] == "system")
@@ -81,7 +81,7 @@ class AnthropicClient(LLMClient):
         if self.effort:
             output_config["effort"] = self.effort
         req: dict[str, Any] = {
-            "model": self.model, "max_tokens": self.max_tokens, "messages": convo,
+            "model": self.model, "max_tokens": self.output_cap(self.max_tokens), "messages": convo,
             "output_config": output_config, "thinking": {"type": self.thinking},
         }
         if system:

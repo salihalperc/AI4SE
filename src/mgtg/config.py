@@ -31,6 +31,13 @@ class Budget(_Strict):
     r: int = Field(ge=0)
 
 
+class OutputCaps(_Strict):
+    """D25: max output tokens per call purpose, the same for both models."""
+    suite: int = Field(gt=0)    # m1 suite / m1 more
+    kill: int = Field(gt=0)     # m2 kill-mutant
+    repair: int = Field(gt=0)   # repair calls
+
+
 class Generation(_Strict):
     temperature: float | None = Field(default=None, ge=0.0, le=2.0)  # None = provider default (D16)
     seeds: list[int] = Field(min_length=1)
@@ -39,6 +46,7 @@ class Generation(_Strict):
     keep_missed_target_tests: bool
     tests_per_call: int = Field(default=5, ge=1, le=10)        # tests asked for per M1 suite/more call
     max_targets_per_mutant: int = Field(default=1, ge=1)        # M2: how often one survivor may be targeted
+    output_caps: OutputCaps
 
 
 class SamplingDefaults(_Strict):

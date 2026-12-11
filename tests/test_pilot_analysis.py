@@ -202,6 +202,8 @@ def test_build_on_toy_pilot(tmp_path):
     assert "**1** requests from 1 call sequence numbers" in text
     assert "growing asserts (each assert longer than the previous)" in text
     assert "## 6. HumanEval/32" in text and "```diff" in text
+    assert "## 5b. Truncated calls and unfilled template placeholders" in text
+    assert "| M2 | kill_mutant | 2 | 1 |" in text and "generated tests with an unfilled placeholder 0 of" in text
 
 
 def test_build_reports_failed_diff_check_and_mismatch(tmp_path):
@@ -225,7 +227,7 @@ def test_main_writes_analysis_md(tmp_path, monkeypatch):
     (base / "config.yaml").write_text(cfg)
     monkeypatch.setattr(pa, "load_config", lambda p: type("C", (), {"paths": type("P", (), {"workspaces": "workspaces"})})())
     assert pa.main(["--config", str(base / "config.yaml"), "--out", str(out)]) == 0
-    assert (out / "analysis.md").read_text().startswith("# M5 3-task pilot")
+    assert (out / "analysis.md").read_text().startswith("# M5 pilot (pilot)")
 
 
 def test_regenerate_diffs_raises_on_failure(tmp_path):
@@ -233,3 +235,33 @@ def test_regenerate_diffs_raises_on_failure(tmp_path):
     sol.write_text("def f(:\n")
     with pytest.raises(RuntimeError):
         pa.regenerate_diffs(sol, ["solution.x_f__mutmut_1"])
+
+
+def test_generated_tests_and_placeholder_detection():
+    t_ok = {"test_name": "test_a", "test_code": "from solution import f\n\ndef test_a():\n    assert f(1) == 2\n",
+            "target_behavior": "x"}
+    t_bad = {"test_name": "test_<behaviour>", "test_code": "assert f(<input>) == <expected>", "target_behavior": "x"}
+    assert pa.generated_tests({"parsed": {"tests": [t_ok, t_bad]}}) == [t_ok, t_bad]
+    assert pa.generated_tests({"parsed": {"analysis": "a", "test": t_ok}}) == [t_ok]
+    assert pa.generated_tests({"parsed": t_ok}) == [t_ok]
+    assert pa.generated_tests({"parsed": None}) == [] and pa.generated_tests({"parsed": {"x": 1}}) == []
+    assert not pa.has_placeholder(t_ok) and pa.has_placeholder(t_bad)
+    assert pa.has_placeholder({**t_ok, "test_code": "from solution import $entry_point"})
+    assert pa.has_placeholder({**t_ok, "target_behavior": "<one sentence: which behaviour this test checks>"})
+    assert not pa.has_placeholder({**t_ok, "test_code": "assert f('<b>') == 1"})   # ordinary HTML-like literal
+
+
+def test_purpose_rows_count_truncation_caps_and_placeholders():
+    bad = {"test_name": "test_<behaviour>", "test_code": "x", "target_behavior": "y"}
+    good = {"test_name": "test_a", "test_code": "x", "target_behavior": "y"}
+    calls = {"M2": [{"purpose": "kill_mutant", "kind": "initial", "stop_reason": "length", "parsed": None, "num_predict": 1024},
+                    {"purpose": "kill_mutant", "kind": "initial", "stop_reason": "stop", "num_predict": 1024,
+                     "parsed": {"analysis": "a", "test": bad}},
+                    {"purpose": "repair_kill", "kind": "initial", "stop_reason": "max_tokens", "parsed": None, "max_tokens": 512},
+                    {"purpose": "initial_suite", "kind": "initial", "stop_reason": "stop", "num_predict": 2048,
+                     "parsed": {"tests": [good, bad]}}]}
+    rows = {r["purpose"]: r for r in pa.purpose_rows(calls)}
+    assert rows["kill_mutant"]["truncated"] == 1 and rows["kill_mutant"]["caps"] == [1024]
+    assert rows["kill_mutant"]["tests"] == 1 and rows["kill_mutant"]["placeholder_tests"] == 1
+    assert rows["repair_kill"]["truncated"] == 1 and rows["repair_kill"]["caps"] == [512]
+    assert rows["initial_suite"]["tests"] == 2 and rows["initial_suite"]["placeholder_tests"] == 1

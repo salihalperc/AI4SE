@@ -58,8 +58,9 @@ class OllamaClient(LLMClient):
             opts["temperature"] = self.temperature
         if seed is not None:
             opts["seed"] = seed
-        if self.num_predict is not None:
-            opts["num_predict"] = self.num_predict
+        cap = self.output_cap(self.num_predict)
+        if cap is not None:
+            opts["num_predict"] = cap
         return opts
 
     def _cache_payload(self, messages, schema, seed):
@@ -83,7 +84,7 @@ class OllamaClient(LLMClient):
                 "sampling": "provider default" if self.temperature is None else "explicit",
                 "model_parameters_api_show": self.model_parameters(),
                 "documented_sampling_defaults": self.documented_defaults,
-                "num_ctx": self.num_ctx, "num_predict": self.num_predict}
+                "num_ctx": self.num_ctx, "num_predict": self.output_cap(self.num_predict)}
 
     def _complete(self, messages: list[Message], schema: dict[str, Any], seed: int | None) -> Completion:
         body = {"model": self.model, "messages": messages, "stream": False, "format": schema,

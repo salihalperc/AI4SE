@@ -55,8 +55,10 @@ Decisions D1-D25 (D1-D14 2026-11-11, D15-D22 2026-12-03, D23-D25 2026-12-11) ove
 - D24: an answer that stops at the output cap (`done_reason=length` / `max_tokens`) gets **no format repair**.
   It counts toward B, is logged as `truncated`, and the generator moves on (M1: next "more" call; M2: next
   target). Same for both providers and both methods.
-- D25: per-purpose output caps only after approval. Measured from the pilot and proposed (2 x p95, rounded up
-  to 64) in `results/m5_pilot_small/output_tokens.md`; **not applied** (cap stays 2048 for every call, D21).
+- D25 (approved 2026-12-11): output cap per call purpose, same for both models (`generation.output_caps`):
+  m1 suite / m1 more 2048, m2 kill 1024, repair 512; a format repair uses the cap of the call it repairs.
+  Set at ~4-5x the max observed in the v2 open-model pilot; re-check after the v3 pilot and the first Haiku
+  calls (if any non-degenerate answer is cut off, raise the cap for that purpose).
 - D7: mutmut status mapping: killed / timeout / segfault / suspicious -> killed (timeout and suspicious
   also reported separately); no_tests -> survived.
 - D8: Mutation score MS = K / (M - E). E = "possibly equivalent" = mutants that survive every suite from

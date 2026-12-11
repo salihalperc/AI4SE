@@ -79,6 +79,12 @@ class GenSettings:
     max_children: int | None
     max_file_bytes: int
     allowed_imports: str
+    output_caps: dict[str, int] = field(default_factory=dict)   # D25: purpose group -> max output tokens
+
+    def output_cap_for(self, purpose: str) -> int | None:
+        """D25: kill-mutant calls, repair calls, and suite calls (initial / more) each have their own cap."""
+        group = "kill" if purpose == "kill_mutant" else "repair" if purpose.startswith("repair") else "suite"
+        return self.output_caps.get(group)
 
     @classmethod
     def from_config(cls, cfg, seed: int, B: int | None = None) -> "GenSettings":
@@ -91,6 +97,7 @@ class GenSettings:
             status_mapping=dict(cfg.mutation.status_mapping), max_children=cfg.mutation.max_children,
             max_file_bytes=cfg.validation.sandbox_max_file_mb * 1024 * 1024,
             allowed_imports=", ".join(cfg.validation.allowed_imports),
+            output_caps=cfg.generation.output_caps.model_dump(),
         )
 
 
@@ -197,6 +204,7 @@ class GenContext:
             prompt_name=prompt.name,
             prompt_sha256=prompt.sha256, max_format_repairs=min(self.client.max_format_repairs,
                                                                 self.budget.remaining - 1),
+            max_output_tokens=self.settings.output_cap_for(purpose),
             context={"cut_id": self.cut_id, "cell": self.label, "call_seq": self._calls,
                      "run_seed": self.settings.seed, **(context or {})},
         )

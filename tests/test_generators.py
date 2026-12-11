@@ -596,3 +596,104 @@ def test_ctrl_c_kills_the_running_child_process(ws, monkeypatch, which):
             run_mutmut(ws, ["tests_m0"], 60, CFG.mutation.status_mapping)
     with pytest.raises(ProcessLookupError):
         os.killpg(started[0].pid, 0)
+
+
+# -------------------------------------------------------------------------------------- D25 output caps
+
+class _OllamaSession:
+    """Minimal stand-in for requests.Session: records /api/chat bodies, answers with a valid suite."""
+    def __init__(self):
+        self.bodies = []
+
+    def post(self, url, json=None, timeout=None):
+        from types import SimpleNamespace
+        if url.endswith("/api/show"):
+            return SimpleNamespace(status_code=200, json=lambda: {"parameters": None})
+        self.bodies.append(json)
+        data = {"model": "m", "message": {"content": _json_suite()}, "done_reason": "stop",
+                "prompt_eval_count": 10, "eval_count": 5}
+        return SimpleNamespace(status_code=200, json=lambda: data, text="")
+
+
+class _AnthropicMessages:
+    def __init__(self):
+        self.calls = []
+
+    def create(self, **kw):
+        from types import SimpleNamespace
+        self.calls.append(kw)
+        return SimpleNamespace(content=[SimpleNamespace(type="text", text=_json_suite())], stop_reason="end_turn",
+                               usage=SimpleNamespace(input_tokens=10, output_tokens=5), model="m", id="x",
+                               _request_id="r", stop_details=None)
+
+
+def _json_suite() -> str:
+    return json.dumps(suite(GOOD))
+
+
+def test_d25_config_caps_per_purpose():
+    s = GenSettings.from_config(CFG, seed=1)
+    assert s.output_caps == {"suite": 2048, "kill": 1024, "repair": 512}
+    assert s.output_cap_for("initial_suite") == s.output_cap_for("more_suite") == 2048
+    assert s.output_cap_for("kill_mutant") == 1024
+    assert s.output_cap_for("repair_kill") == s.output_cap_for("repair_more") == s.output_cap_for("repair_initial") == 512
+
+
+@pytest.mark.parametrize("which", ["open", "closed"])
+def test_d25_per_purpose_caps_reach_both_clients(ws, tmp_path, which, monkeypatch):
+    from types import SimpleNamespace
+    from mgtg.llm.dto import TestSuiteResponse
+    from mgtg.llm.factory import make_client
+    from mgtg.llm.prompts import SUITE_PROMPT, load_prompt
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
+    sent: list[int] = []
+    if which == "open":
+        client = make_client(CFG, "open", None, tmp_path, use_cache=False)
+        client.session = sess = _OllamaSession()
+        get_sent = lambda: [b["options"]["num_predict"] for b in sess.bodies]
+        log_key = "num_predict"
+    else:
+        msgs_api = _AnthropicMessages()
+        client = make_client(CFG, "closed", None, tmp_path, use_cache=False, sdk_client=SimpleNamespace(messages=msgs_api))
+        get_sent = lambda: [c["max_tokens"] for c in msgs_api.calls]
+        log_key = "max_tokens"
+    ctx = make_ctx(ws, client, B=10)
+    tpl = load_prompt(SUITE_PROMPT)
+    for purpose in ("initial_suite", "more_suite", "kill_mutant", "repair_kill", "repair_more"):
+        ctx.call([{"role": "user", "content": purpose}], TestSuiteResponse, purpose=purpose, prompt=tpl)
+    sent = get_sent()
+    assert sent == [2048, 2048, 1024, 512, 512]
+    logged = [json.loads(l)[log_key] for l in (ws.parent / "logs" / "m_fake_s1" / "llm_calls.jsonl").read_text().splitlines()]
+    assert logged == sent
+    # a request without a cap falls back to the client default (D21), so the override does not leak
+    client.generate([{"role": "user", "content": "x"}], TestSuiteResponse)
+    assert get_sent()[-1] == 2048
+
+
+def test_d25_format_repair_keeps_the_cap_and_cap_is_in_the_cache_key(tmp_path):
+    from mgtg.llm.dto import TestSuiteResponse
+    from mgtg.llm.ollama_client import OllamaClient
+
+    class Session(_OllamaSession):
+        def __init__(self, texts):
+            super().__init__()
+            self.texts = list(texts)
+
+        def post(self, url, json=None, timeout=None):
+            from types import SimpleNamespace
+            self.bodies.append(json)
+            data = {"model": "m", "message": {"content": self.texts.pop(0)}, "done_reason": "stop",
+                    "prompt_eval_count": 1, "eval_count": 1}
+            return SimpleNamespace(status_code=200, json=lambda: data, text="")
+
+    sess = Session(["not json", _json_suite(), _json_suite()])
+    cache = ResponseCache(tmp_path / "cache")
+    c = OllamaClient("m", None, num_predict=2048, session=sess, cache=cache)
+    c._model_parameters_fetched = True
+    res = c.generate([{"role": "user", "content": "x"}], TestSuiteResponse, seed=1, max_output_tokens=512)
+    assert res.parsed is not None and res.n_calls == 2
+    assert [b["options"]["num_predict"] for b in sess.bodies] == [512, 512]
+    c.generate([{"role": "user", "content": "x"}], TestSuiteResponse, seed=1, max_output_tokens=1024)
+    assert len(sess.bodies) == 3            # different cap -> cache miss, sent again
+    with pytest.raises(ValueError):
+        c.generate([{"role": "user", "content": "x"}], TestSuiteResponse, max_output_tokens=0)
