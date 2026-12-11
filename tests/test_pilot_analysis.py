@@ -1,0 +1,235 @@
+"""Tests for the pilot analysis (mgtg.analysis.pilot_analysis): pure helpers, plus one build on a toy pilot
+directory with a real mutmut diff regeneration (no LLM, no test runs)."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from mgtg.analysis import pilot_analysis as pa
+
+SOLUTION = "def add_if_pos(a, b):\n    if a > 0:\n        return a + b\n    return b\n"
+
+
+# ----------------------------------------------------------------------------------- pure helpers
+
+def test_short_id_and_sort_key():
+    assert pa.short_id("solution.x_find_zero__mutmut_15") == "find_zero#15"
+    assert pa.short_id("something_else") == "something_else"
+    names = ["solution.x_f__mutmut_10", "solution.x_f__mutmut_2"]
+    assert sorted(names, key=pa._mutant_sort_key) == ["solution.x_f__mutmut_2", "solution.x_f__mutmut_10"]
+
+
+def test_short_change_isolates_the_changed_fragment():
+    diff = "--- solution.py\n+++ solution.py\n@@ -1 +1 @@\n-    while x * y > 0:\n+    while x * y > 1:\n"
+    line, change = pa.short_change(diff)
+    assert line == "while x * y > 0:"
+    assert change == "0: → 1:"
+    assert pa.short_change("") == ("", "(no diff)")
+
+
+def test_changed_lines_ignores_file_headers():
+    old, new = pa.changed_lines("--- a\n+++ b\n-x = 1\n+x = 2\n y\n")
+    assert old == ["x = 1"] and new == ["x = 2"]
+
+
+@pytest.mark.parametrize("status,reason,expected", [
+    ("accepted", "", "valid (accepted)"),
+    ("missed_target", "passed on the mutant", "valid, missed target"),
+    ("rejected_static", "line 1: [syntax] unexpected character after line continuation character",
+     "static: syntax (literal \\n in code)"),
+    ("rejected_static", "line 1: [top_level] Assert statement at module level", "static: assert at module level"),
+    ("rejected_static", "line 6: [structure] second test function", "static: structure"),
+    ("original_failed", "t: NameError: name 'f' is not defined", "fails on original: NameError (missing import)"),
+    ("original_failed", "t: assert 1 == 0", "fails on original: wrong expected value"),
+    ("original_failed", "t: AssertionError: assert 3 == 2", "fails on original: wrong expected value"),
+    ("original_failed", "t: OverflowError: math range error", "fails on original: OverflowError"),
+    ("original_failed", "something odd", "fails on original: other"),
+    ("original_timeout", "did not finish", "timeout on original"),
+    ("no_parse", "the answer was cut off at the output token limit", "no parse (output cut at token cap)"),
+    ("no_parse", "invalid JSON", "no parse"),
+])
+def test_reason_category(status, reason, expected):
+    assert pa.reason_category(status, reason) == expected
+
+
+def test_decode_json_string_prefix_complete_and_truncated():
+    raw = '{"test": {"test_code": "def t():\\n    assert f(\\"a\\") == 1\\u0021", "x": 1}}'
+    text, complete = pa.decode_json_string_prefix(raw, "test_code")
+    assert complete and text == 'def t():\n    assert f("a") == 1!'
+    text, complete = pa.decode_json_string_prefix('{"test_code": "a\\nb\\', "test_code")
+    assert not complete and text == "a\nb"
+    assert pa.decode_json_string_prefix("{}", "test_code") == (None, False)
+
+
+def test_degeneration_labels():
+    growing = "def t():\n" + "\n".join(f"    assert f('{'ab' * i}') == {i}" for i in range(1, 30))
+    assert pa.degeneration_stats(growing)["label"].startswith("growing asserts")
+    cycle = "def t():\n" + "\n".join(f"    assert f({i % 3}) != 0" for i in range(50))
+    st = pa.degeneration_stats(cycle)
+    assert st["label"].startswith("repeating asserts") and st["asserts_total"] == 50
+    comments = "\n".join(f"# line {i % 4}" for i in range(50))
+    assert pa.degeneration_stats(comments)["label"] == "repeating comment lines"
+    assert pa.degeneration_stats("def t():\n    x = 1\n    assert x")["label"] == "other"
+
+
+def test_consistency_flags_accepted_test_whose_target_survives():
+    m2 = {"final": {"mutant_status": {"m1": "killed", "m2": "survived", "m3": "survived"}},
+          "test_records": [
+              {"seq": 1, "target_mutant": None, "status": "accepted"},
+              {"seq": 2, "target_mutant": "m1", "status": "accepted"},
+              {"seq": 3, "target_mutant": "m2", "status": "accepted"},
+              {"seq": 4, "target_mutant": "m3", "status": "accepted_missed_target"}]}
+    rows = pa.consistency_rows(m2)
+    assert [r["seq"] for r in rows] == [2, 3, 4]
+    assert [r["mismatch"] for r in rows] == [False, True, False]
+
+
+def test_m2_trajectory_assigns_round_picks_to_the_next_measurement():
+    m2 = {"rounds": [
+        {"round": 1, "calls_used_before": 1, "n_tests": 2, "n_mutants": 10, "n_survivors": 4, "picks": ["a", "b"],
+         "skipped_already_killed": []},
+        {"round": 2, "calls_used_before": 4, "n_tests": 3, "n_mutants": 10, "n_survivors": 2, "picks": []}],
+        "final": {"n_killed": 8, "n_mutants": 10}, "budget": {"calls_used": 4}, "suite_files": ["x", "y", "z"],
+        "test_records": [{"target_mutant": "a", "status": "accepted"}, {"target_mutant": "b", "status": "rejected"}]}
+    rows = pa.m2_trajectory(m2)
+    assert [r["stage"] for r in rows] == ["initial suite", "after round 1", "final suite"]
+    assert [r["killed"] for r in rows] == [6, 8, 8]
+    assert rows[1]["picks"] == ["a", "b"] and rows[1]["outcomes"] == {"accepted": 1, "rejected": 1}
+    assert rows[1]["round_calls"] == 3 and rows[2]["round_calls"] == 0
+
+
+def test_m1_kept_by_call_is_cumulative():
+    m1 = {"test_records": [{"call_seq": 1, "final_name": "a"}, {"call_seq": 1, "final_name": None},
+                           {"call_seq": 3, "final_name": "b"}, {"call_seq": 5, "final_name": None}]}
+    assert pa.m1_kept_by_call(m1) == [(1, 1), (3, 2), (5, 2)]
+
+
+def test_latency_summary_and_clip():
+    calls = [{"latency_s": 2.0, "output_tokens": 10, "provider_meta": {"eval_duration": 1_000_000_000}},
+             {"latency_s": 4.0, "output_tokens": 30, "provider_meta": {}}]
+    s = pa.latency_summary(calls)
+    assert s["n"] == 2 and s["mean"] == 3.0 and s["tok_per_s"] == 10.0
+    assert pa.latency_summary([]) == {"n": 0}
+    assert pa.clip("x" * 5, 3) == "xxx …[+2 chars]" and pa.clip("ab", 3) == "ab"
+
+
+# ------------------------------------------------------------------------------- toy end-to-end
+
+def _record(seq, origin, call_seq, status, target=None, attempts=None, name=None):
+    attempts = attempts or [{"attempt": 0, "test_name": name or f"t{seq}", "status": status, "reason": ""}]
+    valid = status in ("accepted", "accepted_missed_target")
+    return {"seq": seq, "origin": origin, "call_seq": call_seq, "target_mutant": target, "status": status,
+            "final_name": (name or f"t{seq}") if valid else None, "n_repairs": len(attempts) - 1,
+            "first_attempt_valid": attempts[0]["status"] in ("accepted", "missed_target"), "final_valid": valid,
+            "attempts": attempts}
+
+
+def _call(seq, purpose, latency, out_tokens, stop="stop", kind="initial", target=None, raw="{}", user=""):
+    return {"purpose": purpose, "kind": kind, "stop_reason": stop, "latency_s": latency, "output_tokens": out_tokens,
+            "cached": False, "seed": 1000 + seq, "raw_output": raw, "messages": [{"role": "user", "content": user}],
+            "provider_meta": {"eval_duration": int(latency * 1e9)},
+            "context": {"call_seq": seq, "target_mutant": target}}
+
+
+def _toy_pilot(tmp_path: Path) -> tuple[Path, Path, Path, list[str]]:
+    ws_root = tmp_path / "workspaces" / "humaneval"
+    (ws_root / "HumanEval_32").mkdir(parents=True)
+    sol = ws_root / "HumanEval_32" / "solution.py"
+    sol.write_text(SOLUTION)
+    diffs = pa.regenerate_diffs(sol)
+    names = sorted(diffs, key=pa._mutant_sort_key)
+    assert len(names) >= 3
+
+    out = tmp_path / "results" / "pilot"
+    (out / "cells").mkdir(parents=True)
+    (out / "selection.json").write_text(json.dumps({"chosen": ["HumanEval_32"]}))
+    (out / "manifest.json").write_text(json.dumps({"runs": [{"run_id": "r1"}]}))
+    status = {n: "killed" for n in names}
+    m0 = {"method": "M0", "cut_id": "HumanEval/32", "final": {"mutant_status": {**status, names[0]: "survived"},
+                                                             "n_killed": len(names) - 1, "n_mutants": len(names)}}
+    m1_status = {**status, names[0]: "survived", names[1]: "survived"}
+    m2_status = {**status, names[0]: "survived", names[1]: "timeout"}
+    initial = [_record(1, "initial", 1, "accepted", name="test_a")]
+    m1 = {"method": "M1", "cut_id": "HumanEval/32", "cell": "m1_open_s1", "log_dir": "logs/m1",
+          "llm": {"calls": 2}, "budget": {"calls_used": 2},
+          "final": {"mutant_status": m1_status, "n_killed": len(names) - 2, "n_mutants": len(names)},
+          "test_records": initial + [_record(2, "more", 2, "rejected", attempts=[
+              {"attempt": 0, "test_name": "t2", "status": "original_failed",
+               "reason": "t2: NameError: name 'add_if_pos' is not defined"}])]}
+    m2 = {"method": "M2", "cut_id": "HumanEval/32", "cell": "m2_open_s1", "log_dir": "logs/m2",
+          "llm": {"calls": 3}, "budget": {"B": 3, "calls_used": 3}, "stop_reason": "budget_exhausted",
+          "suite_files": ["a", "b"], "targeted": {names[1]: 1, names[2]: 1},
+          "final": {"mutant_status": m2_status, "n_killed": len(names) - 1, "n_mutants": len(names)},
+          "rounds": [{"round": 1, "calls_used_before": 1, "n_tests": 1, "n_mutants": len(names), "n_survivors": 2,
+                      "picks": [names[1], names[2]], "skipped_already_killed": []}],
+          "test_records": initial + [_record(2, "kill", 2, "accepted", target=names[1], name="test_kill"),
+                                     _record(3, "kill", 3, "rejected", target=names[2], attempts=[
+                                         {"attempt": 0, "test_name": "", "status": "no_parse",
+                                          "reason": "cut off at the output token limit"}])]}
+    for name, cell in (("M0", m0), ("M1", m1), ("M2", m2)):
+        (out / "cells" / f"HumanEval_32__{name}.json").write_text(json.dumps(cell))
+    for label in ("m1_open_s1", "m2_open_s1"):
+        d = out / "suites" / "HumanEval_32" / label
+        d.mkdir(parents=True)
+        (d / "test_a.py").write_text("from solution import add_if_pos\n")
+
+    raw_runaway = '{"test": {"test_code": "def t():\\n' + "".join(
+        f"    assert add_if_pos({'1' * i}, 0) == {'1' * i}\\n" for i in range(1, 45))
+    logs = {"logs/m1": [_call(1, "initial_suite", 30.0, 300), _call(2, "more_suite", 40.0, 350)],
+            "logs/m2": [_call(1, "initial_suite", 30.0, 300),
+                        _call(2, "kill_mutant", 10.0, 100, target=names[1],
+                              user=f"x\n<mutant_diff>\n{diffs[names[1]]}</mutant_diff>\n"),
+                        _call(3, "kill_mutant", 200.0, 2048, stop="length", target=names[2], raw=raw_runaway)]}
+    for rel, calls in logs.items():
+        (tmp_path / rel).mkdir(parents=True)
+        (tmp_path / rel / "llm_calls.jsonl").write_text("".join(json.dumps(c) + "\n" for c in calls))
+    return tmp_path, out, ws_root, names
+
+
+def test_build_on_toy_pilot(tmp_path):
+    base, out, ws_root, names = _toy_pilot(tmp_path)
+    text = pa.build(base, out, ws_root)
+    n = len(names)
+    assert "Diff check: 3 of 3 checks passed" in text          # 2 id-set checks + 1 prompt diff
+    assert f"{pa.short_id(names[0])} |" in text and "⚠" in text  # survives all three
+    assert f"| initial suite | 1 | — | 1 | {n - 2}/{n} = {(n - 2) / n:.3f} |" in text
+    assert "Accepted kill tests: 1. Mismatches: 0." in text
+    assert "| HumanEval/32 | yes | same 1 initial test records, 1 kept files byte-identical |" in text
+    assert "fails on original: NameError (missing import)" in text
+    assert "**1** requests from 1 call sequence numbers" in text
+    assert "growing asserts (each assert longer than the previous)" in text
+    assert "## 6. HumanEval/32" in text and "```diff" in text
+
+
+def test_build_reports_failed_diff_check_and_mismatch(tmp_path):
+    base, out, ws_root, names = _toy_pilot(tmp_path)
+    p = out / "cells" / "HumanEval_32__M2.json"
+    m2 = json.loads(p.read_text())
+    m2["final"]["mutant_status"][names[1]] = "survived"   # accepted test, target not killed -> mismatch
+    p.write_text(json.dumps(m2))
+    log = base / "logs" / "m2" / "llm_calls.jsonl"
+    calls = [json.loads(l) for l in log.read_text().splitlines()]
+    calls[1]["messages"][0]["content"] = "<mutant_diff>\n--- other\n</mutant_diff>"
+    log.write_text("".join(json.dumps(c) + "\n" for c in calls))
+    text = pa.build(base, out, ws_root)
+    assert "**Failed checks:**" in text
+    assert "Mismatches: 1." in text and "**MISMATCH**" in text
+
+
+def test_main_writes_analysis_md(tmp_path, monkeypatch):
+    base, out, ws_root, _ = _toy_pilot(tmp_path)
+    cfg = (Path(__file__).resolve().parents[1] / "config.yaml").read_text()
+    (base / "config.yaml").write_text(cfg)
+    monkeypatch.setattr(pa, "load_config", lambda p: type("C", (), {"paths": type("P", (), {"workspaces": "workspaces"})})())
+    assert pa.main(["--config", str(base / "config.yaml"), "--out", str(out)]) == 0
+    assert (out / "analysis.md").read_text().startswith("# M5 3-task pilot")
+
+
+def test_regenerate_diffs_raises_on_failure(tmp_path):
+    sol = tmp_path / "solution.py"
+    sol.write_text("def f(:\n")
+    with pytest.raises(RuntimeError):
+        pa.regenerate_diffs(sol, ["solution.x_f__mutmut_1"])

@@ -1,0 +1,761 @@
+{
+  "cut_id": "HumanEval/64",
+  "method": "M1",
+  "cell": "m1_open_s1",
+  "seed": 1,
+  "provider": "ollama",
+  "model": "qwen2.5-coder:7b",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "budget_exhausted",
+  "tests": {
+    "generated": 20,
+    "accepted": 7,
+    "accepted_missed_target": 0,
+    "rejected": 13,
+    "kept": 7,
+    "first_attempt_valid": 4,
+    "final_valid": 7,
+    "valid_after_repair": 3,
+    "repair_calls": 11,
+    "renamed": 0,
+    "reject_reasons": {
+      "original_failed": 8,
+      "rejected_static": 5
+    }
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 15662,
+    "output_tokens": 2302,
+    "tokens_unknown": false,
+    "cached_calls": 8,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "model_latency_s": 203.785,
+    "live_latency_s": 85.082,
+    "cached_latency_s": 118.703,
+    "measured_elapsed_s": 85.146
+  },
+  "timing": {
+    "wall_clock_s": 91.909,
+    "validation_s": 5.295,
+    "mutmut_s": 1.438,
+    "uncached_equivalent_s": 210.612
+  },
+  "suite_dir": "gen/20261211T092615Z_m5_pilot_4ae0e44b/m1_open_s1",
+  "suite_files": [
+    "gen/20261211T092615Z_m5_pilot_4ae0e44b/m1_open_s1/test_vowels_count_all_vowels.py",
+    "gen/20261211T092615Z_m5_pilot_4ae0e44b/m1_open_s1/test_vowels_count_no_vowels.py",
+    "gen/20261211T092615Z_m5_pilot_4ae0e44b/m1_open_s1/test_vowels_count_with_capital_y.py",
+    "gen/20261211T092615Z_m5_pilot_4ae0e44b/m1_open_s1/test_vowels_count_with_single_consonant.py",
+    "gen/20261211T092615Z_m5_pilot_4ae0e44b/m1_open_s1/test_vowels_count_with_single_vowel.py",
+    "gen/20261211T092615Z_m5_pilot_4ae0e44b/m1_open_s1/test_vowels_count_with_small_y.py",
+    "gen/20261211T092615Z_m5_pilot_4ae0e44b/m1_open_s1/test_vowels_count_with_y.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 1.429,
+    "n_mutants": 21,
+    "n_killed": 20,
+    "ms": 0.9523809523809523,
+    "status_counts": {
+      "killed": 20,
+      "survived": 1
+    },
+    "mutant_status": {
+      "solution.x_vowels_count__mutmut_1": "killed",
+      "solution.x_vowels_count__mutmut_2": "survived",
+      "solution.x_vowels_count__mutmut_3": "killed",
+      "solution.x_vowels_count__mutmut_4": "killed",
+      "solution.x_vowels_count__mutmut_5": "killed",
+      "solution.x_vowels_count__mutmut_6": "killed",
+      "solution.x_vowels_count__mutmut_7": "killed",
+      "solution.x_vowels_count__mutmut_8": "killed",
+      "solution.x_vowels_count__mutmut_9": "killed",
+      "solution.x_vowels_count__mutmut_10": "killed",
+      "solution.x_vowels_count__mutmut_11": "killed",
+      "solution.x_vowels_count__mutmut_12": "killed",
+      "solution.x_vowels_count__mutmut_13": "killed",
+      "solution.x_vowels_count__mutmut_14": "killed",
+      "solution.x_vowels_count__mutmut_15": "killed",
+      "solution.x_vowels_count__mutmut_16": "killed",
+      "solution.x_vowels_count__mutmut_17": "killed",
+      "solution.x_vowels_count__mutmut_18": "killed",
+      "solution.x_vowels_count__mutmut_19": "killed",
+      "solution.x_vowels_count__mutmut_20": "killed",
+      "solution.x_vowels_count__mutmut_21": "killed"
+    }
+  },
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_vowels_count_empty_string: IndexError: string index out of range",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_vowels_count_empty_string",
+          "status": "original_failed",
+          "reason": "test_vowels_count_empty_string: IndexError: string index out of range",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.267
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_vowels_count_empty_string",
+          "status": "original_failed",
+          "reason": "test_vowels_count_empty_string: IndexError: string index out of range",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.236
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "status": "accepted",
+      "final_name": "test_vowels_count_no_vowels",
+      "file": "gen/20261211T092615Z_m5_pilot_4ae0e44b/m1_open_s1/test_vowels_count_no_vowels.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_vowels_count_no_vowels",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.201
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "status": "accepted",
+      "final_name": "test_vowels_count_all_vowels",
+      "file": "gen/20261211T092615Z_m5_pilot_4ae0e44b/m1_open_s1/test_vowels_count_all_vowels.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_vowels_count_all_vowels",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.218
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "status": "accepted",
+      "final_name": "test_vowels_count_with_y",
+      "file": "gen/20261211T092615Z_m5_pilot_4ae0e44b/m1_open_s1/test_vowels_count_with_y.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_vowels_count_with_y",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.219
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "status": "accepted",
+      "final_name": "test_vowels_count_with_capital_y",
+      "file": "gen/20261211T092615Z_m5_pilot_4ae0e44b/m1_open_s1/test_vowels_count_with_capital_y.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_vowels_count_with_capital_y",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.232
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "rejected_static: line 1: [syntax] unexpected character after line continuation character",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_vowels_count_with_lowercase_y",
+          "status": "rejected_static",
+          "reason": "line 1: [syntax] unexpected character after line continuation character",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.0
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_vowels_count_with_lowercase_y",
+          "status": "rejected_static",
+          "reason": "line 1: [syntax] unexpected character after line continuation character",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.0
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "rejected_static: line 1: [syntax] unexpected character after line continuation character",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_vowels_count_with_empty_string",
+          "status": "rejected_static",
+          "reason": "line 1: [syntax] unexpected character after line continuation character",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.0
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_vowels_count_with_empty_string",
+          "status": "rejected_static",
+          "reason": "line 1: [syntax] unexpected character after line continuation character",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.0
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "rejected_static: line 1: [syntax] unexpected character after line continuation character",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_vowels_count_with_single_vowel",
+          "status": "rejected_static",
+          "reason": "line 1: [syntax] unexpected character after line continuation character",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.0
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_vowels_count_with_single_vowel",
+          "status": "rejected_static",
+          "reason": "line 1: [syntax] unexpected character after line continuation character",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.0
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "rejected_static: line 1: [syntax] unexpected character after line continuation character",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_vowels_count_with_single_consonant",
+          "status": "rejected_static",
+          "reason": "line 1: [syntax] unexpected character after line continuation character",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.0
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_vowels_count_with_single_consonant",
+          "status": "rejected_static",
+          "reason": "line 1: [syntax] unexpected character after line continuation character",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.0
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "rejected_static: line 1: [syntax] unexpected character after line continuation character",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_vowels_count_with_mixed_case",
+          "status": "rejected_static",
+          "reason": "line 1: [syntax] unexpected character after line continuation character",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.0
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_vowels_count_with_mixed_case",
+          "status": "rejected_static",
+          "reason": "line 1: [syntax] unexpected character after line continuation character",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.0
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "status": "accepted",
+      "final_name": "test_vowels_count_with_small_y",
+      "file": "gen/20261211T092615Z_m5_pilot_4ae0e44b/m1_open_s1/test_vowels_count_with_small_y.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_vowels_count_with_small_y",
+          "status": "original_failed",
+          "reason": "test_vowels_count_with_small_y: NameError: name 'vowels_count' is not defined",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.396
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_vowels_count_with_small_y",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.253
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_vowels_count_with_empty_string: IndexError: string index out of range",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_vowels_count_with_empty_string",
+          "status": "original_failed",
+          "reason": "test_vowels_count_with_empty_string: NameError: name 'vowels_count' is not defined",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.243
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_vowels_count_with_empty_string",
+          "status": "original_failed",
+          "reason": "test_vowels_count_with_empty_string: IndexError: string index out of range",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.267
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "status": "accepted",
+      "final_name": "test_vowels_count_with_single_vowel",
+      "file": "gen/20261211T092615Z_m5_pilot_4ae0e44b/m1_open_s1/test_vowels_count_with_single_vowel.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_vowels_count_with_single_vowel",
+          "status": "original_failed",
+          "reason": "test_vowels_count_with_single_vowel: NameError: name 'vowels_count' is not defined",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.241
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_vowels_count_with_single_vowel",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.275
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "status": "accepted",
+      "final_name": "test_vowels_count_with_single_consonant",
+      "file": "gen/20261211T092615Z_m5_pilot_4ae0e44b/m1_open_s1/test_vowels_count_with_single_consonant.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_vowels_count_with_single_consonant",
+          "status": "original_failed",
+          "reason": "test_vowels_count_with_single_consonant: NameError: name 'vowels_count' is not defined",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.207
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_vowels_count_with_single_consonant",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.259
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_vowels_count_with_y_in_middle: AssertionError: assert 1 == 0\n +  where 1 = vowels_count('sky')",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_vowels_count_with_y_in_middle",
+          "status": "original_failed",
+          "reason": "test_vowels_count_with_y_in_middle: NameError: name 'vowels_count' is not defined",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.236
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_vowels_count_with_y_in_middle",
+          "status": "original_failed",
+          "reason": "test_vowels_count_with_y_in_middle: AssertionError: assert 1 == 0\n +  where 1 = vowels_count('sky')",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.232
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_vowels_count_empty_string: NameError: name 'vowels_count' is not defined",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_vowels_count_empty_string",
+          "status": "original_failed",
+          "reason": "test_vowels_count_empty_string: NameError: name 'vowels_count' is not defined",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.29
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_vowels_count_with_mixed_case: NameError: name 'vowels_count' is not defined",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_vowels_count_with_mixed_case",
+          "status": "original_failed",
+          "reason": "test_vowels_count_with_mixed_case: NameError: name 'vowels_count' is not defined",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.235
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_vowels_count_with_single_y_at_end: NameError: name 'vowels_count' is not defined",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_vowels_count_with_single_y_at_end",
+          "status": "original_failed",
+          "reason": "test_vowels_count_with_single_y_at_end: NameError: name 'vowels_count' is not defined",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.284
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_vowels_count_with_non_vowel_y: NameError: name 'vowels_count' is not defined",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_vowels_count_with_non_vowel_y",
+          "status": "original_failed",
+          "reason": "test_vowels_count_with_non_vowel_y: NameError: name 'vowels_count' is not defined",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.255
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_vowels_count_with_single_y_at_start: NameError: name 'vowels_count' is not defined",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_vowels_count_with_single_y_at_start",
+          "status": "original_failed",
+          "reason": "test_vowels_count_with_single_y_at_start: NameError: name 'vowels_count' is not defined",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.249
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261211T092615Z_m5_pilot_4ae0e44b/HumanEval_64__M1",
+  "interrupted_attempts": [
+    {
+      "run_id": "20261203T061704Z_m5_pilot_35732388",
+      "log_dir": "results/runs/20261203T061704Z_m5_pilot_35732388/HumanEval_64__M1"
+    },
+    {
+      "run_id": "20261211T092525Z_m5_pilot_f5214116",
+      "log_dir": "results/runs/20261211T092525Z_m5_pilot_f5214116/HumanEval_64__M1"
+    }
+  ],
+  "run_id": "20261211T092615Z_m5_pilot_4ae0e44b",
+  "finished_at": "2026-12-11T09:27:47+00:00"
+}

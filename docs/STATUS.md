@@ -1,7 +1,7 @@
 # Project Status
 
-Last updated: 2026-12-03 (M5 resumed: tests and environment re-checked, reduced pilot prepared but not started; see
-"M5 — state").
+Last updated: 2026-12-11 (M5: 3-task pilot finished and analysed from the saved files; see
+"M5 — 3-task pilot results").
 
 ## Milestones
 
@@ -13,7 +13,7 @@ Last updated: 2026-12-03 (M5 resumed: tests and environment re-checked, reduced 
 | M2 — mutation runner | done (86eb62d; census fce8751) |
 | M3 — LLM layer | done (47d20ce) |
 | M4 — validation and safety | done (eb0bf59) |
-| M5 — generators M1/M2 | **in progress**: code done, 3-task pilot ready to start (by the user); it replaces the 10-task pilot |
+| M5 — generators M1/M2 | done: code, 3-task pilot run (2026-12-03 to 12-11) and analysed; open decisions before M6 listed below |
 | M6 — experiment runner | not started |
 | M7 — analysis | not started |
 | M8 — own code quality + docs | not started |
@@ -107,6 +107,54 @@ Commit hashes above are the ones after the 2026-11-11 history rewrite (author/co
 to the GitHub noreply address with `git filter-repo --mailmap`; trees verified identical for all 7
 commits, force-pushed with a lease). The old hashes were 389742f, 8abe732, 925ff18, d8f5a80, 2ae2e02,
 59f0068, 9b869aa.
+
+## M5 — 3-task pilot results (2026-12-11)
+
+Run: `results/m5_pilot_small/` (HumanEval/64, 32, 96; qwen2.5-coder:7b via Ollama 0.40.16; B = 15, k = 2, r = 1,
+run seed 1). Four invocations in `manifest.json`: the pilot was interrupted twice during HumanEval/64 and resumed;
+the finished cells list the interrupted attempts. Full analysis, generated from the saved files only (no model
+calls, no test runs): `results/m5_pilot_small/analysis.md`, by
+`python -m mgtg.analysis.pilot_analysis --out results/m5_pilot_small` (`src/mgtg/analysis/pilot_analysis.py`,
+tests in `tests/test_pilot_analysis.py`). Mutant diffs there are rebuilt with mutmut's generator from the saved
+`solution.py`; 11 of 11 match the diffs saved in the kill-mutant prompts.
+
+**Facts measured** (all from `analysis.md` / the cell files; 3 tasks, one seed, so no statistics):
+- MS (M0 / M1 / M2): HumanEval/64 20/21 for all three; HumanEval/32 41/48 / 36/48 / 36/48; HumanEval/96 19/20 for
+  all three. Calls M1 / M2: 15/10, 15/15, 15/3. M2 stopped with `all_survivors_targeted` on 64 and 96.
+- M2 trajectory: HumanEval/64 0.762 (initial suite, 2 calls) → 0.762 (round 1, both tests rejected) → 0.952 (round 2:
+  one accepted test killed its target and 3 more mutants). HumanEval/32 stays 36/48 through all 3 rounds (6 targets:
+  3 tests kept but missed their target, 3 rejected). HumanEval/96 19/20 from the start; the only survivor
+  (count_up_to#17, `is_prime = False → None`, falsy like False) was targeted once and missed.
+- M1 has no intermediate mutmut run. Its initial phase is byte-identical to M2's on all 3 tasks (cache replay, D22),
+  so M2's round-1 measurement is also M1's MS after the initial phase: 0.762 → 0.952 final (64), unchanged on 32 and 96.
+- Consistency: 1 M2 test was `accepted` (kills its target); its target is killed in M2's final run. 0 mismatches.
+- Mutants surviving M0, M1 and M2 (candidates for E, D8): 9 (64: 1, 32: 7, 96: 1). HumanEval/32: 5 mutants are
+  killed by M0 but by neither M1 nor M2 (find_zero#16, #17, #19, #20 change the interval-doubling loop; #29
+  `* → /` in the bisection test); diffs in `analysis.md` section 6.
+- Validity (RQ2 view): M1 55 tests, valid on first attempt 14 (25%), after repair 22 (40%). M2 26 tests, 11 (42%) →
+  17 (65%). **M1's follow-up calls (`m1_more_v2`) are the weak spot:** 3 of 40 tests valid on first attempt;
+  25 fail with `NameError` because the test omits `from solution import ...` (each test becomes its own file).
+  The initial-suite prompt (`m1_suite_v2`) has a worked example with the import; `m1_more_v2` has only the rule.
+  Likely cause, not tested. Other categories: 5 literal `\n` syntax errors (unchanged by repair), 5 module-level
+  asserts (all 5 became NameErrors after repair), wrong expected values (most common after repair).
+- Output cap: 6 requests hit `done_reason = length` (2048 tokens), all in M2 kill-mutant calls: 3 first answers + 3
+  format repairs with the same seed, each of which degenerated again. 6 budget units and 1262 s of model time, no
+  usable test. Patterns (classified by code over the last 40 lines): growing asserts 2 (HumanEval/64), repeating
+  identical asserts 2 (HumanEval/32, 55 asserts), repeating comment boilerplate 2 (HumanEval/32; the format repair
+  echoed the prompt's instructions as comments). The v2 rule "at most 5 asserts" did not prevent it.
+- **Per-call latency** (logged `latency_s`, cache hits at their originally logged latency):
+  M1 45 calls, mean 15.5 s, median 9.1 s, max 57.6 s. M2 28 calls, mean 57.4 s, median 17.2 s, max 265.1 s;
+  without the 6 cap hits M2 is 22 calls, mean 15.7 s, median 11.1 s. Generation speed about 10–12 output tokens/s
+  for both. So M2's higher time per cell in `table.md` comes from the cap hits, not from longer normal calls.
+- Time projection in `table.md` (117.5 h sequential for the open model, 164 CUTs x 3 seeds) is based on these
+  3 cells, including the cap hits.
+
+**Open decisions before M6** (not changed in this milestone):
+1. `m1_more_v2`: add the same worked example (with the import line) as `m1_suite_v2`? Without it the M1 baseline
+   loses most follow-up calls to a formatting slip, which weakens RQ1 (M2 would beat a handicapped baseline).
+2. Format repair after a length stop: it used the same seed and degenerated 3 of 3 times. Options: no format
+   repair after `done_reason = length` (saves one budget unit per hit), or a different seed for the retry.
+3. Whether the prompts need a stronger anti-repetition measure (cap hits cost 21 min of the M2 time here).
 
 ## M5 — state (paused 2026-11-11, committed locally, not pushed)
 
@@ -348,8 +396,10 @@ Decided on 2026-11-11 after the kick-off review. They override Section VIII of t
 ## Open items
 
 - (closed in M5) Ollama `prompt_eval_count` is not reduced by its prefix cache (measured; see M5).
-- M5 3-task pilot not run yet; command in "M5 — state". The Anthropic smoke call (1 call, approved) is
-  still pending until `.env` is ready.
+- (closed 2026-12-11) M5 3-task pilot run and analysed; see "M5 — 3-task pilot results".
+- Decisions before M6: `m1_more_v2` import example, format repair after a length stop, anti-repetition
+  (see "Open decisions before M6").
+- The Anthropic smoke call (1 call, approved) is still pending until `.env` is ready.
 
 - Ceiling effect already visible in the pilot: most of the 5 pilot CUTs have MS(M0) = 1 (see
   `results/m2_pilot.json`). This is expected (D5). The subset analysis will matter.
