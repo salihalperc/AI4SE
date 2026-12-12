@@ -259,6 +259,10 @@ def table_rows(cells: dict[str, dict[str, dict]], order: list[str]) -> list[dict
             row[f"{m}_first_valid"] = t["first_attempt_valid"]
             row[f"{m}_generated"] = t["generated"]
             row[f"{m}_stop"] = cell["stop_reason"]
+            if m == "M2":   # D27; cells from before D27 have neither field
+                te = cell.get("targeting_end")
+                row["ms_M2_targeting_end_text"] = _ms_text({"mutmut_status": "ok", **te}) if te else "-"
+                row["M2_fallback_calls"] = cell.get("fallback_calls", "-")
             row[f"{m}_wall_s"] = cell["timing"]["wall_clock_s"]
             row[f"{m}_time_s"] = cell["timing"]["uncached_equivalent_s"]
         rows.append(row)
@@ -329,19 +333,22 @@ def _fmt_h(x: float | None) -> str:
 
 
 def render_table(rows: list[dict[str, Any]], proj: dict[str, Any], selection: dict) -> str:
-    head = ("| Task | MS M0 | MS M1 | MS M2 | M1 calls | M2 calls | M1 acc / rej | M2 acc + missed / rej "
-            "| M2 stop | M1 time (wall) | M2 time (wall) |")
+    head = ("| Task | MS M0 | MS M1 | MS M2 | MS M2 at end of targeting | M1 calls | M2 calls | M2 fallback calls "
+            "| M1 acc / rej | M2 acc + missed / rej | M2 stop | M1 time (wall) | M2 time (wall) |")
     lines = [f"Pilot: {len(rows)} tasks, {selection['rule']}, select_seed={selection['select_seed']} "
-             f"({selection['n_candidates']} candidates).", "", head, "|" + "---|" * 11]
+             f"({selection['n_candidates']} candidates).", "", head, "|" + "---|" * 13]
     for r in rows:
         lines.append(
             f"| {r['task_id']} | {r['ms_M0_text']} | {r['ms_M1_text']} | {r['ms_M2_text']} "
-            f"| {r.get('M1_calls', '-')} | {r.get('M2_calls', '-')} "
+            f"| {r.get('ms_M2_targeting_end_text', '-')} "
+            f"| {r.get('M1_calls', '-')} | {r.get('M2_calls', '-')} | {r.get('M2_fallback_calls', '-')} "
             f"| {r.get('M1_accepted', '-')} / {r.get('M1_rejected', '-')} "
             f"| {r.get('M2_accepted', '-')} + {r.get('M2_missed_target', '-')} / {r.get('M2_rejected', '-')} "
             f"| {r.get('M2_stop', '-')} | {_sec(r.get('M1_time_s'))} ({_sec(r.get('M1_wall_s'))}) "
             f"| {_sec(r.get('M2_time_s'))} ({_sec(r.get('M2_wall_s'))}) |")
     pm = proj["per_method"]
+    lines += ["", "MS M2 at end of targeting = MS measured when M2 stopped targeting survivors (D27); after that, "
+                  "M2 fallback calls are M1-style \"more\" calls that use the rest of B. MS M2 = at end of budget."]
     lines += ["", "time = uncached-equivalent (cache hits counted at their logged latency); (wall) = measured wall "
                   "clock, where cache hits take almost no time."]
     lines += ["", "Measured per cell (mean over pilot cells):", ""]

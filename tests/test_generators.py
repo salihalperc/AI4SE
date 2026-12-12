@@ -36,6 +36,8 @@ GOOD = t("test_basic", "    assert add_if_pos(2, 3) == 5\n")
 WRONG = t("test_wrong", "    assert add_if_pos(2, 3) == 6\n")
 FIXED = t("test_wrong", "    assert add_if_pos(-2, 3) == 3\n")
 KILLER = t("test_boundary_one", "    assert add_if_pos(1, 3) == 4\n")  # kills `a > 1`
+MORE = t("test_more", "    assert add_if_pos(0, 4) == 4\n")
+SAME = t("test_same", "    assert add_if_pos(2, 3) == 5\n")   # kills nothing the initial suite misses
 
 
 def kind_of(messages: list[dict]) -> str:
@@ -175,7 +177,7 @@ def test_no_repair_when_budget_is_used_up(ws):
 # -------------------------------------------------------------------------------------------------- M2
 
 def test_m2_targets_survivors_and_kills_one(ws):
-    llm = ScriptedLLM({"initial": [suite(GOOD)], "kill": [kill(KILLER)], "repair": [KILLER]})
+    llm = ScriptedLLM({"initial": [suite(GOOD)], "kill": [kill(KILLER)], "repair": [KILLER], "more": [suite(MORE)]})
     ctx = make_ctx(ws, llm, B=8)
     s = run_m2(ctx)
     assert s["rounds"][0]["n_survivors"] > 0
@@ -199,11 +201,12 @@ def test_m2_keeps_test_that_misses_its_target_d3(ws):
     assert all(Path(ws / r["file"]).exists() for r in missed)
 
 
-def test_m2_stops_when_every_survivor_was_targeted(ws):
-    llm = ScriptedLLM({"initial": [suite(GOOD)], "*": [kill(t("test_same", "    assert add_if_pos(2, 3) == 5\n"))]})
+def test_m2_stops_targeting_when_every_survivor_was_targeted(ws):
+    llm = ScriptedLLM({"initial": [suite(GOOD)], "kill": [kill(SAME)], "more": [suite(MORE)]})
     s = run_m2(make_ctx(ws, llm, B=50, r=0))
-    assert s["stop_reason"] in ("all_survivors_targeted", "no_survivors")
-    assert s["budget"]["calls_used"] < 50
+    assert s["stop_reason"] == "all_survivors_targeted"
+    assert s["targeting_end"]["calls_used"] < 50 and s["rounds"][-1]["picks"] == []
+    assert all(n <= CFG.generation.max_targets_per_mutant for n in s["targeted"].values())
 
 
 def test_m2_with_empty_initial_suite_uses_all_mutants(ws):
@@ -271,7 +274,7 @@ def test_d24_m1_truncated_call_counts_is_logged_and_m1_moves_on(ws, stop):
 
 
 def test_d24_m2_truncated_kill_call_moves_on_to_the_next_target(ws):
-    llm = ScriptedLLM({"initial": [suite(GOOD)], "kill": [Capped(), kill(KILLER)]})
+    llm = ScriptedLLM({"initial": [suite(GOOD)], "kill": [Capped(), kill(KILLER)], "more": [suite(MORE)]})
     s = run_m2(make_ctx(ws, llm, B=8, r=0))
     kinds = [k for k, _ in llm.requests]
     assert "format_repair" not in kinds and kinds[:3] == ["initial", "kill", "kill"]
@@ -398,6 +401,14 @@ def test_pilot_runs_with_different_out_do_not_share_suites(tmp_path, monkeypatch
     census = {"summary": {"n_cuts": 1, "mutmut_wall_clock_s_total": 1.0}}
     text = pilot.render_table(rows, pilot.projections({"HumanEval_0": cells[0]}, census, CFG), sel)
     assert "M2 time (wall)" in text
+    te = cells[0]["M2"]["targeting_end"]
+    assert rows[0]["ms_M2_targeting_end_text"].startswith(f"{te['n_killed']}/{te['n_mutants']}")
+    assert rows[0]["M2_fallback_calls"] == cells[0]["M2"]["fallback_calls"]
+    assert "MS M2 at end of targeting" in text and "M2 fallback calls" in text
+    # a cell saved before D27 (no targeting_end / fallback_calls) still renders
+    old = {m: {k: v for k, v in c.items() if k not in ("targeting_end", "fallback_calls")} for m, c in cells[0].items()}
+    old_row = pilot.table_rows({"HumanEval_0": old}, ["HumanEval_0"])[0]
+    assert old_row["ms_M2_targeting_end_text"] == "-" and old_row["M2_fallback_calls"] == "-"
 
 
 # ------------------------------------------------------------------------- interruption and resume (pilot)
@@ -697,3 +708,128 @@ def test_d25_format_repair_keeps_the_cap_and_cap_is_in_the_cache_key(tmp_path):
     assert len(sess.bodies) == 3            # different cap -> cache miss, sent again
     with pytest.raises(ValueError):
         c.generate([{"role": "user", "content": "x"}], TestSuiteResponse, max_output_tokens=0)
+
+
+# ------------------------------------------------------------------------- D26: missed-target feedback
+
+def test_d26_entry_point_calls_in_source_order_deduplicated_and_capped():
+    code = ("import solution\nfrom solution import f\n\ndef test_x():\n"
+            "    assert f(3) == 1\n    assert f(1, k=2) == 0\n    assert f(3) == 1\n"
+            "    assert solution.f('a') == 2\n    assert g(9) == 9\n"
+            "    for v in [f(4), f(5), f(6)]:\n        assert v\n")
+    calls = common.entry_point_calls(code, "f")
+    assert calls == ["f(3)", "f(1, k=2)", "f('a')", "f(4)", "f(5)"]       # g() ignored, f(3) once, max 5
+    assert len(common.entry_point_calls(code, "f", max_calls=2)) == 2
+
+
+def test_d26_long_arguments_are_shortened():
+    code = "def test_x():\n    assert f('" + "a" * 100 + "', [1, 2]) == 0\n"
+    (call,) = common.entry_point_calls(code, "f", max_arg_chars=20)
+    first, second = call[2:-1].split(", ", 1)
+    assert len(first) == 20 and first.endswith("...") and second == "[1, 2]"
+
+
+@pytest.mark.parametrize("code", ["def test_x(:\n", "def test_x():\n    g = f\n    assert g(1) == 1\n"])
+def test_d26_feedback_falls_back_to_the_generic_text(code):
+    assert common.entry_point_calls(code, "f") == []
+    assert common.missed_target_feedback(code, "f", fallback="GENERIC") == "GENERIC"
+
+
+def test_d26_feedback_names_the_calls_and_asks_for_a_different_input():
+    one = common.missed_target_feedback("def test_x():\n    assert vowels_count('ACEDY') == 3\n", "vowels_count", "G")
+    assert one.startswith("Your test passed on the mutant too: `vowels_count('ACEDY')` gives the same result")
+    assert "on the original and the mutant" in one
+    assert "Choose a different input that reaches the changed line and makes its outcome differ." in one
+    two = common.missed_target_feedback("def test_x():\n    assert f(1) == f(2)\n", "f", "G")
+    assert "`f(1)`, `f(2)` give the same result" in two
+
+
+def test_d26_missed_target_repair_carries_the_calls_and_a_repair_is_still_made(ws):
+    llm = ScriptedLLM({"initial": [suite(GOOD)], "kill": [kill(SAME)], "repair": [KILLER], "more": [suite(MORE)]})
+    s = run_m2(make_ctx(ws, llm, B=4))
+    repair_msgs = [m for k, m in llm.requests if k == "repair"]
+    assert repair_msgs, "a missed target still gets r = 1 repair"
+    last = repair_msgs[0][-1]["content"]
+    assert "`add_if_pos(2, 3)` gives the same result on the original and the mutant" in last
+    rec = next(r for r in s["test_records"] if r["origin"] == "kill")
+    assert rec["attempts"][0]["status"] == "missed_target"
+    assert rec["attempts"][0]["feedback"] in last
+
+
+def test_d26_kill_template_contains_the_new_input_rule():
+    from mgtg.llm.prompts import KILL_PROMPT, load_prompt
+    tpl = load_prompt(KILL_PROMPT)
+    assert ("The mutant survives every current test, so no input that appears in the current tests can "
+            "distinguish it.\nUse a new input that reaches the changed line and makes the result differ.") in tpl.system
+
+
+# ----------------------------------------------------------------------------- D27: equal budget use
+
+def test_d27_fallback_more_only_after_targeting_ends_and_spends_all_of_B(ws):
+    llm = ScriptedLLM({"initial": [suite(GOOD)], "kill": [kill(SAME)], "repair": [SAME], "more": [suite(MORE)]})
+    s = run_m2(make_ctx(ws, llm, B=12))
+    kinds = [k for k, _ in llm.requests]
+    assert s["stop_reason"] == "all_survivors_targeted"
+    assert s["budget"]["calls_used"] == 12 == len(llm.requests)
+    first_more = kinds.index("more")
+    assert "kill" not in kinds[first_more:]                    # no targeting after the fallback started
+    assert s["targeting_end"]["calls_used"] == first_more      # fallback started right when targeting ended
+    # every survivor of the last measured round had been targeted when the fallback began
+    last = s["rounds"][-1]
+    assert last["picks"] == [] and last["n_survivors"] == len(s["targeted"])
+    assert s["fallback_calls"] == 12 - first_more > 0
+    assert s["calls_per_phase"]["fallback_more"] == s["fallback_calls"]
+    assert sum(s["calls_per_phase"].values()) == 12
+
+
+def test_d27_every_call_and_record_carries_its_phase(ws):
+    llm = ScriptedLLM({"initial": [suite(GOOD)], "kill": [kill(SAME)], "repair": [SAME], "more": [suite(MORE)]})
+    s = run_m2(make_ctx(ws, llm, B=8))
+    phase_of = {"initial": "initial", "kill": "targeting", "more": "fallback_more"}
+    calls = _logged_calls(ws)
+    assert len(calls) == 8
+    for c, (kind, _) in zip(calls, llm.requests):
+        if kind in phase_of:
+            assert c["context"]["phase"] == phase_of[kind]
+    assert {c["context"]["phase"] for c in calls} == {"initial", "targeting", "fallback_more"}
+    assert {r["origin"]: r["phase"] for r in s["test_records"]} == {"initial": "initial", "kill": "targeting",
+                                                                    "more": "fallback_more"}
+
+
+def test_d27_targeting_end_ms_is_the_last_round_measurement(ws):
+    llm = ScriptedLLM({"initial": [suite(GOOD)], "kill": [kill(SAME)], "repair": [SAME], "more": [suite(MORE)]})
+    s = run_m2(make_ctx(ws, llm, B=10))
+    te, last = s["targeting_end"], s["rounds"][-1]
+    assert te["reason"] == "all_survivors_targeted" and te["measured_by"] == "round mutmut run"
+    assert te["n_mutants"] == last["n_mutants"]
+    assert te["n_killed"] == last["n_mutants"] - last["n_survivors"]
+    assert te["ms"] == pytest.approx(te["n_killed"] / te["n_mutants"])
+    phases = [json.loads(l) for l in (ws.parent / "logs" / "m_fake_s1" / "phases.jsonl").read_text().splitlines()]
+    assert phases[0]["targeting_end"] == te and phases[0]["fallback_calls"] == s["fallback_calls"]
+
+
+def test_d27_no_fallback_when_targeting_uses_the_whole_budget(ws):
+    llm = ScriptedLLM({"initial": [suite(GOOD)], "kill": [kill(SAME)], "repair": [SAME]})
+    s = run_m2(make_ctx(ws, llm, B=3))
+    assert s["stop_reason"] == "budget_exhausted" and "more" not in [k for k, _ in llm.requests]
+    assert s["fallback_calls"] == 0 and "fallback_more" not in s["calls_per_phase"]
+    assert s["targeting_end"]["measured_by"] == "final mutmut run"
+    assert s["targeting_end"]["ms"] == s["final"]["ms"]
+
+
+def test_d27_no_fallback_when_nothing_survives(ws, monkeypatch):
+    from mgtg.mutation.runner import Mutant, MutmutRun
+    killed = MutmutRun(status="ok", wall_clock_s=0.0, mutated_source="x",
+                       mutants=[Mutant(name="solution.x__mutmut_1", status="killed", outcome="killed", diff="")])
+    monkeypatch.setattr(GenContext, "mutmut", lambda self, test_paths=None: killed)
+    llm = ScriptedLLM({"initial": [suite(GOOD)]})
+    s = run_m2(make_ctx(ws, llm, B=6))
+    assert s["stop_reason"] == "no_survivors" and [k for k, _ in llm.requests] == ["initial"]
+    assert s["targeting_end"]["ms"] == 1.0 and s["fallback_calls"] == 0
+
+
+def test_d27_m1_logs_initial_and_more_phases(ws):
+    llm = ScriptedLLM({"initial": [suite(GOOD)], "more": [suite(MORE)]})
+    s = run_m1(make_ctx(ws, llm, B=3))
+    assert s["calls_per_phase"] == {"initial": 1, "more": 2}
+    assert [c["context"]["phase"] for c in _logged_calls(ws)] == ["initial", "more", "more"]

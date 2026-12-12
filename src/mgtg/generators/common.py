@@ -18,6 +18,12 @@ Per-test pipeline (D2, M2 steps 4-5), identical for M1 and M2:
   3. on failure: up to r repair calls, each feeding back the exact rejection reason;
   4. outcome: "accepted"; "accepted_missed_target" (passes on the original but never killed its target,
      kept by D3); or "rejected" (dropped individually).
+A missed target (M2 only) is fed back with the entry-point calls taken from the test itself (D26b,
+`missed_target_feedback`): "these calls give the same result on the original and the mutant". No extra
+execution; if no call can be extracted, the checker's generic reason is sent instead.
+
+Phases (D27): every call and every test record carries the generator phase it belongs to (M2: initial /
+targeting / fallback_more; M1: initial / more), and the cell summary counts calls per phase.
 Every attempt and the final per-test record are logged (`validation.jsonl`, `tests.jsonl`) for RQ2.
 """
 
@@ -119,6 +125,7 @@ class Attempt:
     kills_target: bool | None = None
     renamed_from: str | None = None
     validation_s: float = 0.0
+    feedback: str | None = None   # the error text sent in the repair request that followed this attempt
 
 
 @dataclass
@@ -128,6 +135,7 @@ class TestRecord:
     origin: str                   # initial | more | kill
     call_seq: int                 # which generating call produced it
     target_mutant: str | None
+    phase: str = ""               # D27: initial | targeting | fallback_more (M2); initial | more (M1)
     status: str = "rejected"      # accepted | accepted_missed_target | rejected
     final_name: str | None = None
     file: str | None = None       # path relative to the workspace if kept
@@ -160,6 +168,8 @@ class GenContext:
     mutmut_s: float = 0.0
     records: list[TestRecord] = field(default_factory=list)
     accepted: dict[str, str] = field(default_factory=dict)   # final test name -> code
+    phase: str = "initial"                      # D27: logged with every call and test record
+    phase_calls: dict[str, int] = field(default_factory=dict)  # calls charged per phase (incl. repairs)
     _calls: int = 0
 
     def __post_init__(self) -> None:
@@ -206,10 +216,11 @@ class GenContext:
                                                                 self.budget.remaining - 1),
             max_output_tokens=self.settings.output_cap_for(purpose),
             context={"cut_id": self.cut_id, "cell": self.label, "call_seq": self._calls,
-                     "run_seed": self.settings.seed, **(context or {})},
+                     "run_seed": self.settings.seed, "phase": self.phase, **(context or {})},
         )
         self.llm_elapsed_s += time.monotonic() - start
         self.budget.charge(result.n_calls)
+        self.phase_calls[self.phase] = self.phase_calls.get(self.phase, 0) + result.n_calls
         u = result.usage
         self.usage.n_calls += u.n_calls
         self.usage.input_tokens += u.input_tokens
@@ -259,7 +270,7 @@ class GenContext:
                      origin: str, call_seq: int, target: Target | None = None) -> TestRecord:
         """Validate one generated test, repair it up to r times, keep or drop it. Logs the record."""
         rec = TestRecord(seq=len(self.records) + 1, origin=origin, call_seq=call_seq,
-                         target_mutant=target.name if target else None)
+                         target_mutant=target.name if target else None, phase=self.phase)
         convo = list(base_messages) + [{"role": "assistant", "content": raw_text}]
         current = test
         kept: tuple[Attempt, str, str] | None = None        # best version that passes on the original
@@ -271,7 +282,11 @@ class GenContext:
             if att.status == "accepted" or i == self.settings.r or self.budget.remaining < 1:
                 break
             clause = " and fails on the mutant shown before" if target else ""
-            msgs = convo + self._repair.render(error=att.reason or att.status, test_name=att.test_name,
+            error = att.reason or att.status
+            if att.status == "missed_target":
+                error = missed_target_feedback(code, self.entry_point, fallback=error)
+            att.feedback = error
+            msgs = convo + self._repair.render(error=error, test_name=att.test_name,
                                                mutant_clause=clause, entry_point=self.entry_point)
             rec.n_repairs += 1
             res = self.call(msgs, GeneratedTest, purpose=f"repair_{origin}", prompt=self._repair,
@@ -307,7 +322,7 @@ class GenContext:
         """A generating call whose answer never matched the schema: `no_parse` (after format repair) or
         `truncated` (stopped at the output cap; D24, no format repair). The generator then moves on."""
         rec = TestRecord(seq=len(self.records) + 1, origin=origin, call_seq=call_seq,
-                         target_mutant=target.name if target else None, status="rejected",
+                         target_mutant=target.name if target else None, status="rejected", phase=self.phase,
                          final_reason=f"{status}: {error}",
                          final_kills_target=False if target else None,
                          attempts=[Attempt(0, "", status, error)])
@@ -338,6 +353,54 @@ class GenContext:
             self.reference_run = run_mutmut(self.workspace, [M0_TESTS_DIR], s.mutmut_timeout_s,
                                             s.status_mapping, s.max_children)
         return self.reference_run
+
+
+FEEDBACK_MAX_CALLS = 5       # D26b: at most this many entry-point calls are quoted
+FEEDBACK_MAX_ARG_CHARS = 40   # an argument longer than this is shortened to its first characters + "..."
+
+
+def entry_point_calls(code: str, entry_point: str, max_calls: int = FEEDBACK_MAX_CALLS,
+                      max_arg_chars: int = FEEDBACK_MAX_ARG_CHARS) -> list[str]:
+    """Source text of the calls to `entry_point` in a test, in source order, without duplicates (D26b).
+
+    Matches `f(...)` and `<module>.f(...)`. Long arguments are shortened. Unparseable code gives []. Nothing
+    is executed: the calls are read from the AST only.
+    """
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        return []
+    nodes = [n for n in ast.walk(tree) if isinstance(n, ast.Call) and (
+        (isinstance(n.func, ast.Name) and n.func.id == entry_point)
+        or (isinstance(n.func, ast.Attribute) and n.func.attr == entry_point))]
+    nodes.sort(key=lambda n: (n.lineno, n.col_offset))
+
+    def short(s: str) -> str:
+        return s if len(s) <= max_arg_chars else s[: max_arg_chars - 3] + "..."
+
+    out: list[str] = []
+    for n in nodes:
+        args = [short(ast.unparse(a)) for a in n.args]
+        args += [short(f"{kw.arg}={ast.unparse(kw.value)}" if kw.arg else f"**{ast.unparse(kw.value)}")
+                 for kw in n.keywords]
+        text = f"{entry_point}({', '.join(args)})"
+        if text not in out:
+            out.append(text)
+        if len(out) == max_calls:
+            break
+    return out
+
+
+def missed_target_feedback(code: str, entry_point: str, fallback: str) -> str:
+    """D26b: repair message after a missed target, naming the calls that did not distinguish the mutant.
+    `fallback` (the checker's generic reason) is returned when no call to the entry point can be extracted."""
+    calls = entry_point_calls(code, entry_point)
+    if not calls:
+        return fallback
+    listed = ", ".join(f"`{c}`" for c in calls)
+    verb = "gives" if len(calls) == 1 else "give"
+    return (f"Your test passed on the mutant too: {listed} {verb} the same result on the original and the "
+            "mutant. Choose a different input that reaches the changed line and makes its outcome differ.")
 
 
 def unparsed_status(res: LLMResult) -> str:
@@ -411,6 +474,7 @@ def cell_summary(ctx: GenContext, method: str, stop_reason: str, wall_s: float, 
         "provider": ctx.client.provider, "model": ctx.client.model,
         "budget": {"B": ctx.settings.B, "k": ctx.settings.k, "r": ctx.settings.r, "calls_used": ctx.budget.used},
         "stop_reason": stop_reason,
+        "calls_per_phase": dict(ctx.phase_calls),
         "tests": {
             "generated": len(recs),
             "accepted": sum(r.status == "accepted" for r in recs),

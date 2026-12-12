@@ -24,7 +24,7 @@ Final deliverables: working code, experiment results, an IEEE conference paper, 
 - M3 (optional, HumanEval only): Pynguin.
 
 ## Fixed experimental rules
-Decisions D1-D25 (D1-D14 2026-11-11, D15-D22 2026-12-03, D23-D25 2026-12-11) override the midterm report where they differ; reasons are in
+Decisions D1-D28 (D1-D14 2026-11-11, D15-D22 2026-12-03, D23-D25 2026-12-11, D26-D28 2026-12-12) override the midterm report where they differ; reasons are in
 `docs/STATUS.md` ("Decisions and deviations from the midterm report"). All values live in config.yaml.
 - D1: Same budget B of LLM calls per CUT for M1 and M2, and **every call counts, including repair calls**.
   B = 15, k = 2, r = 1.
@@ -59,6 +59,22 @@ Decisions D1-D25 (D1-D14 2026-11-11, D15-D22 2026-12-03, D23-D25 2026-12-11) ove
   m1 suite / m1 more 2048, m2 kill 1024, repair 512; a format repair uses the cap of the call it repairs.
   Set at ~4-5x the max observed in the v2 open-model pilot; re-check after the v3 pilot and the first Haiku
   calls (if any non-degenerate answer is cut off, raise the cap for that purpose).
+- D26 (2026-12-12, M2 only): concrete missed-target feedback. a) `m2_kill_mutant_v4` adds: "The mutant survives
+  every current test, so no input that appears in the current tests can distinguish it. Use a new input that
+  reaches the changed line and makes the result differ." b) the repair after a missed target names the
+  entry-point calls of the missed test (read with `ast`, max 5, long args shortened; no extra execution):
+  "Your test passed on the mutant too: <calls> give the same result on the original and the mutant. Choose a
+  different input that reaches the changed line and makes its outcome differ." Generic text if no call is found.
+  The repair after `missed_target` stays (r = 1).
+- D27 (2026-12-12): equal budget use. When every survivor has been targeted (D18) and calls are left, M2 spends
+  the rest of B on M1-style "more" calls (same template, same validation). Every call/test logs its phase
+  (initial / targeting / fallback_more); the MS measured when targeting ended is recorded (`targeting_end`), so
+  the report shows "MS at end of targeting" and "MS at end of budget". Stop reasons stay logged. With no
+  survivors at all, M2 stops (no fallback).
+- D28 (2026-12-12): float tolerance line in all four task templates (`*_v4`): "If the function returns a float,
+  compare with a tolerance (abs(result - expected) < 1e-6), never with ==."
+- Development set: HumanEval/64, /32, /96 (prompts were tuned on them). Excluded from the Qwen subset selection;
+  closed-model results reported with and without them. Prompts are frozen after the v4 pilot.
 - D7: mutmut status mapping: killed / timeout / segfault / suspicious -> killed (timeout and suspicious
   also reported separately); no_tests -> survived.
 - D8: Mutation score MS = K / (M - E). E = "possibly equivalent" = mutants that survive every suite from

@@ -1,7 +1,7 @@
 # Project Status
 
-Last updated: 2026-12-12 (M5: v3 pilot run and analysed; M2 killed 0 of 12 targets; decisions open; see
-"M5 — v3 pilot results").
+Last updated: 2026-12-12 (M5: decisions D26-D28 applied, prompts v4; v4 pilot (seeds 1-3) not started; see
+"M5 — decisions D26-D28").
 
 ## Milestones
 
@@ -13,7 +13,7 @@ Last updated: 2026-12-12 (M5: v3 pilot run and analysed; M2 killed 0 of 12 targe
 | M2 — mutation runner | done (86eb62d; census fce8751) |
 | M3 — LLM layer | done (47d20ce) |
 | M4 — validation and safety | done (eb0bf59) |
-| M5 — generators M1/M2 | done: code, 3-task pilot v2 (2026-12-03 to 12-11) and v3 (2026-12-11) run and analysed; open decisions before M6 listed below |
+| M5 — generators M1/M2 | done: code, 3-task pilot v2 (2026-12-03 to 12-11) and v3 (2026-12-11) run and analysed; D26-D28 applied (2026-12-12); v4 pilot (seeds 1-3) next |
 | M6 — experiment runner | not started |
 | M7 — analysis | not started |
 | M8 — own code quality + docs | not started |
@@ -107,6 +107,34 @@ Commit hashes above are the ones after the 2026-11-11 history rewrite (author/co
 to the GitHub noreply address with `git filter-repo --mailmap`; trees verified identical for all 7
 commits, force-pushed with a lease). The old hashes were 389742f, 8abe732, 925ff18, d8f5a80, 2ae2e02,
 59f0068, 9b869aa.
+
+## M5 — decisions D26-D28 (2026-12-12)
+
+Decided after the v3 pilot (evidence: `results/m5_pilot_small_v3/analysis.md`, section 9). Prompts are now **v4**
+(`m1_suite_v4`, `m1_more_v4`, `m2_kill_mutant_v4`, `repair_v4`; v3 is in git history). No model calls were made.
+
+| ID | Decision | Pilot evidence (v3, seed 1, qwen2.5-coder:7b) |
+|---|---|---|
+| D26 | **Concrete missed-target feedback (M2 only).** a) `m2_kill_mutant_v4` adds one rule: "The mutant survives every current test, so no input that appears in the current tests can distinguish it. Use a new input that reaches the changed line and makes the result differ." b) The repair after a missed target names the calls to the entry point in the missed test, read with `ast` (source order, no duplicates, max 5, an argument over 40 characters shortened to 37 + `...`; `generators/common.py` `entry_point_calls`): "Your test passed on the mutant too: `<calls>` give the same result on the original and the mutant. Choose a different input that reaches the changed line and makes its outcome differ." ("gives" for one call.) No extra execution. If no call can be extracted (unparseable code, the function called through an alias), the previous generic text is sent. The repair after `missed_target` stays (r = 1). The sent text is logged per attempt (`Attempt.feedback`). | §9.2: the missed-target feedback was a fixed text with no input or values. §9.3: 5 of 5 HumanEval/64 kill answers used `'ACEDY'`, an input already in the current tests, which ends in uppercase `Y` and so masks the mutated `s[-1] == 'y'` disjunct; 4 of 5 repairs still asserted `'ACEDY' == 3`. M2 killed 0 of 12 targets. |
+| D27 | **Equal budget use.** When M2 has survivors but every one has been targeted (D18) and calls are left, it spends the rest of B on M1-style "more" calls (`m1_baseline.more_tests`: same template, same validation, no mutant information). Every call (`llm_calls.jsonl` `context.phase`) and every test record (`phase`) logs its phase: `initial` / `targeting` / `fallback_more` (M1: `initial` / `more`); cells report `calls_per_phase` and `fallback_calls`. `targeting_end` records the MS measured when targeting ended (from that round's mutmut run; if targeting ran until B, from the final run), so the report shows "MS at end of targeting" and "MS at end of budget" (pilot table: new columns). Stop reasons stay logged (`all_survivors_targeted` etc. describe how targeting ended). **Interpretation, to confirm:** with no survivors at all (`no_survivors`), M2 stops without a fallback, since MS is already 1 on the measured mutants and further calls would only add cost. | §9.2 / "Facts measured": M2 used 12 and 4 of 15 calls on HumanEval/64 and /96 (stop `all_survivors_targeted`), M1 always 15 (D19). Unequal budget use mixes "mutation feedback" with "fewer calls" in RQ1 and in cost per killed mutant. |
+| D28 | **Float tolerance rule in all four task templates** (same line in `m1_suite_v4`, `m1_more_v4`, `m2_kill_mutant_v4`, `repair_v4`): "If the function returns a float, compare with a tolerance (abs(result - expected) < 1e-6), never with ==." | §9.4: on HumanEval/32, 6 of 6 first kill answers compared the float root exactly or one-sidedly with 1.0 and failed on the original (0.9999999999417923). Added to M1's templates too, so M1 and M2 get the same rules. |
+
+**Development set.** HumanEval/64, /32, /96 (the 3 pilot tasks) are the development set: the prompts were tuned
+on them. They are excluded from the Qwen subset selection (to implement in M6; the pilot command still selects
+them with `--n-tasks 3 --select-seed 1`), and closed-model results will be reported with and without them.
+**Prompts are frozen after the v4 pilot.**
+
+Closed open decisions from the v3 pilot: 1 (feedback) → D26; 2 (repair after missed target) → kept, r = 1;
+3 (more seeds) → the v4 pilot runs seeds 1, 2, 3. Tests: 313 pass (296 before; new tests for D26 call
+extraction, fallback, message, template rule; D27 fallback start, full budget, phase logging, targeting-end
+MS, no fallback when B runs out or nothing survives; D28 line in all four templates; pilot table columns).
+
+**Next step (not started):** v4 pilot, same 3 tasks, seeds 1, 2, 3, each into its own `--out`:
+```
+.venv/bin/python -m mgtg.generators.pilot --n-tasks 3 --select-seed 1 --seed 1 --out results/m5_pilot_v4_s1
+.venv/bin/python -m mgtg.generators.pilot --n-tasks 3 --select-seed 1 --seed 2 --out results/m5_pilot_v4_s2
+.venv/bin/python -m mgtg.generators.pilot --n-tasks 3 --select-seed 1 --seed 3 --out results/m5_pilot_v4_s3
+```
 
 ## M5 — v3 pilot results (2026-12-12)
 
@@ -292,6 +320,9 @@ options). Add `--report-only` to rebuild table and projections from the saved fi
 | D23 | The four task templates (`*_v3`) show the same example structure, including `from solution import <entry_point>`. No other new rules. | Pilot: 25 of 40 M1 follow-up tests failed with NameError (missing import); only `m1_suite_v2` had an example with the import. A handicapped M1 would bias RQ1. |
 | D24 | No format repair after an answer stops at the output cap; the call counts toward B, is logged as `truncated`, the generator moves on. Both providers, both methods. | Pilot: 3 of 3 format repairs after a cap hit degenerated again (same seed), wasting one budget unit and 140-258 s each. |
 | D25 | Output cap per purpose, same for both models: m2 kill 1024, repair 512, m1 suite / more 2048 (`generation.output_caps`). Re-check after the v3 pilot and the first Haiku calls; raise a purpose's cap if any non-degenerate answer is cut off. | Cap hits cost most of M2's time in the pilot. Derived from v2 open-model data only (8 kill / 41 repair successes, max 268 / 106 tokens), so set at ~4-5x the observed max rather than the proposed 2 x p95 (576 / 192): after D24 a cut-off valid answer is lost, not repaired. |
+| D26 | Concrete missed-target feedback (M2 only): kill-template rule "use a new input"; the repair after a missed target names the entry-point calls of the missed test (ast, max 5); generic text as fallback; repair kept (r = 1). Details: "M5 — decisions D26-D28". | v3: M2 killed 0 of 12 targets; all 5 HumanEval/64 kill answers reused `'ACEDY'` from the current tests. |
+| D27 | Equal budget use: after every survivor has been targeted, M2 spends the rest of B on M1-style "more" calls; phase logged per call; MS at end of targeting recorded. | v3: M2 used 12 and 4 of 15 calls on HumanEval/64 and /96; M1 always 15. |
+| D28 | Float tolerance line in all four task templates (v4). | v3: 6 of 6 first kill answers on HumanEval/32 compared a float with 1.0 exactly or one-sidedly. |
 
 **Re-check on 2026-12-03** (no pilot generation, no paid calls):
 - Full test suite: 225 passed (235 after the changes below).
@@ -475,7 +506,10 @@ Decided on 2026-11-11 after the kick-off review. They override Section VIII of t
 - D25 caps (kill 1024, repair 512, suite 2048): open-model re-check done on the v3 pilot (no truncation); re-check
   after the first Haiku calls.
 - (closed 2026-12-12) v3 pilot run and compared with v2; see "M5 — v3 pilot results".
-- M2 kill rate 0/12 in v3: decisions 1-3 in "M5 — v3 pilot results" before M6.
+- (closed 2026-12-12) M2 kill rate 0/12 in v3: decided as D26-D28; v4 pilot with seeds 1-3 next.
+- D27 with zero survivors: M2 stops without the fallback (interpretation, to confirm).
+- M6: exclude the development set (HumanEval/64, /32, /96) from the Qwen subset selection; report closed-model
+  results with and without it.
 - The Anthropic smoke call (1 call, approved) is still pending until `.env` is ready.
 
 - Ceiling effect already visible in the pilot: most of the 5 pilot CUTs have MS(M0) = 1 (see

@@ -131,7 +131,7 @@ def _render_all(name: str) -> str:
 def test_d23_task_templates_render_the_import_line(name):
     text = _render_all(name)
     assert "from solution import vowels_count\\n\\ndef test_<behaviour>():" in text
-    assert "$entry_point" not in text and name.endswith("_v3")
+    assert "$entry_point" not in text and name.endswith("_v4")
 
 
 def test_d23_example_structure_is_identical_across_templates():
@@ -556,3 +556,11 @@ def test_factory_passes_documented_defaults_to_both_clients(tmp_path):
     for which, m in (("open", cfg.models.open), ("closed", cfg.models.closed)):
         client = make_client(cfg, which, None, tmp_path, sdk_client=object())
         assert client.documented_defaults == m.documented_sampling_defaults.model_dump()
+
+
+D28_LINE = "If the function returns a float, compare with a tolerance (abs(result - expected) < 1e-6), never with ==."
+
+
+@pytest.mark.parametrize("name", TASK_PROMPTS)
+def test_d28_every_task_template_has_the_float_tolerance_line_once(name):
+    assert _render_all(name).count(D28_LINE) == 1

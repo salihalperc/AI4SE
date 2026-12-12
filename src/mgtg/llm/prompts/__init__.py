@@ -20,12 +20,13 @@ from pathlib import Path
 from string import Template
 
 PROMPT_DIR = Path(__file__).resolve().parent
-# Current templates. D23: the four task templates (v3) show the same example structure, including the
-# `from solution import <entry_point>` line. Older versions are in git history.
-SUITE_PROMPT = "m1_suite_v3"
-MORE_PROMPT = "m1_more_v3"
-KILL_PROMPT = "m2_kill_mutant_v3"
-REPAIR_PROMPT = "repair_v3"
+# Current templates. D23: the four task templates show the same example structure, including the
+# `from solution import <entry_point>` line. v4: D26a (kill template: the mutant survives every current test,
+# use a new input) and D28 (float tolerance line in all four). Older versions are in git history.
+SUITE_PROMPT = "m1_suite_v4"
+MORE_PROMPT = "m1_more_v4"
+KILL_PROMPT = "m2_kill_mutant_v4"
+REPAIR_PROMPT = "repair_v4"
 FORMAT_REPAIR_PROMPT = "format_repair_v1"
 TASK_PROMPTS = (SUITE_PROMPT, MORE_PROMPT, KILL_PROMPT, REPAIR_PROMPT)
 
@@ -35,7 +36,7 @@ _USER = "### USER"
 
 @dataclass(frozen=True)
 class PromptTemplate:
-    name: str          # e.g. "m1_suite_v3"
+    name: str          # e.g. "m1_suite_v4"
     system: str
     user: str
     sha256: str
