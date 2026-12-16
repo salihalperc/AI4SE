@@ -103,6 +103,11 @@ class Prices(_Strict):
     closed: Price
 
 
+class Spending(_Strict):
+    """Hard cap for paid runs (per output dir, all invocations together)."""
+    max_cost_usd: float = Field(gt=0)
+
+
 class Timeouts(_Strict):
     llm_request: float = Field(gt=0)
     test_run: float = Field(gt=0)
@@ -163,6 +168,7 @@ class Config(_Strict):
     generation: Generation
     models: Models
     prices_usd_per_mtok: Prices
+    spending: Spending
     timeouts_s: Timeouts
     mutation: Mutation
     validation: Validation

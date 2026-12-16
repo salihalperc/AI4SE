@@ -24,7 +24,8 @@ Final deliverables: working code, experiment results, an IEEE conference paper, 
 - M3 (optional, HumanEval only): Pynguin.
 
 ## Fixed experimental rules
-Decisions D1-D28 (D1-D14 2026-11-11, D15-D22 2026-12-03, D23-D25 2026-12-11, D26-D28 2026-12-12) override the midterm report where they differ; reasons are in
+Decisions D1-D30 (D1-D14 2026-11-11, D15-D22 2026-12-03, D23-D25 2026-12-11, D26-D28 2026-12-12, D29-D30
+2026-12-16) override the midterm report where they differ; reasons are in
 `docs/STATUS.md` ("Decisions and deviations from the midterm report"). All values live in config.yaml.
 - D1: Same budget B of LLM calls per CUT for M1 and M2, and **every call counts, including repair calls**.
   B = 15, k = 2, r = 1.
@@ -73,6 +74,16 @@ Decisions D1-D28 (D1-D14 2026-11-11, D15-D22 2026-12-03, D23-D25 2026-12-11, D26
   survivors at all, M2 stops (no fallback).
 - D28 (2026-12-12): float tolerance line in all four task templates (`*_v4`): "If the function returns a float,
   compare with a tolerance (abs(result - expected) < 1e-6), never with ==."
+- D29 (approved 2026-12-16): output caps raised because the pre-registered D25 rule fired (4 non-degenerate answers
+  cut in the v4 pilot, seed 1; longest uncut more_suite answers 2001/2014 of 2048): suite (m1 suite + m1 more) 4096,
+  repair 1024, kill stays 1024; same for both models.
+- D30 (pre-registered 2026-12-16, before any main run): RQ1 primary metric = final MS per CUT (as in the midterm
+  report). Secondary = area under the MS-vs-calls curve, computed AFTER the run from per-call suites reconstructed
+  from the saved test records (kept files + call_seq of each test's last request) and evaluated with mutmut in a
+  fresh dir; generation is not affected.
+- Paid runs: `spending.max_cost_usd` is a hard cap per output dir (all invocations). Every paid request is written
+  as `pending` to `<out>/spend.jsonl` before it is sent and `completed`/`failed` after; unfinished requests count
+  at their worst case. The pilot needs `--i-approve-paid-call` and prints the estimate first.
 - Development set: HumanEval/64, /32, /96 (prompts were tuned on them). Excluded from the Qwen subset selection;
   closed-model results reported with and without them. Prompts are frozen after the v4 pilot.
 - D7: mutmut status mapping: killed / timeout / segfault / suspicious -> killed (timeout and suspicious

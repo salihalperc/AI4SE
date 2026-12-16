@@ -1,7 +1,7 @@
 # Project Status
 
-Last updated: 2026-12-16 (M5: v4 pilot, seeds 1-3, run and analysed; prompts frozen at v4; D25 cap rule fired,
-proposal D29 waiting for approval; see "M5 — v4 pilot results").
+Last updated: 2026-12-16 (M5: v4 pilot analysed; prompts frozen at v4; D29 caps and D30 RQ1 metric approved;
+closed-model pilot prepared with a hard spend cap, **not run**; see "M5 — D29, D30 and the paid-run guard").
 
 ## Milestones
 
@@ -13,7 +13,7 @@ proposal D29 waiting for approval; see "M5 — v4 pilot results").
 | M2 — mutation runner | done (86eb62d; census fce8751) |
 | M3 — LLM layer | done (47d20ce) |
 | M4 — validation and safety | done (eb0bf59) |
-| M5 — generators M1/M2 | done: code, 3-task pilot v2 (2026-12-03 to 12-11) and v3 (2026-12-11) run and analysed; D26-D28 applied (2026-12-12); v4 pilot seeds 1-3 run (2026-12-12) and analysed (2026-12-16); prompts frozen at v4; D29 (caps) open |
+| M5 — generators M1/M2 | done: code, 3-task pilot v2 (2026-12-03 to 12-11) and v3 (2026-12-11) run and analysed; D26-D28 applied (2026-12-12); v4 pilot seeds 1-3 run (2026-12-12) and analysed (2026-12-16); prompts frozen at v4; D29/D30 approved; Haiku pilot (dev set, seed 1) prepared, not run |
 | M6 — experiment runner | not started |
 | M7 — analysis | not started |
 | M8 — own code quality + docs | not started |
@@ -108,6 +108,52 @@ to the GitHub noreply address with `git filter-repo --mailmap`; trees verified i
 commits, force-pushed with a lease). The old hashes were 389742f, 8abe732, 925ff18, d8f5a80, 2ae2e02,
 59f0068, 9b869aa.
 
+## M5 — D29, D30 and the paid-run guard (2026-12-16)
+
+| ID | Decision | Reason |
+|---|---|---|
+| D29 | Output caps: suite (m1 suite + m1 more) **4096**, repair **1024**, kill stays **1024**; same for both models (`generation.output_caps`). | The pre-registered D25 rule fired in the v4 pilot: 4 non-degenerate answers cut in seed 1 (HumanEval/96, hardcoded lists of 168 primes); the longest uncut more_suite answers used 2001 and 2014 of 2048 tokens. Details in "M5 — v4 pilot results". |
+| D30 | **Pre-registered before any main run.** RQ1 primary metric = final MS per CUT (as in the midterm report). Secondary = area under the MS-vs-calls curve. It is computed **after** the run, from per-call suites rebuilt from the saved test records (kept files + the call_seq of each test's last request) and evaluated with mutmut in a fresh dir. Generation is not affected. | The feasibility check on the v4 pilot reconstructed the logged suite sizes in 50 of 50 checks. Extra mutmut cost at census timings is about 1.4 h (M1) + 1.1 h (M2) for 164 CUTs × 3 seeds, at most 4 h per part; generated suites can be up to 44× slower than M0. On 2 of 3 dev tasks M2's targeting ends after 3-6 calls, so final MS alone cannot show whether M2 gets there with fewer calls. |
+
+**Paid-run guard (implemented, tested with a fake SDK; no paid call made).**
+- `config.yaml` `spending.max_cost_usd: 1.00`: a hard cap per output dir, counting all invocations together, so a
+  resumed run keeps counting.
+- `mgtg.llm.spend.SpendLedger` writes `<out>/spend.jsonl`:
+  - **Before** every paid request it computes the request's worst-case cost. The input bound is prompt + schema
+    UTF-8 bytes (byte-level BPE: tokens ≤ bytes) + 2000 tokens of overhead; the output bound is the request's cap.
+  - If spend + worst case would exceed the cap, it writes `refused`, raises `SpendCapReached`, and sends nothing.
+  - Otherwise it writes `pending` (flushed + fsync), and after the answer `completed` (reported tokens and cost)
+    or `failed`.
+  - Spend = actual cost of completed requests + worst case of every request without a `completed` line. That
+    covers requests interrupted mid-flight and failed requests, where it is unknown whether they were billed.
+  - Cache replays are not sent and cost nothing.
+- `AnthropicClient` takes an optional `spend_ledger`. The ledger id and cost go into `provider_meta`. Cached log
+  lines repeat the original values, so the cost report reads the ledger, not the logs.
+- `pilot --provider closed` (cell labels `m1_closed_s<seed>`) runs in this order:
+  1. Pre-flight: `ANTHROPIC_API_KEY` set in the environment or `.env`. If not, it prints one line and exits 2;
+     the value is never printed.
+  2. Prints the estimate: calls, input/output tokens and USD. The upper bound has every call sent at the largest
+     cap, with input = the largest observed prompt in bytes + allowance. The realistic figure comes from the live
+     calls of the v4 Qwen pilot, mean over seeds.
+  3. Without `--i-approve-paid-call`: exit 3, nothing sent, no output dir created.
+  4. When the cap refuses a request: the run stops with exit 4. Finished cells stay, `attempts.jsonl` gets
+     `aborted_spend_cap`, and the same command (after raising the cap) resumes the unfinished cell. The
+     report/`summary.json` gain a spend section.
+- Estimate for the dev-set pilot (3 tasks × M1 + M2, B = 15, prices from config): upper bound 90 calls,
+  1,033,680 input / 368,640 output tokens, **$0.2877**; realistic (Qwen proxy) 83 calls, 124,846 / 20,858 tokens,
+  **$0.0229**; cap $1.00. Printed by the command itself; not stored in `results/`.
+- Tests: `tests/test_spend.py` (22): prices and long-context tier, ledger states, interrupted/failed/refused
+  requests, crash-cut ledger line, client order (pending before send, completed after), refusal sends nothing,
+  format repairs charged, cache hits free, the three SDK error types, and the pilot paths (no key → one line;
+  no approval → estimate only; cap reached mid-cell → exit 4, M0 kept, resume after raising the cap, spend equals
+  the sum of the fake responses).
+- Two existing D25 tests now read the caps from `config.yaml` instead of the old literals (2048/512). The literal D29
+  values are checked once in `test_spend.py`. Full suite: **343 pass** (321 before); total branch coverage 96%,
+  `spend.py` 99%, `pilot.py` 95%.
+
+**Next (needs your go-ahead for the paid run, CLAUDE.md rule 4):** closed-model pilot on the development set,
+seed 1, into `results/m5_pilot_haiku_s1`. `.env` with `ANTHROPIC_API_KEY` does not exist yet.
+
 ## M5 — v4 pilot results (2026-12-16)
 
 Runs: `results/m5_pilot_v4_s1`, `_s2`, `_s3` (same 3 tasks, run seeds 1, 2, 3, qwen2.5-coder:7b, v4 prompts, D24-D28,
@@ -127,7 +173,11 @@ files only (no model calls, no test runs, no mutmut runs):
   (36, 36, 38 of 48), the same at the end of targeting and at the end of the budget. v3's HumanEval/64 M2 16/21 did not
   recur in any v4 seed.
 - **M2 killed 1 of 26 targets** (seed 1: 0/8, seed 2: 1/10, seed 3: 0/8). 15 were missed (kept, D3), 10 rejected.
-  v3, seed 1: 0/12. D26 did not raise the kill rate measurably in this pilot.
+  v3, seed 1: 0/12. **v4 shows no measurable effect of D26.** HumanEval/64 (M2 20/21 in every v4 seed, against
+  16/21 in v3) did not improve because of kill tests in general. Per seed, from the round measurements in the
+  M2 cells: seed 1 was already 20/21 after the initial suite; in seed 3 a test that *missed* its target (#2)
+  killed 4 other survivors (5 → 1). Only in seed 2 did the one accepted kill test (target #13) kill 4 survivors,
+  #13 included (5 → 1). M1 reaches the same 20/21 in all three seeds.
 - Calls per phase, M2. HumanEval/64 and /96: targeting ends after 3-6 calls (`all_survivors_targeted`; only 1-2
   survivors), and 9-12 fallback calls follow (D27). HumanEval/32: targeting uses all of B, with no fallback. Over
   the 9 M2 cells: initial 22, targeting 48, fallback 65 calls. So on 2 of 3 tasks, M2 spends most of B like M1.
@@ -144,8 +194,11 @@ tokens. Two of the lists in M1 call 13 are wrong (`count_up_to(10000)` and `coun
 below 1000). The rule ("a non-degenerate answer cut off → raise the cap for that purpose") **fires for more_suite
 and repair**. The longest more_suite answers that were not cut off also used 2001 and 2014 of 2048 tokens. Other
 purposes: max 495 (suite, cap 2048), 213 (kill, cap 1024), 169 (repair, cap 512).
-**Proposal D29 (not applied, needs approval):** more_suite cap 2048 → 4096, repair cap 512 → 1024 (initial_suite
-2048 and kill 1024 unchanged), same for both models. Cost: only answers that would have been cut get longer
+**D29 (approved 2026-12-16, applied):** suite cap (m1 suite and m1 more) 2048 → 4096, repair 512 → 1024, kill
+stays 1024, same for both models (`generation.output_caps`). Reason: the pre-registered D25 rule fired (4
+non-degenerate answers cut in seed 1; longest uncut answers 2001/2014 of 2048). The proposal text below is kept
+as it was written.
+Proposal as written: Cost: only answers that would have been cut get longer
 (open model: 0.11-0.17 s per output token in the 4 cut-off calls). On Haiku, output tokens are billed only when
 generated. Alternative: keep the caps and report the 4 cut-offs as a D24 loss (2 of 27 pilot cells affected).
 
@@ -167,8 +220,8 @@ HumanEval/64, /32, /96**: excluded from the Qwen subset selection in M6; closed-
 without them.
 
 **Open decisions (not acted on):**
-1. D29 caps (above): approve, change, or keep the caps.
-2. Per-call MS reconstruction: implement as a post-run analysis step (M7)? Needed for "MS vs calls" curves and for an
+1. (closed 2026-12-16) D29 caps approved: suite 4096, repair 1024, kill 1024.
+2. (decided 2026-12-16 as D30) Per-call MS reconstruction: implement as a post-run analysis step (M7)? Needed for "MS vs calls" curves and for an
    M1-vs-M2 comparison at equal calls when M2's targeting ends early.
 3. M2's kill rate stays near 0 with the open model (1/26). This is a result for RQ1/RQ3, not a reason to change the
    frozen prompts.
@@ -573,7 +626,10 @@ Decided on 2026-11-11 after the kick-off review. They override Section VIII of t
 - (closed 2026-12-12) v3 pilot run and compared with v2; see "M5 — v3 pilot results".
 - (closed 2026-12-12) M2 kill rate 0/12 in v3: decided as D26-D28; v4 pilot with seeds 1-3 next.
 - (closed 2026-12-16) v4 pilot run and analysed; prompts frozen at v4; see "M5 — v4 pilot results".
-- D29 output caps (more_suite 4096, repair 1024) proposed after the D25 check on the v4 pilot: waiting for approval.
+- (closed 2026-12-16) D29 output caps approved and applied (suite 4096, repair 1024, kill 1024).
+- D30 secondary metric (AUC of MS vs calls): implement the post-run reconstruction + mutmut step in M7.
+- Closed-model pilot (dev set, seed 1, `results/m5_pilot_haiku_s1`): prepared, not run; needs `.env` and go-ahead.
+- D25 re-check after the first Haiku calls (now with the D29 caps).
 - D27 with zero survivors: M2 stops without the fallback (interpretation, to confirm).
 - M6: exclude the development set (HumanEval/64, /32, /96) from the Qwen subset selection; report closed-model
   results with and without it.

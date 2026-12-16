@@ -19,7 +19,7 @@ def documented_defaults(model_cfg) -> dict | None:
 
 
 def make_client(cfg: Config, which: Which, logger: RunLogger | None, base_dir: Path,
-                use_cache: bool = True, sdk_client=None) -> LLMClient:
+                use_cache: bool = True, sdk_client=None, spend_ledger=None) -> LLMClient:
     cache = ResponseCache(base_dir / cfg.paths.cache / which) if use_cache else None
     if which == "open":
         m = cfg.models.open
@@ -33,8 +33,16 @@ def make_client(cfg: Config, which: Which, logger: RunLogger | None, base_dir: P
     return AnthropicClient(
         model=m.model, max_tokens=m.max_tokens, thinking=m.thinking, effort=m.effort,
         timeout_s=cfg.timeouts_s.llm_request, logger=logger, cache=cache, sdk_client=sdk_client,
-        documented_defaults=documented_defaults(m),
+        documented_defaults=documented_defaults(m), spend_ledger=spend_ledger,
     )
+
+
+def api_key_present(base_dir: Path) -> bool:
+    """True if ANTHROPIC_API_KEY is set (environment, or `.env` loaded here). The value is never returned."""
+    import os
+
+    _load_dotenv(base_dir)
+    return bool(os.environ.get("ANTHROPIC_API_KEY", "").strip())
 
 
 def _load_dotenv(base_dir: Path) -> None:

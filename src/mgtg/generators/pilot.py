@@ -1,7 +1,9 @@
-"""M5 pilot: M0, M1 and M2 on a seeded-random sample of HumanEval tasks with the open model (Ollama).
+"""M5 pilot: M0, M1 and M2 on a seeded-random sample of HumanEval tasks, open (Ollama) or closed model.
 
     python -m mgtg.generators.pilot                 # run (resumable: finished cells are skipped) + report
     python -m mgtg.generators.pilot --report-only   # rebuild table/projections from the saved files
+    python -m mgtg.generators.pilot --provider closed ...                        # pre-flight + estimate only
+    python -m mgtg.generators.pilot --provider closed ... --i-approve-paid-call  # paid run
 
 Task selection (pilot rule): candidates are the census CUTs (results/m2_census.json) with MS(M0) < 1 and
 at least N = analysis.min_mutants_N mutants; `--n-tasks` of them are drawn with random.Random(select_seed)
@@ -18,7 +20,13 @@ starts again under the new run_id; its calls replay from the response cache, and
 moved to <workspace>/gen/_interrupted/<old run_id>/<label>/. The old logs stay in results/runs/<old run_id>/.
 A lock on <out> refuses a second pilot running at the same time.
 
-Only the open model is used here; this script never calls the paid API.
+Closed model (paid, CLAUDE.md rule 4): pre-flight checks that ANTHROPIC_API_KEY is set (environment or `.env`;
+never printed), then prints the estimated calls, tokens and dollar cost (upper bound: every call at its output
+cap; realistic: the v4 open-model pilot's live-call token counts for the same tasks), and refuses to run without
+`--i-approve-paid-call`. During the run every paid request goes through a spend ledger (`<out>/spend.jsonl`,
+`mgtg.llm.spend`) with the hard cap `spending.max_cost_usd` for the output dir (all invocations together). If
+the next request could exceed the cap, the run stops cleanly: finished cells are kept, the unfinished cell is
+resumed by the same command (after raising the cap).
 """
 
 from __future__ import annotations
@@ -45,13 +53,18 @@ from mgtg.generators.common import GEN_ROOT, GenContext, GenSettings, score_run
 from mgtg.generators.m1_baseline import run_m1
 from mgtg.generators.m2_mutation_guided import run_m2
 from mgtg.llm.base import RunLogger
-from mgtg.llm.factory import documented_defaults, make_client
+from mgtg.llm.factory import api_key_present, documented_defaults, make_client
+from mgtg.llm.spend import SpendCapReached, SpendLedger, request_cost_usd, summarize
 from mgtg.mutation.runner import run_mutmut
 from mgtg.subjects.humaneval import workspace_dirname
 from mgtg.subjects.workspace import M0_TESTS_DIR
 from mgtg.validate.ast_filter import FilterPolicy
 
 METHODS = ("M0", "M1", "M2")
+EXIT_SPEND_CAP = 4
+EXIT_NOT_APPROVED = 3
+EXIT_NO_KEY = 2
+DEFAULT_ESTIMATE_FROM = ("results/m5_pilot_v4_s1", "results/m5_pilot_v4_s2", "results/m5_pilot_v4_s3")
 
 
 # ------------------------------------------------------------------------------------------ selection
@@ -132,8 +145,8 @@ class OutLock:
         self._fh.close()
 
 
-def cell_label(method: str, seed: int) -> str:
-    return f"{method.lower()}_open_s{seed}"
+def cell_label(method: str, seed: int, which: str = "open") -> str:
+    return f"{method.lower()}_{which}_s{seed}"
 
 
 def unfinished_attempts(attempts: Path, cell_key: str) -> list[dict[str, Any]]:
@@ -159,18 +172,25 @@ def set_aside_partial(ws: Path, attempt: dict[str, Any]) -> Path | None:
 
 
 def run_gen_cell(method: str, ws: Path, meta: dict, cfg, base: Path, seed: int, run_dir: Path,
-                 B: int | None, reference, use_cache: bool) -> dict[str, Any]:
-    label = cell_label(method, seed)
+                 B: int | None, reference, use_cache: bool, which: str = "open",
+                 ledger: SpendLedger | None = None) -> dict[str, Any]:
+    label = cell_label(method, seed, which)
     logger = RunLogger(run_dir / f"{ws.name}__{method}")
-    client = make_client(cfg, "open", logger, base, use_cache=use_cache)
+    extra = {"spend_ledger": ledger} if ledger is not None else {}
+    client = make_client(cfg, which, logger, base, use_cache=use_cache, **extra)
     ctx = GenContext(workspace=ws, cut_id=meta["task_id"], entry_point=meta["entry_point"], client=client,
                      policy=FilterPolicy.from_config(cfg.validation), settings=GenSettings.from_config(cfg, seed, B),
                      logger=logger, label=label, run_id=run_dir.name, reference_run=reference)
     return (run_m1 if method == "M1" else run_m2)(ctx)
 
 
+def spend_ledger_for(cfg, out: Path, run_id: str | None = None) -> SpendLedger:
+    return SpendLedger(out / "spend.jsonl", cfg.spending.max_cost_usd, cfg.prices_usd_per_mtok.closed, run_id)
+
+
 def run_pilot(cfg, base: Path, out: Path, selection: dict, seed: int, B: int | None, use_cache: bool,
-              force: bool = False, log=print, run_id: str | None = None) -> None:
+              force: bool = False, log=print, run_id: str | None = None, which: str = "open") -> str:
+    """Returns "done", or "spend_cap" if a paid request was refused by the hard cap (finished cells kept)."""
     cells_dir = out / "cells"
     cells_dir.mkdir(parents=True, exist_ok=True)
     run_id = run_id or new_run_id()
@@ -178,6 +198,7 @@ def run_pilot(cfg, base: Path, out: Path, selection: dict, seed: int, B: int | N
     attempt_log = RunLogger(out)
     run_dir = base / cfg.paths.results / "runs" / run_id
     ws_root = base / cfg.paths.workspaces / "humaneval"
+    ledger = spend_ledger_for(cfg, out, run_id) if which == "closed" else None
     for i, name in enumerate(selection["chosen"], 1):
         ws = ws_root / name
         meta = json.loads((ws / "meta.json").read_text(encoding="utf-8"))
@@ -192,7 +213,7 @@ def run_pilot(cfg, base: Path, out: Path, selection: dict, seed: int, B: int | N
                 cell, reference = run_m0_cell(ws, cfg)
                 cell.update(cut_id=meta["task_id"], cell="m0")
             else:
-                label = cell_label(method, seed)
+                label = cell_label(method, seed, which)
                 cell_key = f"{name}__{method}"
                 previous = unfinished_attempts(attempts, cell_key)
                 for old in previous:
@@ -203,7 +224,15 @@ def run_pilot(cfg, base: Path, out: Path, selection: dict, seed: int, B: int | N
                          "suite_dir": f"{GEN_ROOT}/{run_id}/{label}",
                          "log_dir": (run_dir / cell_key).relative_to(base).as_posix()}
                 attempt_log.log("attempts", {"event": "started", **event, "ts": _now()})
-                cell = run_gen_cell(method, ws, meta, cfg, base, seed, run_dir, B, reference, use_cache)
+                try:
+                    cell = run_gen_cell(method, ws, meta, cfg, base, seed, run_dir, B, reference, use_cache,
+                                        which, ledger)
+                except SpendCapReached as exc:
+                    attempt_log.log("attempts", {"event": "aborted_spend_cap", **event, "ts": _now(),
+                                                 "reason": str(exc)})
+                    log(f"[{i}/{len(selection['chosen'])}] {name} {method}: STOPPED, {exc}. Finished cells are "
+                        f"kept; this cell is not finished and restarts when the same command is run again.")
+                    return "spend_cap"
                 dest = out / "suites" / name / cell["cell"]
                 if dest.exists():
                     shutil.rmtree(dest)
@@ -218,6 +247,101 @@ def run_pilot(cfg, base: Path, out: Path, selection: dict, seed: int, B: int | N
             f = cell["final"]
             log(f"[{i}/{len(selection['chosen'])}] {name} {method}: ms={f.get('ms')} "
                 f"calls={cell.get('llm', {}).get('calls', '-')} {time.monotonic() - t0:.0f}s")
+    return "done"
+
+
+# ---------------------------------------------------------------------------------- paid-run estimate
+
+def _live_calls(base: Path, cell: dict) -> list[dict] | None:
+    path = base / cell.get("log_dir", "") / "llm_calls.jsonl"
+    if not cell.get("log_dir") or not path.exists():
+        return None
+    calls = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+    return [c for c in calls if not c.get("cached")]
+
+
+def paid_estimate(cfg, base: Path, tasks: list[str], B: int, sources: list[Path]) -> dict[str, Any]:
+    """Estimated calls, tokens and USD for a closed-model pilot over `tasks` (M1 + M2 cells).
+
+    Upper bound: every one of the 2 x B calls per task is sent (no cache replay) and uses the largest output cap;
+    input per call = the largest prompt of that task in the source pilots' logs, in UTF-8 bytes (>= tokens), plus
+    the largest response schema in bytes and the ledger's overhead allowance (the closed model's prompts may grow
+    past the open model's, so this bound is a planning figure; the hard cap is the guarantee). Realistic: the live (not cached) calls of the source pilots for the same
+    task and method, mean over the source pilots that have the cell (open-model tokenizer and answer lengths:
+    a proxy, not a measurement of the closed model)."""
+    from mgtg.llm.dto import GeneratedTest, KillMutantResponse, TestSuiteResponse, wire_schema
+    from mgtg.llm.spend import INPUT_OVERHEAD_TOKENS
+    schema_bytes = max(len(json.dumps(wire_schema(m)).encode("utf-8"))
+                       for m in (TestSuiteResponse, KillMutantResponse, GeneratedTest))
+    price = cfg.prices_usd_per_mtok.closed
+    max_cap = max(cfg.generation.output_caps.model_dump().values())
+    per_task: list[dict[str, Any]] = []
+    for ws in tasks:
+        max_prompt_bytes = None
+        real: dict[str, list[tuple[int, int, int]]] = {"M1": [], "M2": []}
+        for src in sources:
+            for m in ("M1", "M2"):
+                p = src / "cells" / f"{ws}__{m}.json"
+                if not p.exists():
+                    continue
+                cell = json.loads(p.read_text(encoding="utf-8"))
+                live = _live_calls(base, cell)
+                if live is None:
+                    continue
+                real[m].append((len(live), sum(c["input_tokens"] or 0 for c in live),
+                                sum(c["output_tokens"] or 0 for c in live)))
+                for c in live:
+                    b = sum(len(x["content"].encode("utf-8")) for x in c["messages"])
+                    max_prompt_bytes = b if max_prompt_bytes is None else max(max_prompt_bytes, b)
+        row: dict[str, Any] = {"workspace": ws, "upper": None, "realistic": {}}
+        calls_up = 2 * B
+        if max_prompt_bytes is not None:
+            in_up = max_prompt_bytes + schema_bytes + INPUT_OVERHEAD_TOKENS
+            row["upper"] = {"calls": calls_up, "input_tokens": calls_up * in_up, "output_tokens": calls_up * max_cap,
+                            "usd": calls_up * request_cost_usd(price, in_up, max_cap),
+                            "max_prompt_bytes_observed": max_prompt_bytes}
+        for m, xs in real.items():
+            if xs:
+                n = len(xs)
+                calls, tin, tout = (sum(x[i] for x in xs) / n for i in range(3))
+                row["realistic"][m] = {"calls": calls, "input_tokens": tin, "output_tokens": tout,
+                                       "usd": (tin * price.input + tout * price.output) / 1e6, "n_sources": n}
+        per_task.append(row)
+    known_up = [r["upper"] for r in per_task if r["upper"]]
+    known_re = [v for r in per_task for v in r["realistic"].values()]
+    tot = lambda xs, k: sum(x[k] for x in xs)   # noqa: E731
+    return {
+        "tasks": tasks, "B": B, "max_output_cap": max_cap, "sources": [str(s) for s in sources],
+        "per_task": per_task,
+        "upper": ({k: tot(known_up, k) for k in ("calls", "input_tokens", "output_tokens", "usd")}
+                  if len(known_up) == len(per_task) else None),
+        "realistic": ({k: tot(known_re, k) for k in ("calls", "input_tokens", "output_tokens", "usd")}
+                      if all(len(r["realistic"]) == 2 for r in per_task) else None),
+        "max_cost_usd": cfg.spending.max_cost_usd,
+        "prices": {"input": price.input, "output": price.output},
+    }
+
+
+def render_estimate(est: dict[str, Any], model: str) -> str:
+    def line(label, d):
+        if d is None:
+            return f"{label}: TBD (no source logs for every task)"
+        return (f"{label}: {d['calls']:.0f} calls, {d['input_tokens']:,.0f} input tokens, "
+                f"{d['output_tokens']:,.0f} output tokens, ${d['usd']:.4f}")
+    lines = [f"Paid-run estimate, {model}, {len(est['tasks'])} tasks x (M1 + M2), B = {est['B']} "
+             f"(prices per 1M tokens: input ${est['prices']['input']}, output ${est['prices']['output']}):",
+             "  " + line("upper bound (every call sent, at the largest output cap "
+                         f"{est['max_output_cap']}; input = largest observed prompt in bytes + allowance)", est["upper"]),
+             "  " + line("realistic (live calls of the v4 open-model pilot for these tasks, mean over seeds; "
+                         "open-model tokenizer, a proxy)", est["realistic"])]
+    for r in est["per_task"]:
+        re_ = ", ".join(f"{m} {v['calls']:.1f} calls ${v['usd']:.4f}" for m, v in r["realistic"].items()) or "TBD"
+        up = f"${r['upper']['usd']:.4f}" if r["upper"] else "TBD"
+        lines.append(f"    {r['workspace']}: upper {up}; realistic {re_}")
+    lines.append(f"  hard cap (spending.max_cost_usd, whole output dir): ${est['max_cost_usd']:.2f}")
+    if est["upper"] and est["upper"]["usd"] > est["max_cost_usd"]:
+        lines.append("  note: the upper bound exceeds the cap; the run stops cleanly if the cap is reached.")
+    return "\n".join(lines)
 
 
 # -------------------------------------------------------------------------------------------- report
@@ -381,6 +505,20 @@ def _usd(x) -> str:
     return "TBD" if x is None else f"${x:.2f}"
 
 
+def spend_report(out: Path, max_cost_usd: float | None) -> tuple[dict[str, Any] | None, str]:
+    path = out / "spend.jsonl"
+    if not path.exists():
+        return None, ""
+    recs = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+    s = summarize(recs, max_cost_usd)
+    text = (f"\nSpend (from spend.jsonl): {s['requests_sent']} paid requests sent, {s['completed']} completed "
+            f"({s['input_tokens']:,} input / {s['output_tokens']:,} output tokens, ${s['actual_usd']:.4f}); "
+            f"{s['interrupted']} interrupted and {s['failed']} failed, counted at their worst case "
+            f"${s['unfinished_worst_case_usd']:.4f}; total ${s['spent_usd']:.4f} of the ${max_cost_usd:.2f} cap; "
+            f"{s['refused']} request(s) refused by the cap.\n")
+    return s, text
+
+
 def report(cfg, base: Path, out: Path) -> str:
     selection = json.loads((out / "selection.json").read_text(encoding="utf-8"))
     census = json.loads((base / cfg.paths.results / "m2_census.json").read_text(encoding="utf-8"))
@@ -388,21 +526,28 @@ def report(cfg, base: Path, out: Path) -> str:
     rows = table_rows(cells, selection["chosen"])
     proj = projections(cells, census, cfg)
     text = render_table(rows, proj, selection)
+    spend, spend_text = spend_report(out, cfg.spending.max_cost_usd)
+    text += spend_text
     (out / "summary.json").write_text(json.dumps({"generated_from": "results files under " + str(out.relative_to(base)),
-                                                  "rows": rows, "projections": proj}, indent=2), encoding="utf-8")
+                                                  "rows": rows, "projections": proj, "spend": spend}, indent=2),
+                                      encoding="utf-8")
     (out / "table.md").write_text(text, encoding="utf-8")
     return text
 
 
-def _run(args, argv, cfg, base: Path, out: Path) -> None:
-    run_id = new_run_id()
+def make_selection(args, cfg, base: Path) -> dict[str, Any]:
     if args.tasks:
-        selection = {"rule": "explicit --tasks", "select_seed": None, "n_candidates": len(args.tasks),
-                     "candidates": [workspace_dirname(t) for t in args.tasks],
-                     "chosen": [workspace_dirname(t) for t in args.tasks]}
-    else:
-        census = json.loads((base / cfg.paths.results / "m2_census.json").read_text(encoding="utf-8"))
-        selection = select_tasks(census, cfg.analysis.min_mutants_N, args.n_tasks, args.select_seed)
+        return {"rule": "explicit --tasks", "select_seed": None, "n_candidates": len(args.tasks),
+                "candidates": [workspace_dirname(t) for t in args.tasks],
+                "chosen": [workspace_dirname(t) for t in args.tasks]}
+    census = json.loads((base / cfg.paths.results / "m2_census.json").read_text(encoding="utf-8"))
+    return select_tasks(census, cfg.analysis.min_mutants_N, args.n_tasks, args.select_seed)
+
+
+def _run(args, argv, cfg, base: Path, out: Path, selection: dict) -> str:
+    run_id = new_run_id()
+    which = args.provider
+    mcfg = getattr(cfg.models, which)
     write_atomic(out / "selection.json", json.dumps(selection, indent=2))
     manifest = {
         "run_id": run_id, "started_at": _now(),
@@ -410,17 +555,23 @@ def _run(args, argv, cfg, base: Path, out: Path) -> None:
         "git_commit": _git_commit(base),
         "config_sha256": hashlib.sha256(args.config.read_bytes()).hexdigest(),
         "python": platform.python_version(), "platform": platform.platform(),
-        "model": cfg.models.open.model, "ollama_version": _ollama_version(cfg.models.open.base_url),
+        "provider": mcfg.provider, "model": mcfg.model,
+        "ollama_version": _ollama_version(cfg.models.open.base_url) if which == "open" else None,
         "seed": args.seed, "B": args.B if args.B is not None else cfg.budget.B, "k": cfg.budget.k,
         "r": cfg.budget.r, "tests_per_call": cfg.generation.tests_per_call, "cache": not args.no_cache,
         "temperature": cfg.generation.temperature,
-        "documented_sampling_defaults": documented_defaults(cfg.models.open),
+        "documented_sampling_defaults": documented_defaults(mcfg),
+        "output_caps": cfg.generation.output_caps.model_dump(),
     }
+    if which == "closed":
+        manifest.update(thinking=cfg.models.closed.thinking, effort=cfg.models.closed.effort,
+                        prices_usd_per_mtok=cfg.prices_usd_per_mtok.closed.model_dump(),
+                        max_cost_usd=cfg.spending.max_cost_usd, paid_call_approved_flag=True)
     mpath = out / "manifest.json"   # one entry per invocation, so resumed runs stay traceable
     history = json.loads(mpath.read_text(encoding="utf-8"))["runs"] if mpath.exists() else []
     write_atomic(mpath, json.dumps({"runs": history + [manifest]}, indent=2))
-    run_pilot(cfg, base, out, selection, args.seed, args.B, use_cache=not args.no_cache, force=args.force,
-              log=lambda s: print(s, flush=True), run_id=run_id)
+    return run_pilot(cfg, base, out, selection, args.seed, args.B, use_cache=not args.no_cache, force=args.force,
+                     log=lambda s: print(s, flush=True), run_id=run_id, which=which)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -429,7 +580,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, default=None, help="default: <results>/m5_pilot")
     ap.add_argument("--n-tasks", type=int, default=10)
     ap.add_argument("--select-seed", type=int, default=1)
-    ap.add_argument("--seed", type=int, default=1, help="generation seed sent to Ollama")
+    ap.add_argument("--seed", type=int, default=1, help="generation seed (sent to Ollama; logged only for Anthropic)")
+    ap.add_argument("--provider", choices=["open", "closed"], default="open",
+                    help="open = Ollama (default); closed = Anthropic, paid (needs --i-approve-paid-call)")
+    ap.add_argument("--i-approve-paid-call", action="store_true",
+                    help="required for --provider closed; without it only the pre-flight and estimate run")
+    ap.add_argument("--estimate-from", type=Path, nargs="*", default=None,
+                    help="pilot dirs whose logs give the realistic token estimate (default: the v4 pilot seeds)")
     ap.add_argument("--tasks", nargs="*", help="explicit task ids instead of the seeded selection (dry runs)")
     ap.add_argument("--B", type=int, default=None, help="override the budget (dry runs only)")
     ap.add_argument("--no-cache", action="store_true")
@@ -440,12 +597,24 @@ def main(argv: list[str] | None = None) -> int:
     cfg = load_config(args.config)
     base = args.config.resolve().parent
     out = (args.out if args.out else base / cfg.paths.results / "m5_pilot").resolve()
+    if not args.report_only and args.provider == "closed":
+        if not api_key_present(base):
+            print("ANTHROPIC_API_KEY is not set (environment or .env): no paid call made.")
+            return EXIT_NO_KEY
+        selection = make_selection(args, cfg, base)
+        sources = [(p if p.is_absolute() else base / p) for p in map(Path, args.estimate_from or DEFAULT_ESTIMATE_FROM)]
+        est = paid_estimate(cfg, base, selection["chosen"], args.B if args.B is not None else cfg.budget.B, sources)
+        print(render_estimate(est, cfg.models.closed.model), flush=True)
+        if not args.i_approve_paid_call:
+            print("Refusing to call the paid API without --i-approve-paid-call (nothing was sent).")
+            return EXIT_NOT_APPROVED
     out.mkdir(parents=True, exist_ok=True)
+    status = "done"
     if not args.report_only:
         with OutLock(out):
-            _run(args, argv, cfg, base, out)
+            status = _run(args, argv, cfg, base, out, make_selection(args, cfg, base))
     print(report(cfg, base, out))
-    return 0
+    return EXIT_SPEND_CAP if status == "spend_cap" else 0
 
 
 if __name__ == "__main__":

@@ -231,6 +231,7 @@ longer than the cap. Headroom also nearly ran out elsewhere in seed 1: the longe
 
 **Not applied yet:** the caps were not changed. This is a change to the experimental setup (config.yaml,
 new D29), so it needs approval. Proposal in STATUS.md.
+**Update 2026-12-16:** D29 approved and applied: suite 4096, repair 1024, kill 1024 (STATUS.md).
 
 ### Feasibility of per-call MS for M1 (and M2 between rounds / in fallback)
 

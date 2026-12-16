@@ -644,10 +644,11 @@ def _json_suite() -> str:
 
 def test_d25_config_caps_per_purpose():
     s = GenSettings.from_config(CFG, seed=1)
-    assert s.output_caps == {"suite": 2048, "kill": 1024, "repair": 512}
-    assert s.output_cap_for("initial_suite") == s.output_cap_for("more_suite") == 2048
-    assert s.output_cap_for("kill_mutant") == 1024
-    assert s.output_cap_for("repair_kill") == s.output_cap_for("repair_more") == s.output_cap_for("repair_initial") == 512
+    caps = CFG.generation.output_caps   # values: D25, raised by D29 (checked in test_spend.py)
+    assert s.output_caps == caps.model_dump()
+    assert s.output_cap_for("initial_suite") == s.output_cap_for("more_suite") == caps.suite
+    assert s.output_cap_for("kill_mutant") == caps.kill
+    assert s.output_cap_for("repair_kill") == s.output_cap_for("repair_more") == s.output_cap_for("repair_initial") == caps.repair
 
 
 @pytest.mark.parametrize("which", ["open", "closed"])
@@ -673,7 +674,8 @@ def test_d25_per_purpose_caps_reach_both_clients(ws, tmp_path, which, monkeypatc
     for purpose in ("initial_suite", "more_suite", "kill_mutant", "repair_kill", "repair_more"):
         ctx.call([{"role": "user", "content": purpose}], TestSuiteResponse, purpose=purpose, prompt=tpl)
     sent = get_sent()
-    assert sent == [2048, 2048, 1024, 512, 512]
+    caps = CFG.generation.output_caps
+    assert sent == [caps.suite, caps.suite, caps.kill, caps.repair, caps.repair]
     logged = [json.loads(l)[log_key] for l in (ws.parent / "logs" / "m_fake_s1" / "llm_calls.jsonl").read_text().splitlines()]
     assert logged == sent
     # a request without a cap falls back to the client default (D21), so the override does not leak

@@ -1,4 +1,4 @@
-# Experiment configuration. Decisions D1-D28 are recorded in docs/STATUS.md
+# Experiment configuration. Decisions D1-D30 are recorded in docs/STATUS.md
 # ("Deviations from the midterm report") and in CLAUDE.md ("Fixed experimental rules").
 
 budget:
@@ -16,10 +16,11 @@ generation:
   max_targets_per_mutant: 1           # M2 targets each survivor at most once (+ r repairs) (D18)
   # D25 (approved 2026-12-11): output-token cap per call purpose, identical for both models. Format repairs use
   # the cap of the call they repair. Re-check after the v3 pilot and the first Haiku calls.
+  # D29 (approved 2026-12-16): suite 2048 -> 4096, repair 512 -> 1024 (the D25 rule fired in the v4 pilot).
   output_caps:
-    suite: 2048      # m1 suite and m1 more calls (5 tests each)
+    suite: 4096      # m1 suite and m1 more calls (5 tests each)
     kill: 1024       # m2 kill-mutant calls (analysis + one test)
-    repair: 512      # repair calls (one test)
+    repair: 1024     # repair calls (one test)
 
 models:
   open:
@@ -67,6 +68,13 @@ prices_usd_per_mtok:
     long_context_threshold_tokens: 100000
     input_long_context: 0.50
     output_long_context: 2.50
+
+# Hard spending cap for paid (closed-model) runs. One run = one output dir of the pilot/experiment, all its
+# invocations together (a resumed run keeps counting). Ledger: <out>/spend.jsonl. Before every paid request
+# the client adds that request's worst-case cost (input <= prompt bytes + overhead, output = its cap) to the
+# logged spend and refuses the request if the sum would exceed the cap.
+spending:
+  max_cost_usd: 1.00
 
 timeouts_s:
   llm_request: 600  # 2048 output tokens at ~13 tok/s plus a long prompt can exceed 300 s (M5)

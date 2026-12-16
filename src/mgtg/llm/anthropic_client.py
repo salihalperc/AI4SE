@@ -16,7 +16,9 @@ The API key is read by the SDK from the environment (`ANTHROPIC_API_KEY`, loaded
 caller). It is never passed through, stored or logged by this module.
 
 Paid calls: this class makes a real request every time `_complete` runs. Callers must get explicit
-approval first (CLAUDE.md rule 4). Tests inject a fake SDK client.
+approval first (CLAUDE.md rule 4). Tests inject a fake SDK client. With a `spend_ledger`
+(`mgtg.llm.spend.SpendLedger`), every request is checked against the hard cap and written as `pending` before
+it is sent and `completed` / `failed` after; a refused request raises `SpendCapReached` and is not sent.
 """
 
 from __future__ import annotations
@@ -25,6 +27,7 @@ import time
 from typing import Any
 
 from mgtg.llm.base import Completion, LLMClient, LLMError, LLMTimeout, Message
+from mgtg.llm.spend import SpendLedger, input_token_upper_bound
 
 TEMPERATURE_NOTE = ("not sent (D16: provider default sampling for both models; API version 2026-10-21 and "
                     "Claude Haiku 5.5 reject sampling parameters anyway)")
@@ -44,6 +47,7 @@ class AnthropicClient(LLMClient):
         timeout_s: float = 300.0,
         sdk_client: Any | None = None,
         documented_defaults: dict[str, Any] | None = None,
+        spend_ledger: SpendLedger | None = None,
         **kwargs: Any,
     ):
         kwargs.pop("temperature", None)  # never sent, see module docstring
@@ -56,6 +60,7 @@ class AnthropicClient(LLMClient):
         self.effort = effort
         self.timeout_s = timeout_s
         self._sdk = sdk_client  # created lazily so that importing/constructing never needs a key
+        self.spend_ledger = spend_ledger
 
     def _client(self):
         if self._sdk is None:
@@ -92,16 +97,27 @@ class AnthropicClient(LLMClient):
         import anthropic
 
         req = self.build_request(messages, schema)
+        sid = None
+        if self.spend_ledger is not None:   # raises SpendCapReached before anything is sent
+            sid = self.spend_ledger.begin(input_token_upper_bound(messages, schema), req["max_tokens"],
+                                          {"model": self.model})
         start = time.monotonic()
         try:
             resp = self._client().messages.create(**req)
         except anthropic.APIStatusError as exc:
+            self._spend_failed(sid, exc)
             raise LLMError(f"anthropic HTTP {exc.status_code}: {getattr(exc, 'message', exc)}") from exc
         except anthropic.APITimeoutError as exc:   # subclass of APIConnectionError, so it comes first
+            self._spend_failed(sid, exc)
             raise LLMTimeout(f"anthropic request timed out: {exc}") from exc
         except anthropic.APIConnectionError as exc:
+            self._spend_failed(sid, exc)
             raise LLMError(f"anthropic connection error: {exc}") from exc
         latency = time.monotonic() - start
+        cost = None
+        if sid is not None:
+            cost = self.spend_ledger.complete(sid, resp.usage.input_tokens, resp.usage.output_tokens,
+                                              {"stop_reason": resp.stop_reason})
         text = next((b.text for b in resp.content if getattr(b, "type", None) == "text"), "")
         notes = []
         if resp.stop_reason == "max_tokens":
@@ -112,5 +128,10 @@ class AnthropicClient(LLMClient):
         return Completion(
             text=text, input_tokens=resp.usage.input_tokens, output_tokens=resp.usage.output_tokens,
             latency_s=latency, model=resp.model, stop_reason=resp.stop_reason, warnings=tuple(notes),
-            provider_meta={"request_id": getattr(resp, "_request_id", None), "id": getattr(resp, "id", None)},
+            provider_meta={"request_id": getattr(resp, "_request_id", None), "id": getattr(resp, "id", None),
+                           **({"spend_id": sid, "cost_usd": cost} if sid is not None else {})},
         )
+
+    def _spend_failed(self, sid: str | None, exc: Exception) -> None:
+        if sid is not None:
+            self.spend_ledger.fail(sid, f"{type(exc).__name__}: {exc}")
