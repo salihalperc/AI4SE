@@ -1,0 +1,967 @@
+{
+  "cut_id": "HumanEval/96",
+  "method": "M1",
+  "cell": "m1_open_s1",
+  "seed": 1,
+  "provider": "ollama",
+  "model": "qwen2.5-coder:7b",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "budget_exhausted",
+  "calls_per_phase": {
+    "initial": 2,
+    "more": 13
+  },
+  "tests": {
+    "generated": 26,
+    "accepted": 16,
+    "accepted_missed_target": 0,
+    "rejected": 10,
+    "kept": 16,
+    "first_attempt_valid": 14,
+    "final_valid": 16,
+    "valid_after_repair": 2,
+    "repair_calls": 9,
+    "renamed": 0,
+    "reject_reasons": {
+      "original_failed": 9,
+      "truncated": 1
+    }
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 26434,
+    "output_tokens": 7414,
+    "tokens_unknown": false,
+    "cached_calls": 0,
+    "calls_with_warnings": 1,
+    "truncated_calls": 1,
+    "timed_out_calls": 0,
+    "model_latency_s": 877.948,
+    "live_latency_s": 877.948,
+    "cached_latency_s": 0.0,
+    "measured_elapsed_s": 878.014
+  },
+  "timing": {
+    "wall_clock_s": 903.389,
+    "validation_s": 24.019,
+    "mutmut_s": 1.318,
+    "uncached_equivalent_s": 903.389
+  },
+  "suite_dir": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1",
+  "suite_files": [
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_boundary_input.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_empty_input.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_empty_prime_range.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_large_input.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_large_prime.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_multiple_large_primes.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_multiple_primes.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_negative_input.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_no_primes.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_no_primes_in_range.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_odd_number_input.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_one_prime.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_single_non_prime.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_small_input.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_small_range.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_zero_input.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 1.309,
+    "n_mutants": 20,
+    "n_killed": 19,
+    "ms": 0.95,
+    "status_counts": {
+      "killed": 19,
+      "survived": 1
+    },
+    "mutant_status": {
+      "solution.x_count_up_to__mutmut_1": "killed",
+      "solution.x_count_up_to__mutmut_2": "killed",
+      "solution.x_count_up_to__mutmut_3": "killed",
+      "solution.x_count_up_to__mutmut_4": "killed",
+      "solution.x_count_up_to__mutmut_5": "killed",
+      "solution.x_count_up_to__mutmut_6": "killed",
+      "solution.x_count_up_to__mutmut_7": "killed",
+      "solution.x_count_up_to__mutmut_8": "killed",
+      "solution.x_count_up_to__mutmut_9": "killed",
+      "solution.x_count_up_to__mutmut_10": "killed",
+      "solution.x_count_up_to__mutmut_11": "killed",
+      "solution.x_count_up_to__mutmut_12": "killed",
+      "solution.x_count_up_to__mutmut_13": "killed",
+      "solution.x_count_up_to__mutmut_14": "killed",
+      "solution.x_count_up_to__mutmut_15": "killed",
+      "solution.x_count_up_to__mutmut_16": "killed",
+      "solution.x_count_up_to__mutmut_17": "survived",
+      "solution.x_count_up_to__mutmut_18": "killed",
+      "solution.x_count_up_to__mutmut_19": "killed",
+      "solution.x_count_up_to__mutmut_20": "killed"
+    }
+  },
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_empty_input",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_empty_input.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_input",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.22,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_single_prime: assert [] == [2]\n  \n  Right contains one more item: 2\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_prime",
+          "status": "original_failed",
+          "reason": "test_single_prime: assert [] == [2]\n  \n  Right contains one more item: 2\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": "test_single_prime: assert [] == [2]\n  \n  Right contains one more item: 2\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_single_prime",
+          "status": "original_failed",
+          "reason": "test_single_prime: assert [] == [2]\n  \n  Right contains one more item: 2\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.227,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_multiple_primes",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_multiple_primes.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_multiple_primes",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_large_input",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_large_input.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_large_input",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_no_primes",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_no_primes.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_no_primes",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.217,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_single_prime: assert [2] == [2, 3]\n  \n  Right contains one more item: 3\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_prime",
+          "status": "original_failed",
+          "reason": "test_single_prime: assert [] == [2]\n  \n  Right contains one more item: 2\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": "test_single_prime: assert [] == [2]\n  \n  Right contains one more item: 2\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_single_prime",
+          "status": "original_failed",
+          "reason": "test_single_prime: assert [2] == [2, 3]\n  \n  Right contains one more item: 3\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_boundary_input",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_boundary_input.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_boundary_input",
+          "status": "original_failed",
+          "reason": "test_boundary_input: assert [2, 3, 5, 7, 11, 13, ...] == [2, 3, 5, 7, 11, 13, ...]\n  \n  Right contains one more item: 29\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": "test_boundary_input: assert [2, 3, 5, 7, 11, 13, ...] == [2, 3, 5, 7, 11, 13, ...]\n  \n  Right contains one more item: 29\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_boundary_input",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.217,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_negative_input",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_negative_input.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_negative_input",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_one_prime",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_one_prime.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_one_prime",
+          "status": "original_failed",
+          "reason": "test_one_prime: assert [2] == [2, 3]\n  \n  Right contains one more item: 3\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": "test_one_prime: assert [2] == [2, 3]\n  \n  Right contains one more item: 3\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_one_prime",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_zero_input",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_zero_input.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_zero_input",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_single_prime: assert [] == [2]\n  \n  Right contains one more item: 2\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_prime",
+          "status": "original_failed",
+          "reason": "test_single_prime: assert [] == [2]\n  \n  Right contains one more item: 2\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": "test_single_prime: assert [] == [2]\n  \n  Right contains one more item: 2\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_single_prime",
+          "status": "original_failed",
+          "reason": "test_single_prime: assert [] == [2]\n  \n  Right contains one more item: 2\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_multiple_large_primes",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_multiple_large_primes.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_multiple_large_primes",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_prime_at_boundary: assert [2, 3, 5, 7, 11, 13, ...] == [2, 3, 5, 7, 11, 13, ...]\n  \n  Right contains one more item: 101\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_prime_at_boundary",
+          "status": "original_failed",
+          "reason": "test_prime_at_boundary: assert [2, 3, 5, 7, 11, 13, ...] == [2, 3, 5, 7, 11, 13, ...]\n  \n  Right contains one more item: 101\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": "test_prime_at_boundary: assert [2, 3, 5, 7, 11, 13, ...] == [2, 3, 5, 7, 11, 13, ...]\n  \n  Right contains one more item: 101\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_prime_at_boundary",
+          "status": "original_failed",
+          "reason": "test_prime_at_boundary: assert [2, 3, 5, 7, 11, 13, ...] == [2, 3, 5, 7, 11, 13, ...]\n  \n  Right contains one more item: 101\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.227,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_empty_prime_range",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_empty_prime_range.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_prime_range",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.22,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_odd_number_input",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_odd_number_input.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_odd_number_input",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_single_prime: assert [] == [2]\n  \n  Right contains one more item: 2\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_prime",
+          "status": "original_failed",
+          "reason": "test_single_prime: assert [] == [2]\n  \n  Right contains one more item: 2\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.292,
+          "feedback": "test_single_prime: assert [] == [2]\n  \n  Right contains one more item: 2\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_single_prime",
+          "status": "original_failed",
+          "reason": "test_single_prime: assert [] == [2]\n  \n  Right contains one more item: 2\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.259,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_single_non_prime: assert [2] == [2, 3]\n  \n  Right contains one more item: 3\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_non_prime",
+          "status": "original_failed",
+          "reason": "test_single_non_prime: assert [2] == [2, 3]\n  \n  Right contains one more item: 3\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": "test_single_non_prime: assert [2] == [2, 3]\n  \n  Right contains one more item: 3\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_single_non_prime",
+          "status": "original_failed",
+          "reason": "test_single_non_prime: assert [2] == [2, 3]\n  \n  Right contains one more item: 3\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.231,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_large_prime",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_large_prime.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_large_prime",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.229,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_small_input",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_small_input.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_small_input",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_no_primes_in_range",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_no_primes_in_range.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_no_primes_in_range",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.227,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "truncated: the answer was cut off at the output token limit (stop_reason=length); no format repair is sent (D24). Parser said: <root>: Invalid JSON: EOF while parsing a list at line 28 column 3",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "",
+          "status": "truncated",
+          "reason": "the answer was cut off at the output token limit (stop_reason=length); no format repair is sent (D24). Parser said: <root>: Invalid JSON: EOF while parsing a list at line 28 column 3",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.0,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_single_prime: assert [2] == [2, 3]\n  \n  Right contains one more item: 3\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_prime",
+          "status": "original_failed",
+          "reason": "test_single_prime: assert [] == [2]\n  \n  Right contains one more item: 2\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.435,
+          "feedback": "test_single_prime: assert [] == [2]\n  \n  Right contains one more item: 2\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_single_prime",
+          "status": "original_failed",
+          "reason": "test_single_prime: assert [2] == [2, 3]\n  \n  Right contains one more item: 3\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_small_range",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_small_range.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_small_range",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_large_range: assert [2, 3, 5, 7, 11, 13, ...] == [2, 3, 5, 7, 11, 13, ...]\n  \n  Left contains 1061 more items, first extra item: 1009\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_large_range",
+          "status": "original_failed",
+          "reason": "test_large_range: assert [2, 3, 5, 7, 11, 13, ...] == [2, 3, 5, 7, 11, 13, ...]\n  \n  Left contains 1061 more items, first extra item: 1009\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.429,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_large_input_with_no_primes: assert [2, 3, 5, 7, 11, 13, ...] == [2, 3, 5, 7, 11, 13, ...]\n  \n  Left contains 9424 more items, first extra item: 1009\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_large_input_with_no_primes",
+          "status": "original_failed",
+          "reason": "test_large_input_with_no_primes: assert [2, 3, 5, 7, 11, 13, ...] == [2, 3, 5, 7, 11, 13, ...]\n  \n  Left contains 9424 more items, first extra item: 1009\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 16.159,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_single_non_prime",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_single_non_prime.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_non_prime",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.234,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261212T071641Z_m5_pilot_e68fba1d/HumanEval_96__M1",
+  "interrupted_attempts": [],
+  "run_id": "20261212T071641Z_m5_pilot_e68fba1d",
+  "finished_at": "2026-12-12T07:51:31+00:00"
+}

@@ -1,0 +1,952 @@
+{
+  "cut_id": "HumanEval/64",
+  "method": "M1",
+  "cell": "m1_open_s1",
+  "seed": 1,
+  "provider": "ollama",
+  "model": "qwen2.5-coder:7b",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "budget_exhausted",
+  "calls_per_phase": {
+    "initial": 2,
+    "more": 13
+  },
+  "tests": {
+    "generated": 25,
+    "accepted": 14,
+    "accepted_missed_target": 0,
+    "rejected": 11,
+    "kept": 14,
+    "first_attempt_valid": 14,
+    "final_valid": 14,
+    "valid_after_repair": 0,
+    "repair_calls": 10,
+    "renamed": 0,
+    "reject_reasons": {
+      "original_failed": 11
+    }
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 19009,
+    "output_tokens": 2555,
+    "tokens_unknown": false,
+    "cached_calls": 0,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "model_latency_s": 181.997,
+    "live_latency_s": 181.997,
+    "cached_latency_s": 0.0,
+    "measured_elapsed_s": 182.086
+  },
+  "timing": {
+    "wall_clock_s": 191.336,
+    "validation_s": 7.979,
+    "mutmut_s": 1.239,
+    "uncached_equivalent_s": 191.336
+  },
+  "suite_dir": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1",
+  "suite_files": [
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_consecutive_vowels.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_count_vowels.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_count_vowels_uppercase.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_mixed_case_y.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_no_vowels.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_non_alphabetic_characters.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_single_vowel.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_single_y.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_single_y_uppercase.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_y_as_vowel.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_y_at_end.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_y_at_end_uppercase.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_y_not_at_end.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_y_not_at_end_and_vowel.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 1.23,
+    "n_mutants": 21,
+    "n_killed": 20,
+    "ms": 0.9523809523809523,
+    "status_counts": {
+      "killed": 20,
+      "survived": 1
+    },
+    "mutant_status": {
+      "solution.x_vowels_count__mutmut_1": "killed",
+      "solution.x_vowels_count__mutmut_2": "survived",
+      "solution.x_vowels_count__mutmut_3": "killed",
+      "solution.x_vowels_count__mutmut_4": "killed",
+      "solution.x_vowels_count__mutmut_5": "killed",
+      "solution.x_vowels_count__mutmut_6": "killed",
+      "solution.x_vowels_count__mutmut_7": "killed",
+      "solution.x_vowels_count__mutmut_8": "killed",
+      "solution.x_vowels_count__mutmut_9": "killed",
+      "solution.x_vowels_count__mutmut_10": "killed",
+      "solution.x_vowels_count__mutmut_11": "killed",
+      "solution.x_vowels_count__mutmut_12": "killed",
+      "solution.x_vowels_count__mutmut_13": "killed",
+      "solution.x_vowels_count__mutmut_14": "killed",
+      "solution.x_vowels_count__mutmut_15": "killed",
+      "solution.x_vowels_count__mutmut_16": "killed",
+      "solution.x_vowels_count__mutmut_17": "killed",
+      "solution.x_vowels_count__mutmut_18": "killed",
+      "solution.x_vowels_count__mutmut_19": "killed",
+      "solution.x_vowels_count__mutmut_20": "killed",
+      "solution.x_vowels_count__mutmut_21": "killed"
+    }
+  },
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_count_vowels",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_count_vowels.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_count_vowels",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.265,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_count_vowels_uppercase",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_count_vowels_uppercase.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_count_vowels_uppercase",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.216,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_empty_string: IndexError: string index out of range",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_string",
+          "status": "original_failed",
+          "reason": "test_empty_string: IndexError: string index out of range",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": "test_empty_string: IndexError: string index out of range"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_empty_string",
+          "status": "original_failed",
+          "reason": "test_empty_string: IndexError: string index out of range",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.23,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_no_vowels",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_no_vowels.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_no_vowels",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_y_as_vowel",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_y_as_vowel.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_y_as_vowel",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_single_vowel",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_single_vowel.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_vowel",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.296,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_empty_string: IndexError: string index out of range",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_string",
+          "status": "original_failed",
+          "reason": "test_empty_string: IndexError: string index out of range",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.23,
+          "feedback": "test_empty_string: IndexError: string index out of range"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_empty_string",
+          "status": "original_failed",
+          "reason": "test_empty_string: IndexError: string index out of range",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_mixed_case: AssertionError: assert 6 == 10\n +  where 6 = vowels_count('AbEcIdOfUy')",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_mixed_case",
+          "status": "original_failed",
+          "reason": "test_mixed_case: AssertionError: assert 6 == 10\n +  where 6 = vowels_count('AbEcIdOfUy')",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.227,
+          "feedback": "test_mixed_case: AssertionError: assert 6 == 10\n +  where 6 = vowels_count('AbEcIdOfUy')"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_mixed_case",
+          "status": "original_failed",
+          "reason": "test_mixed_case: AssertionError: assert 6 == 10\n +  where 6 = vowels_count('AbEcIdOfUy')",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_y_at_end",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_y_at_end.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_y_at_end",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.216,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_y_not_at_end",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_y_not_at_end.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_y_not_at_end",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_empty_string: IndexError: string index out of range",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_string",
+          "status": "original_failed",
+          "reason": "test_empty_string: IndexError: string index out of range",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": "test_empty_string: IndexError: string index out of range"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_empty_string",
+          "status": "original_failed",
+          "reason": "test_empty_string: IndexError: string index out of range",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.23,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_all_vowels: AssertionError: assert 11 == 7\n +  where 11 = vowels_count('aeiouAEIOUY')",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_all_vowels",
+          "status": "original_failed",
+          "reason": "test_all_vowels: AssertionError: assert 11 == 7\n +  where 11 = vowels_count('aeiouAEIOUY')",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": "test_all_vowels: AssertionError: assert 11 == 7\n +  where 11 = vowels_count('aeiouAEIOUY')"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_all_vowels",
+          "status": "original_failed",
+          "reason": "test_all_vowels: AssertionError: assert 11 == 7\n +  where 11 = vowels_count('aeiouAEIOUY')",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_single_y",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_single_y.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_y",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_non_alphabetic_characters",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_non_alphabetic_characters.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_non_alphabetic_characters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_mixed_case_y",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_mixed_case_y.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_mixed_case_y",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_empty_string: IndexError: string index out of range",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_string",
+          "status": "original_failed",
+          "reason": "test_empty_string: IndexError: string index out of range",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.274,
+          "feedback": "test_empty_string: IndexError: string index out of range"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_empty_string",
+          "status": "original_failed",
+          "reason": "test_empty_string: IndexError: string index out of range",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_single_y_uppercase",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_single_y_uppercase.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_y_uppercase",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.216,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_y_at_end_uppercase",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_y_at_end_uppercase.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_y_at_end_uppercase",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.216,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_consecutive_vowels",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_consecutive_vowels.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_consecutive_vowels",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.216,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_non_alpha_with_y: AssertionError: assert 1 == 3\n +  where 1 = vowels_count('a1b2c3y4')",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_non_alpha_with_y",
+          "status": "original_failed",
+          "reason": "test_non_alpha_with_y: AssertionError: assert 1 == 3\n +  where 1 = vowels_count('a1b2c3y4')",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.229,
+          "feedback": "test_non_alpha_with_y: AssertionError: assert 1 == 3\n +  where 1 = vowels_count('a1b2c3y4')"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_non_alpha_with_y",
+          "status": "original_failed",
+          "reason": "test_non_alpha_with_y: AssertionError: assert 1 == 3\n +  where 1 = vowels_count('a1b2c3y4')",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.236,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_empty_string: IndexError: string index out of range",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_string",
+          "status": "original_failed",
+          "reason": "test_empty_string: IndexError: string index out of range",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": "test_empty_string: IndexError: string index out of range"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_empty_string",
+          "status": "original_failed",
+          "reason": "test_empty_string: IndexError: string index out of range",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_all_vowels: AssertionError: assert 11 == 8\n +  where 11 = vowels_count('aeiouyAEIOUY')",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_all_vowels",
+          "status": "original_failed",
+          "reason": "test_all_vowels: AssertionError: assert 11 == 8\n +  where 11 = vowels_count('aeiouyAEIOUY')",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": "test_all_vowels: AssertionError: assert 11 == 8\n +  where 11 = vowels_count('aeiouyAEIOUY')"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_all_vowels",
+          "status": "original_failed",
+          "reason": "test_all_vowels: AssertionError: assert 11 == 8\n +  where 11 = vowels_count('aeiouyAEIOUY')",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_no_vowels_in_middle: AssertionError: assert 3 == 0\n +  where 3 = vowels_count('helloworld')",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_no_vowels_in_middle",
+          "status": "original_failed",
+          "reason": "test_no_vowels_in_middle: AssertionError: assert 3 == 0\n +  where 3 = vowels_count('helloworld')",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": "test_no_vowels_in_middle: AssertionError: assert 3 == 0\n +  where 3 = vowels_count('helloworld')"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_no_vowels_in_middle",
+          "status": "original_failed",
+          "reason": "test_no_vowels_in_middle: AssertionError: assert 3 == 0\n +  where 3 = vowels_count('helloworld')",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.227,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_y_not_at_end_and_vowel",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_y_not_at_end_and_vowel.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_y_not_at_end_and_vowel",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.217,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_non_alphabetic_and_vowels: AssertionError: assert 2 == 3\n +  where 2 = vowels_count('a1b2c3e4y5')",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_non_alphabetic_and_vowels",
+          "status": "original_failed",
+          "reason": "test_non_alphabetic_and_vowels: AssertionError: assert 2 == 3\n +  where 2 = vowels_count('a1b2c3e4y5')",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261212T071641Z_m5_pilot_e68fba1d/HumanEval_64__M1",
+  "interrupted_attempts": [
+    {
+      "run_id": "20261212T071634Z_m5_pilot_3d1f81ea",
+      "log_dir": "results/runs/20261212T071634Z_m5_pilot_3d1f81ea/HumanEval_64__M1"
+    }
+  ],
+  "run_id": "20261212T071641Z_m5_pilot_e68fba1d",
+  "finished_at": "2026-12-12T07:19:52+00:00"
+}

@@ -1,0 +1,833 @@
+{
+  "cut_id": "HumanEval/32",
+  "method": "M1",
+  "cell": "m1_open_s1",
+  "seed": 1,
+  "provider": "ollama",
+  "model": "qwen2.5-coder:7b",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "budget_exhausted",
+  "calls_per_phase": {
+    "initial": 4,
+    "more": 11
+  },
+  "tests": {
+    "generated": 20,
+    "accepted": 5,
+    "accepted_missed_target": 0,
+    "rejected": 15,
+    "kept": 5,
+    "first_attempt_valid": 5,
+    "final_valid": 5,
+    "valid_after_repair": 0,
+    "repair_calls": 11,
+    "renamed": 0,
+    "reject_reasons": {
+      "original_failed": 11,
+      "original_timeout": 4
+    }
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 20412,
+    "output_tokens": 2723,
+    "tokens_unknown": false,
+    "cached_calls": 0,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "model_latency_s": 250.458,
+    "live_latency_s": 250.458,
+    "cached_latency_s": 0.0,
+    "measured_elapsed_s": 250.506
+  },
+  "timing": {
+    "wall_clock_s": 453.761,
+    "validation_s": 186.075,
+    "mutmut_s": 17.15,
+    "uncached_equivalent_s": 453.761
+  },
+  "suite_dir": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1",
+  "suite_files": [
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_polynomial_with_four_coefficients.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_polynomial_with_negative_coefficients.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_polynomial_with_negative_start_and_end.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_polynomial_with_two_coefficients.py",
+    "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_polynomial_with_zero_coefficients.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 17.144,
+    "n_mutants": 48,
+    "n_killed": 36,
+    "ms": 0.75,
+    "status_counts": {
+      "killed": 32,
+      "timeout": 4,
+      "survived": 12
+    },
+    "mutant_status": {
+      "solution.x_poly__mutmut_1": "killed",
+      "solution.x_poly__mutmut_2": "killed",
+      "solution.x_poly__mutmut_3": "killed",
+      "solution.x_poly__mutmut_4": "killed",
+      "solution.x_poly__mutmut_5": "killed",
+      "solution.x_poly__mutmut_6": "killed",
+      "solution.x_poly__mutmut_7": "killed",
+      "solution.x_find_zero__mutmut_1": "killed",
+      "solution.x_find_zero__mutmut_2": "timeout",
+      "solution.x_find_zero__mutmut_3": "survived",
+      "solution.x_find_zero__mutmut_4": "survived",
+      "solution.x_find_zero__mutmut_5": "killed",
+      "solution.x_find_zero__mutmut_6": "killed",
+      "solution.x_find_zero__mutmut_7": "killed",
+      "solution.x_find_zero__mutmut_8": "killed",
+      "solution.x_find_zero__mutmut_9": "killed",
+      "solution.x_find_zero__mutmut_10": "killed",
+      "solution.x_find_zero__mutmut_11": "killed",
+      "solution.x_find_zero__mutmut_12": "killed",
+      "solution.x_find_zero__mutmut_13": "killed",
+      "solution.x_find_zero__mutmut_14": "survived",
+      "solution.x_find_zero__mutmut_15": "survived",
+      "solution.x_find_zero__mutmut_16": "survived",
+      "solution.x_find_zero__mutmut_17": "survived",
+      "solution.x_find_zero__mutmut_18": "survived",
+      "solution.x_find_zero__mutmut_19": "survived",
+      "solution.x_find_zero__mutmut_20": "survived",
+      "solution.x_find_zero__mutmut_21": "survived",
+      "solution.x_find_zero__mutmut_22": "killed",
+      "solution.x_find_zero__mutmut_23": "survived",
+      "solution.x_find_zero__mutmut_24": "killed",
+      "solution.x_find_zero__mutmut_25": "killed",
+      "solution.x_find_zero__mutmut_26": "timeout",
+      "solution.x_find_zero__mutmut_27": "timeout",
+      "solution.x_find_zero__mutmut_28": "timeout",
+      "solution.x_find_zero__mutmut_29": "survived",
+      "solution.x_find_zero__mutmut_30": "killed",
+      "solution.x_find_zero__mutmut_31": "killed",
+      "solution.x_find_zero__mutmut_32": "killed",
+      "solution.x_find_zero__mutmut_33": "killed",
+      "solution.x_find_zero__mutmut_34": "killed",
+      "solution.x_find_zero__mutmut_35": "killed",
+      "solution.x_find_zero__mutmut_36": "killed",
+      "solution.x_find_zero__mutmut_37": "killed",
+      "solution.x_find_zero__mutmut_38": "killed",
+      "solution.x_find_zero__mutmut_39": "killed",
+      "solution.x_find_zero__mutmut_40": "killed",
+      "solution.x_find_zero__mutmut_41": "killed"
+    }
+  },
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_timeout: the test did not finish within the time limit (possible infinite loop or very slow code)",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_polynomial_with_single_coefficient",
+          "status": "original_timeout",
+          "reason": "the test did not finish within the time limit (possible infinite loop or very slow code)",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 30.014,
+          "feedback": "the test did not finish within the time limit (possible infinite loop or very slow code)"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_polynomial_with_single_coefficient",
+          "status": "original_timeout",
+          "reason": "the test did not finish within the time limit (possible infinite loop or very slow code)",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 30.015,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_polynomial_with_two_coefficients",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_polynomial_with_two_coefficients.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_polynomial_with_two_coefficients",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.219,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_polynomial_with_four_coefficients",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_polynomial_with_four_coefficients.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_polynomial_with_four_coefficients",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.209,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_polynomial_with_odd_coefficients_error: AssertionError: Expected a ValueError\nassert False",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_polynomial_with_odd_coefficients_error",
+          "status": "original_failed",
+          "reason": "test_polynomial_with_odd_coefficients_error: OverflowError: math range error",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": "test_polynomial_with_odd_coefficients_error: OverflowError: math range error"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_polynomial_with_odd_coefficients_error",
+          "status": "original_failed",
+          "reason": "test_polynomial_with_odd_coefficients_error: AssertionError: Expected a ValueError\nassert False",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_polynomial_with_zero_coefficients_error: AssertionError: Expected a ValueError\nassert False",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_polynomial_with_zero_coefficients_error",
+          "status": "original_failed",
+          "reason": "test_polynomial_with_zero_coefficients_error: OverflowError: math range error",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": "test_polynomial_with_zero_coefficients_error: OverflowError: math range error"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_polynomial_with_zero_coefficients_error",
+          "status": "original_failed",
+          "reason": "test_polynomial_with_zero_coefficients_error: AssertionError: Expected a ValueError\nassert False",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_polynomial_with_odd_number_of_coefficients: NameError: name 'pytest' is not defined",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_polynomial_with_odd_number_of_coefficients",
+          "status": "original_failed",
+          "reason": "test_polynomial_with_odd_number_of_coefficients: OverflowError: math range error",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.288,
+          "feedback": "test_polynomial_with_odd_number_of_coefficients: OverflowError: math range error"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_polynomial_with_odd_number_of_coefficients",
+          "status": "original_failed",
+          "reason": "test_polynomial_with_odd_number_of_coefficients: NameError: name 'pytest' is not defined",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.259,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_polynomial_with_zero_coefficients: assert 1.0 < 1e-06\n +  where 1.0 = abs((-1.0 - 0.0))\n +    where -1.0 = find_zero([0, 0, 0, 0])",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_polynomial_with_zero_coefficients",
+          "status": "original_failed",
+          "reason": "test_polynomial_with_zero_coefficients: assert -1.0 == 0.0\n +  where -1.0 = find_zero([0, 0, 0, 0])",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.234,
+          "feedback": "test_polynomial_with_zero_coefficients: assert -1.0 == 0.0\n +  where -1.0 = find_zero([0, 0, 0, 0])"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_polynomial_with_zero_coefficients",
+          "status": "original_failed",
+          "reason": "test_polynomial_with_zero_coefficients: assert 1.0 < 1e-06\n +  where 1.0 = abs((-1.0 - 0.0))\n +    where -1.0 = find_zero([0, 0, 0, 0])",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.238,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_polynomial_with_negative_coefficients",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_polynomial_with_negative_coefficients.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_polynomial_with_negative_coefficients",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.219,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_polynomial_with_large_coefficients: assert 0.5 < 1e-06\n +  where 0.5 = abs((-1.0 + 0.5))\n +    where -1.0 = find_zero([1000000.0, 0, -1000000.0])",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_polynomial_with_large_coefficients",
+          "status": "original_failed",
+          "reason": "test_polynomial_with_large_coefficients: assert -1.0 == 0.5\n +  where -1.0 = round(-1.0, 2)\n +    where -1.0 = find_zero([1000000.0, 0, -1000000.0])",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.239,
+          "feedback": "test_polynomial_with_large_coefficients: assert -1.0 == 0.5\n +  where -1.0 = round(-1.0, 2)\n +    where -1.0 = find_zero([1000000.0, 0, -1000000.0])"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_polynomial_with_large_coefficients",
+          "status": "original_failed",
+          "reason": "test_polynomial_with_large_coefficients: assert 0.5 < 1e-06\n +  where 0.5 = abs((-1.0 + 0.5))\n +    where -1.0 = find_zero([1000000.0, 0, -1000000.0])",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.227,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_polynomial_with_single_coefficient: assert 1.0 < 1e-06\n +  where 1.0 = abs((-1.0 - 0.0))\n +    where -1.0 = find_zero([0])",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_polynomial_with_single_coefficient",
+          "status": "original_failed",
+          "reason": "test_polynomial_with_single_coefficient: assert -1.0 == 0.0\n +  where -1.0 = find_zero([0])",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": "test_polynomial_with_single_coefficient: assert -1.0 == 0.0\n +  where -1.0 = find_zero([0])"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_polynomial_with_single_coefficient",
+          "status": "original_failed",
+          "reason": "test_polynomial_with_single_coefficient: assert 1.0 < 1e-06\n +  where 1.0 = abs((-1.0 - 0.0))\n +    where -1.0 = find_zero([0])",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_polynomial_with_zero_coefficients: assert 1.0 < 1e-06\n +  where 1.0 = abs(-1.0)\n +    where -1.0 = find_zero([0, 0])",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_polynomial_with_zero_coefficients",
+          "status": "original_failed",
+          "reason": "test_polynomial_with_zero_coefficients: assert -1.0 == 0.0\n +  where -1.0 = find_zero([0, 0])",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.29,
+          "feedback": "test_polynomial_with_zero_coefficients: assert -1.0 == 0.0\n +  where -1.0 = find_zero([0, 0])"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_polynomial_with_zero_coefficients",
+          "status": "original_failed",
+          "reason": "test_polynomial_with_zero_coefficients: assert 1.0 < 1e-06\n +  where 1.0 = abs(-1.0)\n +    where -1.0 = find_zero([0, 0])",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.347,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_timeout: the test did not finish within the time limit (possible infinite loop or very slow code)",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_polynomial_with_single_coefficient",
+          "status": "original_timeout",
+          "reason": "the test did not finish within the time limit (possible infinite loop or very slow code)",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 30.014,
+          "feedback": "the test did not finish within the time limit (possible infinite loop or very slow code)"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_polynomial_with_single_coefficient",
+          "status": "original_timeout",
+          "reason": "the test did not finish within the time limit (possible infinite loop or very slow code)",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 30.013,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_polynomial_with_large_coefficients: assert 0.9999999999417923 < 1e-06\n +  where 0.9999999999417923 = abs((0.9999999999417923 - 0.0))\n +    where 0.9999999999417923 = find_zero([10000000000.0, -10000000000.0])",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_polynomial_with_large_coefficients",
+          "status": "original_failed",
+          "reason": "test_polynomial_with_large_coefficients: assert 1.0 == 0.0\n +  where 1.0 = round(0.9999999999417923, 2)\n +    where 0.9999999999417923 = find_zero([10000000000.0, -10000000000.0])",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.255,
+          "feedback": "test_polynomial_with_large_coefficients: assert 1.0 == 0.0\n +  where 1.0 = round(0.9999999999417923, 2)\n +    where 0.9999999999417923 = find_zero([10000000000.0, -10000000000.0])"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_polynomial_with_large_coefficients",
+          "status": "original_failed",
+          "reason": "test_polynomial_with_large_coefficients: assert 0.9999999999417923 < 1e-06\n +  where 0.9999999999417923 = abs((0.9999999999417923 - 0.0))\n +    where 0.9999999999417923 = find_zero([10000000000.0, -10000000000.0])",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_polynomial_with_odd_coefficients: assert -0.33333333337213844 == None\n +  where -0.33333333337213844 = find_zero([1, 3])",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_polynomial_with_odd_coefficients",
+          "status": "original_failed",
+          "reason": "test_polynomial_with_odd_coefficients: OverflowError: math range error",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": "test_polynomial_with_odd_coefficients: OverflowError: math range error"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_polynomial_with_odd_coefficients",
+          "status": "original_failed",
+          "reason": "test_polynomial_with_odd_coefficients: assert -0.33333333337213844 == None\n +  where -0.33333333337213844 = find_zero([1, 3])",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.22,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_polynomial_with_negative_start_and_end",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_polynomial_with_negative_start_and_end.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_polynomial_with_negative_start_and_end",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_polynomial_with_zero_coefficients",
+      "file": "gen/20261212T071641Z_m5_pilot_e68fba1d/m1_open_s1/test_polynomial_with_zero_coefficients.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_polynomial_with_zero_coefficients",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.26,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_timeout: the test did not finish within the time limit (possible infinite loop or very slow code)",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_polynomial_with_single_coefficient",
+          "status": "original_timeout",
+          "reason": "the test did not finish within the time limit (possible infinite loop or very slow code)",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 30.013,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_timeout: the test did not finish within the time limit (possible infinite loop or very slow code)",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_polynomial_with_large_coefficients",
+          "status": "original_timeout",
+          "reason": "the test did not finish within the time limit (possible infinite loop or very slow code)",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 30.016,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_polynomial_with_zero_and_non_zero_coefficients: assert -0.0 == 1.0\n +  where -0.0 = round(-5.820766091346741e-11, 2)\n +    where -5.820766091346741e-11 = find_zero([0, 1, -1])",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_polynomial_with_zero_and_non_zero_coefficients",
+          "status": "original_failed",
+          "reason": "test_polynomial_with_zero_and_non_zero_coefficients: assert -0.0 == 1.0\n +  where -0.0 = round(-5.820766091346741e-11, 2)\n +    where -5.820766091346741e-11 = find_zero([0, 1, -1])",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.251,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_polynomial_with_small_coefficients: assert -0.1 == -0.001\n +  where -0.1 = round(-0.1000000000349246, 2)\n +    where -0.1000000000349246 = find_zero([0.0001, 0.001])",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_polynomial_with_small_coefficients",
+          "status": "original_failed",
+          "reason": "test_polynomial_with_small_coefficients: assert -0.1 == -0.001\n +  where -0.1 = round(-0.1000000000349246, 2)\n +    where -0.1000000000349246 = find_zero([0.0001, 0.001])",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.218,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261212T071641Z_m5_pilot_e68fba1d/HumanEval_32__M1",
+  "interrupted_attempts": [],
+  "run_id": "20261212T071641Z_m5_pilot_e68fba1d",
+  "finished_at": "2026-12-12T07:31:03+00:00"
+}

@@ -1,0 +1,630 @@
+{
+  "cut_id": "HumanEval/32",
+  "method": "M2",
+  "cell": "m2_open_s2",
+  "seed": 2,
+  "provider": "ollama",
+  "model": "qwen2.5-coder:7b",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "budget_exhausted",
+  "calls_per_phase": {
+    "initial": 2,
+    "targeting": 13
+  },
+  "tests": {
+    "generated": 12,
+    "accepted": 4,
+    "accepted_missed_target": 2,
+    "rejected": 6,
+    "kept": 6,
+    "first_attempt_valid": 6,
+    "final_valid": 6,
+    "valid_after_repair": 0,
+    "repair_calls": 7,
+    "renamed": 1,
+    "reject_reasons": {
+      "original_failed": 6
+    }
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 20527,
+    "output_tokens": 2139,
+    "tokens_unknown": false,
+    "cached_calls": 2,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "model_latency_s": 370.723,
+    "live_latency_s": 296.911,
+    "cached_latency_s": 73.813,
+    "measured_elapsed_s": 296.955
+  },
+  "timing": {
+    "wall_clock_s": 392.168,
+    "validation_s": 5.827,
+    "mutmut_s": 89.361,
+    "uncached_equivalent_s": 465.981
+  },
+  "suite_dir": "gen/20261212T081947Z_m5_pilot_9266339f/m2_open_s2",
+  "suite_files": [
+    "gen/20261212T081947Z_m5_pilot_9266339f/m2_open_s2/test_find_zero_division_behavior.py",
+    "gen/20261212T081947Z_m5_pilot_9266339f/m2_open_s2/test_find_zero_large_coefficients.py",
+    "gen/20261212T081947Z_m5_pilot_9266339f/m2_open_s2/test_find_zero_negative_begin_end.py",
+    "gen/20261212T081947Z_m5_pilot_9266339f/m2_open_s2/test_find_zero_negative_begin_end_2.py",
+    "gen/20261212T081947Z_m5_pilot_9266339f/m2_open_s2/test_find_zero_normal_case.py",
+    "gen/20261212T081947Z_m5_pilot_9266339f/m2_open_s2/test_find_zero_single_coefficient.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 17.859,
+    "n_mutants": 48,
+    "n_killed": 36,
+    "ms": 0.75,
+    "status_counts": {
+      "killed": 32,
+      "timeout": 4,
+      "survived": 12
+    },
+    "mutant_status": {
+      "solution.x_poly__mutmut_1": "killed",
+      "solution.x_poly__mutmut_2": "killed",
+      "solution.x_poly__mutmut_3": "killed",
+      "solution.x_poly__mutmut_4": "killed",
+      "solution.x_poly__mutmut_5": "killed",
+      "solution.x_poly__mutmut_6": "killed",
+      "solution.x_poly__mutmut_7": "killed",
+      "solution.x_find_zero__mutmut_1": "killed",
+      "solution.x_find_zero__mutmut_2": "timeout",
+      "solution.x_find_zero__mutmut_3": "survived",
+      "solution.x_find_zero__mutmut_4": "survived",
+      "solution.x_find_zero__mutmut_5": "killed",
+      "solution.x_find_zero__mutmut_6": "killed",
+      "solution.x_find_zero__mutmut_7": "killed",
+      "solution.x_find_zero__mutmut_8": "killed",
+      "solution.x_find_zero__mutmut_9": "killed",
+      "solution.x_find_zero__mutmut_10": "killed",
+      "solution.x_find_zero__mutmut_11": "killed",
+      "solution.x_find_zero__mutmut_12": "killed",
+      "solution.x_find_zero__mutmut_13": "killed",
+      "solution.x_find_zero__mutmut_14": "survived",
+      "solution.x_find_zero__mutmut_15": "survived",
+      "solution.x_find_zero__mutmut_16": "survived",
+      "solution.x_find_zero__mutmut_17": "survived",
+      "solution.x_find_zero__mutmut_18": "survived",
+      "solution.x_find_zero__mutmut_19": "survived",
+      "solution.x_find_zero__mutmut_20": "survived",
+      "solution.x_find_zero__mutmut_21": "survived",
+      "solution.x_find_zero__mutmut_22": "killed",
+      "solution.x_find_zero__mutmut_23": "survived",
+      "solution.x_find_zero__mutmut_24": "killed",
+      "solution.x_find_zero__mutmut_25": "killed",
+      "solution.x_find_zero__mutmut_26": "timeout",
+      "solution.x_find_zero__mutmut_27": "timeout",
+      "solution.x_find_zero__mutmut_28": "timeout",
+      "solution.x_find_zero__mutmut_29": "survived",
+      "solution.x_find_zero__mutmut_30": "killed",
+      "solution.x_find_zero__mutmut_31": "killed",
+      "solution.x_find_zero__mutmut_32": "killed",
+      "solution.x_find_zero__mutmut_33": "killed",
+      "solution.x_find_zero__mutmut_34": "killed",
+      "solution.x_find_zero__mutmut_35": "killed",
+      "solution.x_find_zero__mutmut_36": "killed",
+      "solution.x_find_zero__mutmut_37": "killed",
+      "solution.x_find_zero__mutmut_38": "killed",
+      "solution.x_find_zero__mutmut_39": "killed",
+      "solution.x_find_zero__mutmut_40": "killed",
+      "solution.x_find_zero__mutmut_41": "killed"
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "mutmut_status": "ok",
+      "n_tests": 4,
+      "calls_used_before": 2,
+      "n_mutants": 48,
+      "n_survivors": 12,
+      "picks": [
+        "solution.x_find_zero__mutmut_23",
+        "solution.x_find_zero__mutmut_29"
+      ],
+      "skipped_already_killed": []
+    },
+    {
+      "round": 2,
+      "mutmut_status": "ok",
+      "n_tests": 5,
+      "calls_used_before": 6,
+      "n_mutants": 48,
+      "n_survivors": 12,
+      "picks": [
+        "solution.x_find_zero__mutmut_19",
+        "solution.x_find_zero__mutmut_20"
+      ],
+      "skipped_already_killed": []
+    },
+    {
+      "round": 3,
+      "mutmut_status": "ok",
+      "n_tests": 6,
+      "calls_used_before": 10,
+      "n_mutants": 48,
+      "n_survivors": 12,
+      "picks": [
+        "solution.x_find_zero__mutmut_14",
+        "solution.x_find_zero__mutmut_16"
+      ],
+      "skipped_already_killed": []
+    },
+    {
+      "round": 4,
+      "mutmut_status": "ok",
+      "n_tests": 6,
+      "calls_used_before": 14,
+      "n_mutants": 48,
+      "n_survivors": 12,
+      "picks": [
+        "solution.x_find_zero__mutmut_21",
+        "solution.x_find_zero__mutmut_3"
+      ],
+      "skipped_already_killed": []
+    }
+  ],
+  "targeted": {
+    "solution.x_find_zero__mutmut_23": 1,
+    "solution.x_find_zero__mutmut_29": 1,
+    "solution.x_find_zero__mutmut_19": 1,
+    "solution.x_find_zero__mutmut_20": 1,
+    "solution.x_find_zero__mutmut_14": 1,
+    "solution.x_find_zero__mutmut_16": 1,
+    "solution.x_find_zero__mutmut_21": 1
+  },
+  "targeting_end": {
+    "reason": "budget_exhausted",
+    "calls_used": 15,
+    "n_tests": 6,
+    "measured_by": "final mutmut run",
+    "ms": 0.75,
+    "n_killed": 36,
+    "n_mutants": 48
+  },
+  "fallback_calls": 0,
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_find_zero_normal_case",
+      "file": "gen/20261212T081947Z_m5_pilot_9266339f/m2_open_s2/test_find_zero_normal_case.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_find_zero_normal_case",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.241,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_find_zero_large_coefficients",
+      "file": "gen/20261212T081947Z_m5_pilot_9266339f/m2_open_s2/test_find_zero_large_coefficients.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_find_zero_large_coefficients",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.234,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_find_zero_negative_begin_end",
+      "file": "gen/20261212T081947Z_m5_pilot_9266339f/m2_open_s2/test_find_zero_negative_begin_end.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_find_zero_negative_begin_end",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_find_zero_single_coefficient",
+      "file": "gen/20261212T081947Z_m5_pilot_9266339f/m2_open_s2/test_find_zero_single_coefficient.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_find_zero_single_coefficient",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.22,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_find_zero_boundary_case: assert 0.5000000000582077 < 1e-06\n +  where 0.5000000000582077 = abs((0.49999999994179234 - 1.0))\n +    where 0.49999999994179234 = find_zero([1, -2])",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_find_zero_boundary_case",
+          "status": "original_failed",
+          "reason": "test_find_zero_boundary_case: assert 0.5 == 1.0\n +  where 0.5 = round(0.49999999994179234, 2)\n +    where 0.49999999994179234 = find_zero([1, -2])",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": "test_find_zero_boundary_case: assert 0.5 == 1.0\n +  where 0.5 = round(0.49999999994179234, 2)\n +    where 0.49999999994179234 = find_zero([1, -2])"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_find_zero_boundary_case",
+          "status": "original_failed",
+          "reason": "test_find_zero_boundary_case: assert 0.5000000000582077 < 1e-06\n +  where 0.5000000000582077 = abs((0.49999999994179234 - 1.0))\n +    where 0.49999999994179234 = find_zero([1, -2])",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "kill",
+      "call_seq": 3,
+      "target_mutant": "solution.x_find_zero__mutmut_23",
+      "phase": "targeting",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": false,
+      "final_reason": "original_failed: test_find_zero_mutant_behavior: assert 5.820766091346741e-11 >= 1e-06\n +  where 5.820766091346741e-11 = abs((0.9999999999417923 - 1.0))\n +    where 0.9999999999417923 = find_zero([-6, 11, -6, 1])",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_find_zero_mutant_behavior",
+          "status": "original_failed",
+          "reason": "test_find_zero_mutant_behavior: assert 5.820766091346741e-11 >= 1e-06\n +  where 5.820766091346741e-11 = abs((0.9999999999417923 - 1.0))\n +    where 0.9999999999417923 = find_zero([-6, 11, -6, 1])",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.231,
+          "feedback": "test_find_zero_mutant_behavior: assert 5.820766091346741e-11 >= 1e-06\n +  where 5.820766091346741e-11 = abs((0.9999999999417923 - 1.0))\n +    where 0.9999999999417923 = find_zero([-6, 11, -6, 1])"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_find_zero_mutant_behavior",
+          "status": "original_failed",
+          "reason": "test_find_zero_mutant_behavior: assert 5.820766091346741e-11 >= 1e-06\n +  where 5.820766091346741e-11 = abs((0.9999999999417923 - 1.0))\n +    where 0.9999999999417923 = find_zero([-6, 11, -6, 1])",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "kill",
+      "call_seq": 5,
+      "target_mutant": "solution.x_find_zero__mutmut_29",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_find_zero_division_behavior",
+      "file": "gen/20261212T081947Z_m5_pilot_9266339f/m2_open_s2/test_find_zero_division_behavior.py",
+      "n_repairs": 1,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": false,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_find_zero_division_behavior",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.452,
+          "feedback": "Your test passed on the mutant too: `find_zero([-6, 11, -6, 1])` gives the same result on the original and the mutant. Choose a different input that reaches the changed line and makes its outcome differ."
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_find_zero_negative_begin_end_division",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.463,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "kill",
+      "call_seq": 7,
+      "target_mutant": "solution.x_find_zero__mutmut_19",
+      "phase": "targeting",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": false,
+      "final_reason": "original_failed: test_find_zero_mutant_behavior: assert 5.820766091346741e-11 > 1e-06\n +  where 5.820766091346741e-11 = abs((0.9999999999417923 - 1.0))\n +    where 0.9999999999417923 = find_zero([-6, 11, -6, 1])",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_find_zero_mutant_behavior",
+          "status": "original_failed",
+          "reason": "test_find_zero_mutant_behavior: assert 1.0 != 1.0\n +  where 1.0 = round(0.9999999999417923, 2)\n +    where 0.9999999999417923 = find_zero([-6, 11, -6, 1])",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.229,
+          "feedback": "test_find_zero_mutant_behavior: assert 1.0 != 1.0\n +  where 1.0 = round(0.9999999999417923, 2)\n +    where 0.9999999999417923 = find_zero([-6, 11, -6, 1])"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_find_zero_mutant_behavior",
+          "status": "original_failed",
+          "reason": "test_find_zero_mutant_behavior: assert 5.820766091346741e-11 > 1e-06\n +  where 5.820766091346741e-11 = abs((0.9999999999417923 - 1.0))\n +    where 0.9999999999417923 = find_zero([-6, 11, -6, 1])",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.426,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "kill",
+      "call_seq": 9,
+      "target_mutant": "solution.x_find_zero__mutmut_20",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_find_zero_negative_begin_end_2",
+      "file": "gen/20261212T081947Z_m5_pilot_9266339f/m2_open_s2/test_find_zero_negative_begin_end_2.py",
+      "n_repairs": 1,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": false,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_find_zero_negative_begin_end_2",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": "test_find_zero_negative_begin_end",
+          "validation_s": 0.605,
+          "feedback": "Your test passed on the mutant too: `find_zero([-1, 2])` gives the same result on the original and the mutant. Choose a different input that reaches the changed line and makes its outcome differ."
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_find_zero_large_coefficients_2",
+          "status": "original_failed",
+          "reason": "test_find_zero_large_coefficients_2: assert 100000.0 == 0.001\n +  where 100000.0 = round(99999.99999999994, 2)\n +    where 99999.99999999994 = find_zero([100000, -1])",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": "test_find_zero_large_coefficients",
+          "validation_s": 0.283,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "kill",
+      "call_seq": 11,
+      "target_mutant": "solution.x_find_zero__mutmut_14",
+      "phase": "targeting",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": false,
+      "final_reason": "original_failed: test_find_zero_negative_begin_end_mutant: assert 0.9999999999417923 < 1e-06\n +  where 0.9999999999417923 = abs((0.49999999994179234 + 0.5))\n +    where 0.49999999994179234 = find_zero([-1, 2])",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_find_zero_negative_begin_end_mutant",
+          "status": "original_failed",
+          "reason": "test_find_zero_negative_begin_end_mutant: assert 0.5 == -0.5\n +  where 0.5 = round(0.49999999994179234, 2)\n +    where 0.49999999994179234 = find_zero([-1, 2])",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.301,
+          "feedback": "test_find_zero_negative_begin_end_mutant: assert 0.5 == -0.5\n +  where 0.5 = round(0.49999999994179234, 2)\n +    where 0.49999999994179234 = find_zero([-1, 2])"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_find_zero_negative_begin_end_mutant",
+          "status": "original_failed",
+          "reason": "test_find_zero_negative_begin_end_mutant: assert 0.9999999999417923 < 1e-06\n +  where 0.9999999999417923 = abs((0.49999999994179234 + 0.5))\n +    where 0.49999999994179234 = find_zero([-1, 2])",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "kill",
+      "call_seq": 13,
+      "target_mutant": "solution.x_find_zero__mutmut_16",
+      "phase": "targeting",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": false,
+      "final_reason": "original_failed: test_find_zero_mutant_behavior: assert 1.9999999999417923 < 1e-06\n +  where 1.9999999999417923 = abs((0.9999999999417923 + 1.0))\n +    where 0.9999999999417923 = find_zero([-6, 11, -6, 1])",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_find_zero_mutant_behavior",
+          "status": "original_failed",
+          "reason": "test_find_zero_mutant_behavior: assert 1.0 == -1.0\n +  where 1.0 = round(0.9999999999417923, 2)\n +    where 0.9999999999417923 = find_zero([-6, 11, -6, 1])",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.4,
+          "feedback": "test_find_zero_mutant_behavior: assert 1.0 == -1.0\n +  where 1.0 = round(0.9999999999417923, 2)\n +    where 0.9999999999417923 = find_zero([-6, 11, -6, 1])"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_find_zero_mutant_behavior",
+          "status": "original_failed",
+          "reason": "test_find_zero_mutant_behavior: assert 1.9999999999417923 < 1e-06\n +  where 1.9999999999417923 = abs((0.9999999999417923 + 1.0))\n +    where 0.9999999999417923 = find_zero([-6, 11, -6, 1])",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.327,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "kill",
+      "call_seq": 15,
+      "target_mutant": "solution.x_find_zero__mutmut_21",
+      "phase": "targeting",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": false,
+      "final_reason": "original_failed: test_find_zero_mutant_behavior: assert 1.0 == 2.0\n +  where 1.0 = round(0.9999999999417923, 2)\n +    where 0.9999999999417923 = find_zero([-6, 11, -6, 1])",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_find_zero_mutant_behavior",
+          "status": "original_failed",
+          "reason": "test_find_zero_mutant_behavior: assert 1.0 == 2.0\n +  where 1.0 = round(0.9999999999417923, 2)\n +    where 0.9999999999417923 = find_zero([-6, 11, -6, 1])",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.289,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261212T081947Z_m5_pilot_9266339f/HumanEval_32__M2",
+  "interrupted_attempts": [],
+  "run_id": "20261212T081947Z_m5_pilot_9266339f",
+  "finished_at": "2026-12-12T08:50:29+00:00"
+}

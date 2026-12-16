@@ -1,7 +1,7 @@
 # Project Status
 
-Last updated: 2026-12-12 (M5: decisions D26-D28 applied, prompts v4; v4 pilot (seeds 1-3) not started; see
-"M5 — decisions D26-D28").
+Last updated: 2026-12-16 (M5: v4 pilot, seeds 1-3, run and analysed; prompts frozen at v4; D25 cap rule fired,
+proposal D29 waiting for approval; see "M5 — v4 pilot results").
 
 ## Milestones
 
@@ -13,7 +13,7 @@ Last updated: 2026-12-12 (M5: decisions D26-D28 applied, prompts v4; v4 pilot (s
 | M2 — mutation runner | done (86eb62d; census fce8751) |
 | M3 — LLM layer | done (47d20ce) |
 | M4 — validation and safety | done (eb0bf59) |
-| M5 — generators M1/M2 | done: code, 3-task pilot v2 (2026-12-03 to 12-11) and v3 (2026-12-11) run and analysed; D26-D28 applied (2026-12-12); v4 pilot (seeds 1-3) next |
+| M5 — generators M1/M2 | done: code, 3-task pilot v2 (2026-12-03 to 12-11) and v3 (2026-12-11) run and analysed; D26-D28 applied (2026-12-12); v4 pilot seeds 1-3 run (2026-12-12) and analysed (2026-12-16); prompts frozen at v4; D29 (caps) open |
 | M6 — experiment runner | not started |
 | M7 — analysis | not started |
 | M8 — own code quality + docs | not started |
@@ -107,6 +107,71 @@ Commit hashes above are the ones after the 2026-11-11 history rewrite (author/co
 to the GitHub noreply address with `git filter-repo --mailmap`; trees verified identical for all 7
 commits, force-pushed with a lease). The old hashes were 389742f, 8abe732, 925ff18, d8f5a80, 2ae2e02,
 59f0068, 9b869aa.
+
+## M5 — v4 pilot results (2026-12-16)
+
+Runs: `results/m5_pilot_v4_s1`, `_s2`, `_s3` (same 3 tasks, run seeds 1, 2, 3, qwen2.5-coder:7b, v4 prompts, D24-D28,
+commit f5406c9; seed 1 in two invocations 7 s apart; every seed-1 cell comes from the second). Analysis from saved
+files only (no model calls, no test runs, no mutmut runs):
+- per seed: `results/m5_pilot_v4_s<n>/analysis.md` (`python -m mgtg.analysis.pilot_analysis --out ...`); diff checks
+  14/14, 16/16, 14/14; 0 accepted-vs-final mismatches.
+- across seeds: `results/m5_pilot_v4_summary.md`, by the new `python -m mgtg.analysis.pilot_summary --pilots
+  results/m5_pilot_v4_s1 results/m5_pilot_v4_s2 results/m5_pilot_v4_s3 --compare-v3 results/m5_pilot_small_v3
+  --out results/m5_pilot_v4_summary.md` (MS mean ± std, kill attempts, calls per phase, wall time median/IQR,
+  cut-off calls, suite reconstruction). A hand-written review is at the end of that file. Tests: 321 pass
+  (8 new for `pilot_summary`, which has 93% branch coverage; total 96%).
+
+**Facts measured** (3 tasks × 3 seeds; too few for statistics, values from the summary):
+- MS mean ± sample std over seeds. HumanEval/64: M0, M1 and M2 are all 20/21 in every seed. HumanEval/96: M0, M1
+  and M2 are all 19/20 in every seed. HumanEval/32: M0 0.854; M1 0.785 ± 0.032 (36, 39, 38 of 48); M2 0.764 ± 0.024
+  (36, 36, 38 of 48), the same at the end of targeting and at the end of the budget. v3's HumanEval/64 M2 16/21 did not
+  recur in any v4 seed.
+- **M2 killed 1 of 26 targets** (seed 1: 0/8, seed 2: 1/10, seed 3: 0/8). 15 were missed (kept, D3), 10 rejected.
+  v3, seed 1: 0/12. D26 did not raise the kill rate measurably in this pilot.
+- Calls per phase, M2. HumanEval/64 and /96: targeting ends after 3-6 calls (`all_survivors_targeted`; only 1-2
+  survivors), and 9-12 fallback calls follow (D27). HumanEval/32: targeting uses all of B, with no fallback. Over
+  the 9 M2 cells: initial 22, targeting 48, fallback 65 calls. So on 2 of 3 tasks, M2 spends most of B like M1.
+- Wall time per cell, median (IQR) over 9 cells: M1 474 s (418-510), M2 392 s (317-448) wall or 466 s (369-515)
+  without the cache, M0 1 s (1-18). Highest: HumanEval/96 M2 seed 1, 1695 s wall.
+- Cut-off calls: 4, all in seed 1 on HumanEval/96: M1 more_suite, M2 fallback more_suite, and 2 M2 repair_more.
+  Seeds 2 and 3 have none. Placeholders: 0 of 598 parsed tests.
+- Reconstruction of the suite after every call: 50 of 50 checks against the counts the run logged pass (see item 3).
+
+**D25 check (cut-off answers).** None of the 4 is degenerate. All are long because tests hardcode the 168 primes below
+1000, at about 1.5 characters per token, about 530-670 tokens per list. M1 call 13 is complete except the closing
+`]}`. M2 call 9 has 4 complete tests. The two repairs carry a single 168-element list, which does not fit in 512
+tokens. Two of the lists in M1 call 13 are wrong (`count_up_to(10000)` and `count_up_to(2000)` are given the primes
+below 1000). The rule ("a non-degenerate answer cut off → raise the cap for that purpose") **fires for more_suite
+and repair**. The longest more_suite answers that were not cut off also used 2001 and 2014 of 2048 tokens. Other
+purposes: max 495 (suite, cap 2048), 213 (kill, cap 1024), 169 (repair, cap 512).
+**Proposal D29 (not applied, needs approval):** more_suite cap 2048 → 4096, repair cap 512 → 1024 (initial_suite
+2048 and kill 1024 unchanged), same for both models. Cost: only answers that would have been cut get longer
+(open model: 0.11-0.17 s per output token in the 4 cut-off calls). On Haiku, output tokens are billed only when
+generated. Alternative: keep the caps and report the 4 cut-offs as a D24 loss (2 of 27 pilot cells affected).
+
+**Feasibility: MS after every call, reconstructed after the run (no implementation yet).** Feasible without
+changing generation. A kept test enters the suite at the last request that worked on it: its `call_seq`, or the
+`call_seq` of its repair from `llm_calls.jsonl` `context.test_seq`. The generator writes the kept file only then, and
+`suites/<ws>/<cell>/` holds the exact files. The rebuilt sizes match all 50 logged counts (final kept files, every
+M2 round's `n_tests`, `targeting_end`). Post-hoc evaluation: copy the workspace, add the subset, run mutmut in a
+fresh `mutants/` dir (D14). Nothing goes back to the generator.
+Extra mutmut runs per cell (distinct suites other than the final one): M1 2-11 (mean 5.3); M2 fallback 0-5 (2.6);
+M2 within rounds (the rounds are measured already) 0-5 (1.3). Projection to 164 CUTs × 3 seeds at census
+timings (323 s per full pass): M1 about 1.4 h, M2 fallback 0.7 h, M2 within rounds 0.4 h; at most 4.0 h each (15
+runs per cell). Census time is only a lower bound. Generated suites ran mutmut 1.0-44× slower than M0 (median
+1.55×); the worst case is seed 2 HumanEval/96 M1, 38 s per run against 0.9 s. Caveats: subset runs can turn
+`killed` into `timeout` (both killed under D7), and subsets assume the test files are independent.
+
+**Prompts are frozen at v4** (`m1_suite_v4`, `m1_more_v4`, `m2_kill_mutant_v4`, `repair_v4`). **Development set =
+HumanEval/64, /32, /96**: excluded from the Qwen subset selection in M6; closed-model results reported with and
+without them.
+
+**Open decisions (not acted on):**
+1. D29 caps (above): approve, change, or keep the caps.
+2. Per-call MS reconstruction: implement as a post-run analysis step (M7)? Needed for "MS vs calls" curves and for an
+   M1-vs-M2 comparison at equal calls when M2's targeting ends early.
+3. M2's kill rate stays near 0 with the open model (1/26). This is a result for RQ1/RQ3, not a reason to change the
+   frozen prompts.
 
 ## M5 — decisions D26-D28 (2026-12-12)
 
@@ -507,6 +572,8 @@ Decided on 2026-11-11 after the kick-off review. They override Section VIII of t
   after the first Haiku calls.
 - (closed 2026-12-12) v3 pilot run and compared with v2; see "M5 — v3 pilot results".
 - (closed 2026-12-12) M2 kill rate 0/12 in v3: decided as D26-D28; v4 pilot with seeds 1-3 next.
+- (closed 2026-12-16) v4 pilot run and analysed; prompts frozen at v4; see "M5 — v4 pilot results".
+- D29 output caps (more_suite 4096, repair 1024) proposed after the D25 check on the v4 pilot: waiting for approval.
 - D27 with zero survivors: M2 stops without the fallback (interpretation, to confirm).
 - M6: exclude the development set (HumanEval/64, /32, /96) from the Qwen subset selection; report closed-model
   results with and without it.
