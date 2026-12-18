@@ -85,7 +85,8 @@ Decisions D1-D34 (D1-D14 2026-11-11, D15-D22 2026-12-03, D23-D25 2026-12-11, D26
   non-degenerate). Repair stays 1024, suite 4096.
 - D32 (2026-12-18): stop reason `refusal` is handled like truncation (D24): counts toward B, logged as `refused`,
   no format repair, the generator moves on. Refusal counts are reported per purpose and model.
-- D33 (2026-12-18): spend cap for the main closed-model run = `spending.experiment_max_cost_usd` 3.50 per output dir
+- D33 (2026-12-18, updated the same day 3.50 -> 4.00): spend cap for the main closed-model run =
+  `spending.experiment_max_cost_usd` 4.00 per output dir
   (pilots keep `spending.max_cost_usd` 1.00).
 - D34 (pre-registered 2026-12-18, before any main run): S65 = census CUTs with MS(M0) < 1 and >= 10 mutants, minus
   the dev set. Closed model (claude-haiku-5-5): S65 x seeds 1,2,3 x {M1, M2}. Open model (qwen2.5-coder:7b):

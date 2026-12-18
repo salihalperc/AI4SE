@@ -258,7 +258,8 @@ def test_main_closed_needs_key_then_approval_and_prints_estimate(base, monkeypat
     monkeypatch.setattr(runner, "estimate_from_pilot", fake_est)
     assert runner.main(args) == runner.EXIT_NOT_APPROVED
     text = capsys.readouterr().out
-    assert seen["n"] == 2 * 3 and "D31-adjusted" in text and "$3.50" in text and "nothing was sent" in text
+    cfg_cap = load_config(base / "config.yaml").spending.experiment_max_cost_usd
+    assert seen["n"] == 2 * 3 and "D31-adjusted" in text and f"${cfg_cap:.2f}" in text and "nothing was sent" in text
     assert not (base / "results" / "experiment" / "c").exists()
 
 
