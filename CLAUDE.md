@@ -24,8 +24,8 @@ Final deliverables: working code, experiment results, an IEEE conference paper, 
 - M3 (optional, HumanEval only): Pynguin.
 
 ## Fixed experimental rules
-Decisions D1-D30 (D1-D14 2026-11-11, D15-D22 2026-12-03, D23-D25 2026-12-11, D26-D28 2026-12-12, D29-D30
-2026-12-16) override the midterm report where they differ; reasons are in
+Decisions D1-D34 (D1-D14 2026-11-11, D15-D22 2026-12-03, D23-D25 2026-12-11, D26-D28 2026-12-12, D29-D30
+2026-12-16, D31-D34 2026-12-18) override the midterm report where they differ; reasons are in
 `docs/STATUS.md` ("Decisions and deviations from the midterm report"). All values live in config.yaml.
 - D1: Same budget B of LLM calls per CUT for M1 and M2, and **every call counts, including repair calls**.
   B = 15, k = 2, r = 1.
@@ -81,11 +81,22 @@ Decisions D1-D30 (D1-D14 2026-11-11, D15-D22 2026-12-03, D23-D25 2026-12-11, D26
   report). Secondary = area under the MS-vs-calls curve, computed AFTER the run from per-call suites reconstructed
   from the saved test records (kept files + call_seq of each test's last request) and evaluated with mutmut in a
   fresh dir; generation is not affected.
+- D31 (2026-12-18): kill-call output cap 4096 for both models (D25 rule fired on Haiku: 6/11 kill answers cut, all
+  non-degenerate). Repair stays 1024, suite 4096.
+- D32 (2026-12-18): stop reason `refusal` is handled like truncation (D24): counts toward B, logged as `refused`,
+  no format repair, the generator moves on. Refusal counts are reported per purpose and model.
+- D33 (2026-12-18): spend cap for the main closed-model run = `spending.experiment_max_cost_usd` 3.50 per output dir
+  (pilots keep `spending.max_cost_usd` 1.00).
+- D34 (pre-registered 2026-12-18, before any main run): S65 = census CUTs with MS(M0) < 1 and >= 10 mutants, minus
+  the dev set. Closed model (claude-haiku-5-5): S65 x seeds 1,2,3 x {M1, M2}. Open model (qwen2.5-coder:7b):
+  S20 = 20 CUTs drawn from S65 with random.Random(20261218).sample, x seeds 1,2,3 x {M1, M2}. M0 for all of S65.
+  Selection in `results/experiment/selection.json` (committed before any run). RQ1 on S65 (closed) and S20 (open);
+  RQ3 paired on S20.
 - Paid runs: `spending.max_cost_usd` is a hard cap per output dir (all invocations). Every paid request is written
   as `pending` to `<out>/spend.jsonl` before it is sent and `completed`/`failed` after; unfinished requests count
   at their worst case. The pilot needs `--i-approve-paid-call` and prints the estimate first.
-- Development set: HumanEval/64, /32, /96 (prompts were tuned on them). Excluded from the Qwen subset selection;
-  closed-model results reported with and without them. Prompts are frozen after the v4 pilot.
+- Development set: HumanEval/64, /32, /96 (prompts were tuned on them). Excluded from S65 and S20 (D34); the
+  pilots on them are reported separately. Prompts are frozen after the v4 pilot.
 - D7: mutmut status mapping: killed / timeout / segfault / suspicious -> killed (timeout and suspicious
   also reported separately); no_tests -> survived.
 - D8: Mutation score MS = K / (M - E). E = "possibly equivalent" = mutants that survive every suite from

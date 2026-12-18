@@ -1,4 +1,4 @@
-# Experiment configuration. Decisions D1-D30 are recorded in docs/STATUS.md
+# Experiment configuration. Decisions D1-D34 are recorded in docs/STATUS.md
 # ("Deviations from the midterm report") and in CLAUDE.md ("Fixed experimental rules").
 
 budget:
@@ -17,9 +17,11 @@ generation:
   # D25 (approved 2026-12-11): output-token cap per call purpose, identical for both models. Format repairs use
   # the cap of the call they repair. Re-check after the v3 pilot and the first Haiku calls.
   # D29 (approved 2026-12-16): suite 2048 -> 4096, repair 512 -> 1024 (the D25 rule fired in the v4 pilot).
+  # D31 (approved 2026-12-18): kill 1024 -> 4096 (the D25 rule fired on Haiku: 6/11 kill answers cut, all
+  # non-degenerate).
   output_caps:
     suite: 4096      # m1 suite and m1 more calls (5 tests each)
-    kill: 1024       # m2 kill-mutant calls (analysis + one test)
+    kill: 4096       # m2 kill-mutant calls (analysis + one test)
     repair: 1024     # repair calls (one test)
 
 models:
@@ -74,7 +76,18 @@ prices_usd_per_mtok:
 # the client adds that request's worst-case cost (input <= prompt bytes + overhead, output = its cap) to the
 # logged spend and refuses the request if the sum would exceed the cap.
 spending:
-  max_cost_usd: 1.00
+  max_cost_usd: 1.00             # pilots (results/m5_pilot_*)
+  experiment_max_cost_usd: 3.50  # D33: main closed-model run, per output dir of mgtg.experiment.runner
+
+# D34 (pre-registered 2026-12-18, before any main run). S65 = census CUTs with MS(M0) < 1 and
+# >= analysis.min_mutants_N mutants, minus the development set. Closed model: S65 x seeds x {M1, M2}.
+# Open model: S20 = open_subset_size CUTs drawn from S65 with random.Random(open_subset_seed).sample.
+# M0 for all of S65. The selection is written once to selection_path and committed before any run.
+experiment:
+  dev_set: [HumanEval_64, HumanEval_32, HumanEval_96]
+  open_subset_size: 20
+  open_subset_seed: 20261218
+  selection_path: results/experiment/selection.json
 
 timeouts_s:
   llm_request: 600  # 2048 output tokens at ~13 tok/s plus a long prompt can exceed 300 s (M5)

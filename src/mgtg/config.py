@@ -105,7 +105,16 @@ class Prices(_Strict):
 
 class Spending(_Strict):
     """Hard cap for paid runs (per output dir, all invocations together)."""
-    max_cost_usd: float = Field(gt=0)
+    max_cost_usd: float = Field(gt=0)              # pilots
+    experiment_max_cost_usd: float = Field(gt=0)   # D33: main closed-model run (mgtg.experiment.runner)
+
+
+class Experiment(_Strict):
+    """D34: subject sets of the main experiment."""
+    dev_set: list[str]
+    open_subset_size: int = Field(gt=0)
+    open_subset_seed: int
+    selection_path: str
 
 
 class Timeouts(_Strict):
@@ -169,6 +178,7 @@ class Config(_Strict):
     models: Models
     prices_usd_per_mtok: Prices
     spending: Spending
+    experiment: Experiment
     timeouts_s: Timeouts
     mutation: Mutation
     validation: Validation

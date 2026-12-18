@@ -4,7 +4,7 @@ Budget (D1): `CallBudget` counts every request sent to the model: initial calls,
 calls, repair calls and format-repair re-prompts. Before a request the generator checks that at least one
 call is left. Format repairs are allowed only while that keeps the total <= B, so B is never exceeded. An answer
 cut off at the output cap gets no format repair (D24): it counts as one call, is logged as `truncated`, and the
-generator moves on.
+generator moves on. A refusal (stop reason `refusal`) is handled the same way and logged as `refused` (D32).
 
 Seeds (D22): each request gets its own seed, `call_seed = run_seed * 1000 + call_seq`. With one fixed
 seed, a repeated identical prompt (e.g. an M1 "more" call after a failed one) would get the identical
@@ -119,7 +119,7 @@ class Target:
 class Attempt:
     attempt: int                  # 0 = first answer, 1..r = repairs
     test_name: str
-    status: str                   # accepted | rejected_static | original_<status> | missed_target | no_parse | truncated
+    status: str                   # accepted | rejected_static | original_<status> | missed_target | no_parse | truncated | refused
     reason: str = ""
     passes_original: bool = False
     kills_target: bool | None = None
@@ -232,6 +232,7 @@ class GenContext:
         self.usage.n_warnings += u.n_warnings
         self.usage.n_truncated += u.n_truncated
         self.usage.n_timeouts += u.n_timeouts
+        self.usage.n_refused += u.n_refused
         return result
 
     @property
@@ -292,7 +293,7 @@ class GenContext:
             res = self.call(msgs, GeneratedTest, purpose=f"repair_{origin}", prompt=self._repair,
                             context={"test_seq": rec.seq, "repair": i + 1,
                                      "target_mutant": target.name if target else None})
-            if res.parsed is None:   # D24: a truncated repair answer is not format-repaired either
+            if res.parsed is None:   # D24/D32: a truncated or refused repair answer is not format-repaired either
                 rec.attempts.append(Attempt(i + 1, att.test_name, unparsed_status(res), res.error or ""))
                 break
             convo = msgs + [{"role": "assistant", "content": res.raw_texts[-1]}]
@@ -320,7 +321,8 @@ class GenContext:
     def record_unparsed_call(self, origin: str, call_seq: int, error: str, target: Target | None = None,
                              status: str = "no_parse") -> None:
         """A generating call whose answer never matched the schema: `no_parse` (after format repair) or
-        `truncated` (stopped at the output cap; D24, no format repair). The generator then moves on."""
+        `truncated` (stopped at the output cap; D24, no format repair) or `refused` (D32, no format repair).
+        The generator then moves on."""
         rec = TestRecord(seq=len(self.records) + 1, origin=origin, call_seq=call_seq,
                          target_mutant=target.name if target else None, status="rejected", phase=self.phase,
                          final_reason=f"{status}: {error}",
@@ -404,8 +406,9 @@ def missed_target_feedback(code: str, entry_point: str, fallback: str) -> str:
 
 
 def unparsed_status(res: LLMResult) -> str:
-    """Attempt status for an answer that could not be used: `truncated` if it stopped at the output cap."""
-    return "truncated" if res.truncated else "no_parse"
+    """Attempt status for an answer that could not be used: `truncated` if it stopped at the output cap (D24),
+    `refused` if the model refused (D32), else `no_parse` (after any format repair)."""
+    return "truncated" if res.truncated else "refused" if res.refused else "no_parse"
 
 
 def call_seed(run_seed: int, call_seq: int) -> int:
@@ -490,7 +493,7 @@ def cell_summary(ctx: GenContext, method: str, stop_reason: str, wall_s: float, 
         },
         "llm": {"calls": u.n_calls, "input_tokens": u.input_tokens, "output_tokens": u.output_tokens,
                 "tokens_unknown": u.tokens_unknown, "cached_calls": u.n_cached, "calls_with_warnings": u.n_warnings,
-                "truncated_calls": u.n_truncated, "timed_out_calls": u.n_timeouts,
+                "truncated_calls": u.n_truncated, "timed_out_calls": u.n_timeouts, "refused_calls": u.n_refused,
                 "model_latency_s": round(u.latency_s, 3),   # live + cached
                 "live_latency_s": round(u.latency_s - u.cached_latency_s, 3),
                 "cached_latency_s": round(u.cached_latency_s, 3), "measured_elapsed_s": round(ctx.llm_elapsed_s, 3)},

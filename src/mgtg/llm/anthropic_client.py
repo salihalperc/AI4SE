@@ -9,8 +9,8 @@ Usage verified against the installed SDK and the Claude API reference (2026-11-1
   `temperature: null` and `temperature_note`.
 - There is no seed parameter. The seed is only logged (D6).
 - Usage comes from `response.usage.input_tokens` / `output_tokens`. A refusal (`stop_reason ==
-  "refusal"`) is returned as a completion whose text fails DTO validation, so it is logged and charged
-  like any malformed answer.
+  "refusal"`) is returned as a completion (logged and charged). If its text does not parse, the base client
+  treats it like a truncated answer: no format repair, status `refused` (D32).
 
 The API key is read by the SDK from the environment (`ANTHROPIC_API_KEY`, loaded from `.env` by the
 caller). It is never passed through, stored or logged by this module.

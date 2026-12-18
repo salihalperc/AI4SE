@@ -52,8 +52,9 @@ def test_input_upper_bound_is_at_least_the_prompt_bytes():
 
 def test_config_has_the_d29_caps_and_a_positive_spend_cap():
     caps = CFG.generation.output_caps
-    assert (caps.suite, caps.kill, caps.repair) == (4096, 1024, 1024)
+    assert (caps.suite, caps.kill, caps.repair) == (4096, 4096, 1024)   # D29, kill raised by D31
     assert CFG.spending.max_cost_usd > 0
+    assert CFG.spending.experiment_max_cost_usd == 3.50                  # D33
 
 
 # ------------------------------------------------------------------------------------------- ledger

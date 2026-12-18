@@ -69,10 +69,15 @@ DEFAULT_ESTIMATE_FROM = ("results/m5_pilot_v4_s1", "results/m5_pilot_v4_s2", "re
 
 # ------------------------------------------------------------------------------------------ selection
 
-def select_tasks(census: dict, min_mutants: int, n_tasks: int, select_seed: int) -> dict[str, Any]:
+def census_candidates(census: dict, min_mutants: int) -> list[str]:
+    """Census CUTs with MS(M0) < 1 and >= min_mutants mutants, in natural task order (pilot rule; D34 S65 base)."""
     cuts = sorted(census["cuts"], key=lambda c: int(c["workspace"].rsplit("_", 1)[1]))
-    cands = [c["workspace"] for c in cuts if c.get("mutmut_status") == "ok" and c.get("ms_m0") is not None
-             and c["ms_m0"] < 1 and c["n_mutants"] >= min_mutants]
+    return [c["workspace"] for c in cuts if c.get("mutmut_status") == "ok" and c.get("ms_m0") is not None
+            and c["ms_m0"] < 1 and c["n_mutants"] >= min_mutants]
+
+
+def select_tasks(census: dict, min_mutants: int, n_tasks: int, select_seed: int) -> dict[str, Any]:
+    cands = census_candidates(census, min_mutants)
     if len(cands) < n_tasks:
         raise ValueError(f"only {len(cands)} candidates for {n_tasks} tasks")
     chosen = random.Random(select_seed).sample(cands, n_tasks)

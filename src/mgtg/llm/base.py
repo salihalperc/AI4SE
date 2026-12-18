@@ -61,11 +61,13 @@ class Usage:
     n_warnings: int = 0           # attempts that carried a provider warning (e.g. near the context limit)
     n_truncated: int = 0          # attempts cut off at the output token limit
     n_timeouts: int = 0           # attempts that timed out (counted as calls, no tokens reported)
+    n_refused: int = 0            # attempts that ended with stop reason `refusal` (D32)
 
     def add(self, c: Completion, cached: bool = False) -> None:
         self.n_calls += 1
         self.n_truncated += int(c.stop_reason in TRUNCATED_STOP_REASONS)
         self.n_timeouts += int(c.stop_reason == "timeout")
+        self.n_refused += int(c.stop_reason in REFUSAL_STOP_REASONS)
         self.n_cached += int(cached)
         self.n_warnings += int(bool(c.warnings))
         self.latency_s += c.latency_s
@@ -84,6 +86,7 @@ class LLMResult(Generic[T]):
     error: str | None = None   # last parse/validation error if parsed is None
     call_ids: list[str] = field(default_factory=list)
     truncated: bool = False    # D24: unparsed because the answer stopped at the output cap; no format repair sent
+    refused: bool = False      # D32: unparsed because the model refused (stop reason `refusal`); no format repair
 
     @property
     def n_calls(self) -> int:
@@ -100,6 +103,7 @@ class LLMTimeout(LLMError):
 
 
 TRUNCATED_STOP_REASONS = ("length", "max_tokens")
+REFUSAL_STOP_REASONS = ("refusal",)   # D32: handled like truncation (no format repair)
 
 
 class RunLogger:
@@ -248,7 +252,7 @@ class LLMClient(ABC):
             raw_texts.append(completion.text)
 
             parsed: T | None = None
-            truncated = False
+            truncated = refused = False
             if timed_out:
                 error = "request timed out"
             else:
@@ -258,6 +262,11 @@ class LLMClient(ABC):
                 except (ValidationError, ValueError) as exc:
                     error = _short_error(exc)
             truncated = parsed is None and completion.stop_reason in TRUNCATED_STOP_REASONS
+            refused = parsed is None and completion.stop_reason in REFUSAL_STOP_REASONS
+            if refused:
+                error = (f"the model refused to answer (stop_reason={completion.stop_reason}"
+                         f"{'; ' + '; '.join(completion.warnings) if completion.warnings else ''}); no format "
+                         "repair is sent (D32). Parser said: " + (error or ""))[:1500]
             if truncated:
                 error = (f"the answer was cut off at the output token limit (stop_reason={completion.stop_reason}); "
                          "no format repair is sent (D24). Parser said: " + (error or ""))[:1500]
@@ -287,6 +296,7 @@ class LLMClient(ABC):
                     "latency_s": round(completion.latency_s, 3),
                     "stop_reason": completion.stop_reason,
                     "truncated": truncated,
+                    "refused": refused,
                     "warnings": list(completion.warnings),
                     "cached": cached is not None,
                     "provider_meta": completion.provider_meta,
@@ -299,6 +309,9 @@ class LLMClient(ABC):
             if truncated:   # D24: no format repair after the output cap; the caller moves on
                 return LLMResult(parsed=None, raw_texts=raw_texts, usage=usage, error=error, call_ids=call_ids,
                                  truncated=True)
+            if refused:     # D32: same as truncation: no format repair, the caller moves on
+                return LLMResult(parsed=None, raw_texts=raw_texts, usage=usage, error=error, call_ids=call_ids,
+                                 refused=True)
             if attempt <= repairs:
                 convo = convo + [{"role": "assistant", "content": completion.text}] + \
                     self._format_repair.render(error=error or "")

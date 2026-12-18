@@ -295,6 +295,36 @@ def test_d24_truncated_repair_answer_is_not_format_repaired(ws):
     assert rec["status"] == "rejected" and s["llm"]["truncated_calls"] == 1
 
 
+REFUSED = Capped(text='{"tests": [', stop_reason="refusal")   # D32: a refusal is handled like a cap hit
+
+
+def test_d32_m1_refused_call_counts_is_logged_and_m1_moves_on(ws):
+    llm = ScriptedLLM({"initial": [REFUSED], "more": [suite(GOOD)]})
+    s = run_m1(make_ctx(ws, llm, B=3))
+    assert [k for k, _ in llm.requests] == ["initial", "more", "more"]   # no format repair
+    assert s["budget"]["calls_used"] == 3 and s["llm"]["refused_calls"] == 1 and s["llm"]["truncated_calls"] == 0
+    rec = s["test_records"][0]
+    assert rec["attempts"][0]["status"] == "refused" and s["tests"]["reject_reasons"].get("refused") == 1
+    assert _logged_calls(ws)[0]["refused"] is True
+
+
+def test_d32_m2_refused_kill_call_moves_on_and_refused_repair_is_not_format_repaired(ws):
+    llm = ScriptedLLM({"initial": [suite(GOOD)], "kill": [REFUSED, kill(KILLER)], "more": [suite(MORE)]})
+    s = run_m2(make_ctx(ws, llm, B=8, r=0))
+    kinds = [k for k, _ in llm.requests]
+    assert "format_repair" not in kinds and kinds[:3] == ["initial", "kill", "kill"]
+    kills = [r for r in s["test_records"] if r["origin"] == "kill"]
+    assert kills[0]["attempts"][0]["status"] == "refused" and kills[1]["target_mutant"] != kills[0]["target_mutant"]
+
+    w2 = ws.parent / "ws2"
+    import shutil
+    shutil.copytree(ws, w2, ignore=shutil.ignore_patterns("gen"))
+    llm = ScriptedLLM({"initial": [suite(WRONG)], "repair": [REFUSED], "more": [suite(GOOD)]})
+    s = run_m1(make_ctx(w2, llm, B=3, label="m_fake_s2"))
+    assert [k for k, _ in llm.requests] == ["initial", "repair", "more"]
+    assert [a["status"] for a in s["test_records"][0]["attempts"]] == ["original_failed", "refused"]
+
+
 def test_all_survive_marks_reference_mutants_no_tests(ws):
     from mgtg.mutation.runner import run_mutmut
     ref = run_mutmut(ws, ["tests_m0"], 120, CFG.mutation.status_mapping)

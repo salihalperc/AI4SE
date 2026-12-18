@@ -1,7 +1,7 @@
 # Project Status
 
-Last updated: 2026-12-18 (M5: closed-model pilot on the dev set, seed 1, run and analysed; spend $0.0491;
-the D25 rule fired for kill calls; see "M5 — closed-model (Haiku) pilot results").
+Last updated: 2026-12-18 (D31-D34 decided; D34 selection written and committed before any run; M6 in progress;
+see "Decisions D31-D34").
 
 ## Milestones
 
@@ -107,6 +107,24 @@ Commit hashes above are the ones after the 2026-11-11 history rewrite (author/co
 to the GitHub noreply address with `git filter-repo --mailmap`; trees verified identical for all 7
 commits, force-pushed with a lease). The old hashes were 389742f, 8abe732, 925ff18, d8f5a80, 2ae2e02,
 59f0068, 9b869aa.
+
+## Decisions D31-D34 (2026-12-18)
+
+| ID | Decision | Reason |
+|---|---|---|
+| D31 | Kill-call output cap **4096** for both models (`generation.output_caps.kill`). Repair stays 1024, suite 4096. | The pre-registered D25 rule fired on Haiku: 6 of 11 kill answers were cut at 1024 tokens, all non-degenerate (long `analysis` reasoning, cut before or inside `test_code`). See "M5 — closed-model (Haiku) pilot results". |
+| D32 | Stop reason `refusal` is handled like truncation (D24): it counts toward B, is logged as `refused`, gets no format repair, and the generator moves on. Refusal counts are reported per purpose and model. | In the Haiku pilot, a refused kill answer got a format repair. That repair was refused at once (0 output tokens), so 2 budget units were lost for nothing. Ollama never refuses, so the rule is the same for both providers. |
+| D33 | Spend cap for the main closed-model run: **$3.50** per output dir (`spending.experiment_max_cost_usd`; pilots keep `spending.max_cost_usd` = 1.00). | Projection from the Haiku pilot: $2.77-$3.19 for 65 tasks × 3 seeds, before the D31 cap raise. |
+| D34 | **Pre-registered before any main run.** S65 = census CUTs with MS(M0) < 1 and >= 10 mutants, minus the dev set (HumanEval/64, /32, /96). Closed model (claude-haiku-5-5): S65 × seeds 1, 2, 3 × {M1, M2}. Open model (qwen2.5-coder:7b): S20 = 20 CUTs drawn from S65 with `random.Random(20261218).sample(S65, 20)` (S65 in natural task order) × seeds 1, 2, 3 × {M1, M2}. M0 for all of S65. RQ1 on S65 (closed) and S20 (open); RQ3 paired on S20. | Cost (closed) and local run time (open) allow the full subset only for the closed model. The selection is written once to `results/experiment/selection.json` by `python -m mgtg.experiment.selection` and committed before any run; it records the census SHA-256, and the command refuses to change an existing different file. |
+
+Code changes for D31-D32 (2026-12-18): `config.yaml` (`output_caps.kill: 4096`, `spending.experiment_max_cost_usd`,
+`experiment:` block), `config.py` (schema). `llm/base.py`: an unparsed answer with stop reason `refusal` returns
+`LLMResult.refused`; no format repair is sent; `refused` is logged per call; `Usage.n_refused` is added.
+`generators/common.py`: attempt status `refused`; cell `llm.refused_calls`. Tests: `test_llm.py` (2, replacing
+the old refusal test, which expected a format repair) and `test_generators.py` (2: M1 suite call, M2 kill call,
+repair call).
+
+S20 (in drawing order): HumanEval/137, 10, 145, 111, 69, 154, 17, 139, 71, 94, 126, 95, 129, 38, 68, 87, 99, 89, 43, 108.
 
 ## M5 — closed-model (Haiku) pilot results (2026-12-18)
 
@@ -703,6 +721,8 @@ Findings while running it:
 ## Decisions and deviations from the midterm report
 
 Decided on 2026-11-11 after the kick-off review. They override Section VIII of the report where they differ.
+Later decisions (D18-D34) are recorded in the M5 sections above, with their reasons; D31-D34 under
+"Decisions D31-D34". CLAUDE.md lists all of them.
 
 | # | Decision | Report said | Reason |
 |---|---|---|---|
@@ -738,15 +758,11 @@ Decided on 2026-11-11 after the kick-off review. They override Section VIII of t
 - (closed 2026-12-16) D29 output caps approved and applied (suite 4096, repair 1024, kill 1024).
 - D30 secondary metric (AUC of MS vs calls): implement the post-run reconstruction + mutmut step in M7.
 - (closed 2026-12-18) Closed-model pilot (dev set, seed 1) run and analysed; spend $0.0491.
-- **D25 re-check on Haiku done: rule fires for kill calls** (6 of 11 non-degenerate answers cut at 1024). Decision
-  needed: proposed D31 = raise the kill cap for both models (e.g. 2048).
-- **Refusal handling:** a `refusal` answer currently gets a format repair (refused again, 2 budget units lost).
-  Decision needed: treat like D24 truncation (no format repair)?
-- Raise `spending.max_cost_usd` before a main closed-model run (projection $2.77-$3.19 for 65 × 3 tasks,
-  $4.53-$8.05 for 164 × 3).
+- (closed 2026-12-18) D25 re-check on Haiku: the rule fired for kill calls; decided as D31 (kill cap 4096).
+- (closed 2026-12-18) Refusal handling: decided as D32 (like D24 truncation).
+- (closed 2026-12-18) Spend cap for the main closed-model run: D33 ($3.50).
+- (closed 2026-12-18) M6 subject sets: D34; selection committed before any run.
 - D27 with zero survivors: M2 stops without the fallback (interpretation, to confirm).
-- M6: exclude the development set (HumanEval/64, /32, /96) from the Qwen subset selection; report closed-model
-  results with and without it.
 - The Anthropic smoke call (1 call, approved) is still pending until `.env` is ready.
 
 - Ceiling effect already visible in the pilot: most of the 5 pilot CUTs have MS(M0) = 1 (see

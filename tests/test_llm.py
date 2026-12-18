@@ -390,13 +390,24 @@ def test_anthropic_invalid_thinking_mode():
         AnthropicClient("m", thinking="enabled")
 
 
-def test_anthropic_refusal_is_logged_and_not_parsed(tmp_path):
-    fake = SimpleNamespace(messages=FakeMessages([_anthropic_reply(text="", stop="refusal"),
-                                                  _anthropic_reply(text="", stop="refusal")]))
+def test_d32_refusal_is_logged_not_parsed_and_gets_no_format_repair(tmp_path):
+    fake = SimpleNamespace(messages=FakeMessages([_anthropic_reply(text='{"tests": [', stop="refusal"),
+                                                  _anthropic_reply()]))
+    c = AnthropicClient("m", sdk_client=fake, logger=RunLogger(tmp_path), max_format_repairs=1)
+    res = c.generate(MSGS, TestSuiteResponse)
+    assert res.parsed is None and res.refused is True and res.truncated is False and res.n_calls == 1
+    assert res.usage.n_refused == 1 and len(fake.messages.calls) == 1   # the second reply was never asked for
+    assert "refused" in res.error and "D32" in res.error
+    (line,) = _log_lines(tmp_path)
+    assert line["refused"] is True and line["stop_reason"] == "refusal"
+    assert any("refusal" in w for w in line["warnings"])
+
+
+def test_d32_parseable_answer_with_refusal_stop_is_used(tmp_path):
+    fake = SimpleNamespace(messages=FakeMessages([_anthropic_reply(stop="refusal")]))
     c = AnthropicClient("m", sdk_client=fake, logger=RunLogger(tmp_path))
     res = c.generate(MSGS, TestSuiteResponse)
-    assert res.parsed is None and res.n_calls == 2
-    assert any("refusal" in w for w in _log_lines(tmp_path)[0]["warnings"])
+    assert res.parsed is not None and res.refused is False and res.usage.n_refused == 1
 
 
 # D24: an answer stopped at the output cap gets no format repair (both providers).
