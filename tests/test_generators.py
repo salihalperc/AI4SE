@@ -411,6 +411,38 @@ def test_pilot_runs_with_different_out_do_not_share_suites(tmp_path, monkeypatch
     assert old_row["ms_M2_targeting_end_text"] == "-" and old_row["M2_fallback_calls"] == "-"
 
 
+def _proj_cell(provider: str, model: str, tin: int, tout: int) -> dict:
+    return {"provider": provider, "model": model,
+            "llm": {"calls": 3, "model_latency_s": 6.0, "cached_latency_s": 0.0, "input_tokens": tin,
+                    "output_tokens": tout},
+            "timing": {"wall_clock_s": 10.0, "uncached_equivalent_s": 12.0, "mutmut_s": 1.0, "validation_s": 2.0}}
+
+
+@pytest.mark.parametrize("which, token_source, label", [("open", "proxy", "cost proxy M1"),
+                                                         ("closed", "measured", "cost M1")])
+def test_projection_label_names_where_closed_model_tokens_come_from(which, token_source, label):
+    from mgtg.generators import pilot
+    m = getattr(CFG.models, which)
+    cells = {"HumanEval_0": {k: _proj_cell(m.provider, m.model, 1_000_000, 200_000) for k in ("M1", "M2")}}
+    census = {"summary": {"n_cuts": 2, "mutmut_wall_clock_s_total": 1.0}}
+    proj = pilot.projections(cells, census, CFG)
+    cc = proj["closed_model"]
+    assert cc["token_source"] == token_source
+    price = CFG.prices_usd_per_mtok.closed
+    cells_per_method = 2 * len(CFG.generation.seeds)
+    assert cc["usd"]["M1"] == pytest.approx(cells_per_method * (1.0 * price.input + 0.2 * price.output))
+    text = pilot.render_table([], proj, {"rule": "r", "select_seed": 1, "n_candidates": 1})
+    closed_line = next(l for l in text.splitlines() if l.startswith("Projection, closed model"))
+    assert label in closed_line
+    assert ("proxy" in closed_line) == (which == "open")
+    if which == "closed":
+        assert m.model in closed_line and "measured" in closed_line
+    # cells from both providers are flagged, not labelled as either
+    mixed = {"HumanEval_0": {"M1": _proj_cell(CFG.models.open.provider, CFG.models.open.model, 1, 1),
+                             "M2": _proj_cell(CFG.models.closed.provider, CFG.models.closed.model, 1, 1)}}
+    assert pilot.projections(mixed, census, CFG)["closed_model"]["token_source"] == "mixed"
+
+
 # ------------------------------------------------------------------------- interruption and resume (pilot)
 
 OTHER = t("test_other", "    assert add_if_pos(0, 4) == 4\n")

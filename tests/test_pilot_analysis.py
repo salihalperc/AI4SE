@@ -206,6 +206,19 @@ def test_build_on_toy_pilot(tmp_path):
     assert "| M2 | kill_mutant | 2 | 1 |" in text and "generated tests with an unfilled placeholder 0 of" in text
 
 
+def test_build_counts_anthropic_max_tokens_as_cap_hit(tmp_path):
+    base, out, ws_root, _ = _toy_pilot(tmp_path)
+    log = base / "logs" / "m2" / "llm_calls.jsonl"
+    calls = [json.loads(l) for l in log.read_text().splitlines()]
+    calls[2]["stop_reason"] = "max_tokens"   # Anthropic's name for the cap hit
+    log.write_text("".join(json.dumps(c) + "\n" for c in calls))
+    text = pa.build(base, out, ws_root)
+    assert "**1** requests from 1 call sequence numbers" in text   # section 5 sees it, as 5b does
+    assert "| M2 | kill_mutant | 2 | 1 |" in text
+    latency = text.split("## Per-call latency")[1]
+    assert "| M2 | excluding cap hits | 2 |" in latency          # 3 calls minus the cap hit
+
+
 def test_build_reports_failed_diff_check_and_mismatch(tmp_path):
     base, out, ws_root, names = _toy_pilot(tmp_path)
     p = out / "cells" / "HumanEval_32__M2.json"

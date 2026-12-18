@@ -719,9 +719,9 @@ def build(base: Path, out: Path, workspaces: Path, compare: Path | None = None) 
                     [[a, b, v] for (a, b), v in sorted(per["transitions"].items(), key=lambda x: -x[1])]) + [""]
 
     # 5. length calls
-    L += ["## 5. Calls that hit the output cap (done_reason = length)", ""]
-    hits = [(ws, m, c) for (ws, m), cs in sorted(calls.items()) for c in cs if c.get("stop_reason") == "length"]
-    L += [f"Calls with `stop_reason = length` in the logs of the final cells: **{len(hits)}** "
+    L += ["## 5. Calls that hit the output cap (stop reason `length` / `max_tokens`)", ""]
+    hits = [(ws, m, c) for (ws, m), cs in sorted(calls.items()) for c in cs if c.get("stop_reason") in TRUNCATED_STOPS]
+    L += [f"Calls with stop reason `length` (Ollama) or `max_tokens` (Anthropic) in the logs of the final cells: **{len(hits)}** "
           f"requests from {len({(ws, m, c['context'].get('call_seq')) for ws, m, c in hits})} call sequence numbers: "
           f"{sum(1 for *_, c in hits if c.get('kind') == 'format_repair')} of them are format-repair requests. "
           "Every request counts toward B, so these took "
@@ -785,7 +785,7 @@ def build(base: Path, out: Path, workspaces: Path, compare: Path | None = None) 
     lrows = []
     for m in ("M1", "M2"):
         cs = [c for ws in order for c in calls.get((ws, m), [])]
-        groups = [("all calls", cs), ("excluding cap hits", [c for c in cs if c.get("stop_reason") != "length"]),
+        groups = [("all calls", cs), ("excluding cap hits", [c for c in cs if c.get("stop_reason") not in TRUNCATED_STOPS]),
                   ("only live (not cached)", [c for c in cs if not c.get("cached")])]
         for g in sorted({call_group(c) for c in cs}):
             groups.append((f"purpose: {g}", [c for c in cs if call_group(c) == g]))

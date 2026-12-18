@@ -434,6 +434,21 @@ def projections(cells: dict[str, dict[str, dict]], census: dict, cfg) -> dict[st
             closed_cost[m] = None
             continue
         closed_cost[m] = cells_per_method * (pin * price.input + pout * price.output) / 1e6
+    closed = cfg.models.closed
+    providers = {c[m].get("provider") for c in cells.values() for m in ("M1", "M2") if m in c}
+    models = sorted({c[m].get("model") for c in cells.values() for m in ("M1", "M2") if m in c} - {None})
+    if providers == {closed.provider}:
+        token_source = "measured"
+        usd_note = (f"measured {', '.join(models)} token counts of these pilot cells (cache replays included, as each "
+                    "cell counts them; the actual paid spend is in spend.jsonl); prices from config.yaml")
+    elif closed.provider in providers:
+        token_source = "mixed"
+        usd_note = (f"token counts of cells from several providers ({', '.join(sorted(map(str, providers)))}); "
+                    "prices from config.yaml; not a clean estimate")
+    else:
+        token_source = "proxy"
+        usd_note = (f"open-model token counts used as a proxy for {closed.model} (different tokenizer and answer "
+                    "lengths); prices from config.yaml; latency TBD (not measured)")
     return {
         "basis": "means over the pilot cells (uncached-equivalent time: measured wall clock plus the originally "
                  "logged latency of every cache hit, so cache hits do not shorten it)",
@@ -445,9 +460,9 @@ def projections(cells: dict[str, dict[str, dict]], census: dict, cfg) -> dict[st
         "m0_mutmut_hours_from_census": census["summary"]["mutmut_wall_clock_s_total"] / 3600,
         "closed_model": {
             "calls": {m: (per_method[m]["calls_per_cell"]["mean"] or 0) * cells_per_method for m in per_method},
-            "usd_proxy": closed_cost,
-            "usd_proxy_note": "open-model token counts used as a proxy for Claude Haiku 5.5 (different tokenizer "
-                              "and answer lengths); prices from config.yaml; latency TBD (not measured)",
+            "usd": closed_cost,
+            "token_source": token_source,
+            "usd_note": usd_note,
         },
     }
 
@@ -487,9 +502,10 @@ def render_table(rows: list[dict[str, Any]], proj: dict[str, Any], selection: di
                   f"M1 {_fmt_h(oh.get('M1'))}, M2 {_fmt_h(oh.get('M2'))}, total {_fmt_h(oh.get('M1+M2'))} "
                   f"(sequential). {proj['caveat']}."]
     cc = proj["closed_model"]
-    usd = cc["usd_proxy"]
+    usd = cc["usd"]
+    label = "cost" if cc["token_source"] == "measured" else "cost proxy"
     lines.append(f"Projection, closed model: calls M1 {_num(cc['calls'].get('M1'))}, M2 {_num(cc['calls'].get('M2'))}; "
-                 f"cost proxy M1 {_usd(usd.get('M1'))}, M2 {_usd(usd.get('M2'))} ({cc['usd_proxy_note']}).")
+                 f"{label} M1 {_usd(usd.get('M1'))}, M2 {_usd(usd.get('M2'))} ({cc['usd_note']}).")
     return "\n".join(lines) + "\n"
 
 

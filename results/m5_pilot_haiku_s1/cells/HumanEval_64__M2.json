@@ -1,0 +1,310 @@
+{
+  "cut_id": "HumanEval/64",
+  "method": "M2",
+  "cell": "m2_closed_s1",
+  "seed": 1,
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 2
+  },
+  "stop_reason": "no_survivors",
+  "calls_per_phase": {
+    "initial": 1,
+    "targeting": 1
+  },
+  "tests": {
+    "generated": 6,
+    "accepted": 6,
+    "accepted_missed_target": 0,
+    "rejected": 0,
+    "kept": 6,
+    "first_attempt_valid": 6,
+    "final_valid": 6,
+    "valid_after_repair": 0,
+    "repair_calls": 0,
+    "renamed": 0,
+    "reject_reasons": {}
+  },
+  "llm": {
+    "calls": 2,
+    "input_tokens": 3312,
+    "output_tokens": 944,
+    "tokens_unknown": false,
+    "cached_calls": 1,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "model_latency_s": 7.388,
+    "live_latency_s": 3.443,
+    "cached_latency_s": 3.945,
+    "measured_elapsed_s": 3.449
+  },
+  "timing": {
+    "wall_clock_s": 8.702,
+    "validation_s": 1.726,
+    "mutmut_s": 3.516,
+    "uncached_equivalent_s": 12.648
+  },
+  "suite_dir": "gen/20261218T084222Z_m5_pilot_4fc7d84d/m2_closed_s1",
+  "suite_files": [
+    "gen/20261218T084222Z_m5_pilot_4fc7d84d/m2_closed_s1/test_basic_lowercase_vowels.py",
+    "gen/20261218T084222Z_m5_pilot_4fc7d84d/m2_closed_s1/test_single_consonant_returns_zero.py",
+    "gen/20261218T084222Z_m5_pilot_4fc7d84d/m2_closed_s1/test_trailing_lowercase_y_counts.py",
+    "gen/20261218T084222Z_m5_pilot_4fc7d84d/m2_closed_s1/test_uppercase_with_trailing_y.py",
+    "gen/20261218T084222Z_m5_pilot_4fc7d84d/m2_closed_s1/test_uppercase_x_not_counted_as_vowel.py",
+    "gen/20261218T084222Z_m5_pilot_4fc7d84d/m2_closed_s1/test_y_not_at_end_not_counted.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 1.137,
+    "n_mutants": 21,
+    "n_killed": 21,
+    "ms": 1.0,
+    "status_counts": {
+      "killed": 21
+    },
+    "mutant_status": {
+      "solution.x_vowels_count__mutmut_1": "killed",
+      "solution.x_vowels_count__mutmut_2": "killed",
+      "solution.x_vowels_count__mutmut_3": "killed",
+      "solution.x_vowels_count__mutmut_4": "killed",
+      "solution.x_vowels_count__mutmut_5": "killed",
+      "solution.x_vowels_count__mutmut_6": "killed",
+      "solution.x_vowels_count__mutmut_7": "killed",
+      "solution.x_vowels_count__mutmut_8": "killed",
+      "solution.x_vowels_count__mutmut_9": "killed",
+      "solution.x_vowels_count__mutmut_10": "killed",
+      "solution.x_vowels_count__mutmut_11": "killed",
+      "solution.x_vowels_count__mutmut_12": "killed",
+      "solution.x_vowels_count__mutmut_13": "killed",
+      "solution.x_vowels_count__mutmut_14": "killed",
+      "solution.x_vowels_count__mutmut_15": "killed",
+      "solution.x_vowels_count__mutmut_16": "killed",
+      "solution.x_vowels_count__mutmut_17": "killed",
+      "solution.x_vowels_count__mutmut_18": "killed",
+      "solution.x_vowels_count__mutmut_19": "killed",
+      "solution.x_vowels_count__mutmut_20": "killed",
+      "solution.x_vowels_count__mutmut_21": "killed"
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "mutmut_status": "ok",
+      "n_tests": 5,
+      "calls_used_before": 1,
+      "n_mutants": 21,
+      "n_survivors": 1,
+      "picks": [
+        "solution.x_vowels_count__mutmut_2"
+      ],
+      "skipped_already_killed": []
+    },
+    {
+      "round": 2,
+      "mutmut_status": "ok",
+      "n_tests": 6,
+      "calls_used_before": 2,
+      "n_mutants": 21,
+      "n_survivors": 0
+    }
+  ],
+  "targeted": {
+    "solution.x_vowels_count__mutmut_2": 1
+  },
+  "targeting_end": {
+    "reason": "no_survivors",
+    "calls_used": 2,
+    "n_tests": 6,
+    "measured_by": "round mutmut run",
+    "ms": 1.0,
+    "n_killed": 21,
+    "n_mutants": 21
+  },
+  "fallback_calls": 0,
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_basic_lowercase_vowels",
+      "file": "gen/20261218T084222Z_m5_pilot_4fc7d84d/m2_closed_s1/test_basic_lowercase_vowels.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_basic_lowercase_vowels",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_uppercase_with_trailing_y",
+      "file": "gen/20261218T084222Z_m5_pilot_4fc7d84d/m2_closed_s1/test_uppercase_with_trailing_y.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_uppercase_with_trailing_y",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_trailing_lowercase_y_counts",
+      "file": "gen/20261218T084222Z_m5_pilot_4fc7d84d/m2_closed_s1/test_trailing_lowercase_y_counts.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_trailing_lowercase_y_counts",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.26,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_y_not_at_end_not_counted",
+      "file": "gen/20261218T084222Z_m5_pilot_4fc7d84d/m2_closed_s1/test_y_not_at_end_not_counted.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_y_not_at_end_not_counted",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.267,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_single_consonant_returns_zero",
+      "file": "gen/20261218T084222Z_m5_pilot_4fc7d84d/m2_closed_s1/test_single_consonant_returns_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_consonant_returns_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.211,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "kill",
+      "call_seq": 2,
+      "target_mutant": "solution.x_vowels_count__mutmut_2",
+      "phase": "targeting",
+      "status": "accepted",
+      "final_name": "test_uppercase_x_not_counted_as_vowel",
+      "file": "gen/20261218T084222Z_m5_pilot_4fc7d84d/m2_closed_s1/test_uppercase_x_not_counted_as_vowel.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": true,
+      "final_kills_target": true,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_uppercase_x_not_counted_as_vowel",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": true,
+          "renamed_from": null,
+          "validation_s": 0.544,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261218T084222Z_m5_pilot_4fc7d84d/HumanEval_64__M2",
+  "interrupted_attempts": [],
+  "run_id": "20261218T084222Z_m5_pilot_4fc7d84d",
+  "finished_at": "2026-12-18T08:43:37+00:00"
+}

@@ -1,7 +1,7 @@
 # Project Status
 
-Last updated: 2026-12-16 (M5: v4 pilot analysed; prompts frozen at v4; D29 caps and D30 RQ1 metric approved;
-closed-model pilot prepared with a hard spend cap, **not run**; see "M5 — D29, D30 and the paid-run guard").
+Last updated: 2026-12-18 (M5: closed-model pilot on the dev set, seed 1, run and analysed; spend $0.0491;
+the D25 rule fired for kill calls; see "M5 — closed-model (Haiku) pilot results").
 
 ## Milestones
 
@@ -13,7 +13,7 @@ closed-model pilot prepared with a hard spend cap, **not run**; see "M5 — D29,
 | M2 — mutation runner | done (86eb62d; census fce8751) |
 | M3 — LLM layer | done (47d20ce) |
 | M4 — validation and safety | done (eb0bf59) |
-| M5 — generators M1/M2 | done: code, 3-task pilot v2 (2026-12-03 to 12-11) and v3 (2026-12-11) run and analysed; D26-D28 applied (2026-12-12); v4 pilot seeds 1-3 run (2026-12-12) and analysed (2026-12-16); prompts frozen at v4; D29/D30 approved; Haiku pilot (dev set, seed 1) prepared, not run |
+| M5 — generators M1/M2 | done: code, 3-task pilot v2 (2026-12-03 to 12-11) and v3 (2026-12-11) run and analysed; D26-D28 applied (2026-12-12); v4 pilot seeds 1-3 run (2026-12-12) and analysed (2026-12-16); prompts frozen at v4; D29/D30 approved; Haiku pilot (dev set, seed 1) run 2026-12-18 and analysed |
 | M6 — experiment runner | not started |
 | M7 — analysis | not started |
 | M8 — own code quality + docs | not started |
@@ -108,6 +108,116 @@ to the GitHub noreply address with `git filter-repo --mailmap`; trees verified i
 commits, force-pushed with a lease). The old hashes were 389742f, 8abe732, 925ff18, d8f5a80, 2ae2e02,
 59f0068, 9b869aa.
 
+## M5 — closed-model (Haiku) pilot results (2026-12-18)
+
+Run: `results/m5_pilot_haiku_s1` (claude-haiku-5-5, the 3 dev tasks, run seed 1, B = 15, v4 prompts, D29 caps, one
+invocation, run id `20261218T084222Z_m5_pilot_4fc7d84d`). Analysis from saved files only, no model calls:
+- `python -m mgtg.analysis.pilot_analysis --out results/m5_pilot_haiku_s1 --compare-with results/m5_pilot_v4_s1`
+  → `analysis.md` (section 8 = Haiku vs Qwen seed 1, same tasks).
+- `python -m mgtg.analysis.closed_pilot --out results/m5_pilot_haiku_s1 --compare results/m5_pilot_v4_s1
+  results/m5_pilot_v4_s2 results/m5_pilot_v4_s3 results/m5_pilot_small results/m5_pilot_small_v3 --mutant
+  HumanEval_64 solution.x_vowels_count__mutmut_2` → `closed_pilot.md/.json` (new module: kill rate across pilots,
+  paid cost per cell from `spend.jsonl` joined to the call logs by `spend_id`, cost projection).
+- `table.md`/`summary.json` regenerated with `pilot --provider closed --report-only` (no calls) after the label fix.
+
+**Spend.** 73 paid requests, all completed, 255,913 input / 46,993 output tokens, **$0.0491** of the $1.00 cap.
+Every ledger entry matches a live call of a cell (0 unmatched). 4 calls were free cache replays (M2's initial call(s)
+= M1's).
+
+**Final MS (M0 / M1 / M2; M2 at end of targeting → end of budget).**
+
+| Task | M0 | M1 Haiku | M2 Haiku, end of targeting | M2 Haiku, end of budget | M2 calls | M1/M2 Qwen s1, s2, s3 |
+|---|---|---|---|---|---|---|
+| HumanEval/64 | 20/21 | 20/21 | 21/21 | 21/21 | 2 (no survivors) | all 20/21 |
+| HumanEval/32 | 41/48 | 43/48 | 40/48 (13 calls) | 43/48 | 15 | M1 36, 39, 38; M2 36, 36, 38 (/48) |
+| HumanEval/96 | 19/20 | 19/20 | 19/20 | 19/20 | 15 (12 fallback) | all 19/20 |
+
+On HumanEval/32, M2's 2 fallback calls (D27) raised MS from 40/48 to 43/48, the same as M1. Haiku beats Qwen on /32 in
+both methods.
+
+**M2 kill rate** (targets whose kill test failed on the target at validation / targeted; in brackets: targets
+killed in M2's final run by any test):
+
+| Pilot | Model | Accepted / targeted | Killed in final run |
+|---|---|---|---|
+| m5_pilot_haiku_s1 | Haiku | 2/11 (18%) | 5/11 |
+| m5_pilot_v4_s1 | Qwen | 0/8 | 0/8 |
+| m5_pilot_v4_s2 | Qwen | 1/10 | 1/10 |
+| m5_pilot_v4_s3 | Qwen | 0/8 | 1/8 |
+
+Haiku's 9 targets on /32 ended as: 1 accepted (find_zero#19), 1 missed target (#23), **6 truncated at the kill
+cap** and **1 refused** (#21, see below). The truncation, not the test idea, is where most
+kill calls were lost.
+
+**HumanEval/64, vowels_count#2** (`vowels = "aeiouAEIOU"` → `"XXaeiouAEIOUXX"`). M2 kill call 2 (301 output tokens,
+first attempt, accepted):
+```python
+from solution import vowels_count
+
+def test_uppercase_x_not_counted_as_vowel():
+    assert vowels_count("XaX") == 1
+```
+On the mutant, `X` is in the vowel string, so "XaX" gives 3 instead of 1. Haiku's analysis says the mutant also
+counts lowercase `x`, which is wrong, but the test uses uppercase `X` and works. The mutant is killed in M2's final
+run. It survived M0 and M1 here and M0, M1 and M2 in every Qwen pilot (v4 s1-s3, small, small_v3; M2 targeted it in
+all five). So it is not "possibly equivalent". Under D8 it would only have counted as equivalent if no final suite of
+any method killed it.
+
+**Validity (RQ2 view), Haiku vs Qwen seed 1, first attempt → after repair** (`analysis.md` section 8):
+
+| Method · purpose | Haiku | Qwen s1 |
+|---|---|---|
+| M1 initial | 14/15 → 14/15 | 10/15 → 10/15 |
+| M1 more | 121/135 (90%) → 129/135 (96%) | 23/56 (41%) → 25/56 (45%) |
+| M2 kill (valid) | 4/11 → 4/11 | 2/8 → 6/8 |
+| M2 kill (kills target) | 2/11 → 2/11 | 0/8 → 0/8 |
+| M2 more | 62/65 (95%) → 63/65 (97%) | 28/46 (61%) → 28/46 (61%) |
+
+Haiku's M1 produced 135 "more" tests against Qwen's 56 in the same 15 calls: more parsed answers, fewer repairs needed.
+The main remaining failure is OverflowError on /32 (6 of 7 not fixed by the repair).
+
+**D25 rule check (D29 caps).** Truncated calls: suite purposes (cap 4096) 0 of 46, repair (1024) 0 of 19,
+**kill (1024) 6 of 11**, all on HumanEval/32 (targets find_zero#15, #29, #3, #18, #14, #4). All 6 are
+**non-degenerate**: Haiku writes a long step-by-step `analysis` (raw answers of 2,020-2,404 chars) checking
+candidate polynomials by hand, and the cap cuts it before `test_code` (5 of 6) or inside it (1). There are no repetition loops (the
+growing-asserts pattern was 0 of 6). **The pre-registered D25 rule fires for the kill purpose.** I have not
+changed any cap: that needs your decision (proposed D31: raise the kill cap for both models, e.g. to 2048, like
+D29). Alternatives: keep the cap and report it as a closed-model cost of the shared schema; or shorten `analysis`
+in the prompt (but prompts are frozen at v4). Note that a higher cap also raises the worst case per kill call in the
+spend ledger.
+
+**Refusal (new failure mode).** HumanEval/32 M2 call 12 (kill find_zero#21): stop reason `refusal`
+(`refusal: reasoning_extraction`) after 802 output tokens of analysis. Because the answer did not parse, the
+generator sent a format repair, which was refused at once (0 output tokens). That cost 2 budget units and gave no
+test. D24 covers only truncation. Open question: should a refusal also get no format repair (count toward B, log as
+`refused`, move on)? Same for both providers, since Ollama never refuses.
+
+**Cost per task × seed (M1 + M2, paid calls only).** /32 $0.0168, /64 $0.0101 (M2 stopped after 2 calls),
+/96 $0.0222; mean **$0.0164** (M1 $0.0085-0.0120 per cell, M2 $0.0004-0.0102). Projection (`closed_pilot.md`):
+
+| Target | Tasks × seeds | Unadjusted (mean × cells) | Mutant-scaled (cost per census mutant × mean mutants) |
+|---|---|---|---|
+| 68-candidate subset minus dev set | 65 × 3 | $3.19 | $2.77 (mean 25.74 mutants vs 29.67 in the dev set) |
+| all HumanEval | 164 × 3 | $8.05 | $4.53 (mean 16.68 mutants) |
+
+Caveat: in this pilot, mutant count does not predict cost. /96 has the fewest mutants (20) and costs the most,
+because B fixes the call count (M1 always 15; M2 15 unless no survivors) and cost follows prompt and answer length.
+The scaled figure is a rough lower variant, not a fit. If the kill cap is raised (D31), kill calls that would have been cut get more
+expensive. Either way,
+`spending.max_cost_usd` ($1.00 per output dir) must be raised for a main closed-model run.
+
+**Fixes in this step.**
+- `pilot_analysis.py` section 5 ("calls that hit the output cap") and the latency "excluding cap hits" row
+  checked only Ollama's `length`. Anthropic's `max_tokens` was missed: section 5 showed 0 while 5b showed 6. Both
+  now use `TRUNCATED_STOPS`. Test: `test_build_counts_anthropic_max_tokens_as_cap_hit`.
+- `pilot.py` projection label: the closed-model cost line said "open-model token counts used as a proxy" even for
+  Haiku cells. It now depends on the cells' provider: `measured` (all cells from the closed provider; label
+  "cost", names the model, notes cache replays are included), `proxy` (open cells; unchanged text) or `mixed`.
+  `summary.json` keys are now `closed_model.usd`, `token_source`, `usd_note` (were `usd_proxy`, `usd_proxy_note`;
+  older pilots' summary.json files keep the old keys). Test: `test_projection_label_names_where_closed_model_tokens_come_from`.
+- Tests: `tests/test_closed_pilot.py` (6). Full suite **352 pass**; total branch coverage 96%, `closed_pilot.py` 97%,
+  `pilot_analysis.py` 95%, `pilot.py` 95%.
+
 ## M5 — D29, D30 and the paid-run guard (2026-12-16)
 
 | ID | Decision | Reason |
@@ -151,8 +261,7 @@ commits, force-pushed with a lease). The old hashes were 389742f, 8abe732, 925ff
   values are checked once in `test_spend.py`. Full suite: **343 pass** (321 before); total branch coverage 96%,
   `spend.py` 99%, `pilot.py` 95%.
 
-**Next (needs your go-ahead for the paid run, CLAUDE.md rule 4):** closed-model pilot on the development set,
-seed 1, into `results/m5_pilot_haiku_s1`. `.env` with `ANTHROPIC_API_KEY` does not exist yet.
+(Done 2026-12-18: closed-model pilot run into `results/m5_pilot_haiku_s1`; see "M5 — closed-model (Haiku) pilot results".)
 
 ## M5 — v4 pilot results (2026-12-16)
 
@@ -628,8 +737,13 @@ Decided on 2026-11-11 after the kick-off review. They override Section VIII of t
 - (closed 2026-12-16) v4 pilot run and analysed; prompts frozen at v4; see "M5 — v4 pilot results".
 - (closed 2026-12-16) D29 output caps approved and applied (suite 4096, repair 1024, kill 1024).
 - D30 secondary metric (AUC of MS vs calls): implement the post-run reconstruction + mutmut step in M7.
-- Closed-model pilot (dev set, seed 1, `results/m5_pilot_haiku_s1`): prepared, not run; needs `.env` and go-ahead.
-- D25 re-check after the first Haiku calls (now with the D29 caps).
+- (closed 2026-12-18) Closed-model pilot (dev set, seed 1) run and analysed; spend $0.0491.
+- **D25 re-check on Haiku done: rule fires for kill calls** (6 of 11 non-degenerate answers cut at 1024). Decision
+  needed: proposed D31 = raise the kill cap for both models (e.g. 2048).
+- **Refusal handling:** a `refusal` answer currently gets a format repair (refused again, 2 budget units lost).
+  Decision needed: treat like D24 truncation (no format repair)?
+- Raise `spending.max_cost_usd` before a main closed-model run (projection $2.77-$3.19 for 65 × 3 tasks,
+  $4.53-$8.05 for 164 × 3).
 - D27 with zero survivors: M2 stops without the fallback (interpretation, to confirm).
 - M6: exclude the development set (HumanEval/64, /32, /96) from the Qwen subset selection; report closed-model
   results with and without it.
