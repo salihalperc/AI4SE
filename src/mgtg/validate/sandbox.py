@@ -58,6 +58,7 @@ class PytestRun:
     duration_s: float
     tests: list[TestOutcome] = field(default_factory=list)
     output_tail: str = ""
+    artifacts: dict[str, str] = field(default_factory=dict)   # files requested with `collect` (name -> text)
 
     @property
     def n_passed(self) -> int:
@@ -121,8 +122,14 @@ def run_pytest(
     python: str = sys.executable,
     max_file_bytes: int = 64 * 1024 * 1024,
     cpu_margin_s: int = 5,
+    extra_args: list[str] | None = None,
+    collect: tuple[str, ...] = (),
 ) -> PytestRun:
     """Copy `workspace` to a temp dir and run pytest on `test_paths` (relative to the workspace).
+
+    `extra_args` are added to the pytest command line; the token `{out}` in them is replaced by a private
+    output dir next to the copy (e.g. a pytest-cov report path). Files named in `collect` are read from that
+    dir after the run and returned in `PytestRun.artifacts` (missing files are left out).
 
     Limits: wall clock `timeout_s` (process group killed), CPU time `ceil(timeout_s) + cpu_margin_s`,
     largest written file `max_file_bytes`. A child killed by a limit (SIGXCPU / SIGXFSZ) ends with a
@@ -138,10 +145,13 @@ def run_pytest(
         ini = tmp / "pytest.ini"  # explicit empty config so no parent pyproject/ini is picked up
         ini.write_text("[pytest]\n", encoding="utf-8")
         junit = tmp / "junit.xml"
+        outdir = tmp / "out"
+        outdir.mkdir()
+        extra = [a.replace("{out}", str(outdir)) for a in (extra_args or [])]
         cmd = [
             python, "-m", "pytest", "-q", "-p", "no:cacheprovider",
             "-c", str(ini), "--rootdir", str(work), f"--junitxml={junit}",
-            *test_paths,
+            *extra, *test_paths,
         ]
         start = time.monotonic()
         proc = subprocess.Popen(
@@ -171,10 +181,13 @@ def run_pytest(
             proc.communicate()
             raise
         duration = time.monotonic() - start
+        artifacts = {name: (outdir / name).read_text(encoding="utf-8")
+                     for name in collect if (outdir / name).is_file()}
         return PytestRun(
             status=_EXIT_STATUS.get(proc.returncode, "error"),
             returncode=proc.returncode,
             duration_s=duration,
             tests=_parse_junit(junit),
             output_tail=out.decode("utf-8", "replace")[-_OUTPUT_TAIL_CHARS:],
+            artifacts=artifacts,
         )

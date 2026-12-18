@@ -111,9 +111,9 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def new_run_id() -> str:
+def new_run_id(kind: str = "m5_pilot") -> str:
     """Timestamp plus a random part, so two runs started in the same second still differ."""
-    return f"{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}_m5_pilot_{uuid.uuid4().hex[:8]}"
+    return f"{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}_{kind}_{uuid.uuid4().hex[:8]}"
 
 
 def run_m0_cell(ws: Path, cfg) -> tuple[dict[str, Any], Any]:
@@ -178,9 +178,9 @@ def set_aside_partial(ws: Path, attempt: dict[str, Any]) -> Path | None:
 
 def run_gen_cell(method: str, ws: Path, meta: dict, cfg, base: Path, seed: int, run_dir: Path,
                  B: int | None, reference, use_cache: bool, which: str = "open",
-                 ledger: SpendLedger | None = None) -> dict[str, Any]:
+                 ledger: SpendLedger | None = None, log_name: str | None = None) -> dict[str, Any]:
     label = cell_label(method, seed, which)
-    logger = RunLogger(run_dir / f"{ws.name}__{method}")
+    logger = RunLogger(run_dir / (log_name or f"{ws.name}__{method}"))
     extra = {"spend_ledger": ledger} if ledger is not None else {}
     client = make_client(cfg, which, logger, base, use_cache=use_cache, **extra)
     ctx = GenContext(workspace=ws, cut_id=meta["task_id"], entry_point=meta["entry_point"], client=client,
@@ -189,8 +189,51 @@ def run_gen_cell(method: str, ws: Path, meta: dict, cfg, base: Path, seed: int, 
     return (run_m1 if method == "M1" else run_m2)(ctx)
 
 
-def spend_ledger_for(cfg, out: Path, run_id: str | None = None) -> SpendLedger:
-    return SpendLedger(out / "spend.jsonl", cfg.spending.max_cost_usd, cfg.prices_usd_per_mtok.closed, run_id)
+def spend_ledger_for(cfg, out: Path, run_id: str | None = None, max_cost_usd: float | None = None) -> SpendLedger:
+    cap = cfg.spending.max_cost_usd if max_cost_usd is None else max_cost_usd
+    return SpendLedger(out / "spend.jsonl", cap, cfg.prices_usd_per_mtok.closed, run_id)
+
+
+def run_tracked_gen_cell(*, cfg, base: Path, out: Path, ws: Path, meta: dict, method: str, seed: int, which: str,
+                         run_id: str, run_dir: Path, B: int | None, reference, use_cache: bool,
+                         ledger: SpendLedger | None, cell_key: str, suite_dest: Path, log=print) -> dict[str, Any]:
+    """One M1/M2 cell with interruption handling, shared by the pilot and the experiment runner (M6).
+
+    Before the run, partial suites of earlier unfinished attempts of `cell_key` (from `<out>/attempts.jsonl`) are
+    moved aside; a `started` line is written; logs go to `<run_dir>/<cell_key>/`. On success the suite is copied
+    to `suite_dest` and the cell gets `log_dir` and `interrupted_attempts`; the caller writes the cell file and
+    then calls `mark_finished`. If the spend cap refuses a request, `aborted_spend_cap` is logged and
+    `SpendCapReached` propagates (finished cells stay; the same command resumes this one)."""
+    attempts = out / "attempts.jsonl"
+    attempt_log = RunLogger(out)
+    label = cell_label(method, seed, which)
+    previous = unfinished_attempts(attempts, cell_key)
+    for old in previous:
+        moved = set_aside_partial(ws, old)
+        if moved:
+            log(f"{cell_key}: partial suite of interrupted run {old['run_id']} moved to {moved}")
+    event = {"cell_key": cell_key, "run_id": run_id, "label": label, "suite_dir": f"{GEN_ROOT}/{run_id}/{label}",
+             "log_dir": (run_dir / cell_key).relative_to(base).as_posix()}
+    attempt_log.log("attempts", {"event": "started", **event, "ts": _now()})
+    try:
+        cell = run_gen_cell(method, ws, meta, cfg, base, seed, run_dir, B, reference, use_cache, which, ledger,
+                            log_name=cell_key)
+    except SpendCapReached as exc:
+        attempt_log.log("attempts", {"event": "aborted_spend_cap", **event, "ts": _now(), "reason": str(exc)})
+        raise
+    if suite_dest.exists():
+        shutil.rmtree(suite_dest)
+    shutil.copytree(ws / cell["suite_dir"], suite_dest)
+    cell["log_dir"] = event["log_dir"]
+    cell["interrupted_attempts"] = [{"run_id": o["run_id"], "log_dir": o["log_dir"]} for o in previous]
+    cell["_attempt_event"] = event
+    return cell
+
+
+def mark_finished(out: Path, cell: dict[str, Any]) -> None:
+    """Write the `finished` line of a cell run by `run_tracked_gen_cell` (after its cell file is written)."""
+    event = cell.pop("_attempt_event")
+    RunLogger(out).log("attempts", {"event": "finished", **event, "ts": _now()})
 
 
 def run_pilot(cfg, base: Path, out: Path, selection: dict, seed: int, B: int | None, use_cache: bool,
@@ -199,8 +242,6 @@ def run_pilot(cfg, base: Path, out: Path, selection: dict, seed: int, B: int | N
     cells_dir = out / "cells"
     cells_dir.mkdir(parents=True, exist_ok=True)
     run_id = run_id or new_run_id()
-    attempts = out / "attempts.jsonl"
-    attempt_log = RunLogger(out)
     run_dir = base / cfg.paths.results / "runs" / run_id
     ws_root = base / cfg.paths.workspaces / "humaneval"
     ledger = spend_ledger_for(cfg, out, run_id) if which == "closed" else None
@@ -218,37 +259,22 @@ def run_pilot(cfg, base: Path, out: Path, selection: dict, seed: int, B: int | N
                 cell, reference = run_m0_cell(ws, cfg)
                 cell.update(cut_id=meta["task_id"], cell="m0")
             else:
-                label = cell_label(method, seed, which)
-                cell_key = f"{name}__{method}"
-                previous = unfinished_attempts(attempts, cell_key)
-                for old in previous:
-                    moved = set_aside_partial(ws, old)
-                    if moved:
-                        log(f"{cell_key}: partial suite of interrupted run {old['run_id']} moved to {moved}")
-                event = {"cell_key": cell_key, "run_id": run_id, "label": label,
-                         "suite_dir": f"{GEN_ROOT}/{run_id}/{label}",
-                         "log_dir": (run_dir / cell_key).relative_to(base).as_posix()}
-                attempt_log.log("attempts", {"event": "started", **event, "ts": _now()})
                 try:
-                    cell = run_gen_cell(method, ws, meta, cfg, base, seed, run_dir, B, reference, use_cache,
-                                        which, ledger)
+                    cell = run_tracked_gen_cell(
+                        cfg=cfg, base=base, out=out, ws=ws, meta=meta, method=method, seed=seed, which=which,
+                        run_id=run_id, run_dir=run_dir, B=B, reference=reference, use_cache=use_cache, ledger=ledger,
+                        cell_key=f"{name}__{method}", suite_dest=out / "suites" / name / cell_label(method, seed, which),
+                        log=log)
                 except SpendCapReached as exc:
-                    attempt_log.log("attempts", {"event": "aborted_spend_cap", **event, "ts": _now(),
-                                                 "reason": str(exc)})
                     log(f"[{i}/{len(selection['chosen'])}] {name} {method}: STOPPED, {exc}. Finished cells are "
                         f"kept; this cell is not finished and restarts when the same command is run again.")
                     return "spend_cap"
-                dest = out / "suites" / name / cell["cell"]
-                if dest.exists():
-                    shutil.rmtree(dest)
-                shutil.copytree(ws / cell["suite_dir"], dest)
-                cell["log_dir"] = event["log_dir"]
-                cell["interrupted_attempts"] = [{"run_id": o["run_id"], "log_dir": o["log_dir"]} for o in previous]
             cell["run_id"] = run_id if method != "M0" else None
             cell["finished_at"] = _now()
+            event = cell.pop("_attempt_event", None)
             write_atomic(path, json.dumps(cell, indent=2, default=str))
-            if method != "M0":
-                attempt_log.log("attempts", {"event": "finished", **event, "ts": _now()})
+            if event is not None:
+                mark_finished(out, {"_attempt_event": event})
             f = cell["final"]
             log(f"[{i}/{len(selection['chosen'])}] {name} {method}: ms={f.get('ms')} "
                 f"calls={cell.get('llm', {}).get('calls', '-')} {time.monotonic() - t0:.0f}s")

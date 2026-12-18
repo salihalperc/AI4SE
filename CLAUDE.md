@@ -144,7 +144,7 @@ ai4se/
 │   ├── llm/          base.py, ollama_client.py, anthropic_client.py, dto.py, prompts/
 │   ├── validate/     ast_filter.py, sandbox.py, checks.py
 │   ├── generators/   m1_baseline.py, m2_mutation_guided.py
-│   ├── experiment/   runner.py, metrics.py, coverage_tool.py
+│   ├── experiment/   runner.py, metrics.py, coverage_tool.py, selection.py (D34), posthoc.py (D30)
 │   └── analysis/     stats.py, figures.py, tables.py
 ├── tests/       unit tests for our own code (target >= 80% coverage)
 ├── workspaces/  generated per-CUT dirs (git-ignored)

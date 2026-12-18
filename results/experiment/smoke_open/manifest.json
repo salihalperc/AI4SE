@@ -1,0 +1,119 @@
+{
+  "runs": [
+    {
+      "run_id": "20261218T095920Z_m6_smoke_open_60ff02d8",
+      "started_at": "2026-12-18T09:59:20+00:00",
+      "command": "python -m mgtg.experiment.runner --model open --seeds 1 --tasks HumanEval_137 --run-name smoke_open --note M6 smoke run, MacBook, Ollama started for this run",
+      "git_commit": "e105857f9cd9409327911009eba2a2d398a68052",
+      "git_dirty": true,
+      "config_sha256": "f5bd64a350730da5e646dd97fab866b7b3646d17e2da5c8fe3fa14dcea3d20f5",
+      "selection_sha256": "7f1488a33ec96636a15deb9171366ce5438ee6024d76d9a9e4561af0d96d957f",
+      "packages": {
+        "pytest": "9.2.0",
+        "pytest-cov": "7.1.0",
+        "coverage": "7.17.0",
+        "mutmut": "3.8.1",
+        "pydantic": "2.14.1",
+        "requests": "2.34.2",
+        "anthropic": "2.3.0",
+        "python-dotenv": "1.2.4",
+        "PyYAML": "6.0.3",
+        "scipy": "1.17.1",
+        "numpy": "2.4.6",
+        "pandas": "3.1.0",
+        "matplotlib": "3.11.2"
+      },
+      "provider": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "subjects": "S20",
+      "tasks": [
+        "HumanEval_137"
+      ],
+      "seeds": [
+        1
+      ],
+      "methods": [
+        "M0",
+        "M1",
+        "M2"
+      ],
+      "cache": true,
+      "budget": {
+        "B": 15,
+        "k": 2,
+        "r": 1
+      },
+      "generation": {
+        "temperature": null,
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "survivor_selection": "seeded_random",
+        "mutmut_rerun": "per_round",
+        "keep_missed_target_tests": true,
+        "tests_per_call": 5,
+        "max_targets_per_mutant": 1,
+        "output_caps": {
+          "suite": 4096,
+          "kill": 4096,
+          "repair": 1024
+        }
+      },
+      "output_caps": {
+        "suite": 4096,
+        "kill": 4096,
+        "repair": 1024
+      },
+      "documented_sampling_defaults": {
+        "temperature": 0.8,
+        "top_p": 0.9,
+        "top_k": 40,
+        "source": "https://docs.ollama.com/modelfile",
+        "retrieved": "2026-12-03",
+        "note": "documented runtime defaults; the running server does not report the values it uses"
+      },
+      "prompts": {
+        "m1_suite_v4": "a804726a74154cb67943ef7dd46d64ef3c1f58f41583b53d7d8b600bc101ce3d",
+        "m1_more_v4": "7e8e8e196d6091d24c71d879cccf67b17bb913ca4b17ef60a2f1c0fdd1ae3d6f",
+        "m2_kill_mutant_v4": "eafb16bae70ec1355eef3991820d0029f6d038aaf7c4d9dd0e2da0b90f4b58a3",
+        "repair_v4": "881c732e50dbfa798ef4e25dcdb9700e3b345a1dede49e6fd0710989100a1260",
+        "format_repair_v1": "131ccf6392e118bb7c3ccb94b9d13ba65587a6764f8b8cf6982113c5962a4fff"
+      },
+      "mutation": {
+        "tool": "mutmut",
+        "version": "3.8.1"
+      },
+      "hardware": {
+        "platform": "macOS-26.5.2-arm64-arm-64bit",
+        "machine": "arm64",
+        "processor": "arm",
+        "cpu_count": 8,
+        "memory_bytes": 17179869184,
+        "python": "3.11.0"
+      },
+      "hardware_note": "M6 smoke run, MacBook, Ollama started for this run",
+      "ollama": {
+        "version": "0.40.16",
+        "model": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "size": 4683087561,
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "7.6B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 32768,
+          "embedding_length": 3584,
+          "runner": "ggml"
+        }
+      },
+      "num_ctx": 16384
+    }
+  ]
+}

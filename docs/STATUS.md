@@ -1,7 +1,7 @@
 # Project Status
 
-Last updated: 2026-12-18 (D31-D34 decided; D34 selection written and committed before any run; M6 in progress;
-see "Decisions D31-D34").
+Last updated: 2026-12-18 (D31-D34 decided; D34 selection committed before any run (e105857); M6 experiment
+runner done, Ollama smoke run passed; no main run started; see "M6 — experiment runner and metrics").
 
 ## Milestones
 
@@ -14,7 +14,7 @@ see "Decisions D31-D34").
 | M3 — LLM layer | done (47d20ce) |
 | M4 — validation and safety | done (eb0bf59) |
 | M5 — generators M1/M2 | done: code, 3-task pilot v2 (2026-12-03 to 12-11) and v3 (2026-12-11) run and analysed; D26-D28 applied (2026-12-12); v4 pilot seeds 1-3 run (2026-12-12) and analysed (2026-12-16); prompts frozen at v4; D29/D30 approved; Haiku pilot (dev set, seed 1) run 2026-12-18 and analysed |
-| M6 — experiment runner | not started |
+| M6 — experiment runner | done 2026-12-18: runner, metrics, coverage, post-hoc MS-vs-calls; Ollama smoke run (HumanEval/137, seed 1) passed; main runs not started |
 | M7 — analysis | not started |
 | M8 — own code quality + docs | not started |
 | M9 — real-world modules, Pynguin, demo | not started |
@@ -107,6 +107,91 @@ Commit hashes above are the ones after the 2026-11-11 history rewrite (author/co
 to the GitHub noreply address with `git filter-repo --mailmap`; trees verified identical for all 7
 commits, force-pushed with a lease). The old hashes were 389742f, 8abe732, 925ff18, d8f5a80, 2ae2e02,
 59f0068, 9b869aa.
+
+## M6 — experiment runner and metrics (2026-12-18)
+
+**Code** (`src/mgtg/experiment/`):
+- `selection.py` (D34): writes `results/experiment/selection.json` once (committed in e105857, before any run).
+  It refuses to change an existing file that differs.
+- `runner.py`: cells {method} × {model} × {seed} × {CUT}. Options: `--model open|closed`, `--seeds`,
+  `--subjects S65|S20` (default: the set D34 assigns), `--tasks` (only CUTs of that set), `--methods`,
+  `--run-name`, `--report-only`. Order: seed by seed, CUT by CUT, M0 → M1 → M2. M0 runs once per CUT, and M2's
+  initial call replays M1's (D22). No duplicated logic: every M1/M2 cell goes through
+  `pilot.run_tracked_gen_cell`, which is factored out of the pilot loop. It handles the generator, validation,
+  cache, spend ledger, the attempt log with started/finished/aborted_spend_cap events, and moving partial
+  suites aside on resume. M0 cells go through `pilot.run_m0_cell`. A lock prevents two runners on one output dir.
+- Pre-flight, before any file is written:
+  - open: Ollama reachable and the model listed in `/api/tags`; otherwise exit 5;
+  - closed: `ANTHROPIC_API_KEY` present (never printed; otherwise exit 2), then the estimate, then exit 3
+    without `--i-approve-paid-call`.
+  - Paid runs use the hard cap `spending.experiment_max_cost_usd` (D33). When it is reached the run stops with
+    exit 4, and the same command resumes it.
+- A warning is printed when tracked files have uncommitted changes (the manifest records `git_dirty`).
+- `metrics.py`, per cell, stored as `metrics` in the cell file and flattened into `cells.csv`:
+  - final MS (raw) and all per-mutant statuses (E only in M7, D8);
+  - line and branch coverage of `solution.py` (`coverage_tool.py`: pytest-cov inside the sandbox; `run_pytest`
+    gained `extra_args`/`collect` for this);
+  - flakiness: the final suite run `validation.flaky_reruns` = 3 times on the original. A test is flaky if its
+    outcome changes; failed and error count as the same outcome. Tests that always fail are counted separately;
+  - validity: first attempt and after repair;
+  - calls: per phase, live vs cache replays;
+  - tokens: total and live;
+  - wall clock: live and cache-inclusive;
+  - refusals and truncations, each per purpose;
+  - USD, closed only: ledger cost of each live call, joined by `spend_id`;
+  - calls, tokens and USD per killed mutant.
+- `posthoc.py` (D30): a separate command, never run during generation.
+  - Rebuilds the suite after every budget unit with `pilot_summary.suite_states`.
+  - Runs mutmut on each distinct suite in a fresh temp dir.
+  - Computes MS(1..B), carrying the last value forward after an early stop.
+  - AUC = mean MS over 1..B; `auc_used` = mean over the calls actually used.
+  - Checks that the rebuilt final suite gives the cell's final MS.
+  - Writes `posthoc/<cell>.json` and `posthoc.csv`. Cells that already have a posthoc file are skipped unless
+    `--force` is given.
+- `manifest.json`, one entry per invocation:
+  - git commit and dirty flag; config and selection SHA-256; versions of every pinned package;
+  - open model: Ollama version and the model's digest/size/quantisation; closed model: Anthropic SDK version,
+    API version, thinking, effort, prices and cap;
+  - prompt SHA-256s, documented sampling defaults, caps, budget/generation settings, mutmut version;
+  - hardware (platform, CPU count, memory) and a free-text `--note`.
+
+**Tests:**
+- `tests/test_experiment_runner.py` (19, fake LLM with the response cache, tiny CUT, real mutmut and coverage
+  where cheap):
+  - plan order and M0 once; subject-set resolution and refusal of CUTs outside the set;
+  - pre-flight: unreachable, model missing, digest recorded;
+  - flakiness, coverage parsing and a real coverage run, per-cell LLM metrics (refusals, truncations, cost,
+    per killed mutant), ledger helpers;
+  - end-to-end run → resume skips all → cells.csv; spend-cap stop;
+  - a failed pre-flight writes no file; closed: no key → exit 2, no approval → estimate and exit 3, nothing
+    written;
+  - manifest (open and closed); the estimate with the D31 adjustment;
+  - post-hoc: curve, carry-forward, AUC, mismatch detection, empty first suite, missing file, skip-when-done,
+    real mutmut on copied files.
+- `tests/test_experiment_selection.py` (4): includes a check that the committed selection equals a fresh build.
+- Full suite: **378 pass**. Total branch coverage 96%. `runner.py` 96%, `metrics.py` 98%, `coverage_tool.py`
+  100%, `posthoc.py` 97%, `selection.py` 97%.
+
+**Smoke run** (`results/experiment/smoke_open/`; Ollama 0.40.16, qwen2.5-coder:7b digest `dae161e27b0e…`,
+Q4_K_M). HumanEval/137 is the first CUT of S20 in drawing order; seed 1; M0/M1/M2. Ollama was started for the
+run and stopped after it. All three cells finished, exit 0:
+
+| Cell | MS | Line / branch coverage | Flaky | Calls (live / cached) | First-attempt / after-repair validity | Wall clock (cache-inclusive) |
+|---|---|---|---|---|---|---|
+| M0 | 21/23 | 1.0 / 1.0 | 0 | — | — | 1 s |
+| M1 | 22/23 | 1.0 / 1.0 | 0 of 27 kept | 15 (15 / 0) | 25/35 → 27/35 | 270 s |
+| M2 | 22/23 (end of targeting 21/23 after 7 calls; 8 fallback calls) | 1.0 / 1.0 | 0 of 34 kept | 15 (13 / 2) | 34/38 → 34/38 | 321 s (358 s) |
+
+No refusals or truncations. Post-hoc on the smoke cells (24 s): AUC M1 0.881, M2 0.913. The rebuilt final suite
+matched the cell's final MS in 2 of 2 cells, and the M2 curve reproduces the logged targeting-end MS (21/23 at
+call 7). The smoke manifest has `git_dirty: true`, because the M6 code was not yet committed when it ran.
+Because the response cache is shared, the main open run's HumanEval/137 seed-1 cells will replay these answers.
+
+**Closed-model estimate** (printed by the runner without approval; nothing sent, no file written): 195 task ×
+seed units. From the Haiku pilot: $0.0164 per unit → **$3.19**. D31-adjusted (each of the pilot's 6 cut kill
+calls assumed to use the full 4096 cap, +18,432 output tokens): $0.0194 per unit → **$3.79**. Upper bound
+$16.31. **The adjusted estimate exceeds the D33 cap of $3.50**: the run would stop cleanly at the cap and could
+resume after a cap raise. Decision for you before the paid run.
 
 ## Decisions D31-D34 (2026-12-18)
 
@@ -756,7 +841,10 @@ Later decisions (D18-D34) are recorded in the M5 sections above, with their reas
 - (closed 2026-12-12) M2 kill rate 0/12 in v3: decided as D26-D28; v4 pilot with seeds 1-3 next.
 - (closed 2026-12-16) v4 pilot run and analysed; prompts frozen at v4; see "M5 — v4 pilot results".
 - (closed 2026-12-16) D29 output caps approved and applied (suite 4096, repair 1024, kill 1024).
-- D30 secondary metric (AUC of MS vs calls): implement the post-run reconstruction + mutmut step in M7.
+- (closed 2026-12-18) D30 secondary metric: `python -m mgtg.experiment.posthoc` (M6); run it after the main runs.
+- Main runs not started: Qwen seeds 1, 2, 3 (S20) and the Haiku run (S65; needs go-ahead and a decision on the
+  $3.50 cap versus the $3.79 D31-adjusted estimate).
+- Analysis (M7): E (D8), Wilcoxon + effect size, tables and figures from cells.csv and posthoc.csv.
 - (closed 2026-12-18) Closed-model pilot (dev set, seed 1) run and analysed; spend $0.0491.
 - (closed 2026-12-18) D25 re-check on Haiku: the rule fired for kill calls; decided as D31 (kill cap 4096).
 - (closed 2026-12-18) Refusal handling: decided as D32 (like D24 truncation).
