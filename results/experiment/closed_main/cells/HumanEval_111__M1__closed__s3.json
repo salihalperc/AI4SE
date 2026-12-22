@@ -1,0 +1,2021 @@
+{
+  "cut_id": "HumanEval/111",
+  "method": "M1",
+  "cell": "m1_closed_s3",
+  "seed": 3,
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "budget_exhausted",
+  "calls_per_phase": {
+    "initial": 1,
+    "more": 14
+  },
+  "tests": {
+    "generated": 60,
+    "accepted": 59,
+    "accepted_missed_target": 0,
+    "rejected": 1,
+    "kept": 59,
+    "first_attempt_valid": 56,
+    "final_valid": 59,
+    "valid_after_repair": 3,
+    "repair_calls": 3,
+    "renamed": 0,
+    "reject_reasons": {
+      "original_failed": 1
+    }
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 55098,
+    "output_tokens": 9087,
+    "tokens_unknown": false,
+    "cached_calls": 0,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "refused_calls": 0,
+    "model_latency_s": 45.324,
+    "live_latency_s": 45.324,
+    "cached_latency_s": 0.0,
+    "measured_elapsed_s": 45.735
+  },
+  "timing": {
+    "wall_clock_s": 65.797,
+    "validation_s": 18.098,
+    "mutmut_s": 1.851,
+    "uncached_equivalent_s": 65.797
+  },
+  "suite_dir": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3",
+  "suite_files": [
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_all_identical_token_single_repeated_count.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_all_letters_tied_at_count_two_from_longer_string.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_all_tied.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_all_tokens_empty_separators_only_returns_empty.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_case_sensitive_tie_between_upper_and_lower.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_digit_and_letter_tie_both_returned.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_double_space_between_singles_keeps_empty_token.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_double_space_empty_token_counted_as_max.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_empty_string.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_empty_token_not_counted_as_max_with_many_gaps.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_input_with_only_letters_no_spaces.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_leading_space_yields_empty_token_ignored.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_leading_trailing_space_ignored.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_long_token_repeated_max_with_single_char_tie.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_max_count_letter_repeated_at_end.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_max_count_not_first_letter.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_max_count_single_token_repeated_then_other_tie_later.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_max_tie_excludes_lower_count_tokens_with_longer_list.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_mixed_counts_keeps_only_max.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_mixed_separators_tab_newline_not_split_with_space_tie.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_multi_char_token_counted_as_whole.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_multiple_spaces_yield_empty_token.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_newline_is_not_a_separator.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_non_max_letters_excluded_when_max_is_one.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_non_max_tokens_between_max_occurrences_excluded.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_numeric_string_key_preserved_as_string_not_int.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_numeric_tokens_counted_as_keys.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_only_spaces_returns_empty.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_repeated_empty_tokens_from_leading_spaces_not_max.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_repeated_letter_with_trailing_space.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_result_count_value_is_int.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_returns_dict_type.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_returns_empty_for_none_like_blank_token_only.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_returns_new_dict_each_call.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_returns_only_max_letters_not_all_letters.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_single_letter.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_single_letter_repeated_with_tie_later_in_list.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_single_most_common.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_tab_and_space_mixed_token_counted_separately.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_tab_is_not_a_separator.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_three_way_tie.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_tie_among_four_letters.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_tie_at_count_three_two_letters.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_tie_at_max_three_letters_with_count_two.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_tie_at_max_with_count_greater_than_one_only.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_tie_at_max_with_empty_token_from_middle_double_space.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_tie_at_one_across_repeated_and_singleton_tokens.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_tie_between_single_and_multiple_occurrences.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_tie_with_duplicated_max_after_non_max_tokens.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_tie_with_last_letter_having_max.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_tie_with_max_at_start_and_end.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_tied_max_with_empty_token_ignored_in_count.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_trailing_double_space_yields_empty_token_not_max.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_two_letters_one_occurrence_each.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_two_tied_most_common.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_uppercase_treated_as_distinct_letters.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_value_type_is_int_for_tied_keys.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_values_reflect_max_count_for_all_keys.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_zero_count_absent_key_not_returned.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 1.828,
+    "n_mutants": 18,
+    "n_killed": 16,
+    "ms": 0.8888888888888888,
+    "status_counts": {
+      "killed": 16,
+      "survived": 2
+    },
+    "mutant_status": {
+      "solution.x_histogram__mutmut_1": "killed",
+      "solution.x_histogram__mutmut_2": "killed",
+      "solution.x_histogram__mutmut_3": "killed",
+      "solution.x_histogram__mutmut_4": "killed",
+      "solution.x_histogram__mutmut_5": "killed",
+      "solution.x_histogram__mutmut_6": "killed",
+      "solution.x_histogram__mutmut_7": "killed",
+      "solution.x_histogram__mutmut_8": "killed",
+      "solution.x_histogram__mutmut_9": "survived",
+      "solution.x_histogram__mutmut_10": "killed",
+      "solution.x_histogram__mutmut_11": "killed",
+      "solution.x_histogram__mutmut_12": "killed",
+      "solution.x_histogram__mutmut_13": "killed",
+      "solution.x_histogram__mutmut_14": "survived",
+      "solution.x_histogram__mutmut_15": "killed",
+      "solution.x_histogram__mutmut_16": "killed",
+      "solution.x_histogram__mutmut_17": "killed",
+      "solution.x_histogram__mutmut_18": "killed"
+    }
+  },
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_histogram_single_most_common",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_single_most_common.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_single_most_common",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.451,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_histogram_all_tied",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_all_tied.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_all_tied",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.454,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_histogram_two_tied_most_common",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_two_tied_most_common.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_two_tied_most_common",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.455,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_histogram_empty_string",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_empty_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_empty_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.469,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_histogram_single_letter",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_single_letter.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_single_letter",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.414,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_multiple_spaces_yield_empty_token",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_multiple_spaces_yield_empty_token.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_multiple_spaces_yield_empty_token",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.451,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_mixed_counts_keeps_only_max",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_mixed_counts_keeps_only_max.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_mixed_counts_keeps_only_max",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.422,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_three_way_tie",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_three_way_tie.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_three_way_tie",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.479,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_leading_trailing_space_ignored",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_leading_trailing_space_ignored.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_leading_trailing_space_ignored",
+          "status": "original_failed",
+          "reason": "test_histogram_leading_trailing_space_ignored: AssertionError: assert {'': 2, 'q': 2} == {'q': 2}\n  \n  Omitting 1 identical items, use -vv to show\n  Left contains 1 more item:\n  {'': 2}\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.386,
+          "feedback": "test_histogram_leading_trailing_space_ignored: AssertionError: assert {'': 2, 'q': 2} == {'q': 2}\n  \n  Omitting 1 identical items, use -vv to show\n  Left contains 1 more item:\n  {'': 2}\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_histogram_leading_trailing_space_ignored",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.454,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_only_spaces_returns_empty",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_only_spaces_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_only_spaces_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.436,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_input_with_only_letters_no_spaces",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_input_with_only_letters_no_spaces.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_input_with_only_letters_no_spaces",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.26,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_tie_between_single_and_multiple_occurrences",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_tie_between_single_and_multiple_occurrences.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_tie_between_single_and_multiple_occurrences",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.233,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_repeated_letter_with_trailing_space",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_repeated_letter_with_trailing_space.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_repeated_letter_with_trailing_space",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.231,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_max_count_not_first_letter",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_max_count_not_first_letter.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_max_count_not_first_letter",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.231,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_returns_dict_type",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_returns_dict_type.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_returns_dict_type",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.232,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_leading_space_yields_empty_token_ignored",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_leading_space_yields_empty_token_ignored.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_leading_space_yields_empty_token_ignored",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.251,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_double_space_empty_token_counted_as_max",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_double_space_empty_token_counted_as_max.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_two_letters_both_appear_once_with_extra_space",
+          "status": "original_failed",
+          "reason": "test_histogram_two_letters_both_appear_once_with_extra_space: AssertionError: assert {'p': 1, '': 1, 'q': 1} == {'p': 1, 'q': 1}\n  \n  Omitting 2 identical items, use -vv to show\n  Left contains 1 more item:\n  {'': 1}\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.246,
+          "feedback": "test_histogram_two_letters_both_appear_once_with_extra_space: AssertionError: assert {'p': 1, '': 1, 'q': 1} == {'p': 1, 'q': 1}\n  \n  Omitting 2 identical items, use -vv to show\n  Left contains 1 more item:\n  {'': 1}\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_histogram_double_space_empty_token_counted_as_max",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.297,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_tie_among_four_letters",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_tie_among_four_letters.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_tie_among_four_letters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.284,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_single_letter_repeated_with_tie_later_in_list",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_single_letter_repeated_with_tie_later_in_list.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_single_letter_repeated_with_tie_later_in_list",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.252,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_non_max_letters_excluded_when_max_is_one",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_non_max_letters_excluded_when_max_is_one.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_non_max_letters_excluded_when_max_is_one",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.209,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_tie_with_last_letter_having_max",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_tie_with_last_letter_having_max.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_tie_with_last_letter_having_max",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.381,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_two_letters_one_occurrence_each",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_two_letters_one_occurrence_each.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_two_letters_one_occurrence_each",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.252,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_max_count_letter_repeated_at_end",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_max_count_letter_repeated_at_end.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_max_count_letter_repeated_at_end",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.233,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_result_count_value_is_int",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_result_count_value_is_int.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_result_count_value_is_int",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.238,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_tab_is_not_a_separator",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_tab_is_not_a_separator.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_tab_is_not_a_separator",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.265,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_returns_new_dict_each_call",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_returns_new_dict_each_call.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_returns_new_dict_each_call",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.374,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_uppercase_treated_as_distinct_letters",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_uppercase_treated_as_distinct_letters.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_uppercase_treated_as_distinct_letters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_tie_at_max_with_count_greater_than_one_only",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_tie_at_max_with_count_greater_than_one_only.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_tie_at_max_with_count_greater_than_one_only",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 29,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_multi_char_token_counted_as_whole",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_multi_char_token_counted_as_whole.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_multi_char_token_counted_as_whole",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.21,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 30,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_values_reflect_max_count_for_all_keys",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_values_reflect_max_count_for_all_keys.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_values_reflect_max_count_for_all_keys",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.264,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 31,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_newline_is_not_a_separator",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_newline_is_not_a_separator.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_newline_is_not_a_separator",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.271,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 32,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_tie_at_max_three_letters_with_count_two",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_tie_at_max_three_letters_with_count_two.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_tie_at_max_three_letters_with_count_two",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.237,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 33,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_double_space_between_singles_keeps_empty_token",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_double_space_between_singles_keeps_empty_token.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_ignores_empty_tokens_when_all_others_are_single",
+          "status": "original_failed",
+          "reason": "test_histogram_ignores_empty_tokens_when_all_others_are_single: AssertionError: assert {'a': 1, '': 1, 'b': 1} == {'a': 1, 'b': 1}\n  \n  Omitting 2 identical items, use -vv to show\n  Left contains 1 more item:\n  {'': 1}\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.241,
+          "feedback": "test_histogram_ignores_empty_tokens_when_all_others_are_single: AssertionError: assert {'a': 1, '': 1, 'b': 1} == {'a': 1, 'b': 1}\n  \n  Omitting 2 identical items, use -vv to show\n  Left contains 1 more item:\n  {'': 1}\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_histogram_double_space_between_singles_keeps_empty_token",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.323,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 34,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_numeric_tokens_counted_as_keys",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_numeric_tokens_counted_as_keys.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_numeric_tokens_counted_as_keys",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.248,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 35,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_max_tie_excludes_lower_count_tokens_with_longer_list",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_max_tie_excludes_lower_count_tokens_with_longer_list.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_max_tie_excludes_lower_count_tokens_with_longer_list",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.245,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 36,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_trailing_double_space_yields_empty_token_not_max",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_trailing_double_space_yields_empty_token_not_max.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_trailing_double_space_yields_empty_token_not_max",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.313,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 37,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_empty_token_not_counted_as_max_with_many_gaps",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_empty_token_not_counted_as_max_with_many_gaps.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_empty_token_not_counted_as_max_with_many_gaps",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.26,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 38,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_case_sensitive_tie_between_upper_and_lower",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_case_sensitive_tie_between_upper_and_lower.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_case_sensitive_tie_between_upper_and_lower",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.246,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 39,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_tie_with_max_at_start_and_end",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_tie_with_max_at_start_and_end.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_tie_with_max_at_start_and_end",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 40,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_returns_empty_for_none_like_blank_token_only",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_returns_empty_for_none_like_blank_token_only.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_returns_empty_for_none_like_blank_token_only",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.233,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 41,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_tie_with_duplicated_max_after_non_max_tokens",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_tie_with_duplicated_max_after_non_max_tokens.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_tie_with_duplicated_max_after_non_max_tokens",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.307,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 42,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_returns_only_max_letters_not_all_letters",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_returns_only_max_letters_not_all_letters.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_returns_only_max_letters_not_all_letters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.219,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 43,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_all_identical_token_single_repeated_count",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_all_identical_token_single_repeated_count.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_all_identical_token_single_repeated_count",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 44,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_tie_at_count_three_two_letters",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_tie_at_count_three_two_letters.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_tie_at_count_three_two_letters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.281,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 45,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_value_type_is_int_for_tied_keys",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_value_type_is_int_for_tied_keys.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_value_type_is_int_for_tied_keys",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.269,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 46,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_all_letters_tied_at_count_two_from_longer_string",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_all_letters_tied_at_count_two_from_longer_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_all_letters_tied_at_count_two_from_longer_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.252,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 47,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_tie_at_one_across_repeated_and_singleton_tokens",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_tie_at_one_across_repeated_and_singleton_tokens.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_tie_at_one_across_repeated_and_singleton_tokens",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 48,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_non_max_tokens_between_max_occurrences_excluded",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_non_max_tokens_between_max_occurrences_excluded.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_non_max_tokens_between_max_occurrences_excluded",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 49,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_tab_and_space_mixed_token_counted_separately",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_tab_and_space_mixed_token_counted_separately.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_tab_and_space_mixed_token_counted_separately",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.259,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 50,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_repeated_empty_tokens_from_leading_spaces_not_max",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_repeated_empty_tokens_from_leading_spaces_not_max.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_repeated_empty_tokens_from_leading_spaces_not_max",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.241,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 51,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_all_tokens_empty_separators_only_returns_empty",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_all_tokens_empty_separators_only_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_all_tokens_empty_separators_only_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.251,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 52,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_tied_max_with_empty_token_ignored_in_count",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_tied_max_with_empty_token_ignored_in_count.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_tied_max_with_empty_token_ignored_in_count",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.233,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 53,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_digit_and_letter_tie_both_returned",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_digit_and_letter_tie_both_returned.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_digit_and_letter_tie_both_returned",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.238,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 54,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_zero_count_absent_key_not_returned",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_zero_count_absent_key_not_returned.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_zero_count_absent_key_not_returned",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 55,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_long_token_repeated_max_with_single_char_tie",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_long_token_repeated_max_with_single_char_tie.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_long_token_repeated_max_with_single_char_tie",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.249,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 56,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_mixed_separators_tab_newline_not_split_with_space_tie",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_mixed_separators_tab_newline_not_split_with_space_tie.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_mixed_separators_tab_newline_not_split_with_space_tie",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.265,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 57,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_tie_at_max_with_empty_token_from_middle_double_space",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_tie_at_max_with_empty_token_from_middle_double_space.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_tie_at_max_with_empty_token_from_middle_double_space",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.24,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 58,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_histogram_all_empty_after_split_returns_empty_dict_for_tabs_only: AssertionError: assert {'\\t': 1} == {}\n  \n  Left contains 1 more item:\n  {'\\t': 1}\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_all_empty_after_split_returns_empty_dict_for_tabs_only",
+          "status": "original_failed",
+          "reason": "test_histogram_all_empty_after_split_returns_empty_dict_for_tabs_only: AssertionError: assert {'\\t': 1} == {}\n  \n  Left contains 1 more item:\n  {'\\t': 1}\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.281,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 59,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_max_count_single_token_repeated_then_other_tie_later",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_max_count_single_token_repeated_then_other_tie_later.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_max_count_single_token_repeated_then_other_tie_later",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.25,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 60,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_histogram_numeric_string_key_preserved_as_string_not_int",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_histogram_numeric_string_key_preserved_as_string_not_int.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_histogram_numeric_string_key_preserved_as_string_not_int",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.259,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261222T100013Z_m6_closed_main_f02c3da8/HumanEval_111__M1__closed__s3",
+  "interrupted_attempts": [],
+  "workspace": "HumanEval_111",
+  "run_id": "20261222T100013Z_m6_closed_main_f02c3da8",
+  "finished_at": "2026-12-22T10:47:58+00:00",
+  "metrics": {
+    "ms": 0.8888888888888888,
+    "n_mutants": 18,
+    "n_killed": 16,
+    "mutmut_status": "ok",
+    "status_counts": {
+      "killed": 16,
+      "survived": 2
+    },
+    "mutant_status": {
+      "solution.x_histogram__mutmut_1": "killed",
+      "solution.x_histogram__mutmut_2": "killed",
+      "solution.x_histogram__mutmut_3": "killed",
+      "solution.x_histogram__mutmut_4": "killed",
+      "solution.x_histogram__mutmut_5": "killed",
+      "solution.x_histogram__mutmut_6": "killed",
+      "solution.x_histogram__mutmut_7": "killed",
+      "solution.x_histogram__mutmut_8": "killed",
+      "solution.x_histogram__mutmut_9": "survived",
+      "solution.x_histogram__mutmut_10": "killed",
+      "solution.x_histogram__mutmut_11": "killed",
+      "solution.x_histogram__mutmut_12": "killed",
+      "solution.x_histogram__mutmut_13": "killed",
+      "solution.x_histogram__mutmut_14": "survived",
+      "solution.x_histogram__mutmut_15": "killed",
+      "solution.x_histogram__mutmut_16": "killed",
+      "solution.x_histogram__mutmut_17": "killed",
+      "solution.x_histogram__mutmut_18": "killed"
+    },
+    "coverage": {
+      "status": "ok",
+      "statements": 12,
+      "covered_statements": 12,
+      "line_coverage": 1.0,
+      "branches": 10,
+      "covered_branches": 10,
+      "branch_coverage": 1.0,
+      "missing_lines": [],
+      "pytest_status": "passed"
+    },
+    "flakiness": {
+      "runs": 3,
+      "run_statuses": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "n_tests": 59,
+      "flaky_tests": [],
+      "n_flaky": 0,
+      "always_failing": [],
+      "n_always_failing": 0
+    },
+    "budget_units": 15,
+    "calls": 15,
+    "live_calls": 15,
+    "cached_calls": 0,
+    "calls_per_phase": {
+      "initial": 1,
+      "more": 14
+    },
+    "input_tokens": 55098,
+    "output_tokens": 9087,
+    "live_input_tokens": 55098,
+    "live_output_tokens": 9087,
+    "tokens_unknown": false,
+    "wall_clock_s": 65.797,
+    "wall_clock_cache_inclusive_s": 65.797,
+    "refused_calls": 0,
+    "refused_by_purpose": {},
+    "truncated_calls": 0,
+    "truncated_by_purpose": {},
+    "validity": {
+      "generated": 60,
+      "first_attempt_valid": 56,
+      "final_valid": 59,
+      "first_attempt_rate": 0.9333333333333333,
+      "after_repair_rate": 0.9833333333333333,
+      "repair_calls": 3,
+      "valid_after_repair": 3
+    },
+    "usd": 0.0100533,
+    "usd_calls_without_ledger_entry": 0,
+    "per_killed_mutant": {
+      "n_killed": 16,
+      "calls": 0.9375,
+      "live_calls": 0.9375,
+      "tokens": 4011.5625,
+      "usd": 0.00062833125
+    },
+    "metrics_wall_clock_s": 2.633
+  }
+}

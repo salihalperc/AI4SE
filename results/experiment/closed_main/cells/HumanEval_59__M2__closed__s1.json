@@ -1,0 +1,1886 @@
+{
+  "cut_id": "HumanEval/59",
+  "method": "M2",
+  "cell": "m2_closed_s1",
+  "seed": 1,
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "all_survivors_targeted",
+  "calls_per_phase": {
+    "initial": 1,
+    "targeting": 5,
+    "fallback_more": 9
+  },
+  "tests": {
+    "generated": 53,
+    "accepted": 51,
+    "accepted_missed_target": 2,
+    "rejected": 0,
+    "kept": 53,
+    "first_attempt_valid": 53,
+    "final_valid": 53,
+    "valid_after_repair": 0,
+    "repair_calls": 2,
+    "renamed": 0,
+    "reject_reasons": {}
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 45184,
+    "output_tokens": 8725,
+    "tokens_unknown": false,
+    "cached_calls": 1,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "refused_calls": 0,
+    "model_latency_s": 44.255,
+    "live_latency_s": 41.351,
+    "cached_latency_s": 2.905,
+    "measured_elapsed_s": 41.45
+  },
+  "timing": {
+    "wall_clock_s": 63.223,
+    "validation_s": 14.566,
+    "mutmut_s": 6.873,
+    "uncached_equivalent_s": 66.127
+  },
+  "suite_dir": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1",
+  "suite_files": [
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_docstring_example.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_forty_nine_times_two.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_ignores_composite_divisors.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_large_composite_of_small_primes.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_large_prime_input_returns_itself.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_mixed_powers_of_two_and_three.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_multiple_of_large_prime.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_multiple_of_three_and_five.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_negative_composite_returns_one.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_negative_one_returns_one.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_negative_prime_returns_one.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_negative_returns_one.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_one_hundred.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_one_less_than_prime_square.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_one_returns_one.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_power_of_seven.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_power_of_two.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_prime_factor_appears_once_at_end.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_prime_input_returns_itself.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_prime_power_of_five.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_prime_power_of_three.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_prime_square_of_larger_prime.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_prime_square_of_two_with_extra_factor.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_prime_times_composite_with_larger_prime.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_prime_times_large_prime_small_multiplier.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_prime_two_power_times_large_prime.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_product_of_consecutive_primes.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_product_of_three_small_primes_with_square.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_product_of_two_primes.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_repeated_largest_prime_factor.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_result_divides_input.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_result_is_always_prime.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_returns_int_type.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_six.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_small_composite.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_small_prime_power_with_larger_prime_factor_first.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_square_of_prime.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_square_of_three_times_five.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_square_of_two_is_two.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_square_of_two_primes_both_present.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_ten.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_thirty_five_times_thirteen.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_three_distinct_primes.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_three_squared_times_two.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_twelve_times_prime.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_twenty_four.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_twenty_seven_times_two.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_two_is_its_own_largest.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_two_times_large_prime_pair.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_two_times_prime_square.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_two_times_seven_squared.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_two_times_three_times_five.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_zero_returns_one.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 1.94,
+    "n_mutants": 34,
+    "n_killed": 32,
+    "ms": 0.9411764705882353,
+    "status_counts": {
+      "killed": 32,
+      "survived": 2
+    },
+    "mutant_status": {
+      "solution.x_largest_prime_factor__mutmut_1": "killed",
+      "solution.x_largest_prime_factor__mutmut_2": "killed",
+      "solution.x_largest_prime_factor__mutmut_3": "survived",
+      "solution.x_largest_prime_factor__mutmut_4": "killed",
+      "solution.x_largest_prime_factor__mutmut_5": "killed",
+      "solution.x_largest_prime_factor__mutmut_6": "killed",
+      "solution.x_largest_prime_factor__mutmut_7": "killed",
+      "solution.x_largest_prime_factor__mutmut_8": "killed",
+      "solution.x_largest_prime_factor__mutmut_9": "killed",
+      "solution.x_largest_prime_factor__mutmut_10": "killed",
+      "solution.x_largest_prime_factor__mutmut_11": "killed",
+      "solution.x_largest_prime_factor__mutmut_12": "killed",
+      "solution.x_largest_prime_factor__mutmut_13": "killed",
+      "solution.x_largest_prime_factor__mutmut_14": "killed",
+      "solution.x_largest_prime_factor__mutmut_15": "killed",
+      "solution.x_largest_prime_factor__mutmut_16": "killed",
+      "solution.x_largest_prime_factor__mutmut_17": "killed",
+      "solution.x_largest_prime_factor__mutmut_18": "killed",
+      "solution.x_largest_prime_factor__mutmut_19": "killed",
+      "solution.x_largest_prime_factor__mutmut_20": "killed",
+      "solution.x_largest_prime_factor__mutmut_21": "killed",
+      "solution.x_largest_prime_factor__mutmut_22": "killed",
+      "solution.x_largest_prime_factor__mutmut_23": "killed",
+      "solution.x_largest_prime_factor__mutmut_24": "survived",
+      "solution.x_largest_prime_factor__mutmut_25": "killed",
+      "solution.x_largest_prime_factor__mutmut_26": "killed",
+      "solution.x_largest_prime_factor__mutmut_27": "killed",
+      "solution.x_largest_prime_factor__mutmut_28": "killed",
+      "solution.x_largest_prime_factor__mutmut_29": "killed",
+      "solution.x_largest_prime_factor__mutmut_30": "killed",
+      "solution.x_largest_prime_factor__mutmut_31": "killed",
+      "solution.x_largest_prime_factor__mutmut_32": "killed",
+      "solution.x_largest_prime_factor__mutmut_33": "killed",
+      "solution.x_largest_prime_factor__mutmut_34": "killed"
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "mutmut_status": "ok",
+      "n_tests": 5,
+      "calls_used_before": 1,
+      "n_mutants": 34,
+      "n_survivors": 4,
+      "picks": [
+        "solution.x_largest_prime_factor__mutmut_24",
+        "solution.x_largest_prime_factor__mutmut_3"
+      ],
+      "skipped_already_killed": []
+    },
+    {
+      "round": 2,
+      "mutmut_status": "ok",
+      "n_tests": 7,
+      "calls_used_before": 5,
+      "n_mutants": 34,
+      "n_survivors": 3,
+      "picks": [
+        "solution.x_largest_prime_factor__mutmut_17"
+      ],
+      "skipped_already_killed": []
+    },
+    {
+      "round": 3,
+      "mutmut_status": "ok",
+      "n_tests": 8,
+      "calls_used_before": 6,
+      "n_mutants": 34,
+      "n_survivors": 2,
+      "picks": []
+    }
+  ],
+  "targeted": {
+    "solution.x_largest_prime_factor__mutmut_24": 1,
+    "solution.x_largest_prime_factor__mutmut_3": 1,
+    "solution.x_largest_prime_factor__mutmut_17": 1
+  },
+  "targeting_end": {
+    "reason": "all_survivors_targeted",
+    "calls_used": 6,
+    "n_tests": 8,
+    "measured_by": "round mutmut run",
+    "ms": 0.9411764705882353,
+    "n_killed": 32,
+    "n_mutants": 34
+  },
+  "fallback_calls": 9,
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_docstring_example",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_docstring_example.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_docstring_example",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.231,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_power_of_two",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_power_of_two.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_power_of_two",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.231,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_small_composite",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_small_composite.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_small_composite",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.236,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_product_of_two_primes",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_product_of_two_primes.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_product_of_two_primes",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.241,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_square_of_prime",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_square_of_prime.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_square_of_prime",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.229,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "kill",
+      "call_seq": 2,
+      "target_mutant": "solution.x_largest_prime_factor__mutmut_24",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_largest_prime_factor_prime_input_returns_itself",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_prime_input_returns_itself.py",
+      "n_repairs": 1,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": false,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_prime_input_returns_itself",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.52,
+          "feedback": "Your test passed on the mutant too: `largest_prime_factor(7)` gives the same result on the original and the mutant. Choose a different input that reaches the changed line and makes its outcome differ."
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_largest_prime_factor_prime_input_returns_itself",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.524,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "kill",
+      "call_seq": 4,
+      "target_mutant": "solution.x_largest_prime_factor__mutmut_3",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_largest_prime_factor_six",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_six.py",
+      "n_repairs": 1,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": false,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_six",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.584,
+          "feedback": "Your test passed on the mutant too: `largest_prime_factor(6)` gives the same result on the original and the mutant. Choose a different input that reaches the changed line and makes its outcome differ."
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_largest_prime_factor_one_is_not_prime_path",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.515,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "kill",
+      "call_seq": 6,
+      "target_mutant": "solution.x_largest_prime_factor__mutmut_17",
+      "phase": "targeting",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_one_returns_one",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_one_returns_one.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": true,
+      "final_kills_target": true,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_one_returns_one",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": true,
+          "renamed_from": null,
+          "validation_s": 0.545,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_zero_returns_one",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_zero_returns_one.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_zero_returns_one",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.296,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_negative_returns_one",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_negative_returns_one.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_negative_returns_one",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.229,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_multiple_of_large_prime",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_multiple_of_large_prime.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_multiple_of_large_prime",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_three_distinct_primes",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_three_distinct_primes.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_three_distinct_primes",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.22,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_prime_power_of_three",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_prime_power_of_three.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_prime_power_of_three",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.237,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_two_is_its_own_largest",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_two_is_its_own_largest.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_two_is_its_own_largest",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.284,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_large_composite_of_small_primes",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_large_composite_of_small_primes.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_large_composite_of_small_primes",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.233,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_prime_square_of_larger_prime",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_prime_square_of_larger_prime.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_prime_square_of_larger_prime",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.227,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_negative_composite_returns_one",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_negative_composite_returns_one.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_negative_composite_returns_one",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.247,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_multiple_of_three_and_five",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_multiple_of_three_and_five.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_multiple_of_three_and_five",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.23,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_three_squared_times_two",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_three_squared_times_two.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_three_squared_times_two",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.303,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_prime_times_large_prime_small_multiplier",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_prime_times_large_prime_small_multiplier.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_prime_times_large_prime_small_multiplier",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.243,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_ignores_composite_divisors",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_ignores_composite_divisors.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_ignores_composite_divisors",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.231,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_negative_prime_returns_one",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_negative_prime_returns_one.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_negative_prime_returns_one",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.229,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_product_of_three_small_primes_with_square",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_product_of_three_small_primes_with_square.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_product_of_three_small_primes_with_square",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.248,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_result_is_always_prime",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_result_is_always_prime.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_result_is_always_prime",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.29,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_square_of_two_primes_both_present",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_square_of_two_primes_both_present.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_square_of_two_primes_both_present",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.23,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_prime_two_power_times_large_prime",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_prime_two_power_times_large_prime.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_prime_two_power_times_large_prime",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.23,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_returns_int_type",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_returns_int_type.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_returns_int_type",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_repeated_largest_prime_factor",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_repeated_largest_prime_factor.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_repeated_largest_prime_factor",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.247,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 29,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_large_prime_input_returns_itself",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_large_prime_input_returns_itself.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_large_prime_input_returns_itself",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.243,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 30,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_power_of_seven",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_power_of_seven.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_power_of_seven",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.259,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 31,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_two_times_three_times_five",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_two_times_three_times_five.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_two_times_three_times_five",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.238,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 32,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_one_hundred",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_one_hundred.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_one_hundred",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.234,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 33,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_prime_times_composite_with_larger_prime",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_prime_times_composite_with_larger_prime.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_prime_times_composite_with_larger_prime",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.207,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 34,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_prime_power_of_five",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_prime_power_of_five.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_prime_power_of_five",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 35,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_two_times_prime_square",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_two_times_prime_square.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_two_times_prime_square",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 36,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_twelve_times_prime",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_twelve_times_prime.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_twelve_times_prime",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.25,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 37,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_one_less_than_prime_square",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_one_less_than_prime_square.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_one_less_than_prime_square",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.22,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 38,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_mixed_powers_of_two_and_three",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_mixed_powers_of_two_and_three.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_mixed_powers_of_two_and_three",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.23,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 39,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_square_of_two_is_two",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_square_of_two_is_two.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_square_of_two_is_two",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.258,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 40,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_two_times_seven_squared",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_two_times_seven_squared.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_two_times_seven_squared",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 41,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_prime_factor_appears_once_at_end",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_prime_factor_appears_once_at_end.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_prime_factor_appears_once_at_end",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.2,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 42,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_ten",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_ten.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_ten",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.251,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 43,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_negative_one_returns_one",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_negative_one_returns_one.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_negative_one_returns_one",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.249,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 44,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_twenty_seven_times_two",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_twenty_seven_times_two.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_twenty_seven_times_two",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.256,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 45,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_two_times_large_prime_pair",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_two_times_large_prime_pair.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_two_times_large_prime_pair",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.22,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 46,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_product_of_consecutive_primes",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_product_of_consecutive_primes.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_product_of_consecutive_primes",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.219,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 47,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_square_of_three_times_five",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_square_of_three_times_five.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_square_of_three_times_five",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.22,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 48,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_result_divides_input",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_result_divides_input.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_result_divides_input",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 49,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_prime_square_of_two_with_extra_factor",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_prime_square_of_two_with_extra_factor.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_prime_square_of_two_with_extra_factor",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.273,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 50,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_twenty_four",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_twenty_four.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_twenty_four",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.217,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 51,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_forty_nine_times_two",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_forty_nine_times_two.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_forty_nine_times_two",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.219,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 52,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_thirty_five_times_thirteen",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_thirty_five_times_thirteen.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_thirty_five_times_thirteen",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.22,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 53,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_largest_prime_factor_small_prime_power_with_larger_prime_factor_first",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_largest_prime_factor_small_prime_power_with_larger_prime_factor_first.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_largest_prime_factor_small_prime_power_with_larger_prime_factor_first",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.22,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261218T105949Z_m6_closed_main_0be0da14/HumanEval_59__M2__closed__s1",
+  "interrupted_attempts": [],
+  "workspace": "HumanEval_59",
+  "run_id": "20261218T105949Z_m6_closed_main_0be0da14",
+  "finished_at": "2026-12-18T11:35:40+00:00",
+  "metrics": {
+    "ms": 0.9411764705882353,
+    "n_mutants": 34,
+    "n_killed": 32,
+    "mutmut_status": "ok",
+    "status_counts": {
+      "killed": 32,
+      "survived": 2
+    },
+    "mutant_status": {
+      "solution.x_largest_prime_factor__mutmut_1": "killed",
+      "solution.x_largest_prime_factor__mutmut_2": "killed",
+      "solution.x_largest_prime_factor__mutmut_3": "survived",
+      "solution.x_largest_prime_factor__mutmut_4": "killed",
+      "solution.x_largest_prime_factor__mutmut_5": "killed",
+      "solution.x_largest_prime_factor__mutmut_6": "killed",
+      "solution.x_largest_prime_factor__mutmut_7": "killed",
+      "solution.x_largest_prime_factor__mutmut_8": "killed",
+      "solution.x_largest_prime_factor__mutmut_9": "killed",
+      "solution.x_largest_prime_factor__mutmut_10": "killed",
+      "solution.x_largest_prime_factor__mutmut_11": "killed",
+      "solution.x_largest_prime_factor__mutmut_12": "killed",
+      "solution.x_largest_prime_factor__mutmut_13": "killed",
+      "solution.x_largest_prime_factor__mutmut_14": "killed",
+      "solution.x_largest_prime_factor__mutmut_15": "killed",
+      "solution.x_largest_prime_factor__mutmut_16": "killed",
+      "solution.x_largest_prime_factor__mutmut_17": "killed",
+      "solution.x_largest_prime_factor__mutmut_18": "killed",
+      "solution.x_largest_prime_factor__mutmut_19": "killed",
+      "solution.x_largest_prime_factor__mutmut_20": "killed",
+      "solution.x_largest_prime_factor__mutmut_21": "killed",
+      "solution.x_largest_prime_factor__mutmut_22": "killed",
+      "solution.x_largest_prime_factor__mutmut_23": "killed",
+      "solution.x_largest_prime_factor__mutmut_24": "survived",
+      "solution.x_largest_prime_factor__mutmut_25": "killed",
+      "solution.x_largest_prime_factor__mutmut_26": "killed",
+      "solution.x_largest_prime_factor__mutmut_27": "killed",
+      "solution.x_largest_prime_factor__mutmut_28": "killed",
+      "solution.x_largest_prime_factor__mutmut_29": "killed",
+      "solution.x_largest_prime_factor__mutmut_30": "killed",
+      "solution.x_largest_prime_factor__mutmut_31": "killed",
+      "solution.x_largest_prime_factor__mutmut_32": "killed",
+      "solution.x_largest_prime_factor__mutmut_33": "killed",
+      "solution.x_largest_prime_factor__mutmut_34": "killed"
+    },
+    "coverage": {
+      "status": "ok",
+      "statements": 13,
+      "covered_statements": 12,
+      "line_coverage": 0.9230769230769231,
+      "branches": 10,
+      "covered_branches": 9,
+      "branch_coverage": 0.9,
+      "missing_lines": [
+        12
+      ],
+      "pytest_status": "passed"
+    },
+    "flakiness": {
+      "runs": 3,
+      "run_statuses": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "n_tests": 53,
+      "flaky_tests": [],
+      "n_flaky": 0,
+      "always_failing": [],
+      "n_always_failing": 0
+    },
+    "budget_units": 15,
+    "calls": 15,
+    "live_calls": 14,
+    "cached_calls": 1,
+    "calls_per_phase": {
+      "initial": 1,
+      "targeting": 5,
+      "fallback_more": 9
+    },
+    "input_tokens": 45184,
+    "output_tokens": 8725,
+    "live_input_tokens": 43942,
+    "live_output_tokens": 8110,
+    "tokens_unknown": false,
+    "wall_clock_s": 63.223,
+    "wall_clock_cache_inclusive_s": 66.127,
+    "refused_calls": 0,
+    "refused_by_purpose": {},
+    "truncated_calls": 0,
+    "truncated_by_purpose": {},
+    "validity": {
+      "generated": 53,
+      "first_attempt_valid": 53,
+      "final_valid": 53,
+      "first_attempt_rate": 1.0,
+      "after_repair_rate": 1.0,
+      "repair_calls": 2,
+      "valid_after_repair": 0
+    },
+    "usd": 0.0084492,
+    "usd_calls_without_ledger_entry": 0,
+    "per_killed_mutant": {
+      "n_killed": 32,
+      "calls": 0.46875,
+      "live_calls": 0.4375,
+      "tokens": 1684.65625,
+      "usd": 0.0002640375
+    },
+    "metrics_wall_clock_s": 2.022
+  }
+}

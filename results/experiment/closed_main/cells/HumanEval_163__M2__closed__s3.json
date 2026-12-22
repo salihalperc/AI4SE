@@ -1,0 +1,1864 @@
+{
+  "cut_id": "HumanEval/163",
+  "method": "M2",
+  "cell": "m2_closed_s3",
+  "seed": 3,
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "all_survivors_targeted",
+  "calls_per_phase": {
+    "initial": 1,
+    "targeting": 3,
+    "fallback_more": 11
+  },
+  "tests": {
+    "generated": 53,
+    "accepted": 51,
+    "accepted_missed_target": 1,
+    "rejected": 1,
+    "kept": 52,
+    "first_attempt_valid": 51,
+    "final_valid": 52,
+    "valid_after_repair": 1,
+    "repair_calls": 2,
+    "renamed": 0,
+    "reject_reasons": {
+      "no_parse": 1
+    }
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 51676,
+    "output_tokens": 9714,
+    "tokens_unknown": false,
+    "cached_calls": 1,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "refused_calls": 0,
+    "model_latency_s": 46.505,
+    "live_latency_s": 43.367,
+    "cached_latency_s": 3.138,
+    "measured_elapsed_s": 43.734
+  },
+  "timing": {
+    "wall_clock_s": 61.272,
+    "validation_s": 12.823,
+    "mutmut_s": 4.393,
+    "uncached_equivalent_s": 64.41
+  },
+  "suite_dir": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3",
+  "suite_files": [
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_all_results_are_even_and_within_digit_range.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_arguments_both_seven_returns_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_arguments_one_and_three_returns_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_ascending_range.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_both_arguments_above_eight.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_both_arguments_eight_or_more_returns_empty_for_eight_nine.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_both_arguments_equal_to_nine_returns_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_both_arguments_equal_to_one_returns_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_both_arguments_one_returns_empty_for_odd_boundary.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_both_arguments_two_returns_two.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_both_arguments_zero_or_negative_clamped_empty_range.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_clamps_upper_bound_to_eight.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_equal_even_argument_eight.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_equal_odd_argument_returns_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_large_arguments_both_negative_returns_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_large_negative_lower_bound_clamped_to_two.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_large_upper_argument_still_capped_at_eight.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_lower_argument_eight_upper_argument_larger.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_lower_argument_one_upper_argument_eight.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_lower_bound_one_excludes_nothing_even.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_lower_bound_three_excludes_two.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_lower_bound_two_excluded_when_arguments_start_at_three.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_lower_bound_two_inclusive.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_lower_bound_zero_upper_bound_one_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_mixed_sign_range_includes_digits_from_two.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_negative_arguments_clamped.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_negative_then_positive_both_sides_of_zero.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_negative_upper_argument_returns_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_no_even_digits_in_range.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_odd_bounds_seven_to_eight_gap.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_range_entirely_above_eight_is_empty_for_large_values.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_range_spanning_only_odd_digits_returns_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_result_contains_only_unique_values.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_result_elements_are_ints.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_result_excludes_values_outside_digit_range.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_result_has_no_duplicates_for_reversed_args.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_result_is_list_type.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_result_is_sorted_ascending.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_result_length_matches_even_count_in_range.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_reversed_arguments.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_single_even_value.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_symmetric_arguments_same_result.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_upper_argument_one_returns_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_upper_argument_two_returns_single_two.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_upper_bound_eight_inclusive_from_seven.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_upper_bound_exactly_eight_from_below_range.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_upper_bound_is_inclusive_at_eight_from_seven.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_upper_bound_nine_excluded.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_upper_bound_seven_excludes_eight.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_wide_bounds_nonzero_gap_between_results.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_zero_both_arguments_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_zero_lower_bound_clamped_to_two.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 1.641,
+    "n_mutants": 30,
+    "n_killed": 29,
+    "ms": 0.9666666666666667,
+    "status_counts": {
+      "killed": 29,
+      "survived": 1
+    },
+    "mutant_status": {
+      "solution.x_generate_integers__mutmut_1": "killed",
+      "solution.x_generate_integers__mutmut_2": "killed",
+      "solution.x_generate_integers__mutmut_3": "killed",
+      "solution.x_generate_integers__mutmut_4": "killed",
+      "solution.x_generate_integers__mutmut_5": "killed",
+      "solution.x_generate_integers__mutmut_6": "killed",
+      "solution.x_generate_integers__mutmut_7": "killed",
+      "solution.x_generate_integers__mutmut_8": "killed",
+      "solution.x_generate_integers__mutmut_9": "killed",
+      "solution.x_generate_integers__mutmut_10": "killed",
+      "solution.x_generate_integers__mutmut_11": "killed",
+      "solution.x_generate_integers__mutmut_12": "killed",
+      "solution.x_generate_integers__mutmut_13": "killed",
+      "solution.x_generate_integers__mutmut_14": "killed",
+      "solution.x_generate_integers__mutmut_15": "killed",
+      "solution.x_generate_integers__mutmut_16": "survived",
+      "solution.x_generate_integers__mutmut_17": "killed",
+      "solution.x_generate_integers__mutmut_18": "killed",
+      "solution.x_generate_integers__mutmut_19": "killed",
+      "solution.x_generate_integers__mutmut_20": "killed",
+      "solution.x_generate_integers__mutmut_21": "killed",
+      "solution.x_generate_integers__mutmut_22": "killed",
+      "solution.x_generate_integers__mutmut_23": "killed",
+      "solution.x_generate_integers__mutmut_24": "killed",
+      "solution.x_generate_integers__mutmut_25": "killed",
+      "solution.x_generate_integers__mutmut_26": "killed",
+      "solution.x_generate_integers__mutmut_27": "killed",
+      "solution.x_generate_integers__mutmut_28": "killed",
+      "solution.x_generate_integers__mutmut_29": "killed",
+      "solution.x_generate_integers__mutmut_30": "killed"
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "mutmut_status": "ok",
+      "n_tests": 5,
+      "calls_used_before": 1,
+      "n_mutants": 30,
+      "n_survivors": 2,
+      "picks": [
+        "solution.x_generate_integers__mutmut_16",
+        "solution.x_generate_integers__mutmut_26"
+      ],
+      "skipped_already_killed": []
+    },
+    {
+      "round": 2,
+      "mutmut_status": "ok",
+      "n_tests": 7,
+      "calls_used_before": 4,
+      "n_mutants": 30,
+      "n_survivors": 1,
+      "picks": []
+    }
+  ],
+  "targeted": {
+    "solution.x_generate_integers__mutmut_16": 1,
+    "solution.x_generate_integers__mutmut_26": 1
+  },
+  "targeting_end": {
+    "reason": "all_survivors_targeted",
+    "calls_used": 4,
+    "n_tests": 7,
+    "measured_by": "round mutmut run",
+    "ms": 0.9666666666666667,
+    "n_killed": 29,
+    "n_mutants": 30
+  },
+  "fallback_calls": 11,
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_generate_integers_ascending_range",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_ascending_range.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_ascending_range",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.202,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_generate_integers_reversed_arguments",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_reversed_arguments.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_reversed_arguments",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.232,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_generate_integers_no_even_digits_in_range",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_no_even_digits_in_range.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_no_even_digits_in_range",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.237,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_generate_integers_clamps_upper_bound_to_eight",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_clamps_upper_bound_to_eight.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_clamps_upper_bound_to_eight",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.24,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_generate_integers_single_even_value",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_single_even_value.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_single_even_value",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.243,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "kill",
+      "call_seq": 2,
+      "target_mutant": "solution.x_generate_integers__mutmut_16",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_generate_integers_upper_bound_nine_excluded",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_upper_bound_nine_excluded.py",
+      "n_repairs": 1,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": false,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_upper_bound_nine_excluded",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.606,
+          "feedback": "Your test passed on the mutant too: `generate_integers(7, 9)` gives the same result on the original and the mutant. Choose a different input that reaches the changed line and makes its outcome differ."
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_generate_integers_upper_bound_nine_excluded",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.58,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "kill",
+      "call_seq": 4,
+      "target_mutant": "solution.x_generate_integers__mutmut_26",
+      "phase": "targeting",
+      "status": "accepted",
+      "final_name": "test_generate_integers_upper_bound_seven_excludes_eight",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_upper_bound_seven_excludes_eight.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": true,
+      "final_kills_target": true,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_upper_bound_seven_excludes_eight",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": true,
+          "renamed_from": null,
+          "validation_s": 0.511,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_zero_lower_bound_clamped_to_two",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_zero_lower_bound_clamped_to_two.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_zero_lower_bound_clamped_to_two",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.277,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_both_arguments_above_eight",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_both_arguments_above_eight.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_both_arguments_above_eight",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.218,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_equal_odd_argument_returns_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_equal_odd_argument_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_equal_odd_argument_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_equal_even_argument_eight",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_equal_even_argument_eight.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_equal_even_argument_eight",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.216,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_negative_arguments_clamped",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_negative_arguments_clamped.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_negative_arguments_clamped",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.218,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_lower_bound_two_inclusive",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_lower_bound_two_inclusive.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_lower_bound_two_inclusive",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.253,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_lower_bound_one_excludes_nothing_even",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_lower_bound_one_excludes_nothing_even.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_lower_bound_one_excludes_nothing_even",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_upper_bound_eight_inclusive_from_seven",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_upper_bound_eight_inclusive_from_seven.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_upper_bound_eight_inclusive_from_seven",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.217,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_zero_both_arguments_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_zero_both_arguments_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_zero_both_arguments_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_result_is_sorted_ascending",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_result_is_sorted_ascending.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_result_is_sorted_ascending",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_both_arguments_equal_to_one_returns_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_both_arguments_equal_to_one_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_both_arguments_equal_to_one_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.279,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_both_arguments_equal_to_nine_returns_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_both_arguments_equal_to_nine_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_both_arguments_equal_to_nine_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.219,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_range_spanning_only_odd_digits_returns_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_range_spanning_only_odd_digits_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_range_spanning_only_odd_digits_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.217,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_large_arguments_both_negative_returns_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_large_arguments_both_negative_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_large_arguments_both_negative_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_result_contains_only_unique_values",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_result_contains_only_unique_values.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_result_contains_only_unique_values",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.218,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_symmetric_arguments_same_result",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_symmetric_arguments_same_result.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_symmetric_arguments_same_result",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.187,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_upper_bound_exactly_eight_from_below_range",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_upper_bound_exactly_eight_from_below_range.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_upper_bound_exactly_eight_from_below_range",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.178,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_lower_bound_zero_upper_bound_one_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_lower_bound_zero_upper_bound_one_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_lower_bound_zero_upper_bound_one_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_both_arguments_eight_or_more_returns_empty_for_eight_nine",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_both_arguments_eight_or_more_returns_empty_for_eight_nine.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_both_arguments_eight_or_more_returns_empty_for_eight_nine",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.216,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_all_results_are_even_and_within_digit_range",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_all_results_are_even_and_within_digit_range.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_all_results_are_even_and_within_digit_range",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_lower_bound_three_excludes_two",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_lower_bound_three_excludes_two.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_lower_bound_three_excludes_two",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.271,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 29,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_both_arguments_zero_or_negative_clamped_empty_range",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_both_arguments_zero_or_negative_clamped_empty_range.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_both_arguments_zero_or_negative_clamped_empty_range",
+          "status": "rejected_static",
+          "reason": "[structure] no top-level function named 'test_generate_integers_both_arguments_zero_or_negative_clamped_empty_range'",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.0,
+          "feedback": "[structure] no top-level function named 'test_generate_integers_both_arguments_zero_or_negative_clamped_empty_range'"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_generate_integers_both_arguments_zero_or_negative_clamped_empty_range",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.263,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 30,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_lower_argument_eight_upper_argument_larger",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_lower_argument_eight_upper_argument_larger.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_lower_argument_eight_upper_argument_larger",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 31,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_result_elements_are_ints",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_result_elements_are_ints.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_result_elements_are_ints",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.216,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 32,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_wide_bounds_nonzero_gap_between_results",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_wide_bounds_nonzero_gap_between_results.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_wide_bounds_nonzero_gap_between_results",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 33,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_result_length_matches_even_count_in_range",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_result_length_matches_even_count_in_range.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_result_length_matches_even_count_in_range",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.268,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 34,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_arguments_both_seven_returns_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_arguments_both_seven_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_arguments_both_seven_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 35,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_lower_argument_one_upper_argument_eight",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_lower_argument_one_upper_argument_eight.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_lower_argument_one_upper_argument_eight",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.184,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 36,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_upper_argument_two_returns_single_two",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_upper_argument_two_returns_single_two.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_upper_argument_two_returns_single_two",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.182,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 37,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_result_excludes_values_outside_digit_range",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_result_excludes_values_outside_digit_range.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_result_excludes_values_outside_digit_range",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.179,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 38,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_upper_bound_is_inclusive_at_eight_from_seven",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_upper_bound_is_inclusive_at_eight_from_seven.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_upper_bound_is_inclusive_at_eight_from_seven",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.264,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 39,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_lower_bound_two_excluded_when_arguments_start_at_three",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_lower_bound_two_excluded_when_arguments_start_at_three.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_lower_bound_two_excluded_when_arguments_start_at_three",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 40,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_negative_upper_argument_returns_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_negative_upper_argument_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_negative_upper_argument_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.216,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 41,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_mixed_sign_range_includes_digits_from_two",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_mixed_sign_range_includes_digits_from_two.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_mixed_sign_range_includes_digits_from_two",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 42,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_result_is_list_type",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_result_is_list_type.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_result_is_list_type",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 43,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_large_negative_lower_bound_clamped_to_two",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_large_negative_lower_bound_clamped_to_two.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_large_negative_lower_bound_clamped_to_two",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.269,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 44,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_both_arguments_two_returns_two",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_both_arguments_two_returns_two.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_both_arguments_two_returns_two",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 45,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_arguments_one_and_three_returns_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_arguments_one_and_three_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_arguments_one_and_three_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.216,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 46,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_upper_argument_one_returns_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_upper_argument_one_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_upper_argument_one_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 47,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_odd_bounds_seven_to_eight_gap",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_odd_bounds_seven_to_eight_gap.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_odd_bounds_seven_to_eight_gap",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 48,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_large_upper_argument_still_capped_at_eight",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_large_upper_argument_still_capped_at_eight.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_large_upper_argument_still_capped_at_eight",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.242,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 49,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_both_arguments_one_returns_empty_for_odd_boundary",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_both_arguments_one_returns_empty_for_odd_boundary.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_both_arguments_one_returns_empty_for_odd_boundary",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 50,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_range_entirely_above_eight_is_empty_for_large_values",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_range_entirely_above_eight_is_empty_for_large_values.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_range_entirely_above_eight_is_empty_for_large_values",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 51,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_result_has_no_duplicates_for_reversed_args",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_result_has_no_duplicates_for_reversed_args.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_result_has_no_duplicates_for_reversed_args",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.212,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 52,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generate_integers_negative_then_positive_both_sides_of_zero",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generate_integers_negative_then_positive_both_sides_of_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generate_integers_negative_then_positive_both_sides_of_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 53,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "no_parse: tests.0.test_name: String should match pattern '^test_[A-Za-z0-9_]{1,80}$'; tests.3.test_name: String should match pattern '^test_[A-Za-z0-9_]{1,80}$'",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "",
+          "status": "no_parse",
+          "reason": "tests.0.test_name: String should match pattern '^test_[A-Za-z0-9_]{1,80}$'; tests.3.test_name: String should match pattern '^test_[A-Za-z0-9_]{1,80}$'",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.0,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261222T113005Z_m6_closed_main_ee412e3d/HumanEval_163__M2__closed__s3",
+  "interrupted_attempts": [],
+  "workspace": "HumanEval_163",
+  "run_id": "20261222T113005Z_m6_closed_main_ee412e3d",
+  "finished_at": "2026-12-22T11:52:52+00:00",
+  "metrics": {
+    "ms": 0.9666666666666667,
+    "n_mutants": 30,
+    "n_killed": 29,
+    "mutmut_status": "ok",
+    "status_counts": {
+      "killed": 29,
+      "survived": 1
+    },
+    "mutant_status": {
+      "solution.x_generate_integers__mutmut_1": "killed",
+      "solution.x_generate_integers__mutmut_2": "killed",
+      "solution.x_generate_integers__mutmut_3": "killed",
+      "solution.x_generate_integers__mutmut_4": "killed",
+      "solution.x_generate_integers__mutmut_5": "killed",
+      "solution.x_generate_integers__mutmut_6": "killed",
+      "solution.x_generate_integers__mutmut_7": "killed",
+      "solution.x_generate_integers__mutmut_8": "killed",
+      "solution.x_generate_integers__mutmut_9": "killed",
+      "solution.x_generate_integers__mutmut_10": "killed",
+      "solution.x_generate_integers__mutmut_11": "killed",
+      "solution.x_generate_integers__mutmut_12": "killed",
+      "solution.x_generate_integers__mutmut_13": "killed",
+      "solution.x_generate_integers__mutmut_14": "killed",
+      "solution.x_generate_integers__mutmut_15": "killed",
+      "solution.x_generate_integers__mutmut_16": "survived",
+      "solution.x_generate_integers__mutmut_17": "killed",
+      "solution.x_generate_integers__mutmut_18": "killed",
+      "solution.x_generate_integers__mutmut_19": "killed",
+      "solution.x_generate_integers__mutmut_20": "killed",
+      "solution.x_generate_integers__mutmut_21": "killed",
+      "solution.x_generate_integers__mutmut_22": "killed",
+      "solution.x_generate_integers__mutmut_23": "killed",
+      "solution.x_generate_integers__mutmut_24": "killed",
+      "solution.x_generate_integers__mutmut_25": "killed",
+      "solution.x_generate_integers__mutmut_26": "killed",
+      "solution.x_generate_integers__mutmut_27": "killed",
+      "solution.x_generate_integers__mutmut_28": "killed",
+      "solution.x_generate_integers__mutmut_29": "killed",
+      "solution.x_generate_integers__mutmut_30": "killed"
+    },
+    "coverage": {
+      "status": "ok",
+      "statements": 4,
+      "covered_statements": 4,
+      "line_coverage": 1.0,
+      "branches": 0,
+      "covered_branches": 0,
+      "branch_coverage": null,
+      "missing_lines": [],
+      "pytest_status": "passed"
+    },
+    "flakiness": {
+      "runs": 3,
+      "run_statuses": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "n_tests": 52,
+      "flaky_tests": [],
+      "n_flaky": 0,
+      "always_failing": [],
+      "n_always_failing": 0
+    },
+    "budget_units": 15,
+    "calls": 15,
+    "live_calls": 14,
+    "cached_calls": 1,
+    "calls_per_phase": {
+      "initial": 1,
+      "targeting": 3,
+      "fallback_more": 11
+    },
+    "input_tokens": 51676,
+    "output_tokens": 9714,
+    "live_input_tokens": 50462,
+    "live_output_tokens": 9083,
+    "tokens_unknown": false,
+    "wall_clock_s": 61.272,
+    "wall_clock_cache_inclusive_s": 64.41,
+    "refused_calls": 0,
+    "refused_by_purpose": {},
+    "truncated_calls": 0,
+    "truncated_by_purpose": {},
+    "validity": {
+      "generated": 53,
+      "first_attempt_valid": 51,
+      "final_valid": 52,
+      "first_attempt_rate": 0.9622641509433962,
+      "after_repair_rate": 0.9811320754716981,
+      "repair_calls": 2,
+      "valid_after_repair": 1
+    },
+    "usd": 0.0095877,
+    "usd_calls_without_ledger_entry": 0,
+    "per_killed_mutant": {
+      "n_killed": 29,
+      "calls": 0.5172413793103449,
+      "live_calls": 0.4827586206896552,
+      "tokens": 2116.896551724138,
+      "usd": 0.0003306103448275862
+    },
+    "metrics_wall_clock_s": 2.26
+  }
+}

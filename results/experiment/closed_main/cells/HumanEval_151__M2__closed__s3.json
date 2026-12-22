@@ -1,0 +1,1780 @@
+{
+  "cut_id": "HumanEval/151",
+  "method": "M2",
+  "cell": "m2_closed_s3",
+  "seed": 3,
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "all_survivors_targeted",
+  "calls_per_phase": {
+    "initial": 1,
+    "targeting": 2,
+    "fallback_more": 12
+  },
+  "tests": {
+    "generated": 51,
+    "accepted": 50,
+    "accepted_missed_target": 1,
+    "rejected": 0,
+    "kept": 51,
+    "first_attempt_valid": 49,
+    "final_valid": 51,
+    "valid_after_repair": 2,
+    "repair_calls": 3,
+    "renamed": 0,
+    "reject_reasons": {}
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 53317,
+    "output_tokens": 9180,
+    "tokens_unknown": false,
+    "cached_calls": 1,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "refused_calls": 0,
+    "model_latency_s": 43.504,
+    "live_latency_s": 40.382,
+    "cached_latency_s": 3.122,
+    "measured_elapsed_s": 40.763
+  },
+  "timing": {
+    "wall_clock_s": 57.557,
+    "validation_s": 13.43,
+    "mutmut_s": 3.292,
+    "uncached_equivalent_s": 60.679
+  },
+  "suite_dir": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3",
+  "suite_files": [
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_all_even_mixed_signs_return_zero.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_all_non_positive_odd_candidates_mixed_with_positive_even.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_all_odd_positive_integers_in_longer_list.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bool_values_are_treated_as_integers.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_duplicate_odd_values_are_each_counted.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_empty_tuple_returns_zero.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_even_positive_integers_contribute_nothing.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_float_inf_string_repr_has_no_dot_and_is_positive_so_not_excluded.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_float_odd_valued_positive_excluded_while_integers_summed.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_float_with_dot_in_string_repr_excluded_even_if_odd_value.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_float_with_exponent_repr_negative_excluded.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generator_input_is_consumed_like_list.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_ignores_negative_odd_numbers.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_ignores_non_integer_floats.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_ignores_zero_as_odd_candidate.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_integer_valued_float_with_dot_excluded_in_mixed_list.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_large_integer_odd_square_is_exact.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_large_list_of_odd_values_sums_squares.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_large_odd_negative_mixed_with_positive_odd_ignores_negative.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_large_odd_square_plus_small_odd_square.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_large_odd_value_square.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_large_positive_odd_in_mixed_list_with_negatives.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_large_positive_odd_list_mixed_zero_and_even_only_counts_odd.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_list_of_only_even_and_non_positive_returns_zero.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_mixed_large_and_small_odd_squares.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_mixed_odd_and_even_sum_of_squares.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_negative_odd_float_and_negative_integer_ignored.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_negative_odd_only_with_zero_and_positive_even_returns_zero.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_negative_zero_integer_and_positive_odd_mix.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_nested_list_element_raises_type_error.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_none_element_raises_type_error.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_only_large_positive_odd_squares_summed.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_only_negative_values_return_zero.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_only_positive_odd_integers_among_negative_and_even_mix.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_order_of_elements_does_not_affect_sum.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_positive_odd_squares_with_small_fraction_float_excluded.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_repeated_large_odd_value_counted_each_time.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_result_is_integer_type_for_integer_input.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_returns_zero_for_empty_list.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_single_negative_odd_float_excluded_returns_zero.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_single_positive_odd_square.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_string_element_raises_type_error.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_string_float_representation_is_excluded.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_string_repr_with_exponent_notation_is_not_excluded.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_sums_squares_of_positive_odd_integers.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_tuple_input_is_accepted_like_list.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_tuple_mixed_signs_and_floats_sums_positive_odd_integers.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_tuple_of_only_negative_odd_returns_zero.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_tuple_with_integer_valued_float_excluded.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_zero_float_excluded_while_integer_odd_counts.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_zero_is_never_included_in_sum.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 1.299,
+    "n_mutants": 14,
+    "n_killed": 13,
+    "ms": 0.9285714285714286,
+    "status_counts": {
+      "killed": 13,
+      "survived": 1
+    },
+    "mutant_status": {
+      "solution.x_double_the_difference__mutmut_1": "killed",
+      "solution.x_double_the_difference__mutmut_2": "killed",
+      "solution.x_double_the_difference__mutmut_3": "killed",
+      "solution.x_double_the_difference__mutmut_4": "killed",
+      "solution.x_double_the_difference__mutmut_5": "killed",
+      "solution.x_double_the_difference__mutmut_6": "survived",
+      "solution.x_double_the_difference__mutmut_7": "killed",
+      "solution.x_double_the_difference__mutmut_8": "killed",
+      "solution.x_double_the_difference__mutmut_9": "killed",
+      "solution.x_double_the_difference__mutmut_10": "killed",
+      "solution.x_double_the_difference__mutmut_11": "killed",
+      "solution.x_double_the_difference__mutmut_12": "killed",
+      "solution.x_double_the_difference__mutmut_13": "killed",
+      "solution.x_double_the_difference__mutmut_14": "killed"
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "mutmut_status": "ok",
+      "n_tests": 5,
+      "calls_used_before": 1,
+      "n_mutants": 14,
+      "n_survivors": 1,
+      "picks": [
+        "solution.x_double_the_difference__mutmut_6"
+      ],
+      "skipped_already_killed": []
+    },
+    {
+      "round": 2,
+      "mutmut_status": "ok",
+      "n_tests": 6,
+      "calls_used_before": 3,
+      "n_mutants": 14,
+      "n_survivors": 1,
+      "picks": []
+    }
+  ],
+  "targeted": {
+    "solution.x_double_the_difference__mutmut_6": 1
+  },
+  "targeting_end": {
+    "reason": "all_survivors_targeted",
+    "calls_used": 3,
+    "n_tests": 6,
+    "measured_by": "round mutmut run",
+    "ms": 0.9285714285714286,
+    "n_killed": 13,
+    "n_mutants": 14
+  },
+  "fallback_calls": 12,
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_sums_squares_of_positive_odd_integers",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_sums_squares_of_positive_odd_integers.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_sums_squares_of_positive_odd_integers",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.193,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_returns_zero_for_empty_list",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_returns_zero_for_empty_list.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_returns_zero_for_empty_list",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.229,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_ignores_negative_odd_numbers",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_ignores_negative_odd_numbers.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_ignores_negative_odd_numbers",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.22,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_ignores_zero_as_odd_candidate",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_ignores_zero_as_odd_candidate.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_ignores_zero_as_odd_candidate",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_ignores_non_integer_floats",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_ignores_non_integer_floats.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_ignores_non_integer_floats",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.205,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "kill",
+      "call_seq": 2,
+      "target_mutant": "solution.x_double_the_difference__mutmut_6",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_zero_is_never_included_in_sum",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_zero_is_never_included_in_sum.py",
+      "n_repairs": 1,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": false,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_zero_is_never_included_in_sum",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.534,
+          "feedback": "Your test passed on the mutant too: `double_the_difference([0, 1])` gives the same result on the original and the mutant. Choose a different input that reaches the changed line and makes its outcome differ."
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_zero_excluded_by_odd_check",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.612,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_string_float_representation_is_excluded",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_string_float_representation_is_excluded.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_string_float_representation_is_excluded",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.246,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_single_positive_odd_square",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_single_positive_odd_square.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_positive_odd_square",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_even_positive_integers_contribute_nothing",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_even_positive_integers_contribute_nothing.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_even_positive_integers_contribute_nothing",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_duplicate_odd_values_are_each_counted",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_duplicate_odd_values_are_each_counted.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_duplicate_odd_values_are_each_counted",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.244,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_large_odd_value_square",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_large_odd_value_square.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_large_odd_value_square",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.238,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_mixed_odd_and_even_sum_of_squares",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_mixed_odd_and_even_sum_of_squares.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_mixed_odd_and_even_sum_of_squares",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.281,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_float_with_dot_in_string_repr_excluded_even_if_odd_value",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_float_with_dot_in_string_repr_excluded_even_if_odd_value.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_float_with_dot_in_string_repr_excluded_even_if_odd_value",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_negative_odd_float_and_negative_integer_ignored",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_negative_odd_float_and_negative_integer_ignored.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_negative_odd_float_and_negative_integer_ignored",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_result_is_integer_type_for_integer_input",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_result_is_integer_type_for_integer_input.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_result_is_integer_type_for_integer_input",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_large_list_of_odd_values_sums_squares",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_large_list_of_odd_values_sums_squares.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_large_list_of_odd_values_sums_squares",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.218,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_mixed_large_and_small_odd_squares",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_mixed_large_and_small_odd_squares.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_mixed_large_and_small_odd_squares",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.31,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_only_negative_values_return_zero",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_only_negative_values_return_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_only_negative_values_return_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_order_of_elements_does_not_affect_sum",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_order_of_elements_does_not_affect_sum.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_order_of_elements_does_not_affect_sum",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.22,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_zero_float_excluded_while_integer_odd_counts",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_zero_float_excluded_while_integer_odd_counts.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_zero_float_excluded_while_integer_odd_counts",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_all_even_mixed_signs_return_zero",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_all_even_mixed_signs_return_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_all_even_mixed_signs_return_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.218,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bool_values_are_treated_as_integers",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bool_values_are_treated_as_integers.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bool_values_are_treated_as_integers",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.329,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_large_integer_odd_square_is_exact",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_large_integer_odd_square_is_exact.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_large_integer_odd_square_is_exact",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.217,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_all_non_positive_odd_candidates_mixed_with_positive_even",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_all_non_positive_odd_candidates_mixed_with_positive_even.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_all_non_positive_odd_candidates_mixed_with_positive_even",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_string_element_raises_type_error",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_string_element_raises_type_error.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_string_element_raises_type_error",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_tuple_input_is_accepted_like_list",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_tuple_input_is_accepted_like_list.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_tuple_input_is_accepted_like_list",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_float_inf_string_repr_has_no_dot_and_is_positive_so_not_excluded",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_float_inf_string_repr_has_no_dot_and_is_positive_so_not_excluded.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_float_inf_is_excluded_from_sum",
+          "status": "original_failed",
+          "reason": "test_float_inf_is_excluded_from_sum: assert inf == 9\n +  where inf = double_the_difference([inf, 3])",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": "test_float_inf_is_excluded_from_sum: assert inf == 9\n +  where inf = double_the_difference([inf, 3])"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_float_inf_string_repr_has_no_dot_and_is_positive_so_not_excluded",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.284,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_nested_list_element_raises_type_error",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_nested_list_element_raises_type_error.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_nested_list_element_raises_type_error",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.211,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 29,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_none_element_raises_type_error",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_none_element_raises_type_error.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_none_element_raises_type_error",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 30,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_generator_input_is_consumed_like_list",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_generator_input_is_consumed_like_list.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_generator_input_is_consumed_like_list",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.212,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 31,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_large_positive_odd_in_mixed_list_with_negatives",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_large_positive_odd_in_mixed_list_with_negatives.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_large_positive_odd_in_mixed_list_with_negatives",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.212,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 32,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_string_repr_with_exponent_notation_is_not_excluded",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_string_repr_with_exponent_notation_is_not_excluded.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_string_repr_with_exponent_notation_is_not_excluded",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.294,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 33,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_integer_valued_float_with_dot_excluded_in_mixed_list",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_integer_valued_float_with_dot_excluded_in_mixed_list.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_integer_valued_float_with_dot_excluded_in_mixed_list",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 34,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_all_odd_positive_integers_in_longer_list",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_all_odd_positive_integers_in_longer_list.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_all_odd_positive_integers_in_longer_list",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.217,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 35,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_negative_zero_integer_and_positive_odd_mix",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_negative_zero_integer_and_positive_odd_mix.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_negative_zero_integer_and_positive_odd_mix",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.218,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 36,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_single_negative_odd_float_excluded_returns_zero",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_single_negative_odd_float_excluded_returns_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_negative_odd_float_excluded_returns_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.218,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 37,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_large_odd_square_plus_small_odd_square",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_large_odd_square_plus_small_odd_square.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_numpy_like_big_int_sum_with_many_odd_values_single_assert",
+          "status": "original_failed",
+          "reason": "test_numpy_like_big_int_sum_with_many_odd_values_single_assert: assert 9999800002 == (99998000001 + 1)\n +  where 9999800002 = double_the_difference([99999, 1])",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.319,
+          "feedback": "test_numpy_like_big_int_sum_with_many_odd_values_single_assert: assert 9999800002 == (99998000001 + 1)\n +  where 9999800002 = double_the_difference([99999, 1])"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_large_odd_square_plus_small_odd_square",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.293,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 38,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_float_with_exponent_repr_negative_excluded",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_float_with_exponent_repr_negative_excluded.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_float_with_exponent_repr_negative_excluded",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.266,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 39,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_only_positive_odd_integers_among_negative_and_even_mix",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_only_positive_odd_integers_among_negative_and_even_mix.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_only_positive_odd_integers_among_negative_and_even_mix",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.245,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 40,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_tuple_of_only_negative_odd_returns_zero",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_tuple_of_only_negative_odd_returns_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_tuple_of_only_negative_odd_returns_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.242,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 41,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_repeated_large_odd_value_counted_each_time",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_repeated_large_odd_value_counted_each_time.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_repeated_large_odd_value_counted_each_time",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.248,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 42,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_large_positive_odd_list_mixed_zero_and_even_only_counts_odd",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_large_positive_odd_list_mixed_zero_and_even_only_counts_odd.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_large_positive_odd_list_mixed_zero_and_even_only_counts_odd",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 43,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_negative_odd_only_with_zero_and_positive_even_returns_zero",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_negative_odd_only_with_zero_and_positive_even_returns_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_negative_odd_only_with_zero_and_positive_even_returns_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.25,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 44,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_float_odd_valued_positive_excluded_while_integers_summed",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_float_odd_valued_positive_excluded_while_integers_summed.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_float_odd_valued_positive_excluded_while_integers_summed",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.235,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 45,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_tuple_mixed_signs_and_floats_sums_positive_odd_integers",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_tuple_mixed_signs_and_floats_sums_positive_odd_integers.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_tuple_mixed_signs_and_floats_sums_positive_odd_integers",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.237,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 46,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_empty_tuple_returns_zero",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_empty_tuple_returns_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_tuple_returns_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.23,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 47,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_large_odd_negative_mixed_with_positive_odd_ignores_negative",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_large_odd_negative_mixed_with_positive_odd_ignores_negative.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_large_odd_negative_mixed_with_positive_odd_ignores_negative",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.267,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 48,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_only_large_positive_odd_squares_summed",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_only_large_positive_odd_squares_summed.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_only_large_positive_odd_squares_summed",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.24,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 49,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_list_of_only_even_and_non_positive_returns_zero",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_list_of_only_even_and_non_positive_returns_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_list_of_only_even_and_non_positive_returns_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.227,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 50,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_tuple_with_integer_valued_float_excluded",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_tuple_with_integer_valued_float_excluded.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_tuple_with_integer_valued_float_excluded",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.229,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 51,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_positive_odd_squares_with_small_fraction_float_excluded",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_positive_odd_squares_with_small_fraction_float_excluded.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_positive_odd_squares_with_small_fraction_float_excluded",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.231,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261222T113005Z_m6_closed_main_ee412e3d/HumanEval_151__M2__closed__s3",
+  "interrupted_attempts": [],
+  "workspace": "HumanEval_151",
+  "run_id": "20261222T113005Z_m6_closed_main_ee412e3d",
+  "finished_at": "2026-12-22T11:41:18+00:00",
+  "metrics": {
+    "ms": 0.9285714285714286,
+    "n_mutants": 14,
+    "n_killed": 13,
+    "mutmut_status": "ok",
+    "status_counts": {
+      "killed": 13,
+      "survived": 1
+    },
+    "mutant_status": {
+      "solution.x_double_the_difference__mutmut_1": "killed",
+      "solution.x_double_the_difference__mutmut_2": "killed",
+      "solution.x_double_the_difference__mutmut_3": "killed",
+      "solution.x_double_the_difference__mutmut_4": "killed",
+      "solution.x_double_the_difference__mutmut_5": "killed",
+      "solution.x_double_the_difference__mutmut_6": "survived",
+      "solution.x_double_the_difference__mutmut_7": "killed",
+      "solution.x_double_the_difference__mutmut_8": "killed",
+      "solution.x_double_the_difference__mutmut_9": "killed",
+      "solution.x_double_the_difference__mutmut_10": "killed",
+      "solution.x_double_the_difference__mutmut_11": "killed",
+      "solution.x_double_the_difference__mutmut_12": "killed",
+      "solution.x_double_the_difference__mutmut_13": "killed",
+      "solution.x_double_the_difference__mutmut_14": "killed"
+    },
+    "coverage": {
+      "status": "ok",
+      "statements": 2,
+      "covered_statements": 2,
+      "line_coverage": 1.0,
+      "branches": 0,
+      "covered_branches": 0,
+      "branch_coverage": null,
+      "missing_lines": [],
+      "pytest_status": "passed"
+    },
+    "flakiness": {
+      "runs": 3,
+      "run_statuses": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "n_tests": 51,
+      "flaky_tests": [],
+      "n_flaky": 0,
+      "always_failing": [],
+      "n_always_failing": 0
+    },
+    "budget_units": 15,
+    "calls": 15,
+    "live_calls": 14,
+    "cached_calls": 1,
+    "calls_per_phase": {
+      "initial": 1,
+      "targeting": 2,
+      "fallback_more": 12
+    },
+    "input_tokens": 53317,
+    "output_tokens": 9180,
+    "live_input_tokens": 52057,
+    "live_output_tokens": 8446,
+    "tokens_unknown": false,
+    "wall_clock_s": 57.557,
+    "wall_clock_cache_inclusive_s": 60.679,
+    "refused_calls": 0,
+    "refused_by_purpose": {},
+    "truncated_calls": 0,
+    "truncated_by_purpose": {},
+    "validity": {
+      "generated": 51,
+      "first_attempt_valid": 49,
+      "final_valid": 51,
+      "first_attempt_rate": 0.9607843137254902,
+      "after_repair_rate": 1.0,
+      "repair_calls": 3,
+      "valid_after_repair": 2
+    },
+    "usd": 0.009428699999999998,
+    "usd_calls_without_ledger_entry": 0,
+    "per_killed_mutant": {
+      "n_killed": 13,
+      "calls": 1.1538461538461537,
+      "live_calls": 1.0769230769230769,
+      "tokens": 4807.461538461538,
+      "usd": 0.0007252846153846152
+    },
+    "metrics_wall_clock_s": 2.283
+  }
+}

@@ -1,0 +1,1879 @@
+{
+  "cut_id": "HumanEval/134",
+  "method": "M1",
+  "cell": "m1_closed_s3",
+  "seed": 3,
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "budget_exhausted",
+  "calls_per_phase": {
+    "initial": 1,
+    "more": 14
+  },
+  "tests": {
+    "generated": 56,
+    "accepted": 55,
+    "accepted_missed_target": 0,
+    "rejected": 1,
+    "kept": 55,
+    "first_attempt_valid": 54,
+    "final_valid": 55,
+    "valid_after_repair": 1,
+    "repair_calls": 1,
+    "renamed": 0,
+    "reject_reasons": {
+      "no_parse": 1
+    }
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 64612,
+    "output_tokens": 12058,
+    "tokens_unknown": false,
+    "cached_calls": 0,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "refused_calls": 0,
+    "model_latency_s": 50.437,
+    "live_latency_s": 50.437,
+    "cached_latency_s": 0.0,
+    "measured_elapsed_s": 50.995
+  },
+  "timing": {
+    "wall_clock_s": 71.969,
+    "validation_s": 19.293,
+    "mutmut_s": 1.578,
+    "uncached_equivalent_s": 71.969
+  },
+  "suite_dir": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3",
+  "suite_files": [
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_empty_string_returns_false.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_digit_standalone_returns_false.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_letter_after_non_space_whitespace_returns_true.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_letter_after_space_then_only_spaces_returns_false.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_letter_after_space_with_leading_punct_word_returns_true.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_letter_after_space_with_trailing_space_only_returns_false.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_letter_after_tab_only_returns_false.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_letter_after_tab_separator_returns_false.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_letter_after_underscore_word_returns_false.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_letter_attached_by_hyphen_returns_false.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_letter_with_nonletter_before_space_returns_true.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_letter_with_only_spaces_before_returns_true.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_letter_with_trailing_tab_after_space_returns_false.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_lowercase_z_standalone_returns_true.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_non_letter_returns_false.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_part_of_word_returns_false.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_single_letter_after_space_only_string_returns_true.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_space_only_separator_multi_word_returns_false.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_space_then_letter_with_multiple_trailing_spaces_before_returns_false.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_space_then_single_digit_returns_false.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_space_then_single_uppercase_boundary_letters_return_true.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_bracket_symbol_returns_false.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_letter_after_carriage_return_returns_false.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_letter_after_digit_word_returns_true.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_letter_after_long_word_chain_returns_true.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_letter_after_multi_space_and_digits_returns_true.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_letter_after_newline_returns_false.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_letter_after_only_digits_returns_true.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_letter_after_punctuation_token_returns_true.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_letter_after_tab_and_space_returns_true.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_letter_after_two_words_returns_true.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_letter_returns_true.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_letter_with_leading_tab_before_space_returns_true.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_letter_with_only_newline_before_returns_false.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_lowercase_boundary_a_returns_true.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_space_separated_digit_then_letter_returns_true.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_symbol_returns_false.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_uppercase_z_returns_true.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_tab_or_newline_returns_false.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_uppercase_letter_with_no_space_returns_true.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_multi_char_last_token_with_space_before_returns_false.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_multiple_spaces_before_standalone_letter_returns_true.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_non_ascii_letter_standalone_returns_false.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_numeric_string_ending_in_digit_word_returns_false.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_only_letter_no_space_returns_true.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_only_space_then_letter_returns_true.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_only_space_then_single_letter_returns_true_with_leading_spaces.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_single_letter_surrounded_by_spaces_returns_true.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_single_uppercase_letter_word_boundaries_return_true.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_standalone_letter_with_leading_space_returns_true.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_trailing_space_returns_false.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_uppercase_boundary_letters_standalone_return_true.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_uppercase_standalone_letter_returns_true.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_whitespace_only_returns_false.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_word_ending_in_letter_with_trailing_punct_returns_false.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 1.557,
+    "n_mutants": 18,
+    "n_killed": 17,
+    "ms": 0.9444444444444444,
+    "status_counts": {
+      "killed": 17,
+      "survived": 1
+    },
+    "mutant_status": {
+      "solution.x_check_if_last_char_is_a_letter__mutmut_1": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_2": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_3": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_4": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_5": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_6": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_7": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_8": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_9": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_10": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_11": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_12": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_13": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_14": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_15": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_16": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_17": "survived",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_18": "killed"
+    }
+  },
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_last_char_standalone_letter_returns_true",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_letter_returns_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_standalone_letter_returns_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.287,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_last_char_part_of_word_returns_false",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_part_of_word_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_part_of_word_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.36,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_trailing_space_returns_false",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_trailing_space_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_trailing_space_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.42,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_empty_string_returns_false",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_empty_string_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_string_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.417,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_last_char_non_letter_returns_false",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_non_letter_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_non_letter_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.419,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_uppercase_standalone_letter_returns_true",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_uppercase_standalone_letter_returns_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_uppercase_standalone_letter_returns_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.437,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_standalone_letter_with_leading_space_returns_true",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_standalone_letter_with_leading_space_returns_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_standalone_letter_with_leading_space_returns_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.433,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_whitespace_only_returns_false",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_whitespace_only_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_whitespace_only_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.42,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_tab_or_newline_returns_false",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_tab_or_newline_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_tab_or_newline_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.424,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_non_ascii_letter_standalone_returns_false",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_non_ascii_letter_standalone_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_non_ascii_letter_standalone_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.431,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_only_letter_no_space_returns_true",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_only_letter_no_space_returns_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_only_letter_no_space_returns_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.413,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_multiple_spaces_before_standalone_letter_returns_true",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_multiple_spaces_before_standalone_letter_returns_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_multiple_spaces_before_standalone_letter_returns_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.394,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_digit_standalone_returns_false",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_digit_standalone_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_digit_standalone_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.43,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_word_ending_in_letter_with_trailing_punct_returns_false",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_word_ending_in_letter_with_trailing_punct_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_word_ending_in_letter_with_trailing_punct_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.468,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_uppercase_boundary_letters_standalone_return_true",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_uppercase_boundary_letters_standalone_return_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_uppercase_boundary_letters_standalone_return_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.422,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_letter_after_tab_separator_returns_false",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_letter_after_tab_separator_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_letter_after_tab_separator_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.503,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_standalone_letter_after_newline_returns_false",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_letter_after_newline_returns_false.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_standalone_letter_after_newline_returns_false",
+          "status": "rejected_static",
+          "reason": "line 4: [syntax] unterminated string literal (detected at line 4)",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.0,
+          "feedback": "line 4: [syntax] unterminated string literal (detected at line 4)"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_last_char_standalone_letter_after_newline_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.454,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_single_letter_surrounded_by_spaces_returns_true",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_single_letter_surrounded_by_spaces_returns_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_letter_surrounded_by_spaces_returns_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.459,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_lowercase_z_standalone_returns_true",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_lowercase_z_standalone_returns_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_lowercase_z_standalone_returns_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.489,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_space_only_separator_multi_word_returns_false",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_space_only_separator_multi_word_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_space_only_separator_multi_word_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.448,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_standalone_letter_after_carriage_return_returns_false",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_letter_after_carriage_return_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_standalone_letter_after_carriage_return_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.375,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_only_space_then_letter_returns_true",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_only_space_then_letter_returns_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_only_space_then_letter_returns_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.358,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_letter_with_nonletter_before_space_returns_true",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_letter_with_nonletter_before_space_returns_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_letter_with_nonletter_before_space_returns_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.434,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_letter_after_space_with_trailing_space_only_returns_false",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_letter_after_space_with_trailing_space_only_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_letter_after_space_with_trailing_space_only_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.439,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_standalone_letter_with_leading_tab_before_space_returns_true",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_letter_with_leading_tab_before_space_returns_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_standalone_letter_with_leading_tab_before_space_returns_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.461,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_only_space_then_single_letter_returns_true_with_leading_spaces",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_only_space_then_single_letter_returns_true_with_leading_spaces.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_only_space_then_single_letter_returns_true_with_leading_spaces",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.376,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_letter_after_tab_only_returns_false",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_letter_after_tab_only_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_letter_after_tab_only_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.323,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_numeric_string_ending_in_digit_word_returns_false",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_numeric_string_ending_in_digit_word_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_numeric_string_ending_in_digit_word_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.319,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 29,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_single_uppercase_letter_word_boundaries_return_true",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_single_uppercase_letter_word_boundaries_return_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_uppercase_letter_word_boundaries_return_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.309,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 30,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_multi_char_last_token_with_space_before_returns_false",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_multi_char_last_token_with_space_before_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_multi_char_last_token_with_space_before_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.405,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 31,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_letter_with_only_spaces_before_returns_true",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_letter_with_only_spaces_before_returns_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_letter_with_only_spaces_before_returns_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.346,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 32,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_letter_attached_by_hyphen_returns_false",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_letter_attached_by_hyphen_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_letter_attached_by_hyphen_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.237,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 33,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_standalone_letter_after_digit_word_returns_true",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_letter_after_digit_word_returns_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_standalone_letter_after_digit_word_returns_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.231,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 34,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_space_then_single_uppercase_boundary_letters_return_true",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_space_then_single_uppercase_boundary_letters_return_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_space_then_single_uppercase_boundary_letters_return_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.19,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 35,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_standalone_symbol_returns_false",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_symbol_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_standalone_symbol_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.198,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 36,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_letter_after_space_with_leading_punct_word_returns_true",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_letter_after_space_with_leading_punct_word_returns_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_letter_after_space_with_leading_punct_word_returns_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.299,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 37,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_letter_after_space_then_only_spaces_returns_false",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_letter_after_space_then_only_spaces_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_letter_after_space_then_only_spaces_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.34,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 38,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_uppercase_letter_with_no_space_returns_true",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_uppercase_letter_with_no_space_returns_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_uppercase_letter_with_no_space_returns_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.416,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 39,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_standalone_letter_after_multi_space_and_digits_returns_true",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_letter_after_multi_space_and_digits_returns_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_standalone_letter_after_multi_space_and_digits_returns_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.29,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 40,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_space_then_single_digit_returns_false",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_space_then_single_digit_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_space_then_single_digit_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.366,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 41,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "no_parse: tests.1.test_name: String should match pattern '^test_[A-Za-z0-9_]{1,80}$'",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "",
+          "status": "no_parse",
+          "reason": "tests.1.test_name: String should match pattern '^test_[A-Za-z0-9_]{1,80}$'",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.0,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 42,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_standalone_letter_after_tab_and_space_returns_true",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_letter_after_tab_and_space_returns_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_standalone_letter_after_tab_and_space_returns_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.329,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 43,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_letter_with_trailing_tab_after_space_returns_false",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_letter_with_trailing_tab_after_space_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_letter_with_trailing_tab_after_space_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.238,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 44,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_standalone_uppercase_z_returns_true",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_uppercase_z_returns_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_standalone_uppercase_z_returns_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.231,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 45,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_standalone_letter_after_two_words_returns_true",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_letter_after_two_words_returns_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_standalone_letter_after_two_words_returns_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.233,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 46,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_standalone_space_separated_digit_then_letter_returns_true",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_space_separated_digit_then_letter_returns_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_standalone_space_separated_digit_then_letter_returns_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.236,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 47,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_letter_after_non_space_whitespace_returns_true",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_letter_after_non_space_whitespace_returns_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_letter_after_non_space_whitespace_returns_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.427,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 48,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_standalone_lowercase_boundary_a_returns_true",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_lowercase_boundary_a_returns_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_standalone_lowercase_boundary_a_returns_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.265,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 49,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_standalone_bracket_symbol_returns_false",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_bracket_symbol_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_standalone_bracket_symbol_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.269,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 50,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_standalone_letter_with_only_newline_before_returns_false",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_letter_with_only_newline_before_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_standalone_letter_with_only_newline_before_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.266,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 51,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_standalone_letter_after_long_word_chain_returns_true",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_letter_after_long_word_chain_returns_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_standalone_letter_after_long_word_chain_returns_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.234,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 52,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_standalone_letter_after_only_digits_returns_true",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_letter_after_only_digits_returns_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_standalone_letter_after_only_digits_returns_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.323,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 53,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_space_then_letter_with_multiple_trailing_spaces_before_returns_false",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_space_then_letter_with_multiple_trailing_spaces_before_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_space_then_letter_with_multiple_trailing_spaces_before_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.24,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 54,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_letter_after_underscore_word_returns_false",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_letter_after_underscore_word_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_letter_after_underscore_word_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.24,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 55,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_standalone_letter_after_punctuation_token_returns_true",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_standalone_letter_after_punctuation_token_returns_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_standalone_letter_after_punctuation_token_returns_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.271,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 56,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_last_char_single_letter_after_space_only_string_returns_true",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_last_char_single_letter_after_space_only_string_returns_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_last_char_single_letter_after_space_only_string_returns_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.251,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261222T100013Z_m6_closed_main_f02c3da8/HumanEval_134__M1__closed__s3",
+  "interrupted_attempts": [],
+  "workspace": "HumanEval_134",
+  "run_id": "20261222T100013Z_m6_closed_main_f02c3da8",
+  "finished_at": "2026-12-22T11:09:24+00:00",
+  "metrics": {
+    "ms": 0.9444444444444444,
+    "n_mutants": 18,
+    "n_killed": 17,
+    "mutmut_status": "ok",
+    "status_counts": {
+      "killed": 17,
+      "survived": 1
+    },
+    "mutant_status": {
+      "solution.x_check_if_last_char_is_a_letter__mutmut_1": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_2": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_3": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_4": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_5": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_6": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_7": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_8": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_9": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_10": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_11": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_12": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_13": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_14": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_15": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_16": "killed",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_17": "survived",
+      "solution.x_check_if_last_char_is_a_letter__mutmut_18": "killed"
+    },
+    "coverage": {
+      "status": "ok",
+      "statements": 3,
+      "covered_statements": 3,
+      "line_coverage": 1.0,
+      "branches": 0,
+      "covered_branches": 0,
+      "branch_coverage": null,
+      "missing_lines": [],
+      "pytest_status": "passed"
+    },
+    "flakiness": {
+      "runs": 3,
+      "run_statuses": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "n_tests": 55,
+      "flaky_tests": [],
+      "n_flaky": 0,
+      "always_failing": [],
+      "n_always_failing": 0
+    },
+    "budget_units": 15,
+    "calls": 15,
+    "live_calls": 15,
+    "cached_calls": 0,
+    "calls_per_phase": {
+      "initial": 1,
+      "more": 14
+    },
+    "input_tokens": 64612,
+    "output_tokens": 12058,
+    "live_input_tokens": 64612,
+    "live_output_tokens": 12058,
+    "tokens_unknown": false,
+    "wall_clock_s": 71.969,
+    "wall_clock_cache_inclusive_s": 71.969,
+    "refused_calls": 0,
+    "refused_by_purpose": {},
+    "truncated_calls": 0,
+    "truncated_by_purpose": {},
+    "validity": {
+      "generated": 56,
+      "first_attempt_valid": 54,
+      "final_valid": 55,
+      "first_attempt_rate": 0.9642857142857143,
+      "after_repair_rate": 0.9821428571428571,
+      "repair_calls": 1,
+      "valid_after_repair": 1
+    },
+    "usd": 0.0124902,
+    "usd_calls_without_ledger_entry": 0,
+    "per_killed_mutant": {
+      "n_killed": 17,
+      "calls": 0.8823529411764706,
+      "live_calls": 0.8823529411764706,
+      "tokens": 4510.0,
+      "usd": 0.0007347176470588235
+    },
+    "metrics_wall_clock_s": 2.461
+  }
+}

@@ -1,0 +1,1556 @@
+{
+  "cut_id": "HumanEval/117",
+  "method": "M2",
+  "cell": "m2_closed_s1",
+  "seed": 1,
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "all_survivors_targeted",
+  "calls_per_phase": {
+    "initial": 1,
+    "targeting": 3,
+    "fallback_more": 11
+  },
+  "tests": {
+    "generated": 42,
+    "accepted": 39,
+    "accepted_missed_target": 1,
+    "rejected": 2,
+    "kept": 40,
+    "first_attempt_valid": 38,
+    "final_valid": 40,
+    "valid_after_repair": 2,
+    "repair_calls": 5,
+    "renamed": 0,
+    "reject_reasons": {
+      "original_failed": 2
+    }
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 48756,
+    "output_tokens": 7309,
+    "tokens_unknown": false,
+    "cached_calls": 1,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "refused_calls": 0,
+    "model_latency_s": 39.586,
+    "live_latency_s": 36.536,
+    "cached_latency_s": 3.049,
+    "measured_elapsed_s": 36.659
+  },
+  "timing": {
+    "wall_clock_s": 54.399,
+    "validation_s": 13.176,
+    "mutmut_s": 4.247,
+    "uncached_equivalent_s": 57.449
+  },
+  "suite_dir": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1",
+  "suite_files": [
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_all_consonant_word_counts_its_length.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_all_vowels_uppercase_mixed_n_one_excluded.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_consonant_count_at_word_boundary_exact_match.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_counts_all_characters_including_last.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_counts_consonants_not_letters.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_digits_are_not_vowels_and_count_as_consonants.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_docstring_example_little.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_docstring_example_mary_lamb.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_duplicate_words_both_returned_in_order.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_empty_string_returns_empty_list.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_large_n_greater_than_any_word_returns_empty.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_leading_space_only_word_count_zero.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_leading_trailing_whitespace_only_returns_empty.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_mixed_case_consonant_count.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_mixed_case_same_word_counts_consistently.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_mixed_case_vowel_w_not_vowel.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_mixed_vowels_and_consonants_counted_per_word.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_multiple_spaces_between_words_preserved_as_separate.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_n_zero_empty_string_returns_empty_list.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_n_zero_returns_all_vowel_only_words.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_newline_is_treated_as_separator.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_no_matches_returns_empty_list.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_preserves_order_of_matches.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_repeated_spaces_are_ignored.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_result_contains_original_casing.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_returns_empty_when_n_is_negative.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_returns_matching_word_with_punctuation_free_tab_separators.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_returns_new_list_each_call.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_single_consonant_word_with_n_one.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_single_letter_words.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_single_vowel_word_with_n_zero_and_n_one.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_single_word_no_spaces_matching.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_uppercase_O_not_counted_as_consonant.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_uppercase_vowels_not_counted_as_consonants.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_word_order_with_mixed_matches.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_word_with_all_vowels_not_matched_for_positive_n.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_word_with_no_consonants_excluded_for_positive_n.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_word_with_only_uppercase_vowels_has_zero_consonants.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_words_with_equal_count_but_different_lengths.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_y_counted_as_consonant.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 1.576,
+    "n_mutants": 25,
+    "n_killed": 24,
+    "ms": 0.96,
+    "status_counts": {
+      "killed": 24,
+      "survived": 1
+    },
+    "mutant_status": {
+      "solution.x_select_words__mutmut_1": "killed",
+      "solution.x_select_words__mutmut_2": "killed",
+      "solution.x_select_words__mutmut_3": "killed",
+      "solution.x_select_words__mutmut_4": "killed",
+      "solution.x_select_words__mutmut_5": "killed",
+      "solution.x_select_words__mutmut_6": "survived",
+      "solution.x_select_words__mutmut_7": "killed",
+      "solution.x_select_words__mutmut_8": "killed",
+      "solution.x_select_words__mutmut_9": "killed",
+      "solution.x_select_words__mutmut_10": "killed",
+      "solution.x_select_words__mutmut_11": "killed",
+      "solution.x_select_words__mutmut_12": "killed",
+      "solution.x_select_words__mutmut_13": "killed",
+      "solution.x_select_words__mutmut_14": "killed",
+      "solution.x_select_words__mutmut_15": "killed",
+      "solution.x_select_words__mutmut_16": "killed",
+      "solution.x_select_words__mutmut_17": "killed",
+      "solution.x_select_words__mutmut_18": "killed",
+      "solution.x_select_words__mutmut_19": "killed",
+      "solution.x_select_words__mutmut_20": "killed",
+      "solution.x_select_words__mutmut_21": "killed",
+      "solution.x_select_words__mutmut_22": "killed",
+      "solution.x_select_words__mutmut_23": "killed",
+      "solution.x_select_words__mutmut_24": "killed",
+      "solution.x_select_words__mutmut_25": "killed"
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "mutmut_status": "ok",
+      "n_tests": 5,
+      "calls_used_before": 1,
+      "n_mutants": 25,
+      "n_survivors": 3,
+      "picks": [
+        "solution.x_select_words__mutmut_18",
+        "solution.x_select_words__mutmut_6"
+      ],
+      "skipped_already_killed": []
+    },
+    {
+      "round": 2,
+      "mutmut_status": "ok",
+      "n_tests": 7,
+      "calls_used_before": 4,
+      "n_mutants": 25,
+      "n_survivors": 1,
+      "picks": []
+    }
+  ],
+  "targeted": {
+    "solution.x_select_words__mutmut_18": 1,
+    "solution.x_select_words__mutmut_6": 1
+  },
+  "targeting_end": {
+    "reason": "all_survivors_targeted",
+    "calls_used": 4,
+    "n_tests": 7,
+    "measured_by": "round mutmut run",
+    "ms": 0.96,
+    "n_killed": 24,
+    "n_mutants": 25
+  },
+  "fallback_calls": 11,
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_select_words_docstring_example_little",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_docstring_example_little.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_docstring_example_little",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.212,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_select_words_docstring_example_mary_lamb",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_docstring_example_mary_lamb.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_docstring_example_mary_lamb",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.199,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_select_words_no_matches_returns_empty_list",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_no_matches_returns_empty_list.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_no_matches_returns_empty_list",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.199,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_select_words_empty_string_returns_empty_list",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_empty_string_returns_empty_list.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_empty_string_returns_empty_list",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.196,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_select_words_uppercase_vowels_not_counted_as_consonants",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_uppercase_vowels_not_counted_as_consonants.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_uppercase_vowels_not_counted_as_consonants",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.202,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "kill",
+      "call_seq": 2,
+      "target_mutant": "solution.x_select_words__mutmut_18",
+      "phase": "targeting",
+      "status": "accepted",
+      "final_name": "test_select_words_uppercase_O_not_counted_as_consonant",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_uppercase_O_not_counted_as_consonant.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": true,
+      "final_kills_target": true,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_uppercase_O_not_counted_as_consonant",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": true,
+          "renamed_from": null,
+          "validation_s": 0.484,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "kill",
+      "call_seq": 3,
+      "target_mutant": "solution.x_select_words__mutmut_6",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_select_words_counts_all_characters_including_last",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_counts_all_characters_including_last.py",
+      "n_repairs": 1,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": false,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_counts_all_characters_including_last",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.42,
+          "feedback": "Your test passed on the mutant too: `select_words('bcd', 3)` gives the same result on the original and the mutant. Choose a different input that reaches the changed line and makes its outcome differ."
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_select_words_equivalent_mutant_no_distinguishing_input",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.609,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_n_zero_returns_all_vowel_only_words",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_n_zero_returns_all_vowel_only_words.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_n_zero_returns_all_vowel_only_words",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.346,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_preserves_order_of_matches",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_preserves_order_of_matches.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_preserves_order_of_matches",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.259,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_repeated_spaces_are_ignored",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_repeated_spaces_are_ignored.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_repeated_spaces_are_ignored",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.254,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_counts_consonants_not_letters",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_counts_consonants_not_letters.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_counts_consonants_not_letters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.243,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_single_letter_words",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_single_letter_words.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_single_letter_words",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.248,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_n_zero_empty_string_returns_empty_list",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_n_zero_empty_string_returns_empty_list.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_n_zero_empty_string_returns_empty_list",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.357,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_y_counted_as_consonant",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_y_counted_as_consonant.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_y_counted_as_consonant",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.258,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_word_with_all_vowels_not_matched_for_positive_n",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_word_with_all_vowels_not_matched_for_positive_n.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_word_with_all_vowels_not_matched_for_positive_n",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.259,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_mixed_case_consonant_count",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_mixed_case_consonant_count.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_mixed_case_consonant_count",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_leading_trailing_whitespace_only_returns_empty",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_leading_trailing_whitespace_only_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_leading_trailing_whitespace_only_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.248,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_returns_matching_word_with_punctuation_free_tab_separators",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_returns_matching_word_with_punctuation_free_tab_separators.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_returns_matching_word_with_punctuation_free_tab_separators",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.386,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_select_words_single_word_with_no_spaces_at_n_equals_length: AssertionError: assert [] == ['strength']\n  \n  Right contains one more item: 'strength'\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_single_word_with_no_spaces_at_n_equals_length",
+          "status": "original_failed",
+          "reason": "test_select_words_single_word_with_no_spaces_at_n_equals_length: AssertionError: assert [] == ['strength']\n  \n  Right contains one more item: 'strength'\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.229,
+          "feedback": "test_select_words_single_word_with_no_spaces_at_n_equals_length: AssertionError: assert [] == ['strength']\n  \n  Right contains one more item: 'strength'\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_select_words_single_word_with_no_spaces_at_n_equals_length",
+          "status": "original_failed",
+          "reason": "test_select_words_single_word_with_no_spaces_at_n_equals_length: AssertionError: assert [] == ['strength']\n  \n  Right contains one more item: 'strength'\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.406,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_duplicate_words_both_returned_in_order",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_duplicate_words_both_returned_in_order.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_duplicate_words_both_returned_in_order",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.229,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_large_n_greater_than_any_word_returns_empty",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_large_n_greater_than_any_word_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_large_n_greater_than_any_word_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.22,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_mixed_vowels_and_consonants_counted_per_word",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_mixed_vowels_and_consonants_counted_per_word.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_mixed_vowels_and_consonants_counted_per_word",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.22,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_returns_empty_when_n_is_negative",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_returns_empty_when_n_is_negative.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_returns_empty_when_n_is_negative",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.325,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_word_with_only_uppercase_vowels_has_zero_consonants",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_word_with_only_uppercase_vowels_has_zero_consonants.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_word_with_only_uppercase_vowels_has_zero_consonants",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.242,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_single_word_no_spaces_matching",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_single_word_no_spaces_matching.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_single_word_no_spaces_matching",
+          "status": "original_failed",
+          "reason": "test_select_words_single_word_no_spaces_matching: AssertionError: assert [] == ['strength']\n  \n  Right contains one more item: 'strength'\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.283,
+          "feedback": "test_select_words_single_word_no_spaces_matching: AssertionError: assert [] == ['strength']\n  \n  Right contains one more item: 'strength'\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_select_words_single_word_no_spaces_matching",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.324,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_newline_is_treated_as_separator",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_newline_is_treated_as_separator.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_newline_is_treated_as_separator",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.265,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_word_with_no_consonants_excluded_for_positive_n",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_word_with_no_consonants_excluded_for_positive_n.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_word_with_no_consonants_excluded_for_positive_n",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.296,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_mixed_case_vowel_w_not_vowel",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_mixed_case_vowel_w_not_vowel.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_mixed_case_vowel_w_not_vowel",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.378,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 29,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_word_order_with_mixed_matches",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_word_order_with_mixed_matches.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_word_order_with_mixed_matches",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.277,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 30,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_single_consonant_word_with_n_one",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_single_consonant_word_with_n_one.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_single_consonant_word_with_n_one",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.265,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 31,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_multiple_spaces_between_words_preserved_as_separate",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_multiple_spaces_between_words_preserved_as_separate.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_multiple_spaces_between_words_preserved_as_separate",
+          "status": "original_failed",
+          "reason": "test_select_words_multiple_spaces_between_words_preserved_as_separate: AssertionError: assert ['bc'] == ['bc', 'de']\n  \n  Right contains one more item: 'de'\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.244,
+          "feedback": "test_select_words_multiple_spaces_between_words_preserved_as_separate: AssertionError: assert ['bc'] == ['bc', 'de']\n  \n  Right contains one more item: 'de'\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_select_words_multiple_spaces_between_words_preserved_as_separate",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.261,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 32,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_returns_new_list_each_call",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_returns_new_list_each_call.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_returns_new_list_each_call",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.219,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 33,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_digits_are_not_vowels_and_count_as_consonants",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_digits_are_not_vowels_and_count_as_consonants.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_digits_are_not_vowels_and_count_as_consonants",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.345,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 34,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_all_consonant_word_counts_its_length",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_all_consonant_word_counts_its_length.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_all_consonant_word_counts_its_length",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 35,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_single_vowel_word_with_n_zero_and_n_one",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_single_vowel_word_with_n_zero_and_n_one.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_single_vowel_word_with_n_zero_and_n_one",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 36,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_mixed_case_same_word_counts_consistently",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_mixed_case_same_word_counts_consistently.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_mixed_case_same_word_counts_consistently",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 37,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_words_with_equal_count_but_different_lengths",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_words_with_equal_count_but_different_lengths.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_words_with_equal_count_but_different_lengths",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.229,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 38,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_select_words_punctuation_like_characters_not_split: AssertionError: assert [] == ['hi-you']\n  \n  Right contains one more item: 'hi-you'\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_punctuation_like_characters_not_split",
+          "status": "original_failed",
+          "reason": "test_select_words_punctuation_like_characters_not_split: AssertionError: assert [] == ['hi-you']\n  \n  Right contains one more item: 'hi-you'\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.348,
+          "feedback": "test_select_words_punctuation_like_characters_not_split: AssertionError: assert [] == ['hi-you']\n  \n  Right contains one more item: 'hi-you'\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_select_words_punctuation_like_characters_not_split",
+          "status": "original_failed",
+          "reason": "test_select_words_punctuation_like_characters_not_split: AssertionError: assert [] == ['hi-you']\n  \n  Right contains one more item: 'hi-you'\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.373,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 39,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_leading_space_only_word_count_zero",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_leading_space_only_word_count_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_leading_space_only_word_count_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.237,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 40,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_all_vowels_uppercase_mixed_n_one_excluded",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_all_vowels_uppercase_mixed_n_one_excluded.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_all_vowels_uppercase_mixed_n_one_excluded",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 41,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_result_contains_original_casing",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_result_contains_original_casing.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_result_contains_original_casing",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.251,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 42,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_select_words_consonant_count_at_word_boundary_exact_match",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_select_words_consonant_count_at_word_boundary_exact_match.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_select_words_consonant_count_at_word_boundary_exact_match",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261218T105949Z_m6_closed_main_0be0da14/HumanEval_117__M2__closed__s1",
+  "interrupted_attempts": [],
+  "workspace": "HumanEval_117",
+  "run_id": "20261218T105949Z_m6_closed_main_0be0da14",
+  "finished_at": "2026-12-18T12:21:46+00:00",
+  "metrics": {
+    "ms": 0.96,
+    "n_mutants": 25,
+    "n_killed": 24,
+    "mutmut_status": "ok",
+    "status_counts": {
+      "killed": 24,
+      "survived": 1
+    },
+    "mutant_status": {
+      "solution.x_select_words__mutmut_1": "killed",
+      "solution.x_select_words__mutmut_2": "killed",
+      "solution.x_select_words__mutmut_3": "killed",
+      "solution.x_select_words__mutmut_4": "killed",
+      "solution.x_select_words__mutmut_5": "killed",
+      "solution.x_select_words__mutmut_6": "survived",
+      "solution.x_select_words__mutmut_7": "killed",
+      "solution.x_select_words__mutmut_8": "killed",
+      "solution.x_select_words__mutmut_9": "killed",
+      "solution.x_select_words__mutmut_10": "killed",
+      "solution.x_select_words__mutmut_11": "killed",
+      "solution.x_select_words__mutmut_12": "killed",
+      "solution.x_select_words__mutmut_13": "killed",
+      "solution.x_select_words__mutmut_14": "killed",
+      "solution.x_select_words__mutmut_15": "killed",
+      "solution.x_select_words__mutmut_16": "killed",
+      "solution.x_select_words__mutmut_17": "killed",
+      "solution.x_select_words__mutmut_18": "killed",
+      "solution.x_select_words__mutmut_19": "killed",
+      "solution.x_select_words__mutmut_20": "killed",
+      "solution.x_select_words__mutmut_21": "killed",
+      "solution.x_select_words__mutmut_22": "killed",
+      "solution.x_select_words__mutmut_23": "killed",
+      "solution.x_select_words__mutmut_24": "killed",
+      "solution.x_select_words__mutmut_25": "killed"
+    },
+    "coverage": {
+      "status": "ok",
+      "statements": 10,
+      "covered_statements": 10,
+      "line_coverage": 1.0,
+      "branches": 8,
+      "covered_branches": 8,
+      "branch_coverage": 1.0,
+      "missing_lines": [],
+      "pytest_status": "passed"
+    },
+    "flakiness": {
+      "runs": 3,
+      "run_statuses": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "n_tests": 40,
+      "flaky_tests": [],
+      "n_flaky": 0,
+      "always_failing": [],
+      "n_always_failing": 0
+    },
+    "budget_units": 15,
+    "calls": 15,
+    "live_calls": 14,
+    "cached_calls": 1,
+    "calls_per_phase": {
+      "initial": 1,
+      "targeting": 3,
+      "fallback_more": 11
+    },
+    "input_tokens": 48756,
+    "output_tokens": 7309,
+    "live_input_tokens": 47376,
+    "live_output_tokens": 6627,
+    "tokens_unknown": false,
+    "wall_clock_s": 54.399,
+    "wall_clock_cache_inclusive_s": 57.449,
+    "refused_calls": 0,
+    "refused_by_purpose": {},
+    "truncated_calls": 0,
+    "truncated_by_purpose": {},
+    "validity": {
+      "generated": 42,
+      "first_attempt_valid": 38,
+      "final_valid": 40,
+      "first_attempt_rate": 0.9047619047619048,
+      "after_repair_rate": 0.9523809523809523,
+      "repair_calls": 5,
+      "valid_after_repair": 2
+    },
+    "usd": 0.0080511,
+    "usd_calls_without_ledger_entry": 0,
+    "per_killed_mutant": {
+      "n_killed": 24,
+      "calls": 0.625,
+      "live_calls": 0.5833333333333334,
+      "tokens": 2336.0416666666665,
+      "usd": 0.00033546250000000003
+    },
+    "metrics_wall_clock_s": 1.826
+  }
+}

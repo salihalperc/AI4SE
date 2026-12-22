@@ -1,0 +1,2265 @@
+{
+  "cut_id": "HumanEval/148",
+  "method": "M2",
+  "cell": "m2_closed_s3",
+  "seed": 3,
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "all_survivors_targeted",
+  "calls_per_phase": {
+    "initial": 1,
+    "targeting": 2,
+    "fallback_more": 12
+  },
+  "tests": {
+    "generated": 66,
+    "accepted": 65,
+    "accepted_missed_target": 1,
+    "rejected": 0,
+    "kept": 66,
+    "first_attempt_valid": 66,
+    "final_valid": 66,
+    "valid_after_repair": 0,
+    "repair_calls": 1,
+    "renamed": 0,
+    "reject_reasons": {}
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 66555,
+    "output_tokens": 12114,
+    "tokens_unknown": false,
+    "cached_calls": 1,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "refused_calls": 0,
+    "model_latency_s": 51.666,
+    "live_latency_s": 48.398,
+    "cached_latency_s": 3.267,
+    "measured_elapsed_s": 48.749
+  },
+  "timing": {
+    "wall_clock_s": 71.078,
+    "validation_s": 15.449,
+    "mutmut_s": 6.542,
+    "uncached_equivalent_s": 74.345
+  },
+  "suite_dir": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3",
+  "suite_files": [
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_adjacent_planets_returns_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_earth_mars_neighbors_both_orders_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_earth_mercury_returns_venus.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_earth_neptune_range.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_earth_pluto_invalid_second_returns_empty_tuple_type.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_earth_to_jupiter_excludes_endpoints_and_orders_inner.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_earth_uranus_reversed_matches_forward.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_empty_result_when_planet2_is_invalid_and_planet1_valid_adjacent.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_empty_string_both_planets_same_returns_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_empty_string_with_valid_planet_returns_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_identical_invalid_planets_returns_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_inner_planets_order_is_sun_proximity_sorted.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_invalid_both_planets_returns_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_invalid_planet_name_returns_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_invalid_planet_with_trailing_whitespace_second_position.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_invalid_planet_with_wrong_case_returns_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_invalid_second_planet_returns_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_jupiter_neptune.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_jupiter_saturn_adjacent_both_orders_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_lowercase_and_mixed_case_invalid_both_positions.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mars_jupiter_adjacent_returns_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mars_mercury_order_independent_content.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mars_mercury_returns_venus_earth_reversed_is_ordered.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mars_saturn_returns_jupiter.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mars_uranus_middle_planets.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mercury_earth_returns_venus_only.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mercury_jupiter_range_exact.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mercury_mars_returns_venus_earth.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mercury_mercury_returns_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mercury_neptune_excludes_endpoints.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mercury_neptune_full_inner_list_exact.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mercury_pluto_and_sun_names_are_invalid.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mercury_same_planet_result_is_empty_tuple_not_none.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mercury_saturn_ordering_is_by_sun_proximity.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mercury_to_neptune_length_is_six.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mercury_uranus.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mercury_venus_adjacent_inner_returns_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_neptune_earth_returns_reversed_range_sorted.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_neptune_jupiter_reversed_matches_forward.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_neptune_mercury_reversed_full_range.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_neptune_neptune_returns_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_neptune_saturn_reversed_returns_uranus.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_neptune_venus_reversed_excludes_endpoints.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_non_string_planet_returns_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_none_argument_returns_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_none_both_arguments_returns_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_none_result_is_not_list.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_outer_pair_returns_gas_giants_only.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_result_contains_no_duplicates.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_result_elements_are_all_valid_planets.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_result_excludes_planet1_and_planet2_for_inner_pair.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_returns_tuple_type.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_reversed_order_neptune_jupiter.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_same_planet_returns_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_saturn_mercury_sorted_by_sun_proximity.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_saturn_neptune_returns_uranus.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_saturn_uranus_adjacent_returns_empty_both_orders.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_saturn_venus_reversed_full_range_exact.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_symmetric_for_mars_neptune_pair.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_uranus_neptune_adjacent_returns_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_uranus_venus_reversed_full_middle_range.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_venus_earth_adjacent_returns_empty.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_venus_jupiter_returns_earth_mars.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_venus_neptune_range.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_venus_saturn_result_is_sorted_by_sun_proximity.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_whitespace_planet_name_returns_empty.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 2.368,
+    "n_mutants": 41,
+    "n_killed": 40,
+    "ms": 0.975609756097561,
+    "status_counts": {
+      "killed": 40,
+      "survived": 1
+    },
+    "mutant_status": {
+      "solution.x_bf__mutmut_1": "killed",
+      "solution.x_bf__mutmut_2": "killed",
+      "solution.x_bf__mutmut_3": "killed",
+      "solution.x_bf__mutmut_4": "killed",
+      "solution.x_bf__mutmut_5": "killed",
+      "solution.x_bf__mutmut_6": "killed",
+      "solution.x_bf__mutmut_7": "killed",
+      "solution.x_bf__mutmut_8": "killed",
+      "solution.x_bf__mutmut_9": "killed",
+      "solution.x_bf__mutmut_10": "killed",
+      "solution.x_bf__mutmut_11": "killed",
+      "solution.x_bf__mutmut_12": "killed",
+      "solution.x_bf__mutmut_13": "killed",
+      "solution.x_bf__mutmut_14": "killed",
+      "solution.x_bf__mutmut_15": "killed",
+      "solution.x_bf__mutmut_16": "killed",
+      "solution.x_bf__mutmut_17": "killed",
+      "solution.x_bf__mutmut_18": "killed",
+      "solution.x_bf__mutmut_19": "killed",
+      "solution.x_bf__mutmut_20": "killed",
+      "solution.x_bf__mutmut_21": "killed",
+      "solution.x_bf__mutmut_22": "killed",
+      "solution.x_bf__mutmut_23": "killed",
+      "solution.x_bf__mutmut_24": "killed",
+      "solution.x_bf__mutmut_25": "killed",
+      "solution.x_bf__mutmut_26": "killed",
+      "solution.x_bf__mutmut_27": "killed",
+      "solution.x_bf__mutmut_28": "killed",
+      "solution.x_bf__mutmut_29": "killed",
+      "solution.x_bf__mutmut_30": "killed",
+      "solution.x_bf__mutmut_31": "killed",
+      "solution.x_bf__mutmut_32": "killed",
+      "solution.x_bf__mutmut_33": "killed",
+      "solution.x_bf__mutmut_34": "killed",
+      "solution.x_bf__mutmut_35": "killed",
+      "solution.x_bf__mutmut_36": "killed",
+      "solution.x_bf__mutmut_37": "survived",
+      "solution.x_bf__mutmut_38": "killed",
+      "solution.x_bf__mutmut_39": "killed",
+      "solution.x_bf__mutmut_40": "killed",
+      "solution.x_bf__mutmut_41": "killed"
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "mutmut_status": "ok",
+      "n_tests": 5,
+      "calls_used_before": 1,
+      "n_mutants": 41,
+      "n_survivors": 2,
+      "picks": [
+        "solution.x_bf__mutmut_37",
+        "solution.x_bf__mutmut_41"
+      ],
+      "skipped_already_killed": [
+        "solution.x_bf__mutmut_41"
+      ]
+    },
+    {
+      "round": 2,
+      "mutmut_status": "ok",
+      "n_tests": 6,
+      "calls_used_before": 3,
+      "n_mutants": 41,
+      "n_survivors": 1,
+      "picks": []
+    }
+  ],
+  "targeted": {
+    "solution.x_bf__mutmut_37": 1
+  },
+  "targeting_end": {
+    "reason": "all_survivors_targeted",
+    "calls_used": 3,
+    "n_tests": 6,
+    "measured_by": "round mutmut run",
+    "ms": 0.975609756097561,
+    "n_killed": 40,
+    "n_mutants": 41
+  },
+  "fallback_calls": 12,
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_bf_jupiter_neptune",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_jupiter_neptune.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_jupiter_neptune",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.19,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_bf_mercury_uranus",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mercury_uranus.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_mercury_uranus",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.217,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_bf_adjacent_planets_returns_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_adjacent_planets_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_adjacent_planets_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.216,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_bf_invalid_planet_name_returns_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_invalid_planet_name_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_invalid_planet_name_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_bf_same_planet_returns_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_same_planet_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_same_planet_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "kill",
+      "call_seq": 2,
+      "target_mutant": "solution.x_bf__mutmut_37",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_bf_reversed_order_neptune_jupiter",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_reversed_order_neptune_jupiter.py",
+      "n_repairs": 1,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": false,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_reversed_order_neptune_jupiter",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.521,
+          "feedback": "Your test passed on the mutant too: `bf('Neptune', 'Jupiter')` gives the same result on the original and the mutant. Choose a different input that reaches the changed line and makes its outcome differ."
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_bf_equal_index_mutant_check",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.54,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_earth_mercury_returns_venus",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_earth_mercury_returns_venus.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_earth_mercury_returns_venus",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_saturn_mercury_sorted_by_sun_proximity",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_saturn_mercury_sorted_by_sun_proximity.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_saturn_mercury_sorted_by_sun_proximity",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_invalid_second_planet_returns_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_invalid_second_planet_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_invalid_second_planet_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.212,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_returns_tuple_type",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_returns_tuple_type.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_returns_tuple_type",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.212,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_mars_uranus_middle_planets",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mars_uranus_middle_planets.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_mars_uranus_middle_planets",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.212,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_neptune_mercury_reversed_full_range",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_neptune_mercury_reversed_full_range.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_neptune_mercury_reversed_full_range",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.281,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_uranus_neptune_adjacent_returns_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_uranus_neptune_adjacent_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_uranus_neptune_adjacent_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.21,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_invalid_both_planets_returns_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_invalid_both_planets_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_invalid_both_planets_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_none_argument_returns_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_none_argument_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_none_argument_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.211,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_mercury_venus_adjacent_inner_returns_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mercury_venus_adjacent_inner_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_mercury_venus_adjacent_inner_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.212,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_venus_neptune_range",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_venus_neptune_range.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_venus_neptune_range",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.288,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_earth_uranus_reversed_matches_forward",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_earth_uranus_reversed_matches_forward.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_earth_uranus_reversed_matches_forward",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.211,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_invalid_planet_with_wrong_case_returns_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_invalid_planet_with_wrong_case_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_invalid_planet_with_wrong_case_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.211,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_mercury_neptune_excludes_endpoints",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mercury_neptune_excludes_endpoints.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_mercury_neptune_excludes_endpoints",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.216,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_saturn_uranus_adjacent_returns_empty_both_orders",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_saturn_uranus_adjacent_returns_empty_both_orders.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_saturn_uranus_adjacent_returns_empty_both_orders",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.211,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_mars_jupiter_adjacent_returns_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mars_jupiter_adjacent_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_mars_jupiter_adjacent_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.265,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_none_both_arguments_returns_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_none_both_arguments_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_none_both_arguments_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_earth_neptune_range",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_earth_neptune_range.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_earth_neptune_range",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.217,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_mercury_mars_returns_venus_earth",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mercury_mars_returns_venus_earth.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_mercury_mars_returns_venus_earth",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_whitespace_planet_name_returns_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_whitespace_planet_name_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_whitespace_planet_name_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.219,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_venus_earth_adjacent_returns_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_venus_earth_adjacent_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_venus_earth_adjacent_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.195,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_saturn_neptune_returns_uranus",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_saturn_neptune_returns_uranus.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_saturn_neptune_returns_uranus",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.194,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 29,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_empty_string_both_planets_same_returns_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_empty_string_both_planets_same_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_empty_string_both_planets_same_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.182,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 30,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_result_excludes_planet1_and_planet2_for_inner_pair",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_result_excludes_planet1_and_planet2_for_inner_pair.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_result_excludes_planet1_and_planet2_for_inner_pair",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.217,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 31,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_mercury_saturn_ordering_is_by_sun_proximity",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mercury_saturn_ordering_is_by_sun_proximity.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_mercury_saturn_ordering_is_by_sun_proximity",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.218,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 32,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_mars_mercury_returns_venus_earth_reversed_is_ordered",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mars_mercury_returns_venus_earth_reversed_is_ordered.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_mars_mercury_returns_venus_earth_reversed_is_ordered",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.201,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 33,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_neptune_venus_reversed_excludes_endpoints",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_neptune_venus_reversed_excludes_endpoints.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_neptune_venus_reversed_excludes_endpoints",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.176,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 34,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_jupiter_saturn_adjacent_both_orders_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_jupiter_saturn_adjacent_both_orders_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_jupiter_saturn_adjacent_both_orders_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.194,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 35,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_earth_pluto_invalid_second_returns_empty_tuple_type",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_earth_pluto_invalid_second_returns_empty_tuple_type.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_earth_pluto_invalid_second_returns_empty_tuple_type",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.188,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 36,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_mercury_earth_returns_venus_only",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mercury_earth_returns_venus_only.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_mercury_earth_returns_venus_only",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.212,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 37,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_mars_mercury_order_independent_content",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mars_mercury_order_independent_content.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_mars_mercury_order_independent_content",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.328,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 38,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_inner_planets_order_is_sun_proximity_sorted",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_inner_planets_order_is_sun_proximity_sorted.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_inner_planets_order_is_sun_proximity_sorted",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 39,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_outer_pair_returns_gas_giants_only",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_outer_pair_returns_gas_giants_only.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_outer_pair_returns_gas_giants_only",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.182,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 40,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_empty_string_with_valid_planet_returns_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_empty_string_with_valid_planet_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_empty_string_with_valid_planet_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.183,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 41,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_non_string_planet_returns_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_non_string_planet_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_non_string_planet_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.197,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 42,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_venus_jupiter_returns_earth_mars",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_venus_jupiter_returns_earth_mars.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_venus_jupiter_returns_earth_mars",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.29,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 43,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_mercury_mercury_returns_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mercury_mercury_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_mercury_mercury_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.216,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 44,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_neptune_neptune_returns_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_neptune_neptune_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_neptune_neptune_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 45,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_mars_saturn_returns_jupiter",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mars_saturn_returns_jupiter.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_mars_saturn_returns_jupiter",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.217,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 46,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_none_result_is_not_list",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_none_result_is_not_list.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_none_result_is_not_list",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.216,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 47,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_neptune_earth_returns_reversed_range_sorted",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_neptune_earth_returns_reversed_range_sorted.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_neptune_earth_returns_reversed_range_sorted",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.315,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 48,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_mercury_pluto_and_sun_names_are_invalid",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mercury_pluto_and_sun_names_are_invalid.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_mercury_pluto_and_sun_names_are_invalid",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 49,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_earth_to_jupiter_excludes_endpoints_and_orders_inner",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_earth_to_jupiter_excludes_endpoints_and_orders_inner.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_earth_to_jupiter_excludes_endpoints_and_orders_inner",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.218,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 50,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_uranus_venus_reversed_full_middle_range",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_uranus_venus_reversed_full_middle_range.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_uranus_venus_reversed_full_middle_range",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.216,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 51,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_lowercase_and_mixed_case_invalid_both_positions",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_lowercase_and_mixed_case_invalid_both_positions.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_lowercase_and_mixed_case_invalid_both_positions",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.219,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 52,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_mercury_to_neptune_length_is_six",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mercury_to_neptune_length_is_six.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_mercury_to_neptune_length_is_six",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.293,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 53,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_neptune_jupiter_reversed_matches_forward",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_neptune_jupiter_reversed_matches_forward.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_neptune_jupiter_reversed_matches_forward",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 54,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_invalid_planet_with_trailing_whitespace_second_position",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_invalid_planet_with_trailing_whitespace_second_position.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_invalid_planet_with_trailing_whitespace_second_position",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.217,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 55,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_empty_result_when_planet2_is_invalid_and_planet1_valid_adjacent",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_empty_result_when_planet2_is_invalid_and_planet1_valid_adjacent.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_empty_result_when_planet2_is_invalid_and_planet1_valid_adjacent",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 56,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_venus_saturn_result_is_sorted_by_sun_proximity",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_venus_saturn_result_is_sorted_by_sun_proximity.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_venus_saturn_result_is_sorted_by_sun_proximity",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.216,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 57,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_mercury_neptune_full_inner_list_exact",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mercury_neptune_full_inner_list_exact.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_mercury_neptune_full_inner_list_exact",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.267,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 58,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_identical_invalid_planets_returns_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_identical_invalid_planets_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_identical_invalid_planets_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.217,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 59,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_result_contains_no_duplicates",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_result_contains_no_duplicates.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_result_contains_no_duplicates",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.216,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 60,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_result_elements_are_all_valid_planets",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_result_elements_are_all_valid_planets.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_result_elements_are_all_valid_planets",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 61,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_symmetric_for_mars_neptune_pair",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_symmetric_for_mars_neptune_pair.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_symmetric_for_mars_neptune_pair",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 62,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_mercury_jupiter_range_exact",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mercury_jupiter_range_exact.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_mercury_jupiter_range_exact",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.264,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 63,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_neptune_saturn_reversed_returns_uranus",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_neptune_saturn_reversed_returns_uranus.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_neptune_saturn_reversed_returns_uranus",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.212,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 64,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_mercury_same_planet_result_is_empty_tuple_not_none",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_mercury_same_planet_result_is_empty_tuple_not_none.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_mercury_same_planet_result_is_empty_tuple_not_none",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 65,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_earth_mars_neighbors_both_orders_empty",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_earth_mars_neighbors_both_orders_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_earth_mars_neighbors_both_orders_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 66,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_bf_saturn_venus_reversed_full_range_exact",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m2_closed_s3/test_bf_saturn_venus_reversed_full_range_exact.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_bf_saturn_venus_reversed_full_range_exact",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261222T113005Z_m6_closed_main_ee412e3d/HumanEval_148__M2__closed__s3",
+  "interrupted_attempts": [],
+  "workspace": "HumanEval_148",
+  "run_id": "20261222T113005Z_m6_closed_main_ee412e3d",
+  "finished_at": "2026-12-22T11:37:06+00:00",
+  "metrics": {
+    "ms": 0.975609756097561,
+    "n_mutants": 41,
+    "n_killed": 40,
+    "mutmut_status": "ok",
+    "status_counts": {
+      "killed": 40,
+      "survived": 1
+    },
+    "mutant_status": {
+      "solution.x_bf__mutmut_1": "killed",
+      "solution.x_bf__mutmut_2": "killed",
+      "solution.x_bf__mutmut_3": "killed",
+      "solution.x_bf__mutmut_4": "killed",
+      "solution.x_bf__mutmut_5": "killed",
+      "solution.x_bf__mutmut_6": "killed",
+      "solution.x_bf__mutmut_7": "killed",
+      "solution.x_bf__mutmut_8": "killed",
+      "solution.x_bf__mutmut_9": "killed",
+      "solution.x_bf__mutmut_10": "killed",
+      "solution.x_bf__mutmut_11": "killed",
+      "solution.x_bf__mutmut_12": "killed",
+      "solution.x_bf__mutmut_13": "killed",
+      "solution.x_bf__mutmut_14": "killed",
+      "solution.x_bf__mutmut_15": "killed",
+      "solution.x_bf__mutmut_16": "killed",
+      "solution.x_bf__mutmut_17": "killed",
+      "solution.x_bf__mutmut_18": "killed",
+      "solution.x_bf__mutmut_19": "killed",
+      "solution.x_bf__mutmut_20": "killed",
+      "solution.x_bf__mutmut_21": "killed",
+      "solution.x_bf__mutmut_22": "killed",
+      "solution.x_bf__mutmut_23": "killed",
+      "solution.x_bf__mutmut_24": "killed",
+      "solution.x_bf__mutmut_25": "killed",
+      "solution.x_bf__mutmut_26": "killed",
+      "solution.x_bf__mutmut_27": "killed",
+      "solution.x_bf__mutmut_28": "killed",
+      "solution.x_bf__mutmut_29": "killed",
+      "solution.x_bf__mutmut_30": "killed",
+      "solution.x_bf__mutmut_31": "killed",
+      "solution.x_bf__mutmut_32": "killed",
+      "solution.x_bf__mutmut_33": "killed",
+      "solution.x_bf__mutmut_34": "killed",
+      "solution.x_bf__mutmut_35": "killed",
+      "solution.x_bf__mutmut_36": "killed",
+      "solution.x_bf__mutmut_37": "survived",
+      "solution.x_bf__mutmut_38": "killed",
+      "solution.x_bf__mutmut_39": "killed",
+      "solution.x_bf__mutmut_40": "killed",
+      "solution.x_bf__mutmut_41": "killed"
+    },
+    "coverage": {
+      "status": "ok",
+      "statements": 9,
+      "covered_statements": 9,
+      "line_coverage": 1.0,
+      "branches": 4,
+      "covered_branches": 4,
+      "branch_coverage": 1.0,
+      "missing_lines": [],
+      "pytest_status": "passed"
+    },
+    "flakiness": {
+      "runs": 3,
+      "run_statuses": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "n_tests": 66,
+      "flaky_tests": [],
+      "n_flaky": 0,
+      "always_failing": [],
+      "n_always_failing": 0
+    },
+    "budget_units": 15,
+    "calls": 15,
+    "live_calls": 14,
+    "cached_calls": 1,
+    "calls_per_phase": {
+      "initial": 1,
+      "targeting": 2,
+      "fallback_more": 12
+    },
+    "input_tokens": 66555,
+    "output_tokens": 12114,
+    "live_input_tokens": 65006,
+    "live_output_tokens": 11335,
+    "tokens_unknown": false,
+    "wall_clock_s": 71.078,
+    "wall_clock_cache_inclusive_s": 74.345,
+    "refused_calls": 0,
+    "refused_by_purpose": {},
+    "truncated_calls": 0,
+    "truncated_by_purpose": {},
+    "validity": {
+      "generated": 66,
+      "first_attempt_valid": 66,
+      "final_valid": 66,
+      "first_attempt_rate": 1.0,
+      "after_repair_rate": 1.0,
+      "repair_calls": 1,
+      "valid_after_repair": 0
+    },
+    "usd": 0.0121681,
+    "usd_calls_without_ledger_entry": 0,
+    "per_killed_mutant": {
+      "n_killed": 40,
+      "calls": 0.375,
+      "live_calls": 0.35,
+      "tokens": 1966.725,
+      "usd": 0.0003042025
+    },
+    "metrics_wall_clock_s": 2.617
+  }
+}

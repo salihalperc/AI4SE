@@ -1,0 +1,2447 @@
+{
+  "cut_id": "HumanEval/137",
+  "method": "M1",
+  "cell": "m1_closed_s3",
+  "seed": 3,
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "budget_exhausted",
+  "calls_per_phase": {
+    "initial": 1,
+    "more": 14
+  },
+  "tests": {
+    "generated": 75,
+    "accepted": 75,
+    "accepted_missed_target": 0,
+    "rejected": 0,
+    "kept": 75,
+    "first_attempt_valid": 75,
+    "final_valid": 75,
+    "valid_after_repair": 0,
+    "repair_calls": 0,
+    "renamed": 0,
+    "reject_reasons": {}
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 64672,
+    "output_tokens": 11007,
+    "tokens_unknown": false,
+    "cached_calls": 0,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "refused_calls": 0,
+    "model_latency_s": 48.725,
+    "live_latency_s": 48.725,
+    "cached_latency_s": 0.0,
+    "measured_elapsed_s": 49.117
+  },
+  "timing": {
+    "wall_clock_s": 70.23,
+    "validation_s": 19.033,
+    "mutmut_s": 1.96,
+    "uncached_equivalent_s": 70.23
+  },
+  "suite_dir": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3",
+  "suite_files": [
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_both_equal_strings_with_dot_and_comma_returns_none.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_both_negative_floats_returns_less_negative.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_both_negative_ints_returns_less_negative_int.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_both_negative_strings_returns_less_negative_string.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_both_strings_comma_decimal_negative_returns_less_negative_string.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_both_strings_comma_decimal_returns_larger_original_string.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_both_strings_dot_decimal_returns_larger_string.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_both_strings_equal_after_comma_replacement_returns_none.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_both_strings_returns_larger_string.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_both_strings_with_leading_plus_sign_returns_larger.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_both_zero_forms_return_none.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_comma_string_equal_to_negative_int_returns_none.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_comma_string_vs_dot_string_with_different_magnitudes_returns_larger_dot_string.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_dot_decimal_string_vs_comma_string_returns_larger_original.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_equal_comma_strings_with_different_formatting_returns_none.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_equal_string_with_comma_and_float_returns_none.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_equal_values_of_different_types_returns_none.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_float_equal_to_int_returns_none.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_float_string_dot_vs_float_equal_returns_none.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_float_string_with_comma_vs_int_returns_larger_string.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_float_vs_comma_string_returns_larger_float.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_float_vs_float_equal_returns_none.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_float_vs_float_negative_equal_returns_none.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_float_vs_float_with_tiny_difference_returns_larger.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_float_vs_negative_comma_string_returns_positive_float_type_preserved.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_float_vs_string_with_comma_and_leading_zero_returns_larger_float.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_float_vs_string_with_plus_sign_and_comma_returns_larger_float.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_float_vs_string_with_trailing_zeros_returns_none.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_float_vs_zero_string_with_plus_returns_float_type.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_int_larger_than_comma_string_returns_int.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_int_vs_comma_string_larger_returns_string_type_preserved.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_int_vs_comma_string_smaller_returns_int_type_preserved.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_int_vs_comma_string_with_negative_value_returns_int_when_larger.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_int_vs_float_returns_larger_float.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_int_vs_negative_float_returns_int.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_int_vs_string_larger_negative_returns_int_type.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_int_vs_string_zero_with_plus_returns_int.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_large_float_vs_string_with_comma_returns_larger_float.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_large_int_vs_string_with_comma_returns_int.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_large_string_values_return_larger_original_string.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_negative_and_zero_returns_larger_original_value.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_negative_float_vs_negative_string_returns_less_negative_float.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_negative_int_vs_string_with_comma_returns_larger_string_float_value.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_negative_string_vs_negative_int_returns_less_negative_string_type.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_negative_string_vs_positive_string_returns_positive.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_returns_first_argument_when_it_is_larger.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_second_argument_larger_returns_second_argument.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_second_argument_negative_float_larger_than_first_returns_second.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_dot_decimal_vs_string_comma_equal_returns_none.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_dot_vs_string_dot_with_trailing_zero_returns_none.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_vs_float_equal_with_comma_and_trailing_digits_returns_none.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_vs_int_with_negative_comma_returns_less_negative_string.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_vs_string_both_negative_with_comma_and_dot_returns_none.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_vs_string_one_digit_difference_returns_larger_string.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_vs_string_with_leading_zeros_returns_none.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_comma_as_second_argument_returns_it_when_larger.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_comma_returns_original_string.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_comma_vs_float_returns_larger_string.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_comma_vs_negative_float_returns_positive_string_type.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_comma_vs_negative_int_returns_string_type.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_comma_vs_string_negative_dot_returns_less_negative_comma_string.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_comma_vs_string_with_comma_smaller_first_returns_second.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_comma_zero_vs_larger_float_returns_float.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_dot_vs_int_returns_larger_string.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_leading_comma_zero_vs_negative_float_returns_zero_string.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_multiple_trailing_comma_zeros_equal_to_int_returns_none.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_only_comma_decimal_zero_vs_negative_zero_returns_none.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_plus_sign_vs_int_equal_returns_none.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_plus_sign_vs_negative_float_returns_positive_string.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_trailing_zeros_vs_int_returns_none.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_two_equal_integers_returns_none.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_zero_float_vs_negative_string_returns_zero_float.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_zero_int_vs_zero_string_with_comma_returns_none.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_zero_string_vs_zero_float_with_plus_sign_returns_none.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_zero_vs_negative_float_returns_zero_int.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 1.935,
+    "n_mutants": 23,
+    "n_killed": 22,
+    "ms": 0.9565217391304348,
+    "status_counts": {
+      "killed": 22,
+      "survived": 1
+    },
+    "mutant_status": {
+      "solution.x_compare_one__mutmut_1": "killed",
+      "solution.x_compare_one__mutmut_2": "killed",
+      "solution.x_compare_one__mutmut_3": "killed",
+      "solution.x_compare_one__mutmut_4": "killed",
+      "solution.x_compare_one__mutmut_5": "killed",
+      "solution.x_compare_one__mutmut_6": "killed",
+      "solution.x_compare_one__mutmut_7": "killed",
+      "solution.x_compare_one__mutmut_8": "killed",
+      "solution.x_compare_one__mutmut_9": "killed",
+      "solution.x_compare_one__mutmut_10": "killed",
+      "solution.x_compare_one__mutmut_11": "killed",
+      "solution.x_compare_one__mutmut_12": "killed",
+      "solution.x_compare_one__mutmut_13": "killed",
+      "solution.x_compare_one__mutmut_14": "killed",
+      "solution.x_compare_one__mutmut_15": "killed",
+      "solution.x_compare_one__mutmut_16": "killed",
+      "solution.x_compare_one__mutmut_17": "killed",
+      "solution.x_compare_one__mutmut_18": "killed",
+      "solution.x_compare_one__mutmut_19": "killed",
+      "solution.x_compare_one__mutmut_20": "killed",
+      "solution.x_compare_one__mutmut_21": "killed",
+      "solution.x_compare_one__mutmut_22": "survived",
+      "solution.x_compare_one__mutmut_23": "killed"
+    }
+  },
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_int_vs_float_returns_larger_float",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_int_vs_float_returns_larger_float.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_int_vs_float_returns_larger_float",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.358,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_string_with_comma_returns_original_string",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_comma_returns_original_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_string_with_comma_returns_original_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.24,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_both_strings_returns_larger_string",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_both_strings_returns_larger_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_both_strings_returns_larger_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.232,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_equal_values_of_different_types_returns_none",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_equal_values_of_different_types_returns_none.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_equal_values_of_different_types_returns_none",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.267,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_negative_and_zero_returns_larger_original_value",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_negative_and_zero_returns_larger_original_value.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_negative_and_zero_returns_larger_original_value",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.204,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_returns_first_argument_when_it_is_larger",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_returns_first_argument_when_it_is_larger.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_returns_first_argument_when_it_is_larger",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.398,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_equal_string_with_comma_and_float_returns_none",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_equal_string_with_comma_and_float_returns_none.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_equal_string_with_comma_and_float_returns_none",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_two_equal_integers_returns_none",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_two_equal_integers_returns_none.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_two_equal_integers_returns_none",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_dot_decimal_string_vs_comma_string_returns_larger_original",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_dot_decimal_string_vs_comma_string_returns_larger_original.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_dot_decimal_string_vs_comma_string_returns_larger_original",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.283,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_zero_vs_negative_float_returns_zero_int",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_zero_vs_negative_float_returns_zero_int.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_zero_vs_negative_float_returns_zero_int",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.242,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_second_argument_larger_returns_second_argument",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_second_argument_larger_returns_second_argument.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_second_argument_larger_returns_second_argument",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.358,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_both_strings_equal_after_comma_replacement_returns_none",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_both_strings_equal_after_comma_replacement_returns_none.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_both_strings_equal_after_comma_replacement_returns_none",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.229,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_float_string_with_comma_vs_int_returns_larger_string",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_float_string_with_comma_vs_int_returns_larger_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_float_string_with_comma_vs_int_returns_larger_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_int_larger_than_comma_string_returns_int",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_int_larger_than_comma_string_returns_int.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_int_larger_than_comma_string_returns_int",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_both_negative_strings_returns_less_negative_string",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_both_negative_strings_returns_less_negative_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_both_negative_strings_returns_less_negative_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_both_strings_dot_decimal_returns_larger_string",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_both_strings_dot_decimal_returns_larger_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_both_strings_dot_decimal_returns_larger_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.33,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_float_equal_to_int_returns_none",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_float_equal_to_int_returns_none.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_float_equal_to_int_returns_none",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.229,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_both_negative_floats_returns_less_negative",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_both_negative_floats_returns_less_negative.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_both_negative_floats_returns_less_negative",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.232,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_string_with_comma_as_second_argument_returns_it_when_larger",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_comma_as_second_argument_returns_it_when_larger.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_string_with_comma_as_second_argument_returns_it_when_larger",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.236,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_equal_comma_strings_with_different_formatting_returns_none",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_equal_comma_strings_with_different_formatting_returns_none.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_equal_comma_strings_with_different_formatting_returns_none",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_string_with_dot_vs_int_returns_larger_string",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_dot_vs_int_returns_larger_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_string_with_dot_vs_int_returns_larger_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.374,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_comma_string_equal_to_negative_int_returns_none",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_comma_string_equal_to_negative_int_returns_none.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_comma_string_equal_to_negative_int_returns_none",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.227,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_float_vs_comma_string_returns_larger_float",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_float_vs_comma_string_returns_larger_float.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_float_vs_comma_string_returns_larger_float",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.231,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_both_zero_forms_return_none",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_both_zero_forms_return_none.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_both_zero_forms_return_none",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.259,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_large_string_values_return_larger_original_string",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_large_string_values_return_larger_original_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_large_string_values_return_larger_original_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.274,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_string_with_comma_vs_float_returns_larger_string",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_comma_vs_float_returns_larger_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_string_with_comma_vs_float_returns_larger_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.24,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_both_equal_strings_with_dot_and_comma_returns_none",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_both_equal_strings_with_dot_and_comma_returns_none.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_both_equal_strings_with_dot_and_comma_returns_none",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.208,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_negative_float_vs_negative_string_returns_less_negative_float",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_negative_float_vs_negative_string_returns_less_negative_float.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_negative_float_vs_negative_string_returns_less_negative_float",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.2,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 29,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_string_vs_string_with_leading_zeros_returns_none",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_vs_string_with_leading_zeros_returns_none.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_string_vs_string_with_leading_zeros_returns_none",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.229,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 30,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_float_vs_string_with_trailing_zeros_returns_none",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_float_vs_string_with_trailing_zeros_returns_none.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_float_vs_string_with_trailing_zeros_returns_none",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.241,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 31,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_string_with_trailing_zeros_vs_int_returns_none",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_trailing_zeros_vs_int_returns_none.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_string_with_trailing_zeros_vs_int_returns_none",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.359,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 32,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_negative_string_vs_positive_string_returns_positive",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_negative_string_vs_positive_string_returns_positive.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_negative_string_vs_positive_string_returns_positive",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.231,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 33,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_zero_float_vs_negative_string_returns_zero_float",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_zero_float_vs_negative_string_returns_zero_float.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_zero_float_vs_negative_string_returns_zero_float",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.204,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 34,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_string_dot_decimal_vs_string_comma_equal_returns_none",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_dot_decimal_vs_string_comma_equal_returns_none.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_string_dot_decimal_vs_string_comma_equal_returns_none",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.202,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 35,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_int_vs_comma_string_smaller_returns_int_type_preserved",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_int_vs_comma_string_smaller_returns_int_type_preserved.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_int_vs_comma_string_smaller_returns_int_type_preserved",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.193,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 36,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_string_with_comma_zero_vs_larger_float_returns_float",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_comma_zero_vs_larger_float_returns_float.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_string_with_comma_zero_vs_larger_float_returns_float",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.312,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 37,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_both_strings_comma_decimal_returns_larger_original_string",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_both_strings_comma_decimal_returns_larger_original_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_both_strings_comma_decimal_returns_larger_original_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.23,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 38,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_int_vs_negative_float_returns_int",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_int_vs_negative_float_returns_int.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_int_vs_negative_float_returns_int",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 39,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_float_string_dot_vs_float_equal_returns_none",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_float_string_dot_vs_float_equal_returns_none.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_float_string_dot_vs_float_equal_returns_none",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.234,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 40,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_large_int_vs_string_with_comma_returns_int",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_large_int_vs_string_with_comma_returns_int.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_large_int_vs_string_with_comma_returns_int",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.256,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 41,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_string_with_leading_comma_zero_vs_negative_float_returns_zero_string",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_leading_comma_zero_vs_negative_float_returns_zero_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_string_with_leading_comma_zero_vs_negative_float_returns_zero_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.386,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 42,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_comma_string_vs_dot_string_with_different_magnitudes_returns_larger_dot_string",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_comma_string_vs_dot_string_with_different_magnitudes_returns_larger_dot_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_comma_string_vs_dot_string_with_different_magnitudes_returns_larger_dot_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.304,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 43,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_second_argument_negative_float_larger_than_first_returns_second",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_second_argument_negative_float_larger_than_first_returns_second.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_second_argument_negative_float_larger_than_first_returns_second",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.29,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 44,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_string_vs_float_equal_with_comma_and_trailing_digits_returns_none",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_vs_float_equal_with_comma_and_trailing_digits_returns_none.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_string_vs_float_equal_with_comma_and_trailing_digits_returns_none",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.207,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 45,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_float_vs_negative_comma_string_returns_positive_float_type_preserved",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_float_vs_negative_comma_string_returns_positive_float_type_preserved.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_float_vs_negative_comma_string_returns_positive_float_type_preserved",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.312,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 46,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_string_with_multiple_trailing_comma_zeros_equal_to_int_returns_none",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_multiple_trailing_comma_zeros_equal_to_int_returns_none.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_string_with_multiple_trailing_comma_zeros_equal_to_int_returns_none",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.285,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 47,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_both_strings_comma_decimal_negative_returns_less_negative_string",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_both_strings_comma_decimal_negative_returns_less_negative_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_both_strings_comma_decimal_negative_returns_less_negative_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 48,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_int_vs_comma_string_larger_returns_string_type_preserved",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_int_vs_comma_string_larger_returns_string_type_preserved.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_int_vs_comma_string_larger_returns_string_type_preserved",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 49,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_zero_int_vs_zero_string_with_comma_returns_none",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_zero_int_vs_zero_string_with_comma_returns_none.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_zero_int_vs_zero_string_with_comma_returns_none",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 50,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_negative_int_vs_string_with_comma_returns_larger_string_float_value",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_negative_int_vs_string_with_comma_returns_larger_string_float_value.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_negative_int_vs_string_with_comma_returns_larger_string_float_value",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.243,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 51,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_both_strings_with_leading_plus_sign_returns_larger",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_both_strings_with_leading_plus_sign_returns_larger.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_both_strings_with_leading_plus_sign_returns_larger",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.331,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 52,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_float_vs_float_with_tiny_difference_returns_larger",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_float_vs_float_with_tiny_difference_returns_larger.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_float_vs_float_with_tiny_difference_returns_larger",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.23,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 53,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_string_vs_string_both_negative_with_comma_and_dot_returns_none",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_vs_string_both_negative_with_comma_and_dot_returns_none.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_string_vs_string_both_negative_with_comma_and_dot_returns_none",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 54,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_int_vs_string_zero_with_plus_returns_int",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_int_vs_string_zero_with_plus_returns_int.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_int_vs_string_zero_with_plus_returns_int",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.227,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 55,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_string_vs_string_one_digit_difference_returns_larger_string",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_vs_string_one_digit_difference_returns_larger_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_string_vs_string_one_digit_difference_returns_larger_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 56,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_string_with_plus_sign_vs_negative_float_returns_positive_string",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_plus_sign_vs_negative_float_returns_positive_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_string_with_plus_sign_vs_negative_float_returns_positive_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.393,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 57,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_float_vs_string_with_comma_and_leading_zero_returns_larger_float",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_float_vs_string_with_comma_and_leading_zero_returns_larger_float.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_float_vs_string_with_comma_and_leading_zero_returns_larger_float",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.229,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 58,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_both_negative_ints_returns_less_negative_int",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_both_negative_ints_returns_less_negative_int.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_both_negative_ints_returns_less_negative_int",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.236,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 59,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_string_with_comma_vs_negative_int_returns_string_type",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_comma_vs_negative_int_returns_string_type.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_string_with_comma_vs_negative_int_returns_string_type",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.234,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 60,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_float_vs_zero_string_with_plus_returns_float_type",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_float_vs_zero_string_with_plus_returns_float_type.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_float_vs_zero_string_with_plus_returns_float_type",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.233,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 61,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_string_with_comma_vs_string_with_comma_smaller_first_returns_second",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_comma_vs_string_with_comma_smaller_first_returns_second.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_string_with_comma_vs_string_with_comma_smaller_first_returns_second",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.314,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 62,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_negative_string_vs_negative_int_returns_less_negative_string_type",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_negative_string_vs_negative_int_returns_less_negative_string_type.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_negative_string_vs_negative_int_returns_less_negative_string_type",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 63,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_float_vs_float_equal_returns_none",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_float_vs_float_equal_returns_none.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_float_vs_float_equal_returns_none",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 64,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_string_dot_vs_string_dot_with_trailing_zero_returns_none",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_dot_vs_string_dot_with_trailing_zero_returns_none.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_string_dot_vs_string_dot_with_trailing_zero_returns_none",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.227,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 65,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_int_vs_string_larger_negative_returns_int_type",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_int_vs_string_larger_negative_returns_int_type.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_int_vs_string_larger_negative_returns_int_type",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 66,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_string_with_comma_vs_string_negative_dot_returns_less_negative_comma_string",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_comma_vs_string_negative_dot_returns_less_negative_comma_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_string_with_comma_vs_string_negative_dot_returns_less_negative_comma_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.34,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 67,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_float_vs_string_with_plus_sign_and_comma_returns_larger_float",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_float_vs_string_with_plus_sign_and_comma_returns_larger_float.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_float_vs_string_with_plus_sign_and_comma_returns_larger_float",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.227,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 68,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_string_with_comma_vs_negative_float_returns_positive_string_type",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_comma_vs_negative_float_returns_positive_string_type.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_string_with_comma_vs_negative_float_returns_positive_string_type",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 69,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_zero_string_vs_zero_float_with_plus_sign_returns_none",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_zero_string_vs_zero_float_with_plus_sign_returns_none.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_zero_string_vs_zero_float_with_plus_sign_returns_none",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 70,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_int_vs_comma_string_with_negative_value_returns_int_when_larger",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_int_vs_comma_string_with_negative_value_returns_int_when_larger.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_int_vs_comma_string_with_negative_value_returns_int_when_larger",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 71,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_string_with_only_comma_decimal_zero_vs_negative_zero_returns_none",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_only_comma_decimal_zero_vs_negative_zero_returns_none.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_string_with_only_comma_decimal_zero_vs_negative_zero_returns_none",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.272,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 72,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_string_vs_int_with_negative_comma_returns_less_negative_string",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_vs_int_with_negative_comma_returns_less_negative_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_string_vs_int_with_negative_comma_returns_less_negative_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.229,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 73,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_float_vs_float_negative_equal_returns_none",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_float_vs_float_negative_equal_returns_none.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_float_vs_float_negative_equal_returns_none",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 74,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_string_with_plus_sign_vs_int_equal_returns_none",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_string_with_plus_sign_vs_int_equal_returns_none.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_string_with_plus_sign_vs_int_equal_returns_none",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 75,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_large_float_vs_string_with_comma_returns_larger_float",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m1_closed_s3/test_large_float_vs_string_with_comma_returns_larger_float.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_large_float_vs_string_with_comma_returns_larger_float",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261222T100013Z_m6_closed_main_f02c3da8/HumanEval_137__M1__closed__s3",
+  "interrupted_attempts": [],
+  "workspace": "HumanEval_137",
+  "run_id": "20261222T100013Z_m6_closed_main_f02c3da8",
+  "finished_at": "2026-12-22T11:13:17+00:00",
+  "metrics": {
+    "ms": 0.9565217391304348,
+    "n_mutants": 23,
+    "n_killed": 22,
+    "mutmut_status": "ok",
+    "status_counts": {
+      "killed": 22,
+      "survived": 1
+    },
+    "mutant_status": {
+      "solution.x_compare_one__mutmut_1": "killed",
+      "solution.x_compare_one__mutmut_2": "killed",
+      "solution.x_compare_one__mutmut_3": "killed",
+      "solution.x_compare_one__mutmut_4": "killed",
+      "solution.x_compare_one__mutmut_5": "killed",
+      "solution.x_compare_one__mutmut_6": "killed",
+      "solution.x_compare_one__mutmut_7": "killed",
+      "solution.x_compare_one__mutmut_8": "killed",
+      "solution.x_compare_one__mutmut_9": "killed",
+      "solution.x_compare_one__mutmut_10": "killed",
+      "solution.x_compare_one__mutmut_11": "killed",
+      "solution.x_compare_one__mutmut_12": "killed",
+      "solution.x_compare_one__mutmut_13": "killed",
+      "solution.x_compare_one__mutmut_14": "killed",
+      "solution.x_compare_one__mutmut_15": "killed",
+      "solution.x_compare_one__mutmut_16": "killed",
+      "solution.x_compare_one__mutmut_17": "killed",
+      "solution.x_compare_one__mutmut_18": "killed",
+      "solution.x_compare_one__mutmut_19": "killed",
+      "solution.x_compare_one__mutmut_20": "killed",
+      "solution.x_compare_one__mutmut_21": "killed",
+      "solution.x_compare_one__mutmut_22": "survived",
+      "solution.x_compare_one__mutmut_23": "killed"
+    },
+    "coverage": {
+      "status": "ok",
+      "statements": 6,
+      "covered_statements": 6,
+      "line_coverage": 1.0,
+      "branches": 2,
+      "covered_branches": 2,
+      "branch_coverage": 1.0,
+      "missing_lines": [],
+      "pytest_status": "passed"
+    },
+    "flakiness": {
+      "runs": 3,
+      "run_statuses": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "n_tests": 75,
+      "flaky_tests": [],
+      "n_flaky": 0,
+      "always_failing": [],
+      "n_always_failing": 0
+    },
+    "budget_units": 15,
+    "calls": 15,
+    "live_calls": 15,
+    "cached_calls": 0,
+    "calls_per_phase": {
+      "initial": 1,
+      "more": 14
+    },
+    "input_tokens": 64672,
+    "output_tokens": 11007,
+    "live_input_tokens": 64672,
+    "live_output_tokens": 11007,
+    "tokens_unknown": false,
+    "wall_clock_s": 70.23,
+    "wall_clock_cache_inclusive_s": 70.23,
+    "refused_calls": 0,
+    "refused_by_purpose": {},
+    "truncated_calls": 0,
+    "truncated_by_purpose": {},
+    "validity": {
+      "generated": 75,
+      "first_attempt_valid": 75,
+      "final_valid": 75,
+      "first_attempt_rate": 1.0,
+      "after_repair_rate": 1.0,
+      "repair_calls": 0,
+      "valid_after_repair": 0
+    },
+    "usd": 0.011970699999999999,
+    "usd_calls_without_ledger_entry": 0,
+    "per_killed_mutant": {
+      "n_killed": 22,
+      "calls": 0.6818181818181818,
+      "live_calls": 0.6818181818181818,
+      "tokens": 3439.9545454545455,
+      "usd": 0.0005441227272727272
+    },
+    "metrics_wall_clock_s": 3.203
+  }
+}

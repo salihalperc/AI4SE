@@ -1,0 +1,2024 @@
+{
+  "cut_id": "HumanEval/161",
+  "method": "M1",
+  "cell": "m1_closed_s3",
+  "seed": 3,
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "budget_exhausted",
+  "calls_per_phase": {
+    "initial": 1,
+    "more": 14
+  },
+  "tests": {
+    "generated": 60,
+    "accepted": 60,
+    "accepted_missed_target": 0,
+    "rejected": 0,
+    "kept": 60,
+    "first_attempt_valid": 57,
+    "final_valid": 60,
+    "valid_after_repair": 3,
+    "repair_calls": 3,
+    "renamed": 0,
+    "reject_reasons": {}
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 59119,
+    "output_tokens": 10346,
+    "tokens_unknown": false,
+    "cached_calls": 0,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "refused_calls": 0,
+    "model_latency_s": 47.763,
+    "live_latency_s": 47.763,
+    "cached_latency_s": 0.0,
+    "measured_elapsed_s": 48.16
+  },
+  "timing": {
+    "wall_clock_s": 64.77,
+    "validation_s": 15.043,
+    "mutmut_s": 1.48,
+    "uncached_equivalent_s": 64.77
+  },
+  "suite_dir": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3",
+  "suite_files": [
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_all_letters_no_non_letter_characters.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_all_non_letter_string_reversed_with_unicode_digits.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_ascii_letter_at_index_zero_with_long_digit_tail.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_digits_and_letters_mixed_keeps_digit_positions.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_digits_only_reversal_order.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_empty_string.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_flips_case_of_uppercase_and_lowercase_across_word.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_keeps_non_letters_and_swaps_letters.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_leading_and_trailing_letters_with_symbols_only_middle_kept.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_leaves_letter_free_string_with_only_brackets_unchanged_when_palindrome.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_letter_after_non_letters_swaps_correct_index.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_letter_and_digit_positions_unchanged_in_longer_string.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_letter_check_excludes_combining_marks_as_non_letters.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_letter_check_uses_isalpha_so_underscore_and_digits_are_kept.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_letter_swap_keeps_digits_at_same_indices_long_mixed.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_letters_at_ends_with_symbols_between.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_letters_mixed_with_emoji_keeps_emoji.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_letters_only_swapcase_preserves_length.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_letters_separated_by_spaces_swap_and_keep_spaces.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_letters_with_leading_digits_swap_case.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_letters_with_mixed_case_and_digits_interleaved_swapcase.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_letters_with_only_digit_prefix_and_suffix.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_letters_with_trailing_whitespace_keep_position.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_mixed_case_letters_only.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_mixed_case_letters_with_spaces_only_swapcase_no_reverse.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_mixed_case_unicode_letters_with_digits.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_mixed_letters_and_symbols_multiple_segments.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_mixed_string_with_only_non_letters_and_one_letter_at_end.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_multiple_letters_separated_by_non_letter_run_all_swapped.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_no_letter_string_palindrome_reversal_is_identity_in_value.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_no_letters_reverses_with_repeated_characters.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_non_letter_characters_remain_in_place_among_letters.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_palindrome_digits_unchanged.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_result_is_string_type_for_both_branches.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_reverse_branch_triggered_by_only_digits_and_symbols_no_spaces.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_reverse_only_when_no_letters_at_all_even_with_spaces.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_reverses_digit_only_string_of_length_three.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_reverses_digits_with_internal_symbol_free_spaces.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_reverses_no_letter_string_of_only_newlines_and_tabs.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_reverses_no_letter_string_with_mixed_symbols.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_reverses_string_containing_only_spaces_and_digits.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_reverses_string_with_only_punctuation_and_spaces.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_reverses_string_without_letters.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_single_char_string_each_branch.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_single_character_non_letter_symbols_unchanged_length.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_single_digit_string_returned_unchanged.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_single_letter_at_start_with_only_digits_after_swaps_only_letter.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_single_letter_surrounded_by_digits_is_swapped.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_single_letter_swaps_case.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_single_non_letter_unchanged.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_single_uppercase_non_ascii_letter_lowercased.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_string_with_newline_and_letters_keeps_newline.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_string_with_only_non_letters_is_reversed.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_string_with_tab_between_letters_keeps_tab.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_swapcase_applied_to_letter_after_non_letter_run_in_middle.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_swaps_case_of_letters.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_swaps_only_non_ascii_uppercase_to_lowercase.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_unicode_letters_swap_case.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_uppercase_only_letters_become_lowercase.py",
+    "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_whitespace_only_string_is_reversed.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 1.459,
+    "n_mutants": 20,
+    "n_killed": 18,
+    "ms": 0.9,
+    "status_counts": {
+      "killed": 18,
+      "survived": 2
+    },
+    "mutant_status": {
+      "solution.x_solve__mutmut_1": "killed",
+      "solution.x_solve__mutmut_2": "killed",
+      "solution.x_solve__mutmut_3": "killed",
+      "solution.x_solve__mutmut_4": "killed",
+      "solution.x_solve__mutmut_5": "killed",
+      "solution.x_solve__mutmut_6": "killed",
+      "solution.x_solve__mutmut_7": "killed",
+      "solution.x_solve__mutmut_8": "survived",
+      "solution.x_solve__mutmut_9": "survived",
+      "solution.x_solve__mutmut_10": "killed",
+      "solution.x_solve__mutmut_11": "killed",
+      "solution.x_solve__mutmut_12": "killed",
+      "solution.x_solve__mutmut_13": "killed",
+      "solution.x_solve__mutmut_14": "killed",
+      "solution.x_solve__mutmut_15": "killed",
+      "solution.x_solve__mutmut_16": "killed",
+      "solution.x_solve__mutmut_17": "killed",
+      "solution.x_solve__mutmut_18": "killed",
+      "solution.x_solve__mutmut_19": "killed",
+      "solution.x_solve__mutmut_20": "killed"
+    }
+  },
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_solve_swaps_case_of_letters",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_swaps_case_of_letters.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_swaps_case_of_letters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.317,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_solve_keeps_non_letters_and_swaps_letters",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_keeps_non_letters_and_swaps_letters.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_keeps_non_letters_and_swaps_letters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.219,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_solve_reverses_string_without_letters",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_reverses_string_without_letters.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_reverses_string_without_letters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_solve_empty_string",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_empty_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_empty_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.189,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_solve_mixed_case_letters_only",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_mixed_case_letters_only.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_mixed_case_letters_only",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_single_letter_swaps_case",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_single_letter_swaps_case.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_single_letter_swaps_case",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.328,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_string_with_only_non_letters_is_reversed",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_string_with_only_non_letters_is_reversed.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_string_with_only_non_letters_is_reversed",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_single_non_letter_unchanged",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_single_non_letter_unchanged.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_single_non_letter_unchanged",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.22,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_letters_at_ends_with_symbols_between",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_letters_at_ends_with_symbols_between.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_letters_at_ends_with_symbols_between",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.275,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_digits_and_letters_mixed_keeps_digit_positions",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_digits_and_letters_mixed_keeps_digit_positions.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_digits_and_letters_mixed_keeps_digit_positions",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.229,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_unicode_letters_swap_case",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_unicode_letters_swap_case.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_unicode_letters_swap_case",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.33,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_whitespace_only_string_is_reversed",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_whitespace_only_string_is_reversed.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_whitespace_only_string_is_reversed",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.22,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_digits_only_reversal_order",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_digits_only_reversal_order.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_digits_only_reversal_order",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.219,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_letter_after_non_letters_swaps_correct_index",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_letter_after_non_letters_swaps_correct_index.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_letter_after_non_letters_swaps_correct_index",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.211,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_uppercase_only_letters_become_lowercase",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_uppercase_only_letters_become_lowercase.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_uppercase_only_letters_become_lowercase",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.187,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_palindrome_digits_unchanged",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_palindrome_digits_unchanged.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_palindrome_digits_unchanged",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.302,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_letters_with_leading_digits_swap_case",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_letters_with_leading_digits_swap_case.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_letters_with_leading_digits_swap_case",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_all_letters_no_non_letter_characters",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_all_letters_no_non_letter_characters.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_all_letters_no_non_letter_characters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_letters_with_trailing_whitespace_keep_position",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_letters_with_trailing_whitespace_keep_position.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_letters_with_trailing_whitespace_keep_position",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_mixed_letters_and_symbols_multiple_segments",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_mixed_letters_and_symbols_multiple_segments.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_mixed_letters_and_symbols_multiple_segments",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_reverses_digit_only_string_of_length_three",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_reverses_digit_only_string_of_length_three.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_reverses_digit_only_string_of_length_three",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.236,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_swaps_only_non_ascii_uppercase_to_lowercase",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_swaps_only_non_ascii_uppercase_to_lowercase.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_swaps_only_non_ascii_uppercase_to_lowercase",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.259,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_non_letter_characters_remain_in_place_among_letters",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_non_letter_characters_remain_in_place_among_letters.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_non_letter_characters_remain_in_place_among_letters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_reverses_string_with_only_punctuation_and_spaces",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_reverses_string_with_only_punctuation_and_spaces.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_reverses_string_with_only_punctuation_and_spaces",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.23,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_single_digit_string_returned_unchanged",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_single_digit_string_returned_unchanged.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_single_digit_string_returned_unchanged",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_reverses_no_letter_string_with_mixed_symbols",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_reverses_no_letter_string_with_mixed_symbols.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_reverses_no_letter_string_with_mixed_symbols",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.29,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_letter_swap_keeps_digits_at_same_indices_long_mixed",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_letter_swap_keeps_digits_at_same_indices_long_mixed.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_letter_swap_keeps_digits_at_same_indices_long_mixed",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.218,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_single_uppercase_non_ascii_letter_lowercased",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_single_uppercase_non_ascii_letter_lowercased.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_single_uppercase_non_ascii_letter_lowercased",
+          "status": "original_failed",
+          "reason": "test_solve_single_uppercase_non_ascii_letter_lowercased: AssertionError: assert 'SS' == '\u00df'\n  \n  - \u00df\n  + SS",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.227,
+          "feedback": "test_solve_single_uppercase_non_ascii_letter_lowercased: AssertionError: assert 'SS' == '\u00df'\n  \n  - \u00df\n  + SS"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_solve_single_uppercase_non_ascii_letter_lowercased",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.287,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 29,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_string_with_newline_and_letters_keeps_newline",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_string_with_newline_and_letters_keeps_newline.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_string_with_newline_and_letters_keeps_newline",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.212,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 30,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_reverse_only_when_no_letters_at_all_even_with_spaces",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_reverse_only_when_no_letters_at_all_even_with_spaces.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_reverse_only_when_no_letters_at_all_even_with_spaces",
+          "status": "rejected_static",
+          "reason": "line 1: [syntax] invalid syntax",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.0,
+          "feedback": "line 1: [syntax] invalid syntax"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_solve_reverse_only_when_no_letters_at_all_even_with_spaces",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.267,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 31,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_all_non_letter_string_reversed_with_unicode_digits",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_all_non_letter_string_reversed_with_unicode_digits.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_all_non_letter_string_reversed_with_unicode_digits",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.296,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 32,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_letters_separated_by_spaces_swap_and_keep_spaces",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_letters_separated_by_spaces_swap_and_keep_spaces.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_letters_separated_by_spaces_swap_and_keep_spaces",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.238,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 33,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_single_letter_surrounded_by_digits_is_swapped",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_single_letter_surrounded_by_digits_is_swapped.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_single_letter_surrounded_by_digits_is_swapped",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.24,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 34,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_mixed_case_unicode_letters_with_digits",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_mixed_case_unicode_letters_with_digits.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_mixed_case_unicode_letters_with_digits",
+          "status": "original_failed",
+          "reason": "test_solve_mixed_case_unicode_letters_with_digits: AssertionError: assert '3SS' == '3\u1e9e'\n  \n  - 3\u1e9e\n  + 3SS",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.234,
+          "feedback": "test_solve_mixed_case_unicode_letters_with_digits: AssertionError: assert '3SS' == '3\u1e9e'\n  \n  - 3\u1e9e\n  + 3SS"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_solve_mixed_case_unicode_letters_with_digits",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.243,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 35,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_no_letter_string_palindrome_reversal_is_identity_in_value",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_no_letter_string_palindrome_reversal_is_identity_in_value.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_no_letter_string_palindrome_reversal_is_identity_in_value",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 36,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_letters_mixed_with_emoji_keeps_emoji",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_letters_mixed_with_emoji_keeps_emoji.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_letters_mixed_with_emoji_keeps_emoji",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.39,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 37,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_string_with_tab_between_letters_keeps_tab",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_string_with_tab_between_letters_keeps_tab.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_string_with_tab_between_letters_keeps_tab",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.219,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 38,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_letters_with_only_digit_prefix_and_suffix",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_letters_with_only_digit_prefix_and_suffix.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_letters_with_only_digit_prefix_and_suffix",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.24,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 39,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_reverses_digits_with_internal_symbol_free_spaces",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_reverses_digits_with_internal_symbol_free_spaces.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_reverses_digits_with_internal_symbol_free_spaces",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.22,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 40,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_single_character_non_letter_symbols_unchanged_length",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_single_character_non_letter_symbols_unchanged_length.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_single_character_non_letter_symbols_unchanged_length",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 41,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_flips_case_of_uppercase_and_lowercase_across_word",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_flips_case_of_uppercase_and_lowercase_across_word.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_flips_case_of_uppercase_and_lowercase_across_word",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.258,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 42,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_reverses_string_containing_only_spaces_and_digits",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_reverses_string_containing_only_spaces_and_digits.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_reverses_string_containing_only_spaces_and_digits",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.218,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 43,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_leaves_letter_free_string_with_only_brackets_unchanged_when_palindrome",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_leaves_letter_free_string_with_only_brackets_unchanged_when_palindrome.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_leaves_letter_free_string_with_only_brackets_unchanged_when_palindrome",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.218,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 44,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_multiple_letters_separated_by_non_letter_run_all_swapped",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_multiple_letters_separated_by_non_letter_run_all_swapped.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_multiple_letters_separated_by_non_letter_run_all_swapped",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 45,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_single_letter_at_start_with_only_digits_after_swaps_only_letter",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_single_letter_at_start_with_only_digits_after_swaps_only_letter.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_single_letter_at_start_with_only_digits_after_swaps_only_letter",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.22,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 46,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_mixed_string_with_only_non_letters_and_one_letter_at_end",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_mixed_string_with_only_non_letters_and_one_letter_at_end.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_mixed_string_with_only_non_letters_and_one_letter_at_end",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.309,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 47,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_no_letters_reverses_with_repeated_characters",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_no_letters_reverses_with_repeated_characters.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_no_letters_reverses_with_repeated_characters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.253,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 48,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_letters_only_swapcase_preserves_length",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_letters_only_swapcase_preserves_length.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_letters_only_swapcase_preserves_length",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.23,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 49,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_letter_and_digit_positions_unchanged_in_longer_string",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_letter_and_digit_positions_unchanged_in_longer_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_letter_and_digit_positions_unchanged_in_longer_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.23,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 50,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_result_is_string_type_for_both_branches",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_result_is_string_type_for_both_branches.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_result_is_string_type_for_both_branches",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 51,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_letters_with_mixed_case_and_digits_interleaved_swapcase",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_letters_with_mixed_case_and_digits_interleaved_swapcase.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_letters_with_mixed_case_and_digits_interleaved_swapcase",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.31,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 52,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_reverse_branch_triggered_by_only_digits_and_symbols_no_spaces",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_reverse_branch_triggered_by_only_digits_and_symbols_no_spaces.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_reverse_branch_triggered_by_only_digits_and_symbols_no_spaces",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.22,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 53,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_letter_check_uses_isalpha_so_underscore_and_digits_are_kept",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_letter_check_uses_isalpha_so_underscore_and_digits_are_kept.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_letter_check_uses_isalpha_so_underscore_and_digits_are_kept",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 54,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_single_char_string_each_branch",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_single_char_string_each_branch.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_single_char_string_each_branch",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.229,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 55,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_leading_and_trailing_letters_with_symbols_only_middle_kept",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_leading_and_trailing_letters_with_symbols_only_middle_kept.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_leading_and_trailing_letters_with_symbols_only_middle_kept",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.229,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 56,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_ascii_letter_at_index_zero_with_long_digit_tail",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_ascii_letter_at_index_zero_with_long_digit_tail.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_ascii_letter_at_index_zero_with_long_digit_tail",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.353,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 57,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_reverses_no_letter_string_of_only_newlines_and_tabs",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_reverses_no_letter_string_of_only_newlines_and_tabs.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_reverses_no_letter_string_of_only_newlines_and_tabs",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.216,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 58,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_letter_check_excludes_combining_marks_as_non_letters",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_letter_check_excludes_combining_marks_as_non_letters.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_letter_check_excludes_combining_marks_as_non_letters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 59,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_swapcase_applied_to_letter_after_non_letter_run_in_middle",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_swapcase_applied_to_letter_after_non_letter_run_in_middle.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_swapcase_applied_to_letter_after_non_letter_run_in_middle",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.218,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 60,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_solve_mixed_case_letters_with_spaces_only_swapcase_no_reverse",
+      "file": "gen/20261222T113005Z_m6_closed_main_ee412e3d/m1_closed_s3/test_solve_mixed_case_letters_with_spaces_only_swapcase_no_reverse.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_solve_mixed_case_letters_with_spaces_only_swapcase_no_reverse",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.217,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261222T113005Z_m6_closed_main_ee412e3d/HumanEval_161__M1__closed__s3",
+  "interrupted_attempts": [],
+  "workspace": "HumanEval_161",
+  "run_id": "20261222T113005Z_m6_closed_main_ee412e3d",
+  "finished_at": "2026-12-22T11:49:34+00:00",
+  "metrics": {
+    "ms": 0.9,
+    "n_mutants": 20,
+    "n_killed": 18,
+    "mutmut_status": "ok",
+    "status_counts": {
+      "killed": 18,
+      "survived": 2
+    },
+    "mutant_status": {
+      "solution.x_solve__mutmut_1": "killed",
+      "solution.x_solve__mutmut_2": "killed",
+      "solution.x_solve__mutmut_3": "killed",
+      "solution.x_solve__mutmut_4": "killed",
+      "solution.x_solve__mutmut_5": "killed",
+      "solution.x_solve__mutmut_6": "killed",
+      "solution.x_solve__mutmut_7": "killed",
+      "solution.x_solve__mutmut_8": "survived",
+      "solution.x_solve__mutmut_9": "survived",
+      "solution.x_solve__mutmut_10": "killed",
+      "solution.x_solve__mutmut_11": "killed",
+      "solution.x_solve__mutmut_12": "killed",
+      "solution.x_solve__mutmut_13": "killed",
+      "solution.x_solve__mutmut_14": "killed",
+      "solution.x_solve__mutmut_15": "killed",
+      "solution.x_solve__mutmut_16": "killed",
+      "solution.x_solve__mutmut_17": "killed",
+      "solution.x_solve__mutmut_18": "killed",
+      "solution.x_solve__mutmut_19": "killed",
+      "solution.x_solve__mutmut_20": "killed"
+    },
+    "coverage": {
+      "status": "ok",
+      "statements": 15,
+      "covered_statements": 15,
+      "line_coverage": 1.0,
+      "branches": 8,
+      "covered_branches": 8,
+      "branch_coverage": 1.0,
+      "missing_lines": [],
+      "pytest_status": "passed"
+    },
+    "flakiness": {
+      "runs": 3,
+      "run_statuses": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "n_tests": 60,
+      "flaky_tests": [],
+      "n_flaky": 0,
+      "always_failing": [],
+      "n_always_failing": 0
+    },
+    "budget_units": 15,
+    "calls": 15,
+    "live_calls": 15,
+    "cached_calls": 0,
+    "calls_per_phase": {
+      "initial": 1,
+      "more": 14
+    },
+    "input_tokens": 59119,
+    "output_tokens": 10346,
+    "live_input_tokens": 59119,
+    "live_output_tokens": 10346,
+    "tokens_unknown": false,
+    "wall_clock_s": 64.77,
+    "wall_clock_cache_inclusive_s": 64.77,
+    "refused_calls": 0,
+    "refused_by_purpose": {},
+    "truncated_calls": 0,
+    "truncated_by_purpose": {},
+    "validity": {
+      "generated": 60,
+      "first_attempt_valid": 57,
+      "final_valid": 60,
+      "first_attempt_rate": 0.95,
+      "after_repair_rate": 1.0,
+      "repair_calls": 3,
+      "valid_after_repair": 3
+    },
+    "usd": 0.0110849,
+    "usd_calls_without_ledger_entry": 0,
+    "per_killed_mutant": {
+      "n_killed": 18,
+      "calls": 0.8333333333333334,
+      "live_calls": 0.8333333333333334,
+      "tokens": 3859.1666666666665,
+      "usd": 0.0006158277777777777
+    },
+    "metrics_wall_clock_s": 2.501
+  }
+}

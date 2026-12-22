@@ -1,0 +1,350 @@
+{
+  "cut_id": "HumanEval/10",
+  "method": "M2",
+  "cell": "m2_closed_s3",
+  "seed": 3,
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 1
+  },
+  "stop_reason": "no_survivors",
+  "calls_per_phase": {
+    "initial": 1
+  },
+  "tests": {
+    "generated": 5,
+    "accepted": 5,
+    "accepted_missed_target": 0,
+    "rejected": 0,
+    "kept": 5,
+    "first_attempt_valid": 5,
+    "final_valid": 5,
+    "valid_after_repair": 0,
+    "repair_calls": 0,
+    "renamed": 0,
+    "reject_reasons": {}
+  },
+  "llm": {
+    "calls": 1,
+    "input_tokens": 1342,
+    "output_tokens": 655,
+    "tokens_unknown": false,
+    "cached_calls": 1,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "refused_calls": 0,
+    "model_latency_s": 3.258,
+    "live_latency_s": 0.0,
+    "cached_latency_s": 3.258,
+    "measured_elapsed_s": 0.001
+  },
+  "timing": {
+    "wall_clock_s": 32.862,
+    "validation_s": 0.996,
+    "mutmut_s": 31.858,
+    "uncached_equivalent_s": 36.12
+  },
+  "suite_dir": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m2_closed_s3",
+  "suite_files": [
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m2_closed_s3/test_already_palindrome_unchanged.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m2_closed_s3/test_appends_reverse_of_prefix.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m2_closed_s3/test_empty_string_returns_empty.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m2_closed_s3/test_single_char_prefix_reflection.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m2_closed_s3/test_uses_longest_palindromic_suffix.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 15.924,
+    "n_mutants": 15,
+    "n_killed": 15,
+    "ms": 1.0,
+    "status_counts": {
+      "killed": 14,
+      "timeout": 1
+    },
+    "mutant_status": {
+      "solution.x_is_palindrome__mutmut_1": "killed",
+      "solution.x_is_palindrome__mutmut_2": "killed",
+      "solution.x_is_palindrome__mutmut_3": "killed",
+      "solution.x_make_palindrome__mutmut_1": "killed",
+      "solution.x_make_palindrome__mutmut_2": "killed",
+      "solution.x_make_palindrome__mutmut_3": "killed",
+      "solution.x_make_palindrome__mutmut_4": "killed",
+      "solution.x_make_palindrome__mutmut_5": "killed",
+      "solution.x_make_palindrome__mutmut_6": "killed",
+      "solution.x_make_palindrome__mutmut_7": "timeout",
+      "solution.x_make_palindrome__mutmut_8": "killed",
+      "solution.x_make_palindrome__mutmut_9": "killed",
+      "solution.x_make_palindrome__mutmut_10": "killed",
+      "solution.x_make_palindrome__mutmut_11": "killed",
+      "solution.x_make_palindrome__mutmut_12": "killed"
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "mutmut_status": "ok",
+      "n_tests": 5,
+      "calls_used_before": 1,
+      "n_mutants": 15,
+      "n_survivors": 0
+    }
+  ],
+  "targeted": {},
+  "targeting_end": {
+    "reason": "no_survivors",
+    "calls_used": 1,
+    "n_tests": 5,
+    "measured_by": "round mutmut run",
+    "ms": 1.0,
+    "n_killed": 15,
+    "n_mutants": 15
+  },
+  "fallback_calls": 0,
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_empty_string_returns_empty",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m2_closed_s3/test_empty_string_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_string_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.219,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_already_palindrome_unchanged",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m2_closed_s3/test_already_palindrome_unchanged.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_already_palindrome_unchanged",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.219,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_appends_reverse_of_prefix",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m2_closed_s3/test_appends_reverse_of_prefix.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_appends_reverse_of_prefix",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.183,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_uses_longest_palindromic_suffix",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m2_closed_s3/test_uses_longest_palindromic_suffix.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_uses_longest_palindromic_suffix",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.179,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_single_char_prefix_reflection",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m2_closed_s3/test_single_char_prefix_reflection.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_char_prefix_reflection",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.196,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261222T064607Z_m6_closed_main_d2a7ac14/HumanEval_10__M2__closed__s3",
+  "interrupted_attempts": [],
+  "workspace": "HumanEval_10",
+  "run_id": "20261222T064607Z_m6_closed_main_d2a7ac14",
+  "finished_at": "2026-12-22T08:32:01+00:00",
+  "metrics": {
+    "ms": 1.0,
+    "n_mutants": 15,
+    "n_killed": 15,
+    "mutmut_status": "ok",
+    "status_counts": {
+      "killed": 14,
+      "timeout": 1
+    },
+    "mutant_status": {
+      "solution.x_is_palindrome__mutmut_1": "killed",
+      "solution.x_is_palindrome__mutmut_2": "killed",
+      "solution.x_is_palindrome__mutmut_3": "killed",
+      "solution.x_make_palindrome__mutmut_1": "killed",
+      "solution.x_make_palindrome__mutmut_2": "killed",
+      "solution.x_make_palindrome__mutmut_3": "killed",
+      "solution.x_make_palindrome__mutmut_4": "killed",
+      "solution.x_make_palindrome__mutmut_5": "killed",
+      "solution.x_make_palindrome__mutmut_6": "killed",
+      "solution.x_make_palindrome__mutmut_7": "timeout",
+      "solution.x_make_palindrome__mutmut_8": "killed",
+      "solution.x_make_palindrome__mutmut_9": "killed",
+      "solution.x_make_palindrome__mutmut_10": "killed",
+      "solution.x_make_palindrome__mutmut_11": "killed",
+      "solution.x_make_palindrome__mutmut_12": "killed"
+    },
+    "coverage": {
+      "status": "ok",
+      "statements": 9,
+      "covered_statements": 9,
+      "line_coverage": 1.0,
+      "branches": 4,
+      "covered_branches": 4,
+      "branch_coverage": 1.0,
+      "missing_lines": [],
+      "pytest_status": "passed"
+    },
+    "flakiness": {
+      "runs": 3,
+      "run_statuses": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "n_tests": 5,
+      "flaky_tests": [],
+      "n_flaky": 0,
+      "always_failing": [],
+      "n_always_failing": 0
+    },
+    "budget_units": 1,
+    "calls": 1,
+    "live_calls": 0,
+    "cached_calls": 1,
+    "calls_per_phase": {
+      "initial": 1
+    },
+    "input_tokens": 1342,
+    "output_tokens": 655,
+    "live_input_tokens": 0,
+    "live_output_tokens": 0,
+    "tokens_unknown": false,
+    "wall_clock_s": 32.862,
+    "wall_clock_cache_inclusive_s": 36.12,
+    "refused_calls": 0,
+    "refused_by_purpose": {},
+    "truncated_calls": 0,
+    "truncated_by_purpose": {},
+    "validity": {
+      "generated": 5,
+      "first_attempt_valid": 5,
+      "final_valid": 5,
+      "first_attempt_rate": 1.0,
+      "after_repair_rate": 1.0,
+      "repair_calls": 0,
+      "valid_after_repair": 0
+    },
+    "usd": 0,
+    "usd_calls_without_ledger_entry": 0,
+    "per_killed_mutant": {
+      "n_killed": 15,
+      "calls": 0.06666666666666667,
+      "live_calls": 0.0,
+      "tokens": 133.13333333333333,
+      "usd": 0.0
+    },
+    "metrics_wall_clock_s": 1.172
+  }
+}

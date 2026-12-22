@@ -1,0 +1,1877 @@
+{
+  "cut_id": "HumanEval/93",
+  "method": "M1",
+  "cell": "m1_closed_s1",
+  "seed": 1,
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "budget_exhausted",
+  "calls_per_phase": {
+    "initial": 1,
+    "more": 14
+  },
+  "tests": {
+    "generated": 55,
+    "accepted": 55,
+    "accepted_missed_target": 0,
+    "rejected": 0,
+    "kept": 55,
+    "first_attempt_valid": 51,
+    "final_valid": 55,
+    "valid_after_repair": 4,
+    "repair_calls": 4,
+    "renamed": 0,
+    "reject_reasons": {}
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 53965,
+    "output_tokens": 8378,
+    "tokens_unknown": false,
+    "cached_calls": 0,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "refused_calls": 0,
+    "model_latency_s": 44.525,
+    "live_latency_s": 44.525,
+    "cached_latency_s": 0.0,
+    "measured_elapsed_s": 44.639
+  },
+  "timing": {
+    "wall_clock_s": 58.702,
+    "validation_s": 12.568,
+    "mutmut_s": 1.421,
+    "uncached_equivalent_s": 58.702
+  },
+  "suite_dir": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1",
+  "suite_files": [
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_all_lowercase_vowels_sequence.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_all_vowels_mixed_case_sequence.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_applying_twice_on_consonant_restores_original.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_consonant_case_swapped_with_digits_between.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_consonant_only_word_swaps_case.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_consonant_z_uppercase_swaps_to_lowercase_with_vowel_before.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_digits_absent_only_letters_case_swapped.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_digits_and_numbers_pass_through_unchanged.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_empty_list_of_only_spaces_returns_spaces.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_empty_result_for_only_vowel_uppercase_pairs_mixed.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_empty_string.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_idempotent_check_on_vowel_free_output_not_guaranteed.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_leaves_non_vowel_uppercase_letters_as_lowercase.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_longer_word_with_capitalized_start_and_vowel_end.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_mixed_case_consonants_and_vowels_in_word.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_mixed_case_vowel_and_consonant_pair_order.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_mixed_case_word_with_multiple_vowels.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_mixed_sentence.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_mixed_vowels_and_punctuation_in_sentence.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_newline_between_vowels_preserved.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_non_vowel_letters_only_change_case_not_shift.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_only_vowels_are_replaced_in_mixed_consonant_word.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_output_length_matches_input_length.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_preserves_spaces.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_punctuation_passes_through_unchanged.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_repeated_vowels.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_result_is_not_vowel_for_vowel_input.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_single_lowercase_vowel_a.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_single_uppercase_consonant.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_space_separated_single_vowels.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_string_with_only_non_letter_symbols_unchanged.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_swaps_case_and_replaces_vowel.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_tab_and_newline_pass_through_unchanged.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_unicode_letters_pass_through_case_swapped.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_uppercase_vowel_a_maps_to_c_lowercase.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_uppercase_vowel_e_maps_to_g_lowercase.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_uppercase_vowel_mixed_into_consonant_word.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_uppercase_vowel_o_maps_to_q.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_uppercase_vowel_u_maps_to_w_lowercase.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_uppercase_vowels.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_ahead_letters_not_vowel_mapping_for_z.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_at_end_of_sentence_with_punctuation.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_boundary_u_and_y.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_e_lowercase_maps_to_g_uppercase.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_e_uppercase_in_word_with_consonants.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_followed_by_digit_keeps_digit.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_i_and_capital_i_both_shift_to_k.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_o_lowercase_in_word_with_surrounding_consonants.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_o_lowercase_maps_to_q_uppercase.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_replacement_for_word_with_consonants_and_vowels_in_order.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_replacement_keeps_space_between_words.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_replacement_with_underscore_separator.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_u_lowercase_in_word_with_consonants.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_u_uppercase_maps_to_w_lowercase_in_word.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_y_is_not_treated_as_vowel.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 1.409,
+    "n_mutants": 16,
+    "n_killed": 15,
+    "ms": 0.9375,
+    "status_counts": {
+      "killed": 15,
+      "survived": 1
+    },
+    "mutant_status": {
+      "solution.x_encode__mutmut_1": "killed",
+      "solution.x_encode__mutmut_2": "survived",
+      "solution.x_encode__mutmut_3": "killed",
+      "solution.x_encode__mutmut_4": "killed",
+      "solution.x_encode__mutmut_5": "killed",
+      "solution.x_encode__mutmut_6": "killed",
+      "solution.x_encode__mutmut_7": "killed",
+      "solution.x_encode__mutmut_8": "killed",
+      "solution.x_encode__mutmut_9": "killed",
+      "solution.x_encode__mutmut_10": "killed",
+      "solution.x_encode__mutmut_11": "killed",
+      "solution.x_encode__mutmut_12": "killed",
+      "solution.x_encode__mutmut_13": "killed",
+      "solution.x_encode__mutmut_14": "killed",
+      "solution.x_encode__mutmut_15": "killed",
+      "solution.x_encode__mutmut_16": "killed"
+    }
+  },
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_encode_swaps_case_and_replaces_vowel",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_swaps_case_and_replaces_vowel.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_swaps_case_and_replaces_vowel",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.279,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_encode_mixed_sentence",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_mixed_sentence.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_mixed_sentence",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.218,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_encode_empty_string",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_empty_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_empty_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.194,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_encode_uppercase_vowels",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_uppercase_vowels.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_uppercase_vowels",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.193,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_encode_vowel_boundary_u_and_y",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_boundary_u_and_y.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_vowel_boundary_u_and_y",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.2,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_single_lowercase_vowel_a",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_single_lowercase_vowel_a.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_single_lowercase_vowel_a",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.247,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_single_uppercase_consonant",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_single_uppercase_consonant.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_single_uppercase_consonant",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.199,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_digits_absent_only_letters_case_swapped",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_digits_absent_only_letters_case_swapped.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_digits_absent_only_letters_case_swapped",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.204,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_repeated_vowels",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_repeated_vowels.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_repeated_vowels",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.204,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_preserves_spaces",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_preserves_spaces.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_preserves_spaces",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.208,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_uppercase_vowel_o_maps_to_q",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_uppercase_vowel_o_maps_to_q.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_uppercase_vowel_o_maps_to_q",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_consonant_only_word_swaps_case",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_consonant_only_word_swaps_case.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_consonant_only_word_swaps_case",
+          "status": "original_failed",
+          "reason": "test_encode_consonant_only_word_swaps_case: AssertionError: assert 'hGLLQ' == 'hHLLq'\n  \n  - hHLLq\n  + hGLLQ",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": "test_encode_consonant_only_word_swaps_case: AssertionError: assert 'hGLLQ' == 'hHLLq'\n  \n  - hHLLq\n  + hGLLQ"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_encode_consonant_only_word_swaps_case",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_punctuation_passes_through_unchanged",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_punctuation_passes_through_unchanged.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_punctuation_passes_through_unchanged",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.199,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_vowel_i_and_capital_i_both_shift_to_k",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_i_and_capital_i_both_shift_to_k.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_vowel_i_and_capital_i_both_shift_to_k",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.201,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_non_vowel_letters_only_change_case_not_shift",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_non_vowel_letters_only_change_case_not_shift.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_non_vowel_letters_only_change_case_not_shift",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.199,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_vowel_e_lowercase_maps_to_g_uppercase",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_e_lowercase_maps_to_g_uppercase.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_vowel_e_lowercase_maps_to_g_uppercase",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.29,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_uppercase_vowel_a_maps_to_c_lowercase",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_uppercase_vowel_a_maps_to_c_lowercase.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_uppercase_vowel_a_maps_to_c_lowercase",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.204,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_mixed_case_word_with_multiple_vowels",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_mixed_case_word_with_multiple_vowels.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_mixed_case_word_with_multiple_vowels",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.203,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_vowel_at_end_of_sentence_with_punctuation",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_at_end_of_sentence_with_punctuation.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_vowel_at_end_of_sentence_with_punctuation",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.205,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_digits_and_numbers_pass_through_unchanged",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_digits_and_numbers_pass_through_unchanged.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_digits_and_numbers_pass_through_unchanged",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.2,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_uppercase_vowel_u_maps_to_w_lowercase",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_uppercase_vowel_u_maps_to_w_lowercase.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_uppercase_vowel_u_maps_to_w_lowercase",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.302,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_uppercase_vowel_e_maps_to_g_lowercase",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_uppercase_vowel_e_maps_to_g_lowercase.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_uppercase_vowel_e_maps_to_g_lowercase",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.216,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_vowel_o_lowercase_maps_to_q_uppercase",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_o_lowercase_maps_to_q_uppercase.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_vowel_o_lowercase_maps_to_q_uppercase",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.2,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_result_is_not_vowel_for_vowel_input",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_result_is_not_vowel_for_vowel_input.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_result_is_not_vowel_for_vowel_input",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.201,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_mixed_case_consonants_and_vowels_in_word",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_mixed_case_consonants_and_vowels_in_word.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_mixed_case_consonants_and_vowels_in_word",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.206,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_vowel_u_uppercase_maps_to_w_lowercase_in_word",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_u_uppercase_maps_to_w_lowercase_in_word.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_vowel_u_uppercase_maps_to_w_lowercase_in_word",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.234,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_only_vowels_are_replaced_in_mixed_consonant_word",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_only_vowels_are_replaced_in_mixed_consonant_word.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_only_vowels_are_replaced_in_mixed_consonant_word",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.195,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_tab_and_newline_pass_through_unchanged",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_tab_and_newline_pass_through_unchanged.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_tab_and_newline_pass_through_unchanged",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.2,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 29,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_all_lowercase_vowels_sequence",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_all_lowercase_vowels_sequence.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_all_lowercase_vowels_sequence",
+          "status": "original_failed",
+          "reason": "test_encode_all_lowercase_vowels_sequence: AssertionError: assert 'CGKQW' == 'cgkqw'\n  \n  - cgkqw\n  + CGKQW",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.211,
+          "feedback": "test_encode_all_lowercase_vowels_sequence: AssertionError: assert 'CGKQW' == 'cgkqw'\n  \n  - cgkqw\n  + CGKQW"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_encode_all_lowercase_vowels_sequence",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.203,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 30,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_applying_twice_on_consonant_restores_original",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_applying_twice_on_consonant_restores_original.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_applying_twice_on_consonant_restores_original",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.206,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 31,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_empty_result_for_only_vowel_uppercase_pairs_mixed",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_empty_result_for_only_vowel_uppercase_pairs_mixed.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_empty_result_for_only_vowel_uppercase_pairs_mixed",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.275,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 32,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_leaves_non_vowel_uppercase_letters_as_lowercase",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_leaves_non_vowel_uppercase_letters_as_lowercase.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_leaves_non_vowel_uppercase_letters_as_lowercase",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.227,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 33,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_output_length_matches_input_length",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_output_length_matches_input_length.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_output_length_matches_input_length",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.19,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 34,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_vowel_y_is_not_treated_as_vowel",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_y_is_not_treated_as_vowel.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_vowel_y_is_not_treated_as_vowel",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.194,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 35,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_vowel_replacement_for_word_with_consonants_and_vowels_in_order",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_replacement_for_word_with_consonants_and_vowels_in_order.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_vowel_replacement_for_word_with_consonants_and_vowels_in_order",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.194,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 36,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_vowel_o_lowercase_in_word_with_surrounding_consonants",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_o_lowercase_in_word_with_surrounding_consonants.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_vowel_o_lowercase_in_word_with_surrounding_consonants",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.208,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 37,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_string_with_only_non_letter_symbols_unchanged",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_string_with_only_non_letter_symbols_unchanged.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_string_with_only_non_letter_symbols_unchanged",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.202,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 38,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_uppercase_vowel_mixed_into_consonant_word",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_uppercase_vowel_mixed_into_consonant_word.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_uppercase_vowel_mixed_into_consonant_word",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.205,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 39,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_vowel_e_uppercase_in_word_with_consonants",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_e_uppercase_in_word_with_consonants.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_vowel_e_uppercase_in_word_with_consonants",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.204,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 40,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_space_separated_single_vowels",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_space_separated_single_vowels.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_space_separated_single_vowels",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.196,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 41,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_unicode_letters_pass_through_case_swapped",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_unicode_letters_pass_through_case_swapped.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_unicode_letters_pass_through_case_swapped",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.277,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 42,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_vowel_followed_by_digit_keeps_digit",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_followed_by_digit_keeps_digit.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_vowel_followed_by_digit_keeps_digit",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.208,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 43,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_mixed_vowels_and_punctuation_in_sentence",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_mixed_vowels_and_punctuation_in_sentence.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_mixed_vowels_and_punctuation_in_sentence",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 44,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_idempotent_check_on_vowel_free_output_not_guaranteed",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_idempotent_check_on_vowel_free_output_not_guaranteed.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_idempotent_check_on_vowel_free_output_not_guaranteed",
+          "status": "rejected_static",
+          "reason": "[structure] no top-level function named 'test_encode_idempotent_check_on_vowel_free_output_not_guaranteed'",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.0,
+          "feedback": "[structure] no top-level function named 'test_encode_idempotent_check_on_vowel_free_output_not_guaranteed'"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_encode_idempotent_check_on_vowel_free_output_not_guaranteed",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.285,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 45,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_longer_word_with_capitalized_start_and_vowel_end",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_longer_word_with_capitalized_start_and_vowel_end.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_longer_word_with_capitalized_start_and_vowel_end",
+          "status": "original_failed",
+          "reason": "test_encode_longer_word_with_capitalized_start_and_vowel_end: AssertionError: assert 'cCKG' == 'cAKG'\n  \n  - cAKG\n  ?  ^\n  + cCKG\n  ?  ^",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.235,
+          "feedback": "test_encode_longer_word_with_capitalized_start_and_vowel_end: AssertionError: assert 'cCKG' == 'cAKG'\n  \n  - cAKG\n  ?  ^\n  + cCKG\n  ?  ^"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_encode_longer_word_with_capitalized_start_and_vowel_end",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.247,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 46,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_vowel_u_lowercase_in_word_with_consonants",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_u_lowercase_in_word_with_consonants.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_vowel_u_lowercase_in_word_with_consonants",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.263,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 47,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_empty_list_of_only_spaces_returns_spaces",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_empty_list_of_only_spaces_returns_spaces.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_empty_list_of_only_spaces_returns_spaces",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.202,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 48,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_all_vowels_mixed_case_sequence",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_all_vowels_mixed_case_sequence.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_all_vowels_mixed_case_sequence",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.201,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 49,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_consonant_case_swapped_with_digits_between",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_consonant_case_swapped_with_digits_between.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_consonant_case_swapped_with_digits_between",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.211,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 50,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_vowel_ahead_letters_not_vowel_mapping_for_z",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_ahead_letters_not_vowel_mapping_for_z.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_vowel_ahead_letters_not_vowel_mapping_for_z",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.209,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 51,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_vowel_replacement_keeps_space_between_words",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_replacement_keeps_space_between_words.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_vowel_replacement_keeps_space_between_words",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 52,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_mixed_case_vowel_and_consonant_pair_order",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_mixed_case_vowel_and_consonant_pair_order.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_mixed_case_vowel_and_consonant_pair_order",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.203,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 53,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_consonant_z_uppercase_swaps_to_lowercase_with_vowel_before",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_consonant_z_uppercase_swaps_to_lowercase_with_vowel_before.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_consonant_z_uppercase_swaps_to_lowercase_with_vowel_before",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.208,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 54,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_newline_between_vowels_preserved",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_newline_between_vowels_preserved.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_newline_between_vowels_preserved",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.202,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 55,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encode_vowel_replacement_with_underscore_separator",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encode_vowel_replacement_with_underscore_separator.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encode_vowel_replacement_with_underscore_separator",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.197,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261218T105949Z_m6_closed_main_0be0da14/HumanEval_93__M1__closed__s1",
+  "interrupted_attempts": [],
+  "workspace": "HumanEval_93",
+  "run_id": "20261218T105949Z_m6_closed_main_0be0da14",
+  "finished_at": "2026-12-18T11:57:36+00:00",
+  "metrics": {
+    "ms": 0.9375,
+    "n_mutants": 16,
+    "n_killed": 15,
+    "mutmut_status": "ok",
+    "status_counts": {
+      "killed": 15,
+      "survived": 1
+    },
+    "mutant_status": {
+      "solution.x_encode__mutmut_1": "killed",
+      "solution.x_encode__mutmut_2": "survived",
+      "solution.x_encode__mutmut_3": "killed",
+      "solution.x_encode__mutmut_4": "killed",
+      "solution.x_encode__mutmut_5": "killed",
+      "solution.x_encode__mutmut_6": "killed",
+      "solution.x_encode__mutmut_7": "killed",
+      "solution.x_encode__mutmut_8": "killed",
+      "solution.x_encode__mutmut_9": "killed",
+      "solution.x_encode__mutmut_10": "killed",
+      "solution.x_encode__mutmut_11": "killed",
+      "solution.x_encode__mutmut_12": "killed",
+      "solution.x_encode__mutmut_13": "killed",
+      "solution.x_encode__mutmut_14": "killed",
+      "solution.x_encode__mutmut_15": "killed",
+      "solution.x_encode__mutmut_16": "killed"
+    },
+    "coverage": {
+      "status": "ok",
+      "statements": 5,
+      "covered_statements": 5,
+      "line_coverage": 1.0,
+      "branches": 0,
+      "covered_branches": 0,
+      "branch_coverage": null,
+      "missing_lines": [],
+      "pytest_status": "passed"
+    },
+    "flakiness": {
+      "runs": 3,
+      "run_statuses": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "n_tests": 55,
+      "flaky_tests": [],
+      "n_flaky": 0,
+      "always_failing": [],
+      "n_always_failing": 0
+    },
+    "budget_units": 15,
+    "calls": 15,
+    "live_calls": 15,
+    "cached_calls": 0,
+    "calls_per_phase": {
+      "initial": 1,
+      "more": 14
+    },
+    "input_tokens": 53965,
+    "output_tokens": 8378,
+    "live_input_tokens": 53965,
+    "live_output_tokens": 8378,
+    "tokens_unknown": false,
+    "wall_clock_s": 58.702,
+    "wall_clock_cache_inclusive_s": 58.702,
+    "refused_calls": 0,
+    "refused_by_purpose": {},
+    "truncated_calls": 0,
+    "truncated_by_purpose": {},
+    "validity": {
+      "generated": 55,
+      "first_attempt_valid": 51,
+      "final_valid": 55,
+      "first_attempt_rate": 0.9272727272727272,
+      "after_repair_rate": 1.0,
+      "repair_calls": 4,
+      "valid_after_repair": 4
+    },
+    "usd": 0.0095855,
+    "usd_calls_without_ledger_entry": 0,
+    "per_killed_mutant": {
+      "n_killed": 15,
+      "calls": 1.0,
+      "live_calls": 1.0,
+      "tokens": 4156.2,
+      "usd": 0.0006390333333333334
+    },
+    "metrics_wall_clock_s": 1.884
+  }
+}

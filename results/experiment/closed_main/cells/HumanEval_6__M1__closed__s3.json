@@ -1,0 +1,2162 @@
+{
+  "cut_id": "HumanEval/6",
+  "method": "M1",
+  "cell": "m1_closed_s3",
+  "seed": 3,
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "budget_exhausted",
+  "calls_per_phase": {
+    "initial": 1,
+    "more": 14
+  },
+  "tests": {
+    "generated": 65,
+    "accepted": 64,
+    "accepted_missed_target": 0,
+    "rejected": 1,
+    "kept": 64,
+    "first_attempt_valid": 62,
+    "final_valid": 64,
+    "valid_after_repair": 2,
+    "repair_calls": 2,
+    "renamed": 0,
+    "reject_reasons": {
+      "original_failed": 1
+    }
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 59862,
+    "output_tokens": 9908,
+    "tokens_unknown": false,
+    "cached_calls": 0,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "refused_calls": 0,
+    "model_latency_s": 47.917,
+    "live_latency_s": 47.917,
+    "cached_latency_s": 0.0,
+    "measured_elapsed_s": 48.197
+  },
+  "timing": {
+    "wall_clock_s": 65.323,
+    "validation_s": 15.452,
+    "mutmut_s": 1.571,
+    "uncached_equivalent_s": 65.323
+  },
+  "suite_dir": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3",
+  "suite_files": [
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_adjacent_empty_groups_separated_by_spaces.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_all_closing_group_followed_by_nested_group.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_close_then_open_inside_group_keeps_max_depth.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_consecutive_groups_with_no_space_between_parens.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_deep_group_at_end_after_many_shallow_groups.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_deep_group_between_shallow_groups.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_deep_nesting_inside_single_group_after_leading_space.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_deepest_branch_wins_over_shallow_one.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_deeply_nested_four_levels.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_depth_after_leading_close_then_nesting.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_depth_peaks_then_returns_to_zero.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_depth_resets_each_group_after_deep_predecessor.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_depth_three_in_middle_of_long_string.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_depth_zero_for_only_closing_then_opening_group.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_docstring_example.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_empty_string_returns_empty_list.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_extra_spaces_ignored.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_five_levels_of_nesting.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_group_of_only_closing_then_opening_ignores_prior_closes.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_group_of_single_open_and_close_pairs_alternating.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_group_with_only_open_parens_depth_equals_length.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_identical_groups_each_reported_separately.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_leading_and_trailing_spaces_produce_no_extra_entries.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_leading_and_trailing_spaces_with_single_group.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_leading_open_group_then_close_only_group_depth.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_leading_space_before_empty_string_yields_no_groups.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_leading_space_only_group_not_counted_as_separate_result.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_max_depth_after_closing_then_reopening.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_max_depth_recorded_before_later_deeper_group_in_same_string.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_mixed_depth_groups_with_single_char_groups.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_mixed_empty_and_nested_groups_with_extra_spaces.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_mixed_flat_and_deep_groups_with_trailing_space.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_mixed_groups_with_unbalanced_close_first.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_multiple_empty_groups_yield_one_entry_each_with_tabs.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_multiple_groups_mixed_depths_order_preserved.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_multiple_spaces_between_groups_with_nesting.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_negative_depth_group_only_closes_returns_zero_max.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_negative_depth_group_reports_max_seen_before_underflow.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_nested_then_closing_only_group_depth_zero_after_pair.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_nesting_depth_of_six_levels.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_newline_not_treated_as_separator.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_only_close_parens_group_then_nested_group_keeps_order.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_only_closing_parens_group_returns_zero.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_only_empty_pair_groups_all_depth_one.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_only_open_paren_groups_separated_by_spaces.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_only_open_then_space_then_close_groups.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_only_spaces_between_groups_of_varied_length.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_only_spaces_returns_empty_list.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_open_paren_depth_reset_between_groups.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_result_length_matches_number_of_nonempty_groups.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_returns_list_of_ints_type.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_sibling_groups_do_not_accumulate_depth.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_single_char_space_group_is_ignored.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_single_close_paren_group_with_open_after.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_single_flat_pair.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_single_group_of_many_flat_pairs_mixed_with_nesting.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_single_open_paren_group.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_single_space_character_produces_no_groups_between_words.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_single_space_only_separator_with_flat_groups.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_tab_only_string_is_single_group_with_depth_zero.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_tab_separated_groups_produce_single_group.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_tabs_and_newlines_not_treated_as_separators.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_triple_nesting.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_unbalanced_extra_close_paren_group.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 1.554,
+    "n_mutants": 20,
+    "n_killed": 20,
+    "ms": 1.0,
+    "status_counts": {
+      "killed": 20
+    },
+    "mutant_status": {
+      "solution.x_parse_nested_parens__mutmut_1": "killed",
+      "solution.x_parse_nested_parens__mutmut_2": "killed",
+      "solution.x_parse_nested_parens__mutmut_3": "killed",
+      "solution.x_parse_nested_parens__mutmut_4": "killed",
+      "solution.x_parse_nested_parens__mutmut_5": "killed",
+      "solution.x_parse_nested_parens__mutmut_6": "killed",
+      "solution.x_parse_nested_parens__mutmut_7": "killed",
+      "solution.x_parse_nested_parens__mutmut_8": "killed",
+      "solution.x_parse_nested_parens__mutmut_9": "killed",
+      "solution.x_parse_nested_parens__mutmut_10": "killed",
+      "solution.x_parse_nested_parens__mutmut_11": "killed",
+      "solution.x_parse_nested_parens__mutmut_12": "killed",
+      "solution.x_parse_nested_parens__mutmut_13": "killed",
+      "solution.x_parse_nested_parens__mutmut_14": "killed",
+      "solution.x_parse_nested_parens__mutmut_15": "killed",
+      "solution.x_parse_nested_parens__mutmut_16": "killed",
+      "solution.x_parse_nested_parens__mutmut_17": "killed",
+      "solution.x_parse_nested_parens__mutmut_18": "killed",
+      "solution.x_parse_nested_parens__mutmut_19": "killed",
+      "solution.x_parse_nested_parens__mutmut_20": "killed"
+    }
+  },
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_docstring_example",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_docstring_example.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_docstring_example",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.283,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_empty_string_returns_empty_list",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_empty_string_returns_empty_list.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_string_returns_empty_list",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_single_flat_pair",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_single_flat_pair.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_flat_pair",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_triple_nesting",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_triple_nesting.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_triple_nesting",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_extra_spaces_ignored",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_extra_spaces_ignored.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_extra_spaces_ignored",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_only_spaces_returns_empty_list",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_only_spaces_returns_empty_list.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_only_spaces_returns_empty_list",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.261,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_sibling_groups_do_not_accumulate_depth",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_sibling_groups_do_not_accumulate_depth.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_sibling_groups_do_not_accumulate_depth",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_deepest_branch_wins_over_shallow_one",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_deepest_branch_wins_over_shallow_one.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_deepest_branch_wins_over_shallow_one",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.217,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_single_group_of_many_flat_pairs_mixed_with_nesting",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_single_group_of_many_flat_pairs_mixed_with_nesting.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_group_of_many_flat_pairs_mixed_with_nesting",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_tabs_and_newlines_not_treated_as_separators",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_tabs_and_newlines_not_treated_as_separators.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_tabs_and_newlines_not_treated_as_separators",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_deeply_nested_four_levels",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_deeply_nested_four_levels.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_deeply_nested_four_levels",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.193,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_depth_peaks_then_returns_to_zero",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_depth_peaks_then_returns_to_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_depth_peaks_then_returns_to_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.179,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_single_open_paren_group",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_single_open_paren_group.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_open_paren_group",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.209,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_multiple_groups_mixed_depths_order_preserved",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_multiple_groups_mixed_depths_order_preserved.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_multiple_groups_mixed_depths_order_preserved",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.219,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_leading_and_trailing_spaces_with_single_group",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_leading_and_trailing_spaces_with_single_group.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_leading_and_trailing_spaces_with_single_group",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_unbalanced_extra_close_paren_group",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_unbalanced_extra_close_paren_group.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_unbalanced_extra_close_paren_group",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.26,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_only_closing_parens_group_returns_zero",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_only_closing_parens_group_returns_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_only_closing_parens_group_returns_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_group_with_only_open_parens_depth_equals_length",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_group_with_only_open_parens_depth_equals_length.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_group_with_only_open_parens_depth_equals_length",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_mixed_empty_and_nested_groups_with_extra_spaces",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_mixed_empty_and_nested_groups_with_extra_spaces.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_mixed_empty_and_nested_groups_with_extra_spaces",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_returns_list_of_ints_type",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_returns_list_of_ints_type.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_returns_list_of_ints_type",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_max_depth_after_closing_then_reopening",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_max_depth_after_closing_then_reopening.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_max_depth_after_closing_then_reopening",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.282,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_deep_group_between_shallow_groups",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_deep_group_between_shallow_groups.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_deep_group_between_shallow_groups",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_five_levels_of_nesting",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_five_levels_of_nesting.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_five_levels_of_nesting",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_single_close_paren_group_with_open_after",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_single_close_paren_group_with_open_after.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_close_paren_group_with_open_after",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_multiple_spaces_between_groups_with_nesting",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_multiple_spaces_between_groups_with_nesting.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_multiple_spaces_between_groups_with_nesting",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_nesting_depth_of_six_levels",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_nesting_depth_of_six_levels.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_nesting_depth_of_six_levels",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.273,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_mixed_groups_with_unbalanced_close_first",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_mixed_groups_with_unbalanced_close_first.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_mixed_groups_with_unbalanced_close_first",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_depth_after_leading_close_then_nesting",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_depth_after_leading_close_then_nesting.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_depth_after_leading_close_then_nesting",
+          "status": "original_failed",
+          "reason": "test_depth_after_leading_close_then_nesting: assert [1] == [3]\n  \n  At index 0 diff: 1 != 3\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": "test_depth_after_leading_close_then_nesting: assert [1] == [3]\n  \n  At index 0 diff: 1 != 3\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_depth_after_leading_close_then_nesting",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.272,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 29,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_identical_groups_each_reported_separately",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_identical_groups_each_reported_separately.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_identical_groups_each_reported_separately",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.219,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 30,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_deep_group_at_end_after_many_shallow_groups",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_deep_group_at_end_after_many_shallow_groups.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_deep_group_at_end_after_many_shallow_groups",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 31,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_tab_only_string_is_single_group_with_depth_zero",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_tab_only_string_is_single_group_with_depth_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_tab_only_string_is_single_group_with_depth_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.268,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 32,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_leading_space_before_empty_string_yields_no_groups",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_leading_space_before_empty_string_yields_no_groups.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_leading_space_before_empty_string_yields_no_groups",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 33,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_close_then_open_inside_group_keeps_max_depth",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_close_then_open_inside_group_keeps_max_depth.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_close_then_open_inside_group_keeps_max_depth",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 34,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_group_of_only_closing_then_opening_ignores_prior_closes",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_group_of_only_closing_then_opening_ignores_prior_closes.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_group_of_only_closing_then_opening_ignores_prior_closes",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 35,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_mixed_depth_groups_with_single_char_groups",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_mixed_depth_groups_with_single_char_groups.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_mixed_depth_groups_with_single_char_groups",
+          "status": "original_failed",
+          "reason": "test_mixed_depth_groups_with_single_char_groups: assert [1, 0, 1, 1] == [1, 0, 2]\n  \n  At index 2 diff: 1 != 2\n  Left contains one more item: 1\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.232,
+          "feedback": "test_mixed_depth_groups_with_single_char_groups: assert [1, 0, 1, 1] == [1, 0, 2]\n  \n  At index 2 diff: 1 != 2\n  Left contains one more item: 1\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_mixed_depth_groups_with_single_char_groups",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.265,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 36,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_newline_not_treated_as_separator",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_newline_not_treated_as_separator.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_newline_not_treated_as_separator",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.308,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 37,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_consecutive_groups_with_no_space_between_parens",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_consecutive_groups_with_no_space_between_parens.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_consecutive_groups_with_no_space_between_parens",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.233,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 38,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_only_open_then_space_then_close_groups",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_only_open_then_space_then_close_groups.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_only_open_then_space_then_close_groups",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 39,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_all_closing_group_followed_by_nested_group",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_all_closing_group_followed_by_nested_group.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_all_closing_group_followed_by_nested_group",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 40,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_single_space_only_separator_with_flat_groups",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_single_space_only_separator_with_flat_groups.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_space_only_separator_with_flat_groups",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.218,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 41,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_nested_then_closing_only_group_depth_zero_after_pair",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_nested_then_closing_only_group_depth_zero_after_pair.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_nested_then_closing_only_group_depth_zero_after_pair",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.295,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 42,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_adjacent_empty_groups_separated_by_spaces",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_adjacent_empty_groups_separated_by_spaces.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_adjacent_empty_groups_separated_by_spaces",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.231,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 43,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_depth_three_in_middle_of_long_string",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_depth_three_in_middle_of_long_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_depth_three_in_middle_of_long_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.227,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 44,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_only_open_paren_groups_separated_by_spaces",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_only_open_paren_groups_separated_by_spaces.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_only_open_paren_groups_separated_by_spaces",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 45,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_single_char_space_group_is_ignored",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_single_char_space_group_is_ignored.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_char_space_group_is_ignored",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 46,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_negative_depth_group_reports_max_seen_before_underflow",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_negative_depth_group_reports_max_seen_before_underflow.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_negative_depth_group_reports_max_seen_before_underflow",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.313,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 47,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_single_space_character_produces_no_groups_between_words",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_single_space_character_produces_no_groups_between_words.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_space_character_produces_no_groups_between_words",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.231,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 48,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_leading_space_only_group_not_counted_as_separate_result",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_leading_space_only_group_not_counted_as_separate_result.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_leading_space_only_group_not_counted_as_separate_result",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.203,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 49,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_open_paren_depth_reset_between_groups",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_open_paren_depth_reset_between_groups.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_open_paren_depth_reset_between_groups",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.201,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 50,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_only_close_parens_group_then_nested_group_keeps_order",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_only_close_parens_group_then_nested_group_keeps_order.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_only_close_parens_group_then_nested_group_keeps_order",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.199,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 51,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_depth_zero_for_only_closing_then_opening_group",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_depth_zero_for_only_closing_then_opening_group.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_depth_zero_for_only_closing_then_opening_group",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.324,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 52,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_tab_separated_groups_produce_single_group",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_tab_separated_groups_produce_single_group.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_tab_separated_groups_produce_single_group",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.22,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 53,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_mixed_flat_and_deep_groups_with_trailing_space",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_mixed_flat_and_deep_groups_with_trailing_space.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_mixed_flat_and_deep_groups_with_trailing_space",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.182,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 54,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_only_empty_pair_groups_all_depth_one",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_only_empty_pair_groups_all_depth_one.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_only_empty_pair_groups_all_depth_one",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.181,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 55,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_deep_nesting_inside_single_group_after_leading_space",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_deep_nesting_inside_single_group_after_leading_space.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_deep_nesting_inside_single_group_after_leading_space",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.205,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 56,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_negative_depth_group_only_closes_returns_zero_max",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_negative_depth_group_only_closes_returns_zero_max.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_negative_depth_group_only_closes_returns_zero_max",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.259,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 57,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_multiple_empty_groups_yield_one_entry_each_with_tabs",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_multiple_empty_groups_yield_one_entry_each_with_tabs.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_multiple_empty_groups_yield_one_entry_each_with_tabs",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.227,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 58,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_leading_and_trailing_spaces_produce_no_extra_entries",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_leading_and_trailing_spaces_produce_no_extra_entries.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_leading_and_trailing_spaces_produce_no_extra_entries",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.231,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 59,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_depth_resets_each_group_after_deep_predecessor",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_depth_resets_each_group_after_deep_predecessor.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_depth_resets_each_group_after_deep_predecessor",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.353,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 60,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_result_length_matches_number_of_nonempty_groups",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_result_length_matches_number_of_nonempty_groups.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_result_length_matches_number_of_nonempty_groups",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.266,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 61,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_leading_open_group_then_close_only_group_depth",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_leading_open_group_then_close_only_group_depth.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_leading_open_group_then_close_only_group_depth",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.248,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 62,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_group_of_single_open_and_close_pairs_alternating",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_group_of_single_open_and_close_pairs_alternating.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_group_of_single_open_and_close_pairs_alternating",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.192,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 63,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_only_spaces_between_groups_of_varied_length",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_only_spaces_between_groups_of_varied_length.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_only_spaces_between_groups_of_varied_length",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.194,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 64,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_max_depth_recorded_before_later_deeper_group_in_same_string",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_max_depth_recorded_before_later_deeper_group_in_same_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_max_depth_recorded_before_later_deeper_group_in_same_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 65,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_single_close_then_open_then_close_depth_zero: assert [0] == [1]\n  \n  At index 0 diff: 0 != 1\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_close_then_open_then_close_depth_zero",
+          "status": "original_failed",
+          "reason": "test_single_close_then_open_then_close_depth_zero: assert [0] == [1]\n  \n  At index 0 diff: 0 != 1\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261222T064607Z_m6_closed_main_d2a7ac14/HumanEval_6__M1__closed__s3",
+  "interrupted_attempts": [],
+  "workspace": "HumanEval_6",
+  "run_id": "20261222T064607Z_m6_closed_main_d2a7ac14",
+  "finished_at": "2026-12-22T08:29:53+00:00",
+  "metrics": {
+    "ms": 1.0,
+    "n_mutants": 20,
+    "n_killed": 20,
+    "mutmut_status": "ok",
+    "status_counts": {
+      "killed": 20
+    },
+    "mutant_status": {
+      "solution.x_parse_nested_parens__mutmut_1": "killed",
+      "solution.x_parse_nested_parens__mutmut_2": "killed",
+      "solution.x_parse_nested_parens__mutmut_3": "killed",
+      "solution.x_parse_nested_parens__mutmut_4": "killed",
+      "solution.x_parse_nested_parens__mutmut_5": "killed",
+      "solution.x_parse_nested_parens__mutmut_6": "killed",
+      "solution.x_parse_nested_parens__mutmut_7": "killed",
+      "solution.x_parse_nested_parens__mutmut_8": "killed",
+      "solution.x_parse_nested_parens__mutmut_9": "killed",
+      "solution.x_parse_nested_parens__mutmut_10": "killed",
+      "solution.x_parse_nested_parens__mutmut_11": "killed",
+      "solution.x_parse_nested_parens__mutmut_12": "killed",
+      "solution.x_parse_nested_parens__mutmut_13": "killed",
+      "solution.x_parse_nested_parens__mutmut_14": "killed",
+      "solution.x_parse_nested_parens__mutmut_15": "killed",
+      "solution.x_parse_nested_parens__mutmut_16": "killed",
+      "solution.x_parse_nested_parens__mutmut_17": "killed",
+      "solution.x_parse_nested_parens__mutmut_18": "killed",
+      "solution.x_parse_nested_parens__mutmut_19": "killed",
+      "solution.x_parse_nested_parens__mutmut_20": "killed"
+    },
+    "coverage": {
+      "status": "ok",
+      "statements": 12,
+      "covered_statements": 12,
+      "line_coverage": 1.0,
+      "branches": 4,
+      "covered_branches": 4,
+      "branch_coverage": 1.0,
+      "missing_lines": [],
+      "pytest_status": "passed"
+    },
+    "flakiness": {
+      "runs": 3,
+      "run_statuses": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "n_tests": 64,
+      "flaky_tests": [],
+      "n_flaky": 0,
+      "always_failing": [],
+      "n_always_failing": 0
+    },
+    "budget_units": 15,
+    "calls": 15,
+    "live_calls": 15,
+    "cached_calls": 0,
+    "calls_per_phase": {
+      "initial": 1,
+      "more": 14
+    },
+    "input_tokens": 59862,
+    "output_tokens": 9908,
+    "live_input_tokens": 59862,
+    "live_output_tokens": 9908,
+    "tokens_unknown": false,
+    "wall_clock_s": 65.323,
+    "wall_clock_cache_inclusive_s": 65.323,
+    "refused_calls": 0,
+    "refused_by_purpose": {},
+    "truncated_calls": 0,
+    "truncated_by_purpose": {},
+    "validity": {
+      "generated": 65,
+      "first_attempt_valid": 62,
+      "final_valid": 64,
+      "first_attempt_rate": 0.9538461538461539,
+      "after_repair_rate": 0.9846153846153847,
+      "repair_calls": 2,
+      "valid_after_repair": 2
+    },
+    "usd": 0.0109402,
+    "usd_calls_without_ledger_entry": 0,
+    "per_killed_mutant": {
+      "n_killed": 20,
+      "calls": 0.75,
+      "live_calls": 0.75,
+      "tokens": 3488.5,
+      "usd": 0.00054701
+    },
+    "metrics_wall_clock_s": 2.238
+  }
+}

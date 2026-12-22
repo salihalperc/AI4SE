@@ -1,0 +1,1325 @@
+{
+  "cut_id": "HumanEval/89",
+  "method": "M1",
+  "cell": "m1_closed_s1",
+  "seed": 1,
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "budget_exhausted",
+  "calls_per_phase": {
+    "initial": 1,
+    "more": 14
+  },
+  "tests": {
+    "generated": 35,
+    "accepted": 33,
+    "accepted_missed_target": 0,
+    "rejected": 2,
+    "kept": 33,
+    "first_attempt_valid": 27,
+    "final_valid": 33,
+    "valid_after_repair": 6,
+    "repair_calls": 8,
+    "renamed": 0,
+    "reject_reasons": {
+      "original_failed": 2
+    }
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 43106,
+    "output_tokens": 6686,
+    "tokens_unknown": false,
+    "cached_calls": 0,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "refused_calls": 0,
+    "model_latency_s": 33.391,
+    "live_latency_s": 33.391,
+    "cached_latency_s": 0.0,
+    "measured_elapsed_s": 33.501
+  },
+  "timing": {
+    "wall_clock_s": 44.607,
+    "validation_s": 9.822,
+    "mutmut_s": 1.236,
+    "uncached_equivalent_s": 44.607
+  },
+  "suite_dir": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1",
+  "suite_files": [
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_all_letters_map_to_distinct_outputs.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_basic_shift.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_digits_adjacent_to_letter_unchanged.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_digits_mixed_with_letters.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_digits_only_unchanged.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_empty_string.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_full_alphabet_shift.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_handles_mixed_upper_and_lower_in_same_word.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_is_not_identity_for_letters.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_is_not_reversible_by_same_shift.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_longer_string.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_mixed_case_word_shift.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_newline_inside_text_preserved.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_non_ascii_characters_unchanged.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_non_letters_unchanged.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_non_string_iterable_of_chars_returns_string.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_output_contains_only_lowercase_for_lowercase_input.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_preserves_length.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_punctuation_only_unchanged.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_repeated_letter_consistent.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_result_of_empty_is_empty_str_type.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_shift_is_exactly_four.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_shifts_each_letter_by_four_not_position.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_single_letter_each_boundary.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_single_letter_middle_of_alphabet.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_spaces_between_letters_preserved.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_string_with_only_one_letter_among_symbols.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_uppercase_letters_stay_unchanged.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_uppercase_unchanged_while_lowercase_shifts.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_whitespace_only_unchanged.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_wrap_boundary_v_w_x.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_wrap_exactly_at_alphabet_end_boundary.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_wraps_around_alphabet.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 1.224,
+    "n_mutants": 18,
+    "n_killed": 17,
+    "ms": 0.9444444444444444,
+    "status_counts": {
+      "killed": 17,
+      "survived": 1
+    },
+    "mutant_status": {
+      "solution.x_encrypt__mutmut_1": "killed",
+      "solution.x_encrypt__mutmut_2": "killed",
+      "solution.x_encrypt__mutmut_3": "killed",
+      "solution.x_encrypt__mutmut_4": "killed",
+      "solution.x_encrypt__mutmut_5": "killed",
+      "solution.x_encrypt__mutmut_6": "killed",
+      "solution.x_encrypt__mutmut_7": "killed",
+      "solution.x_encrypt__mutmut_8": "killed",
+      "solution.x_encrypt__mutmut_9": "killed",
+      "solution.x_encrypt__mutmut_10": "killed",
+      "solution.x_encrypt__mutmut_11": "killed",
+      "solution.x_encrypt__mutmut_12": "survived",
+      "solution.x_encrypt__mutmut_13": "killed",
+      "solution.x_encrypt__mutmut_14": "killed",
+      "solution.x_encrypt__mutmut_15": "killed",
+      "solution.x_encrypt__mutmut_16": "killed",
+      "solution.x_encrypt__mutmut_17": "killed",
+      "solution.x_encrypt__mutmut_18": "killed"
+    }
+  },
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_encrypt_basic_shift",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_basic_shift.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_basic_shift",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.287,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_encrypt_wraps_around_alphabet",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_wraps_around_alphabet.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_wraps_around_alphabet",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.212,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_encrypt_longer_string",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_longer_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_longer_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.2,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_encrypt_empty_string",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_empty_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_empty_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.199,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_encrypt_non_letters_unchanged",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_non_letters_unchanged.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_non_letters_unchanged",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.202,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encrypt_uppercase_unchanged_while_lowercase_shifts",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_uppercase_unchanged_while_lowercase_shifts.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_uppercase_unchanged_while_lowercase_shifts",
+          "status": "original_failed",
+          "reason": "test_encrypt_uppercase_unchanged_while_lowercase_shifts: AssertionError: assert 'He' == 'Hc'\n  \n  - Hc\n  + He",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.282,
+          "feedback": "test_encrypt_uppercase_unchanged_while_lowercase_shifts: AssertionError: assert 'He' == 'Hc'\n  \n  - Hc\n  + He"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_encrypt_uppercase_unchanged_while_lowercase_shifts",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.296,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encrypt_preserves_length",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_preserves_length.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_preserves_length",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encrypt_whitespace_only_unchanged",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_whitespace_only_unchanged.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_whitespace_only_unchanged",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.231,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encrypt_full_alphabet_shift",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_full_alphabet_shift.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_full_alphabet_shift",
+          "status": "original_failed",
+          "reason": "test_encrypt_full_alphabet_shift: AssertionError: assert 'efghijklmnopqrstuvwxyzabcd' == 'cdefghijklmnopqrstuvwxyzab'\n  \n  - cdefghijklmnopqrstuvwxyzab\n  ? --\n  + efghijklmnopqrstuvwxyzabcd\n  ?                         ++",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": "test_encrypt_full_alphabet_shift: AssertionError: assert 'efghijklmnopqrstuvwxyzabcd' == 'cdefghijklmnopqrstuvwxyzab'\n  \n  - cdefghijklmnopqrstuvwxyzab\n  ? --\n  + efghijklmnopqrstuvwxyzabcd\n  ?                         ++"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_encrypt_full_alphabet_shift",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.208,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encrypt_repeated_letter_consistent",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_repeated_letter_consistent.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_repeated_letter_consistent",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.197,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_encrypt_mixed_word_with_wrap: AssertionError: assert 'ceo' == 'cmc'\n  \n  - cmc\n  + ceo",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_mixed_word_with_wrap",
+          "status": "original_failed",
+          "reason": "test_encrypt_mixed_word_with_wrap: AssertionError: assert 'ceo' == 'amc'\n  \n  - amc\n  + ceo",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.31,
+          "feedback": "test_encrypt_mixed_word_with_wrap: AssertionError: assert 'ceo' == 'amc'\n  \n  - amc\n  + ceo"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_encrypt_mixed_word_with_wrap",
+          "status": "original_failed",
+          "reason": "test_encrypt_mixed_word_with_wrap: AssertionError: assert 'ceo' == 'cmc'\n  \n  - cmc\n  + ceo",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.265,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encrypt_digits_only_unchanged",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_digits_only_unchanged.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_digits_only_unchanged",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.199,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encrypt_punctuation_only_unchanged",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_punctuation_only_unchanged.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_punctuation_only_unchanged",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encrypt_single_letter_each_boundary",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_single_letter_each_boundary.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_single_letter_each_boundary",
+          "status": "original_failed",
+          "reason": "test_encrypt_single_letter_each_boundary: AssertionError: assert 'e' == 'c'\n  \n  - c\n  + e",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": "test_encrypt_single_letter_each_boundary: AssertionError: assert 'e' == 'c'\n  \n  - c\n  + e"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_encrypt_single_letter_each_boundary",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.275,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encrypt_is_not_identity_for_letters",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_is_not_identity_for_letters.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_is_not_identity_for_letters",
+          "status": "original_failed",
+          "reason": "test_encrypt_is_not_identity_for_letters: AssertionError: assert 'u' == 's'\n  \n  - s\n  + u",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": "test_encrypt_is_not_identity_for_letters: AssertionError: assert 'u' == 's'\n  \n  - s\n  + u"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_encrypt_is_not_identity_for_letters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.202,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encrypt_mixed_case_word_shift",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_mixed_case_word_shift.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_mixed_case_word_shift",
+          "status": "original_failed",
+          "reason": "test_encrypt_mixed_case_word_shift: AssertionError: assert 'Hm xlivi' == 'Hi vjg'\n  \n  - Hi vjg\n  + Hm xlivi",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.239,
+          "feedback": "test_encrypt_mixed_case_word_shift: AssertionError: assert 'Hm xlivi' == 'Hi vjg'\n  \n  - Hi vjg\n  + Hm xlivi"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_encrypt_mixed_case_word_shift",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.236,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encrypt_single_letter_middle_of_alphabet",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_single_letter_middle_of_alphabet.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_single_letter_middle_of_alphabet",
+          "status": "original_failed",
+          "reason": "test_encrypt_single_letter_middle_of_alphabet: AssertionError: assert 't' == 'r'\n  \n  - r\n  + t",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.212,
+          "feedback": "test_encrypt_single_letter_middle_of_alphabet: AssertionError: assert 't' == 'r'\n  \n  - r\n  + t"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_encrypt_single_letter_middle_of_alphabet",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_encrypt_wrap_pair_yz_to_cd: AssertionError: assert 'ef' == 'cd'\n  \n  - cd\n  + ef",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_output_contains_no_input_letters_for_wrap",
+          "status": "original_failed",
+          "reason": "test_encrypt_output_contains_no_input_letters_for_wrap: AssertionError: assert 'cd' == 'ab'\n  \n  - ab\n  + cd",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": "test_encrypt_output_contains_no_input_letters_for_wrap: AssertionError: assert 'cd' == 'ab'\n  \n  - ab\n  + cd"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_encrypt_wrap_pair_yz_to_cd",
+          "status": "original_failed",
+          "reason": "test_encrypt_wrap_pair_yz_to_cd: AssertionError: assert 'ef' == 'cd'\n  \n  - cd\n  + ef",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.209,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encrypt_digits_mixed_with_letters",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_digits_mixed_with_letters.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_digits_mixed_with_letters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.209,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encrypt_is_not_reversible_by_same_shift",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_is_not_reversible_by_same_shift.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_is_not_reversible_by_same_shift",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.194,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encrypt_shift_is_exactly_four",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_shift_is_exactly_four.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_shift_is_exactly_four",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.303,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encrypt_uppercase_letters_stay_unchanged",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_uppercase_letters_stay_unchanged.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_uppercase_letters_stay_unchanged",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.198,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encrypt_output_contains_only_lowercase_for_lowercase_input",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_output_contains_only_lowercase_for_lowercase_input.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_output_contains_only_lowercase_for_lowercase_input",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.2,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encrypt_wrap_boundary_v_w_x",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_wrap_boundary_v_w_x.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_wrap_boundary_v_w_x",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.209,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encrypt_spaces_between_letters_preserved",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_spaces_between_letters_preserved.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_spaces_between_letters_preserved",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.209,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encrypt_shifts_each_letter_by_four_not_position",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_shifts_each_letter_by_four_not_position.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_shifts_each_letter_by_four_not_position",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.288,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encrypt_handles_mixed_upper_and_lower_in_same_word",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_handles_mixed_upper_and_lower_in_same_word.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_handles_mixed_upper_and_lower_in_same_word",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.229,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encrypt_non_ascii_characters_unchanged",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_non_ascii_characters_unchanged.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_non_ascii_characters_unchanged",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.205,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 29,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encrypt_wrap_exactly_at_alphabet_end_boundary",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_wrap_exactly_at_alphabet_end_boundary.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_wrap_exactly_at_alphabet_end_boundary",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.198,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 30,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encrypt_string_with_only_one_letter_among_symbols",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_string_with_only_one_letter_among_symbols.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_string_with_only_one_letter_among_symbols",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.21,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 31,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encrypt_non_string_iterable_of_chars_returns_string",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_non_string_iterable_of_chars_returns_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_non_string_iterable_of_chars_returns_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.321,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 32,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encrypt_all_letters_map_to_distinct_outputs",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_all_letters_map_to_distinct_outputs.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_all_letters_map_to_distinct_outputs",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.233,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 33,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encrypt_digits_adjacent_to_letter_unchanged",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_digits_adjacent_to_letter_unchanged.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_digits_adjacent_to_letter_unchanged",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.2,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 34,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encrypt_newline_inside_text_preserved",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_newline_inside_text_preserved.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_newline_inside_text_preserved",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.199,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 35,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_encrypt_result_of_empty_is_empty_str_type",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s1/test_encrypt_result_of_empty_is_empty_str_type.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_encrypt_result_of_empty_is_empty_str_type",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.199,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261218T105949Z_m6_closed_main_0be0da14/HumanEval_89__M1__closed__s1",
+  "interrupted_attempts": [],
+  "workspace": "HumanEval_89",
+  "run_id": "20261218T105949Z_m6_closed_main_0be0da14",
+  "finished_at": "2026-12-18T11:55:45+00:00",
+  "metrics": {
+    "ms": 0.9444444444444444,
+    "n_mutants": 18,
+    "n_killed": 17,
+    "mutmut_status": "ok",
+    "status_counts": {
+      "killed": 17,
+      "survived": 1
+    },
+    "mutant_status": {
+      "solution.x_encrypt__mutmut_1": "killed",
+      "solution.x_encrypt__mutmut_2": "killed",
+      "solution.x_encrypt__mutmut_3": "killed",
+      "solution.x_encrypt__mutmut_4": "killed",
+      "solution.x_encrypt__mutmut_5": "killed",
+      "solution.x_encrypt__mutmut_6": "killed",
+      "solution.x_encrypt__mutmut_7": "killed",
+      "solution.x_encrypt__mutmut_8": "killed",
+      "solution.x_encrypt__mutmut_9": "killed",
+      "solution.x_encrypt__mutmut_10": "killed",
+      "solution.x_encrypt__mutmut_11": "killed",
+      "solution.x_encrypt__mutmut_12": "survived",
+      "solution.x_encrypt__mutmut_13": "killed",
+      "solution.x_encrypt__mutmut_14": "killed",
+      "solution.x_encrypt__mutmut_15": "killed",
+      "solution.x_encrypt__mutmut_16": "killed",
+      "solution.x_encrypt__mutmut_17": "killed",
+      "solution.x_encrypt__mutmut_18": "killed"
+    },
+    "coverage": {
+      "status": "ok",
+      "statements": 8,
+      "covered_statements": 8,
+      "line_coverage": 1.0,
+      "branches": 4,
+      "covered_branches": 4,
+      "branch_coverage": 1.0,
+      "missing_lines": [],
+      "pytest_status": "passed"
+    },
+    "flakiness": {
+      "runs": 3,
+      "run_statuses": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "n_tests": 33,
+      "flaky_tests": [],
+      "n_flaky": 0,
+      "always_failing": [],
+      "n_always_failing": 0
+    },
+    "budget_units": 15,
+    "calls": 15,
+    "live_calls": 15,
+    "cached_calls": 0,
+    "calls_per_phase": {
+      "initial": 1,
+      "more": 14
+    },
+    "input_tokens": 43106,
+    "output_tokens": 6686,
+    "live_input_tokens": 43106,
+    "live_output_tokens": 6686,
+    "tokens_unknown": false,
+    "wall_clock_s": 44.607,
+    "wall_clock_cache_inclusive_s": 44.607,
+    "refused_calls": 0,
+    "refused_by_purpose": {},
+    "truncated_calls": 0,
+    "truncated_by_purpose": {},
+    "validity": {
+      "generated": 35,
+      "first_attempt_valid": 27,
+      "final_valid": 33,
+      "first_attempt_rate": 0.7714285714285715,
+      "after_repair_rate": 0.9428571428571428,
+      "repair_calls": 8,
+      "valid_after_repair": 6
+    },
+    "usd": 0.0076536,
+    "usd_calls_without_ledger_entry": 0,
+    "per_killed_mutant": {
+      "n_killed": 17,
+      "calls": 0.8823529411764706,
+      "live_calls": 0.8823529411764706,
+      "tokens": 2928.9411764705883,
+      "usd": 0.00045021176470588233
+    },
+    "metrics_wall_clock_s": 1.488
+  }
+}

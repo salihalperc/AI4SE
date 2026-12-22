@@ -1,0 +1,771 @@
+{
+  "cut_id": "HumanEval/95",
+  "method": "M2",
+  "cell": "m2_closed_s1",
+  "seed": 1,
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "budget_exhausted",
+  "calls_per_phase": {
+    "initial": 1,
+    "targeting": 14
+  },
+  "tests": {
+    "generated": 13,
+    "accepted": 7,
+    "accepted_missed_target": 6,
+    "rejected": 0,
+    "kept": 13,
+    "first_attempt_valid": 13,
+    "final_valid": 13,
+    "valid_after_repair": 0,
+    "repair_calls": 6,
+    "renamed": 0,
+    "reject_reasons": {}
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 40603,
+    "output_tokens": 4798,
+    "tokens_unknown": false,
+    "cached_calls": 1,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "refused_calls": 0,
+    "model_latency_s": 35.939,
+    "live_latency_s": 32.836,
+    "cached_latency_s": 3.103,
+    "measured_elapsed_s": 32.94
+  },
+  "timing": {
+    "wall_clock_s": 54.375,
+    "validation_s": 7.282,
+    "mutmut_s": 13.246,
+    "uncached_equivalent_s": 57.478
+  },
+  "suite_dir": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1",
+  "suite_files": [
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_all_lowercase_keys_return_true.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_all_uppercase_keys_return_true.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_empty_dict_returns_false.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_lower_then_upper_key_returns_false.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_mixed_case_keys_return_false.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_mixed_upper_then_lower_keys_return_false.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_non_string_first_key_returns_false.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_non_string_key_after_string_returns_false.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_non_string_key_returns_false.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_non_string_only_key_returns_false.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_single_lowercase_key_returns_true.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_upper_then_lower_key_returns_false.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_upper_then_lower_second_key_triggers_mixed_branch_returns_false.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 2.634,
+    "n_mutants": 45,
+    "n_killed": 39,
+    "ms": 0.8666666666666667,
+    "status_counts": {
+      "killed": 39,
+      "survived": 6
+    },
+    "mutant_status": {
+      "solution.x_check_dict_case__mutmut_1": "killed",
+      "solution.x_check_dict_case__mutmut_2": "killed",
+      "solution.x_check_dict_case__mutmut_3": "killed",
+      "solution.x_check_dict_case__mutmut_4": "killed",
+      "solution.x_check_dict_case__mutmut_5": "killed",
+      "solution.x_check_dict_case__mutmut_6": "killed",
+      "solution.x_check_dict_case__mutmut_7": "killed",
+      "solution.x_check_dict_case__mutmut_8": "killed",
+      "solution.x_check_dict_case__mutmut_9": "survived",
+      "solution.x_check_dict_case__mutmut_10": "survived",
+      "solution.x_check_dict_case__mutmut_11": "survived",
+      "solution.x_check_dict_case__mutmut_12": "killed",
+      "solution.x_check_dict_case__mutmut_13": "killed",
+      "solution.x_check_dict_case__mutmut_14": "killed",
+      "solution.x_check_dict_case__mutmut_15": "killed",
+      "solution.x_check_dict_case__mutmut_16": "killed",
+      "solution.x_check_dict_case__mutmut_17": "killed",
+      "solution.x_check_dict_case__mutmut_18": "killed",
+      "solution.x_check_dict_case__mutmut_19": "killed",
+      "solution.x_check_dict_case__mutmut_20": "killed",
+      "solution.x_check_dict_case__mutmut_21": "killed",
+      "solution.x_check_dict_case__mutmut_22": "killed",
+      "solution.x_check_dict_case__mutmut_23": "killed",
+      "solution.x_check_dict_case__mutmut_24": "killed",
+      "solution.x_check_dict_case__mutmut_25": "killed",
+      "solution.x_check_dict_case__mutmut_26": "killed",
+      "solution.x_check_dict_case__mutmut_27": "killed",
+      "solution.x_check_dict_case__mutmut_28": "killed",
+      "solution.x_check_dict_case__mutmut_29": "killed",
+      "solution.x_check_dict_case__mutmut_30": "killed",
+      "solution.x_check_dict_case__mutmut_31": "killed",
+      "solution.x_check_dict_case__mutmut_32": "killed",
+      "solution.x_check_dict_case__mutmut_33": "killed",
+      "solution.x_check_dict_case__mutmut_34": "survived",
+      "solution.x_check_dict_case__mutmut_35": "survived",
+      "solution.x_check_dict_case__mutmut_36": "survived",
+      "solution.x_check_dict_case__mutmut_37": "killed",
+      "solution.x_check_dict_case__mutmut_38": "killed",
+      "solution.x_check_dict_case__mutmut_39": "killed",
+      "solution.x_check_dict_case__mutmut_40": "killed",
+      "solution.x_check_dict_case__mutmut_41": "killed",
+      "solution.x_check_dict_case__mutmut_42": "killed",
+      "solution.x_check_dict_case__mutmut_43": "killed",
+      "solution.x_check_dict_case__mutmut_44": "killed",
+      "solution.x_check_dict_case__mutmut_45": "killed"
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "mutmut_status": "ok",
+      "n_tests": 5,
+      "calls_used_before": 1,
+      "n_mutants": 45,
+      "n_survivors": 9,
+      "picks": [
+        "solution.x_check_dict_case__mutmut_35",
+        "solution.x_check_dict_case__mutmut_27"
+      ],
+      "skipped_already_killed": []
+    },
+    {
+      "round": 2,
+      "mutmut_status": "ok",
+      "n_tests": 7,
+      "calls_used_before": 4,
+      "n_mutants": 45,
+      "n_survivors": 7,
+      "picks": [
+        "solution.x_check_dict_case__mutmut_34",
+        "solution.x_check_dict_case__mutmut_10"
+      ],
+      "skipped_already_killed": []
+    },
+    {
+      "round": 3,
+      "mutmut_status": "ok",
+      "n_tests": 9,
+      "calls_used_before": 8,
+      "n_mutants": 45,
+      "n_survivors": 7,
+      "picks": [
+        "solution.x_check_dict_case__mutmut_9",
+        "solution.x_check_dict_case__mutmut_2"
+      ],
+      "skipped_already_killed": []
+    },
+    {
+      "round": 4,
+      "mutmut_status": "ok",
+      "n_tests": 11,
+      "calls_used_before": 11,
+      "n_mutants": 45,
+      "n_survivors": 6,
+      "picks": [
+        "solution.x_check_dict_case__mutmut_36",
+        "solution.x_check_dict_case__mutmut_11"
+      ],
+      "skipped_already_killed": []
+    }
+  ],
+  "targeted": {
+    "solution.x_check_dict_case__mutmut_35": 1,
+    "solution.x_check_dict_case__mutmut_27": 1,
+    "solution.x_check_dict_case__mutmut_34": 1,
+    "solution.x_check_dict_case__mutmut_10": 1,
+    "solution.x_check_dict_case__mutmut_9": 1,
+    "solution.x_check_dict_case__mutmut_2": 1,
+    "solution.x_check_dict_case__mutmut_36": 1,
+    "solution.x_check_dict_case__mutmut_11": 1
+  },
+  "targeting_end": {
+    "reason": "budget_exhausted",
+    "calls_used": 15,
+    "n_tests": 13,
+    "measured_by": "final mutmut run",
+    "ms": 0.8666666666666667,
+    "n_killed": 39,
+    "n_mutants": 45
+  },
+  "fallback_calls": 0,
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_all_lowercase_keys_return_true",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_all_lowercase_keys_return_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_all_lowercase_keys_return_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.209,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_all_uppercase_keys_return_true",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_all_uppercase_keys_return_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_all_uppercase_keys_return_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.212,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_mixed_case_keys_return_false",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_mixed_case_keys_return_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_mixed_case_keys_return_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.207,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_non_string_key_returns_false",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_non_string_key_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_non_string_key_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.201,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_empty_dict_returns_false",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_empty_dict_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_dict_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.199,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "kill",
+      "call_seq": 2,
+      "target_mutant": "solution.x_check_dict_case__mutmut_35",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_lower_then_upper_key_returns_false",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_lower_then_upper_key_returns_false.py",
+      "n_repairs": 1,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": false,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_lower_then_upper_key_returns_false",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.452,
+          "feedback": "Your test passed on the mutant too: `check_dict_case({'a': 1, 'B': 2})` gives the same result on the original and the mutant. Choose a different input that reaches the changed line and makes its outcome differ."
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_lower_then_upper_key_returns_false_with_state_check",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.425,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "kill",
+      "call_seq": 4,
+      "target_mutant": "solution.x_check_dict_case__mutmut_27",
+      "phase": "targeting",
+      "status": "accepted",
+      "final_name": "test_upper_then_lower_key_returns_false",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_upper_then_lower_key_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": true,
+      "final_kills_target": true,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_upper_then_lower_key_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": true,
+          "renamed_from": null,
+          "validation_s": 0.43,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "kill",
+      "call_seq": 5,
+      "target_mutant": "solution.x_check_dict_case__mutmut_34",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_mixed_upper_then_lower_keys_return_false",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_mixed_upper_then_lower_keys_return_false.py",
+      "n_repairs": 1,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": false,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_mixed_upper_then_lower_keys_return_false",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.434,
+          "feedback": "Your test passed on the mutant too: `check_dict_case({'A': 1, 'b': 2, 'C': 3})` gives the same result on the original and the mutant. Choose a different input that reaches the changed line and makes its outcome differ."
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_mixed_upper_then_lower_keys_return_false",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.435,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "kill",
+      "call_seq": 7,
+      "target_mutant": "solution.x_check_dict_case__mutmut_10",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_non_string_first_key_returns_false",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_non_string_first_key_returns_false.py",
+      "n_repairs": 1,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": false,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_non_string_first_key_returns_false",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.491,
+          "feedback": "Your test passed on the mutant too: `check_dict_case({8: 'banana', 'a': 'apple'})` gives the same result on the original and the mutant. Choose a different input that reaches the changed line and makes its outcome differ."
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_non_string_key_returns_false_not_string_state",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.479,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "kill",
+      "call_seq": 9,
+      "target_mutant": "solution.x_check_dict_case__mutmut_9",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_non_string_key_after_string_returns_false",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_non_string_key_after_string_returns_false.py",
+      "n_repairs": 1,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": false,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_non_string_key_after_string_returns_false",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.446,
+          "feedback": "Your test passed on the mutant too: `check_dict_case({'a': 1, 2: 3, 'b': 4})` gives the same result on the original and the mutant. Choose a different input that reaches the changed line and makes its outcome differ."
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_non_string_first_key_is_not_upper_or_lower",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.445,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "kill",
+      "call_seq": 11,
+      "target_mutant": "solution.x_check_dict_case__mutmut_2",
+      "phase": "targeting",
+      "status": "accepted",
+      "final_name": "test_single_lowercase_key_returns_true",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_single_lowercase_key_returns_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": true,
+      "final_kills_target": true,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_lowercase_key_returns_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": true,
+          "renamed_from": null,
+          "validation_s": 0.444,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "kill",
+      "call_seq": 12,
+      "target_mutant": "solution.x_check_dict_case__mutmut_36",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_upper_then_lower_second_key_triggers_mixed_branch_returns_false",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_upper_then_lower_second_key_triggers_mixed_branch_returns_false.py",
+      "n_repairs": 1,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": false,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_upper_then_lower_second_key_triggers_mixed_branch_returns_false",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.491,
+          "feedback": "Your test passed on the mutant too: `check_dict_case({'ABC': 1, 'def': 2, 'GHI': 3})` gives the same result on the original and the mutant. Choose a different input that reaches the changed line and makes its outcome differ."
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_mixed_branch_state_is_not_truthy_returns_false",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.43,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "origin": "kill",
+      "call_seq": 14,
+      "target_mutant": "solution.x_check_dict_case__mutmut_11",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_non_string_only_key_returns_false",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m2_closed_s1/test_non_string_only_key_returns_false.py",
+      "n_repairs": 1,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": false,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_non_string_only_key_returns_false",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.424,
+          "feedback": "Your test passed on the mutant too: `check_dict_case({8: 'banana'})` gives the same result on the original and the mutant. Choose a different input that reaches the changed line and makes its outcome differ."
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_non_string_key_returns_false_via_mutant_state",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.428,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261218T105949Z_m6_closed_main_0be0da14/HumanEval_95__M2__closed__s1",
+  "interrupted_attempts": [],
+  "workspace": "HumanEval_95",
+  "run_id": "20261218T105949Z_m6_closed_main_0be0da14",
+  "finished_at": "2026-12-18T12:03:11+00:00",
+  "metrics": {
+    "ms": 0.8666666666666667,
+    "n_mutants": 45,
+    "n_killed": 39,
+    "mutmut_status": "ok",
+    "status_counts": {
+      "killed": 39,
+      "survived": 6
+    },
+    "mutant_status": {
+      "solution.x_check_dict_case__mutmut_1": "killed",
+      "solution.x_check_dict_case__mutmut_2": "killed",
+      "solution.x_check_dict_case__mutmut_3": "killed",
+      "solution.x_check_dict_case__mutmut_4": "killed",
+      "solution.x_check_dict_case__mutmut_5": "killed",
+      "solution.x_check_dict_case__mutmut_6": "killed",
+      "solution.x_check_dict_case__mutmut_7": "killed",
+      "solution.x_check_dict_case__mutmut_8": "killed",
+      "solution.x_check_dict_case__mutmut_9": "survived",
+      "solution.x_check_dict_case__mutmut_10": "survived",
+      "solution.x_check_dict_case__mutmut_11": "survived",
+      "solution.x_check_dict_case__mutmut_12": "killed",
+      "solution.x_check_dict_case__mutmut_13": "killed",
+      "solution.x_check_dict_case__mutmut_14": "killed",
+      "solution.x_check_dict_case__mutmut_15": "killed",
+      "solution.x_check_dict_case__mutmut_16": "killed",
+      "solution.x_check_dict_case__mutmut_17": "killed",
+      "solution.x_check_dict_case__mutmut_18": "killed",
+      "solution.x_check_dict_case__mutmut_19": "killed",
+      "solution.x_check_dict_case__mutmut_20": "killed",
+      "solution.x_check_dict_case__mutmut_21": "killed",
+      "solution.x_check_dict_case__mutmut_22": "killed",
+      "solution.x_check_dict_case__mutmut_23": "killed",
+      "solution.x_check_dict_case__mutmut_24": "killed",
+      "solution.x_check_dict_case__mutmut_25": "killed",
+      "solution.x_check_dict_case__mutmut_26": "killed",
+      "solution.x_check_dict_case__mutmut_27": "killed",
+      "solution.x_check_dict_case__mutmut_28": "killed",
+      "solution.x_check_dict_case__mutmut_29": "killed",
+      "solution.x_check_dict_case__mutmut_30": "killed",
+      "solution.x_check_dict_case__mutmut_31": "killed",
+      "solution.x_check_dict_case__mutmut_32": "killed",
+      "solution.x_check_dict_case__mutmut_33": "killed",
+      "solution.x_check_dict_case__mutmut_34": "survived",
+      "solution.x_check_dict_case__mutmut_35": "survived",
+      "solution.x_check_dict_case__mutmut_36": "survived",
+      "solution.x_check_dict_case__mutmut_37": "killed",
+      "solution.x_check_dict_case__mutmut_38": "killed",
+      "solution.x_check_dict_case__mutmut_39": "killed",
+      "solution.x_check_dict_case__mutmut_40": "killed",
+      "solution.x_check_dict_case__mutmut_41": "killed",
+      "solution.x_check_dict_case__mutmut_42": "killed",
+      "solution.x_check_dict_case__mutmut_43": "killed",
+      "solution.x_check_dict_case__mutmut_44": "killed",
+      "solution.x_check_dict_case__mutmut_45": "killed"
+    },
+    "coverage": {
+      "status": "ok",
+      "statements": 19,
+      "covered_statements": 19,
+      "line_coverage": 1.0,
+      "branches": 14,
+      "covered_branches": 14,
+      "branch_coverage": 1.0,
+      "missing_lines": [],
+      "pytest_status": "passed"
+    },
+    "flakiness": {
+      "runs": 3,
+      "run_statuses": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "n_tests": 13,
+      "flaky_tests": [],
+      "n_flaky": 0,
+      "always_failing": [],
+      "n_always_failing": 0
+    },
+    "budget_units": 15,
+    "calls": 15,
+    "live_calls": 14,
+    "cached_calls": 1,
+    "calls_per_phase": {
+      "initial": 1,
+      "targeting": 14
+    },
+    "input_tokens": 40603,
+    "output_tokens": 4798,
+    "live_input_tokens": 39114,
+    "live_output_tokens": 4112,
+    "tokens_unknown": false,
+    "wall_clock_s": 54.375,
+    "wall_clock_cache_inclusive_s": 57.478,
+    "refused_calls": 0,
+    "refused_by_purpose": {},
+    "truncated_calls": 0,
+    "truncated_by_purpose": {},
+    "validity": {
+      "generated": 13,
+      "first_attempt_valid": 13,
+      "final_valid": 13,
+      "first_attempt_rate": 1.0,
+      "after_repair_rate": 1.0,
+      "repair_calls": 6,
+      "valid_after_repair": 0
+    },
+    "usd": 0.0059674,
+    "usd_calls_without_ledger_entry": 0,
+    "per_killed_mutant": {
+      "n_killed": 39,
+      "calls": 0.38461538461538464,
+      "live_calls": 0.358974358974359,
+      "tokens": 1164.128205128205,
+      "usd": 0.00015301025641025642
+    },
+    "metrics_wall_clock_s": 1.234
+  }
+}

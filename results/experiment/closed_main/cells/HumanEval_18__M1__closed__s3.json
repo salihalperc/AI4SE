@@ -1,0 +1,2423 @@
+{
+  "cut_id": "HumanEval/18",
+  "method": "M1",
+  "cell": "m1_closed_s3",
+  "seed": 3,
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "budget_exhausted",
+  "calls_per_phase": {
+    "initial": 1,
+    "more": 14
+  },
+  "tests": {
+    "generated": 75,
+    "accepted": 75,
+    "accepted_missed_target": 0,
+    "rejected": 0,
+    "kept": 75,
+    "first_attempt_valid": 75,
+    "final_valid": 75,
+    "valid_after_repair": 0,
+    "repair_calls": 0,
+    "renamed": 0,
+    "reject_reasons": {}
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 60564,
+    "output_tokens": 10470,
+    "tokens_unknown": false,
+    "cached_calls": 0,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "refused_calls": 0,
+    "model_latency_s": 47.473,
+    "live_latency_s": 47.473,
+    "cached_latency_s": 0.0,
+    "measured_elapsed_s": 47.77
+  },
+  "timing": {
+    "wall_clock_s": 67.783,
+    "validation_s": 18.465,
+    "mutmut_s": 1.432,
+    "uncached_equivalent_s": 67.783
+  },
+  "suite_dir": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3",
+  "suite_files": [
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_all_same_char_string_counts_each_length_window.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_both_empty_returns_one.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_case_sensitive_matching.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_empty_string_and_empty_substring_both_length_zero_returns_one.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_empty_string_and_empty_substring_edge_length_one.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_empty_string_returns_zero.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_empty_string_with_non_empty_substring_of_length_one_returns_zero.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_empty_substring_on_empty_string_edge.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_empty_substring_on_single_char_string_returns_two.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_empty_substring_on_three_char_string_returns_four.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_empty_substring_on_two_char_string_returns_three.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_empty_substring_returns_len_plus_one.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_equal_string_and_substring_returns_one.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_mixed_overlap_pattern_aabaa.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_multichar_non_overlapping_occurrences.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_multichar_substring_no_match_in_similar_string.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_no_partial_match_counted.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_nonmatching_pattern_with_repeated_prefix_counts_only_full_matches.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_numeric_string_overlapping_pattern_counts_all_windows.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_occurrence_at_middle_position_counted.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_occurrences_of_digit_pattern_with_no_overlap_gaps.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_overlapping_count_with_pattern_of_length_two_in_alternating_string.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_overlapping_match_at_string_start_and_end_of_repeated_pattern.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_overlapping_match_of_length_three_in_run_of_five_gives_three.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_overlapping_occurrences_all_positions_match.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_overlapping_occurrences_at_both_ends_of_five_char_string.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_overlapping_occurrences_counted.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_overlapping_occurrences_counted_with_distinct_sliding_window_positions.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_overlapping_occurrences_in_long_repeated_pattern.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_overlapping_occurrences_of_two_char_pattern_in_alternating_run.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_overlapping_occurrences_with_longer_pattern.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_overlapping_pattern_aba.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_overlapping_triple_pattern_in_long_run.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_overlapping_two_char_pattern_in_three_char_run.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_pattern_longer_than_half_string_overlapping_once.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_pattern_matching_only_at_end.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_repeated_double_character_in_run_of_four_counts_three_positions.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_same_length_substring_differing_in_one_char_returns_zero.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_single_char_substring_absent_from_nonempty_string.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_single_char_substring_counts_all_occurrences_in_long_string.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_single_character_repeated.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_at_last_index_only.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_at_position_zero_with_no_other_matches.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_at_start_and_end.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_equal_to_single_char_in_mixed_string.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_equal_to_string_of_length_one_returns_one.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_equal_to_whole_string_repeated_pattern.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_longer_by_one_than_string_returns_zero.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_longer_than_string_all_lengths_return_zero_for_nonempty.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_longer_than_string_by_many_returns_zero.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_longer_than_string_by_one_char_with_repeats_returns_zero.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_longer_than_string_empty_string_returns_zero.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_longer_than_string_returns_zero.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_longer_than_string_with_matching_prefix_returns_zero.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_longer_than_string_with_only_one_char_difference_at_end_returns_zero.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_longer_than_string_with_partial_overlap_returns_zero.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_longer_than_string_with_repeated_chars_all_lengths_zero.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_longer_than_string_with_repeated_chars_returns_zero_safely.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_matching_entire_string_with_leading_repeat_counts_once.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_matching_first_char_only_in_repeated_letters.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_matching_newline_character.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_matching_whole_string_with_one_extra_character_before.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_not_present_returns_zero.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_occurs_once_at_start_only.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_of_length_two_in_three_char_string_no_double_count.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_present_only_once_within_longer_text_with_other_chars.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_with_digits_counted.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_with_leading_space_matches_only_where_present.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_with_no_occurrence_in_string_of_same_length_returns_zero.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_with_repeated_chars_at_end_of_string.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_with_special_regex_characters.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_tab_character_counted_literally.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_three_char_pattern_overlapping_in_long_run_of_mixed_suffix.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_unicode_characters_are_matched.py",
+    "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_whitespace_is_matched_literally.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 1.412,
+    "n_mutants": 11,
+    "n_killed": 10,
+    "ms": 0.9090909090909091,
+    "status_counts": {
+      "killed": 10,
+      "survived": 1
+    },
+    "mutant_status": {
+      "solution.x_how_many_times__mutmut_1": "killed",
+      "solution.x_how_many_times__mutmut_2": "killed",
+      "solution.x_how_many_times__mutmut_3": "killed",
+      "solution.x_how_many_times__mutmut_4": "killed",
+      "solution.x_how_many_times__mutmut_5": "survived",
+      "solution.x_how_many_times__mutmut_6": "killed",
+      "solution.x_how_many_times__mutmut_7": "killed",
+      "solution.x_how_many_times__mutmut_8": "killed",
+      "solution.x_how_many_times__mutmut_9": "killed",
+      "solution.x_how_many_times__mutmut_10": "killed",
+      "solution.x_how_many_times__mutmut_11": "killed"
+    }
+  },
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_empty_string_returns_zero",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_empty_string_returns_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_string_returns_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.204,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_overlapping_occurrences_counted",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_overlapping_occurrences_counted.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_overlapping_occurrences_counted",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.18,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_single_character_repeated",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_single_character_repeated.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_character_repeated",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.185,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_substring_not_present_returns_zero",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_not_present_returns_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_not_present_returns_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.216,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_substring_longer_than_string_returns_zero",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_longer_than_string_returns_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_longer_than_string_returns_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.242,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_substring_at_start_and_end",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_at_start_and_end.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_at_start_and_end",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.239,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_equal_string_and_substring_returns_one",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_equal_string_and_substring_returns_one.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_equal_string_and_substring_returns_one",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.2,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_multichar_non_overlapping_occurrences",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_multichar_non_overlapping_occurrences.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_multichar_non_overlapping_occurrences",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.205,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_case_sensitive_matching",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_case_sensitive_matching.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_case_sensitive_matching",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.235,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_overlapping_pattern_aba",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_overlapping_pattern_aba.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_overlapping_pattern_aba",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_empty_substring_returns_len_plus_one",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_empty_substring_returns_len_plus_one.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_substring_returns_len_plus_one",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.258,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_both_empty_returns_one",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_both_empty_returns_one.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_both_empty_returns_one",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_overlapping_triple_pattern_in_long_run",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_overlapping_triple_pattern_in_long_run.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_overlapping_triple_pattern_in_long_run",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.242,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_substring_with_special_regex_characters",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_with_special_regex_characters.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_with_special_regex_characters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.244,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_whitespace_is_matched_literally",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_whitespace_is_matched_literally.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_whitespace_is_matched_literally",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_unicode_characters_are_matched",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_unicode_characters_are_matched.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_unicode_characters_are_matched",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.351,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_substring_equal_to_single_char_in_mixed_string",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_equal_to_single_char_in_mixed_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_equal_to_single_char_in_mixed_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.218,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_overlapping_occurrences_with_longer_pattern",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_overlapping_occurrences_with_longer_pattern.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_overlapping_occurrences_with_longer_pattern",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_empty_string_and_empty_substring_edge_length_one",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_empty_string_and_empty_substring_edge_length_one.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_string_and_empty_substring_edge_length_one",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.182,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_pattern_matching_only_at_end",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_pattern_matching_only_at_end.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_pattern_matching_only_at_end",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.189,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_substring_occurs_once_at_start_only",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_occurs_once_at_start_only.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_occurs_once_at_start_only",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.274,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_substring_with_digits_counted",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_with_digits_counted.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_with_digits_counted",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.28,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_substring_equal_to_whole_string_repeated_pattern",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_equal_to_whole_string_repeated_pattern.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_equal_to_whole_string_repeated_pattern",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.245,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_substring_longer_by_one_than_string_returns_zero",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_longer_by_one_than_string_returns_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_longer_by_one_than_string_returns_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.231,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_no_partial_match_counted",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_no_partial_match_counted.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_no_partial_match_counted",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.281,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_substring_longer_than_string_empty_string_returns_zero",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_longer_than_string_empty_string_returns_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_longer_than_string_empty_string_returns_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.288,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_occurrence_at_middle_position_counted",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_occurrence_at_middle_position_counted.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_occurrence_at_middle_position_counted",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.239,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_overlapping_two_char_pattern_in_three_char_run",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_overlapping_two_char_pattern_in_three_char_run.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_overlapping_two_char_pattern_in_three_char_run",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.253,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 29,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_multichar_substring_no_match_in_similar_string",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_multichar_substring_no_match_in_similar_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_multichar_substring_no_match_in_similar_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.249,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 30,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_substring_matching_newline_character",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_matching_newline_character.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_matching_newline_character",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.258,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 31,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_tab_character_counted_literally",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_tab_character_counted_literally.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_tab_character_counted_literally",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.27,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 32,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_substring_longer_than_string_by_many_returns_zero",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_longer_than_string_by_many_returns_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_longer_than_string_by_many_returns_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.196,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 33,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_overlapping_occurrences_all_positions_match",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_overlapping_occurrences_all_positions_match.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_overlapping_occurrences_all_positions_match",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.182,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 34,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_substring_at_last_index_only",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_at_last_index_only.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_at_last_index_only",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.19,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 35,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_empty_substring_on_empty_string_edge",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_empty_substring_on_empty_string_edge.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_substring_on_empty_string_edge",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 36,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_substring_longer_than_string_with_matching_prefix_returns_zero",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_longer_than_string_with_matching_prefix_returns_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_longer_than_string_with_matching_prefix_returns_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.333,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 37,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_empty_string_with_non_empty_substring_of_length_one_returns_zero",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_empty_string_with_non_empty_substring_of_length_one_returns_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_string_with_non_empty_substring_of_length_one_returns_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.235,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 38,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_overlapping_occurrences_in_long_repeated_pattern",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_overlapping_occurrences_in_long_repeated_pattern.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_overlapping_occurrences_in_long_repeated_pattern",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.238,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 39,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_substring_matching_whole_string_with_one_extra_character_before",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_matching_whole_string_with_one_extra_character_before.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_matching_whole_string_with_one_extra_character_before",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.243,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 40,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_repeated_double_character_in_run_of_four_counts_three_positions",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_repeated_double_character_in_run_of_four_counts_three_positions.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_repeated_double_character_in_run_of_four_counts_three_positions",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.232,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 41,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_substring_longer_than_string_with_repeated_chars_returns_zero_safely",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_longer_than_string_with_repeated_chars_returns_zero_safely.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_longer_than_string_with_repeated_chars_returns_zero_safely",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.299,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 42,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_overlapping_match_at_string_start_and_end_of_repeated_pattern",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_overlapping_match_at_string_start_and_end_of_repeated_pattern.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_overlapping_match_at_string_start_and_end_of_repeated_pattern",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.242,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 43,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_single_char_substring_counts_all_occurrences_in_long_string",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_single_char_substring_counts_all_occurrences_in_long_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_char_substring_counts_all_occurrences_in_long_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.236,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 44,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_substring_with_no_occurrence_in_string_of_same_length_returns_zero",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_with_no_occurrence_in_string_of_same_length_returns_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_with_no_occurrence_in_string_of_same_length_returns_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.257,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 45,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_empty_substring_on_single_char_string_returns_two",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_empty_substring_on_single_char_string_returns_two.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_substring_on_single_char_string_returns_two",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.247,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 46,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_substring_longer_than_string_all_lengths_return_zero_for_nonempty",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_longer_than_string_all_lengths_return_zero_for_nonempty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_longer_than_string_all_lengths_return_zero_for_nonempty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.311,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 47,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_overlapping_count_with_pattern_of_length_two_in_alternating_string",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_overlapping_count_with_pattern_of_length_two_in_alternating_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_overlapping_count_with_pattern_of_length_two_in_alternating_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.246,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 48,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_substring_equal_to_string_of_length_one_returns_one",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_equal_to_string_of_length_one_returns_one.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_equal_to_string_of_length_one_returns_one",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.241,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 49,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_all_same_char_string_counts_each_length_window",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_all_same_char_string_counts_each_length_window.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_all_same_char_string_counts_each_length_window",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.24,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 50,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_substring_with_leading_space_matches_only_where_present",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_with_leading_space_matches_only_where_present.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_with_leading_space_matches_only_where_present",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.227,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 51,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_substring_longer_than_string_with_partial_overlap_returns_zero",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_longer_than_string_with_partial_overlap_returns_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_longer_than_string_with_partial_overlap_returns_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.278,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 52,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_overlapping_occurrences_at_both_ends_of_five_char_string",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_overlapping_occurrences_at_both_ends_of_five_char_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_overlapping_occurrences_at_both_ends_of_five_char_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.237,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 53,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_pattern_longer_than_half_string_overlapping_once",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_pattern_longer_than_half_string_overlapping_once.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_pattern_longer_than_half_string_overlapping_once",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.233,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 54,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_nonmatching_pattern_with_repeated_prefix_counts_only_full_matches",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_nonmatching_pattern_with_repeated_prefix_counts_only_full_matches.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_nonmatching_pattern_with_repeated_prefix_counts_only_full_matches",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.305,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 55,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_three_char_pattern_overlapping_in_long_run_of_mixed_suffix",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_three_char_pattern_overlapping_in_long_run_of_mixed_suffix.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_three_char_pattern_overlapping_in_long_run_of_mixed_suffix",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.259,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 56,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_substring_longer_than_string_with_repeated_chars_all_lengths_zero",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_longer_than_string_with_repeated_chars_all_lengths_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_longer_than_string_with_repeated_chars_all_lengths_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.353,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 57,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_empty_string_and_empty_substring_both_length_zero_returns_one",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_empty_string_and_empty_substring_both_length_zero_returns_one.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_string_and_empty_substring_both_length_zero_returns_one",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.244,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 58,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_overlapping_match_of_length_three_in_run_of_five_gives_three",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_overlapping_match_of_length_three_in_run_of_five_gives_three.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_overlapping_match_of_length_three_in_run_of_five_gives_three",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.252,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 59,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_substring_present_only_once_within_longer_text_with_other_chars",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_present_only_once_within_longer_text_with_other_chars.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_present_only_once_within_longer_text_with_other_chars",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.244,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 60,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_same_length_substring_differing_in_one_char_returns_zero",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_same_length_substring_differing_in_one_char_returns_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_same_length_substring_differing_in_one_char_returns_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.261,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 61,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_substring_of_length_two_in_three_char_string_no_double_count",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_of_length_two_in_three_char_string_no_double_count.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_of_length_two_in_three_char_string_no_double_count",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.284,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 62,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_mixed_overlap_pattern_aabaa",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_mixed_overlap_pattern_aabaa.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_mixed_overlap_pattern_aabaa",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.237,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 63,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_substring_with_repeated_chars_at_end_of_string",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_with_repeated_chars_at_end_of_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_with_repeated_chars_at_end_of_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.244,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 64,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_empty_substring_on_three_char_string_returns_four",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_empty_substring_on_three_char_string_returns_four.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_substring_on_three_char_string_returns_four",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.24,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 65,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_substring_matching_first_char_only_in_repeated_letters",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_matching_first_char_only_in_repeated_letters.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_matching_first_char_only_in_repeated_letters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.247,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 66,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_substring_longer_than_string_by_one_char_with_repeats_returns_zero",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_longer_than_string_by_one_char_with_repeats_returns_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_longer_than_string_by_one_char_with_repeats_returns_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.362,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 67,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_overlapping_occurrences_of_two_char_pattern_in_alternating_run",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_overlapping_occurrences_of_two_char_pattern_in_alternating_run.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_overlapping_occurrences_of_two_char_pattern_in_alternating_run",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.229,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 68,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_substring_at_position_zero_with_no_other_matches",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_at_position_zero_with_no_other_matches.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_at_position_zero_with_no_other_matches",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.233,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 69,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_single_char_substring_absent_from_nonempty_string",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_single_char_substring_absent_from_nonempty_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_char_substring_absent_from_nonempty_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.245,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 70,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_numeric_string_overlapping_pattern_counts_all_windows",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_numeric_string_overlapping_pattern_counts_all_windows.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_numeric_string_overlapping_pattern_counts_all_windows",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.234,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 71,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_substring_longer_than_string_with_only_one_char_difference_at_end_returns_zero",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_longer_than_string_with_only_one_char_difference_at_end_returns_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_longer_than_string_with_only_one_char_difference_at_end_returns_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.347,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 72,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_overlapping_occurrences_counted_with_distinct_sliding_window_positions",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_overlapping_occurrences_counted_with_distinct_sliding_window_positions.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_overlapping_occurrences_counted_with_distinct_sliding_window_positions",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.234,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 73,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_empty_substring_on_two_char_string_returns_three",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_empty_substring_on_two_char_string_returns_three.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_substring_on_two_char_string_returns_three",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.231,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 74,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_substring_matching_entire_string_with_leading_repeat_counts_once",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_substring_matching_entire_string_with_leading_repeat_counts_once.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_substring_matching_entire_string_with_leading_repeat_counts_once",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.227,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 75,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_occurrences_of_digit_pattern_with_no_overlap_gaps",
+      "file": "gen/20261222T064607Z_m6_closed_main_d2a7ac14/m1_closed_s3/test_occurrences_of_digit_pattern_with_no_overlap_gaps.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_occurrences_of_digit_pattern_with_no_overlap_gaps",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.232,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261222T064607Z_m6_closed_main_d2a7ac14/HumanEval_18__M1__closed__s3",
+  "interrupted_attempts": [],
+  "workspace": "HumanEval_18",
+  "run_id": "20261222T064607Z_m6_closed_main_d2a7ac14",
+  "finished_at": "2026-12-22T08:34:18+00:00",
+  "metrics": {
+    "ms": 0.9090909090909091,
+    "n_mutants": 11,
+    "n_killed": 10,
+    "mutmut_status": "ok",
+    "status_counts": {
+      "killed": 10,
+      "survived": 1
+    },
+    "mutant_status": {
+      "solution.x_how_many_times__mutmut_1": "killed",
+      "solution.x_how_many_times__mutmut_2": "killed",
+      "solution.x_how_many_times__mutmut_3": "killed",
+      "solution.x_how_many_times__mutmut_4": "killed",
+      "solution.x_how_many_times__mutmut_5": "survived",
+      "solution.x_how_many_times__mutmut_6": "killed",
+      "solution.x_how_many_times__mutmut_7": "killed",
+      "solution.x_how_many_times__mutmut_8": "killed",
+      "solution.x_how_many_times__mutmut_9": "killed",
+      "solution.x_how_many_times__mutmut_10": "killed",
+      "solution.x_how_many_times__mutmut_11": "killed"
+    },
+    "coverage": {
+      "status": "ok",
+      "statements": 6,
+      "covered_statements": 6,
+      "line_coverage": 1.0,
+      "branches": 4,
+      "covered_branches": 4,
+      "branch_coverage": 1.0,
+      "missing_lines": [],
+      "pytest_status": "passed"
+    },
+    "flakiness": {
+      "runs": 3,
+      "run_statuses": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "n_tests": 75,
+      "flaky_tests": [],
+      "n_flaky": 0,
+      "always_failing": [],
+      "n_always_failing": 0
+    },
+    "budget_units": 15,
+    "calls": 15,
+    "live_calls": 15,
+    "cached_calls": 0,
+    "calls_per_phase": {
+      "initial": 1,
+      "more": 14
+    },
+    "input_tokens": 60564,
+    "output_tokens": 10470,
+    "live_input_tokens": 60564,
+    "live_output_tokens": 10470,
+    "tokens_unknown": false,
+    "wall_clock_s": 67.783,
+    "wall_clock_cache_inclusive_s": 67.783,
+    "refused_calls": 0,
+    "refused_by_purpose": {},
+    "truncated_calls": 0,
+    "truncated_by_purpose": {},
+    "validity": {
+      "generated": 75,
+      "first_attempt_valid": 75,
+      "final_valid": 75,
+      "first_attempt_rate": 1.0,
+      "after_repair_rate": 1.0,
+      "repair_calls": 0,
+      "valid_after_repair": 0
+    },
+    "usd": 0.011291400000000002,
+    "usd_calls_without_ledger_entry": 0,
+    "per_killed_mutant": {
+      "n_killed": 10,
+      "calls": 1.5,
+      "live_calls": 1.5,
+      "tokens": 7103.4,
+      "usd": 0.0011291400000000003
+    },
+    "metrics_wall_clock_s": 2.84
+  }
+}

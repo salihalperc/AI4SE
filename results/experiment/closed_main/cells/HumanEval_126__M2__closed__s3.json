@@ -1,0 +1,406 @@
+{
+  "cut_id": "HumanEval/126",
+  "method": "M2",
+  "cell": "m2_closed_s3",
+  "seed": 3,
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 2
+  },
+  "stop_reason": "no_survivors",
+  "calls_per_phase": {
+    "initial": 1,
+    "targeting": 1
+  },
+  "tests": {
+    "generated": 6,
+    "accepted": 6,
+    "accepted_missed_target": 0,
+    "rejected": 0,
+    "kept": 6,
+    "first_attempt_valid": 6,
+    "final_valid": 6,
+    "valid_after_repair": 0,
+    "repair_calls": 0,
+    "renamed": 0,
+    "reject_reasons": {}
+  },
+  "llm": {
+    "calls": 2,
+    "input_tokens": 3723,
+    "output_tokens": 911,
+    "tokens_unknown": false,
+    "cached_calls": 1,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "refused_calls": 0,
+    "model_latency_s": 5.394,
+    "live_latency_s": 2.374,
+    "cached_latency_s": 3.021,
+    "measured_elapsed_s": 2.399
+  },
+  "timing": {
+    "wall_clock_s": 8.113,
+    "validation_s": 1.751,
+    "mutmut_s": 3.948,
+    "uncached_equivalent_s": 11.133
+  },
+  "suite_dir": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3",
+  "suite_files": [
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_empty_list_returns_true.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_first_pair_out_of_order_returns_false.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_sorted_ascending_basic.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_three_duplicates_rejected.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_two_duplicates_allowed.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_unsorted_returns_false.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 1.207,
+    "n_mutants": 21,
+    "n_killed": 21,
+    "ms": 1.0,
+    "status_counts": {
+      "killed": 21
+    },
+    "mutant_status": {
+      "solution.x_is_sorted__mutmut_1": "killed",
+      "solution.x_is_sorted__mutmut_2": "killed",
+      "solution.x_is_sorted__mutmut_3": "killed",
+      "solution.x_is_sorted__mutmut_4": "killed",
+      "solution.x_is_sorted__mutmut_5": "killed",
+      "solution.x_is_sorted__mutmut_6": "killed",
+      "solution.x_is_sorted__mutmut_7": "killed",
+      "solution.x_is_sorted__mutmut_8": "killed",
+      "solution.x_is_sorted__mutmut_9": "killed",
+      "solution.x_is_sorted__mutmut_10": "killed",
+      "solution.x_is_sorted__mutmut_11": "killed",
+      "solution.x_is_sorted__mutmut_12": "killed",
+      "solution.x_is_sorted__mutmut_13": "killed",
+      "solution.x_is_sorted__mutmut_14": "killed",
+      "solution.x_is_sorted__mutmut_15": "killed",
+      "solution.x_is_sorted__mutmut_16": "killed",
+      "solution.x_is_sorted__mutmut_17": "killed",
+      "solution.x_is_sorted__mutmut_18": "killed",
+      "solution.x_is_sorted__mutmut_19": "killed",
+      "solution.x_is_sorted__mutmut_20": "killed",
+      "solution.x_is_sorted__mutmut_21": "killed"
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "mutmut_status": "ok",
+      "n_tests": 5,
+      "calls_used_before": 1,
+      "n_mutants": 21,
+      "n_survivors": 1,
+      "picks": [
+        "solution.x_is_sorted__mutmut_19"
+      ],
+      "skipped_already_killed": []
+    },
+    {
+      "round": 2,
+      "mutmut_status": "ok",
+      "n_tests": 6,
+      "calls_used_before": 2,
+      "n_mutants": 21,
+      "n_survivors": 0
+    }
+  ],
+  "targeted": {
+    "solution.x_is_sorted__mutmut_19": 1
+  },
+  "targeting_end": {
+    "reason": "no_survivors",
+    "calls_used": 2,
+    "n_tests": 6,
+    "measured_by": "round mutmut run",
+    "ms": 1.0,
+    "n_killed": 21,
+    "n_mutants": 21
+  },
+  "fallback_calls": 0,
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_sorted_ascending_basic",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_sorted_ascending_basic.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_sorted_ascending_basic",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.196,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_unsorted_returns_false",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_unsorted_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_unsorted_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.208,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_two_duplicates_allowed",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_two_duplicates_allowed.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_two_duplicates_allowed",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.267,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_three_duplicates_rejected",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_three_duplicates_rejected.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_three_duplicates_rejected",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.235,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_empty_list_returns_true",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_empty_list_returns_true.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_list_returns_true",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.21,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "kill",
+      "call_seq": 2,
+      "target_mutant": "solution.x_is_sorted__mutmut_19",
+      "phase": "targeting",
+      "status": "accepted",
+      "final_name": "test_first_pair_out_of_order_returns_false",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_first_pair_out_of_order_returns_false.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": true,
+      "final_kills_target": true,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_first_pair_out_of_order_returns_false",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": true,
+          "renamed_from": null,
+          "validation_s": 0.635,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261222T100013Z_m6_closed_main_f02c3da8/HumanEval_126__M2__closed__s3",
+  "interrupted_attempts": [],
+  "workspace": "HumanEval_126",
+  "run_id": "20261222T100013Z_m6_closed_main_f02c3da8",
+  "finished_at": "2026-12-22T11:00:22+00:00",
+  "metrics": {
+    "ms": 1.0,
+    "n_mutants": 21,
+    "n_killed": 21,
+    "mutmut_status": "ok",
+    "status_counts": {
+      "killed": 21
+    },
+    "mutant_status": {
+      "solution.x_is_sorted__mutmut_1": "killed",
+      "solution.x_is_sorted__mutmut_2": "killed",
+      "solution.x_is_sorted__mutmut_3": "killed",
+      "solution.x_is_sorted__mutmut_4": "killed",
+      "solution.x_is_sorted__mutmut_5": "killed",
+      "solution.x_is_sorted__mutmut_6": "killed",
+      "solution.x_is_sorted__mutmut_7": "killed",
+      "solution.x_is_sorted__mutmut_8": "killed",
+      "solution.x_is_sorted__mutmut_9": "killed",
+      "solution.x_is_sorted__mutmut_10": "killed",
+      "solution.x_is_sorted__mutmut_11": "killed",
+      "solution.x_is_sorted__mutmut_12": "killed",
+      "solution.x_is_sorted__mutmut_13": "killed",
+      "solution.x_is_sorted__mutmut_14": "killed",
+      "solution.x_is_sorted__mutmut_15": "killed",
+      "solution.x_is_sorted__mutmut_16": "killed",
+      "solution.x_is_sorted__mutmut_17": "killed",
+      "solution.x_is_sorted__mutmut_18": "killed",
+      "solution.x_is_sorted__mutmut_19": "killed",
+      "solution.x_is_sorted__mutmut_20": "killed",
+      "solution.x_is_sorted__mutmut_21": "killed"
+    },
+    "coverage": {
+      "status": "ok",
+      "statements": 9,
+      "covered_statements": 9,
+      "line_coverage": 1.0,
+      "branches": 6,
+      "covered_branches": 6,
+      "branch_coverage": 1.0,
+      "missing_lines": [],
+      "pytest_status": "passed"
+    },
+    "flakiness": {
+      "runs": 3,
+      "run_statuses": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "n_tests": 6,
+      "flaky_tests": [],
+      "n_flaky": 0,
+      "always_failing": [],
+      "n_always_failing": 0
+    },
+    "budget_units": 2,
+    "calls": 2,
+    "live_calls": 1,
+    "cached_calls": 1,
+    "calls_per_phase": {
+      "initial": 1,
+      "targeting": 1
+    },
+    "input_tokens": 3723,
+    "output_tokens": 911,
+    "live_input_tokens": 2249,
+    "live_output_tokens": 268,
+    "tokens_unknown": false,
+    "wall_clock_s": 8.113,
+    "wall_clock_cache_inclusive_s": 11.133,
+    "refused_calls": 0,
+    "refused_by_purpose": {},
+    "truncated_calls": 0,
+    "truncated_by_purpose": {},
+    "validity": {
+      "generated": 6,
+      "first_attempt_valid": 6,
+      "final_valid": 6,
+      "first_attempt_rate": 1.0,
+      "after_repair_rate": 1.0,
+      "repair_calls": 0,
+      "valid_after_repair": 0
+    },
+    "usd": 0.0003589,
+    "usd_calls_without_ledger_entry": 0,
+    "per_killed_mutant": {
+      "n_killed": 21,
+      "calls": 0.09523809523809523,
+      "live_calls": 0.047619047619047616,
+      "tokens": 220.66666666666666,
+      "usd": 1.709047619047619e-05
+    },
+    "metrics_wall_clock_s": 1.528
+  }
+}

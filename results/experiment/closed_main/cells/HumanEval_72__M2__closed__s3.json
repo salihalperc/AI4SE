@@ -1,0 +1,1871 @@
+{
+  "cut_id": "HumanEval/72",
+  "method": "M2",
+  "cell": "m2_closed_s3",
+  "seed": 3,
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "all_survivors_targeted",
+  "calls_per_phase": {
+    "initial": 1,
+    "targeting": 5,
+    "fallback_more": 9
+  },
+  "tests": {
+    "generated": 54,
+    "accepted": 53,
+    "accepted_missed_target": 1,
+    "rejected": 0,
+    "kept": 54,
+    "first_attempt_valid": 54,
+    "final_valid": 54,
+    "valid_after_repair": 0,
+    "repair_calls": 1,
+    "renamed": 0,
+    "reject_reasons": {}
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 49367,
+    "output_tokens": 9225,
+    "tokens_unknown": false,
+    "cached_calls": 1,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "refused_calls": 0,
+    "model_latency_s": 44.316,
+    "live_latency_s": 41.19,
+    "cached_latency_s": 3.126,
+    "measured_elapsed_s": 41.496
+  },
+  "timing": {
+    "wall_clock_s": 60.777,
+    "validation_s": 14.059,
+    "mutmut_s": 4.689,
+    "uncached_equivalent_s": 63.903
+  },
+  "suite_dir": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3",
+  "suite_files": [
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_balanced_and_under_weight_flies.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_balanced_over_weight_does_not_fly.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_empty_list_flies_and_sum_equal_to_weight_boundary.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_empty_list_with_negative_limit_and_zero_sum_is_rejected.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_empty_list_with_positive_weight_flies.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_even_length_mismatch_only_at_last_pair_does_not_fly.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_even_length_palindrome_over_weight_does_not_fly.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_five_element_palindrome_within_weight_flies.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_inner_pair_mismatch_in_even_length_list_does_not_fly.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_long_palindrome_sum_exactly_at_limit_flies.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_long_palindrome_sum_one_above_limit_does_not_fly.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_long_unbalanced_list_with_matching_ends_does_not_fly.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_mismatch_at_outer_ends_with_large_weight_does_not_fly.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_negative_element_palindrome_within_weight_flies.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_negative_sum_within_weight_flies.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_negative_weight_limit_rejects_empty_list.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_nested_pair_mismatch_does_not_fly.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_odd_length_palindrome_middle_element_flies.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_over_weight_check_precedes_palindrome_check.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_of_identical_large_items_over_limit_does_not_fly.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_of_length_four_identical_zeros_flies_with_zero_limit.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_of_zeros_with_positive_limit_flies_even_length.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_one_element_mismatch_at_second_position_does_not_fly.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_sum_equal_limit_with_one_negative_side_flies.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_sum_equal_to_limit_with_negatives_flies.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_sum_exactly_equal_limit_with_positive_items_flies.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_sum_exceeds_limit_by_negative_weight_does_not_fly.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_sum_negative_limit_exact_flies.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_sum_one_above_limit_does_not_fly.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_sum_one_below_limit_flies.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_with_all_zeros_and_negative_limit_does_not_fly.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_with_large_float_free_weight_flies.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_with_negative_sum_above_limit_does_not_fly.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_with_single_nonzero_middle_under_limit_flies.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_with_ten_element_balanced_list_flies.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_with_zeros_flies.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_single_element_equal_to_limit_flies.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_single_element_equal_to_negative_limit_flies.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_single_element_far_above_limit_does_not_fly.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_single_element_over_weight_does_not_fly.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_single_element_within_weight_flies.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_single_negative_element_flies_when_limit_is_greater.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_single_zero_element_flies_with_zero_limit.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_two_element_equal_pair_within_weight_flies.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_two_element_unequal_pair_with_large_limit_does_not_fly.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_unbalanced_even_length_with_equal_middle_pair_does_not_fly.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_unbalanced_even_list_with_matching_ends_inner_mismatch_does_not_fly.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_unbalanced_list_rejected_even_when_sum_exceeds_limit.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_unbalanced_list_with_matching_sum_limit_does_not_fly.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_unbalanced_list_with_sum_below_limit_negative_values_does_not_fly.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_unbalanced_list_with_zero_sum_is_rejected_by_palindrome_check.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_unbalanced_under_weight_does_not_fly.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_unbalanced_with_negative_elements_does_not_fly.py",
+    "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_unbalanced_with_zero_weight_limit_does_not_fly.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 1.331,
+    "n_mutants": 17,
+    "n_killed": 16,
+    "ms": 0.9411764705882353,
+    "status_counts": {
+      "killed": 16,
+      "survived": 1
+    },
+    "mutant_status": {
+      "solution.x_will_it_fly__mutmut_1": "killed",
+      "solution.x_will_it_fly__mutmut_2": "killed",
+      "solution.x_will_it_fly__mutmut_3": "killed",
+      "solution.x_will_it_fly__mutmut_4": "killed",
+      "solution.x_will_it_fly__mutmut_5": "killed",
+      "solution.x_will_it_fly__mutmut_6": "killed",
+      "solution.x_will_it_fly__mutmut_7": "killed",
+      "solution.x_will_it_fly__mutmut_8": "survived",
+      "solution.x_will_it_fly__mutmut_9": "killed",
+      "solution.x_will_it_fly__mutmut_10": "killed",
+      "solution.x_will_it_fly__mutmut_11": "killed",
+      "solution.x_will_it_fly__mutmut_12": "killed",
+      "solution.x_will_it_fly__mutmut_13": "killed",
+      "solution.x_will_it_fly__mutmut_14": "killed",
+      "solution.x_will_it_fly__mutmut_15": "killed",
+      "solution.x_will_it_fly__mutmut_16": "killed",
+      "solution.x_will_it_fly__mutmut_17": "killed"
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "mutmut_status": "ok",
+      "n_tests": 5,
+      "calls_used_before": 1,
+      "n_mutants": 17,
+      "n_survivors": 5,
+      "picks": [
+        "solution.x_will_it_fly__mutmut_14",
+        "solution.x_will_it_fly__mutmut_16"
+      ],
+      "skipped_already_killed": []
+    },
+    {
+      "round": 2,
+      "mutmut_status": "ok",
+      "n_tests": 7,
+      "calls_used_before": 3,
+      "n_mutants": 17,
+      "n_survivors": 2,
+      "picks": [
+        "solution.x_will_it_fly__mutmut_11",
+        "solution.x_will_it_fly__mutmut_8"
+      ],
+      "skipped_already_killed": []
+    },
+    {
+      "round": 3,
+      "mutmut_status": "ok",
+      "n_tests": 9,
+      "calls_used_before": 6,
+      "n_mutants": 17,
+      "n_survivors": 1,
+      "picks": []
+    }
+  ],
+  "targeted": {
+    "solution.x_will_it_fly__mutmut_14": 1,
+    "solution.x_will_it_fly__mutmut_16": 1,
+    "solution.x_will_it_fly__mutmut_11": 1,
+    "solution.x_will_it_fly__mutmut_8": 1
+  },
+  "targeting_end": {
+    "reason": "all_survivors_targeted",
+    "calls_used": 6,
+    "n_tests": 9,
+    "measured_by": "round mutmut run",
+    "ms": 0.9411764705882353,
+    "n_killed": 16,
+    "n_mutants": 17
+  },
+  "fallback_calls": 9,
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_balanced_and_under_weight_flies",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_balanced_and_under_weight_flies.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_balanced_and_under_weight_flies",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.192,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_unbalanced_under_weight_does_not_fly",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_unbalanced_under_weight_does_not_fly.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_unbalanced_under_weight_does_not_fly",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.227,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_balanced_over_weight_does_not_fly",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_balanced_over_weight_does_not_fly.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_balanced_over_weight_does_not_fly",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_single_element_within_weight_flies",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_single_element_within_weight_flies.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_element_within_weight_flies",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_empty_list_flies_and_sum_equal_to_weight_boundary",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_empty_list_flies_and_sum_equal_to_weight_boundary.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_list_flies_and_sum_equal_to_weight_boundary",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "kill",
+      "call_seq": 2,
+      "target_mutant": "solution.x_will_it_fly__mutmut_14",
+      "phase": "targeting",
+      "status": "accepted",
+      "final_name": "test_nested_pair_mismatch_does_not_fly",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_nested_pair_mismatch_does_not_fly.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": true,
+      "final_kills_target": true,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_nested_pair_mismatch_does_not_fly",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": true,
+          "renamed_from": null,
+          "validation_s": 0.519,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "kill",
+      "call_seq": 3,
+      "target_mutant": "solution.x_will_it_fly__mutmut_16",
+      "phase": "targeting",
+      "status": "accepted",
+      "final_name": "test_inner_pair_mismatch_in_even_length_list_does_not_fly",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_inner_pair_mismatch_in_even_length_list_does_not_fly.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": true,
+      "final_kills_target": true,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_inner_pair_mismatch_in_even_length_list_does_not_fly",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": true,
+          "renamed_from": null,
+          "validation_s": 0.528,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "kill",
+      "call_seq": 4,
+      "target_mutant": "solution.x_will_it_fly__mutmut_11",
+      "phase": "targeting",
+      "status": "accepted",
+      "final_name": "test_five_element_palindrome_within_weight_flies",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_five_element_palindrome_within_weight_flies.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": true,
+      "final_kills_target": true,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_five_element_palindrome_within_weight_flies",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": true,
+          "renamed_from": null,
+          "validation_s": 0.454,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "kill",
+      "call_seq": 5,
+      "target_mutant": "solution.x_will_it_fly__mutmut_8",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_odd_length_palindrome_middle_element_flies",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_odd_length_palindrome_middle_element_flies.py",
+      "n_repairs": 1,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": false,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_odd_length_palindrome_middle_element_flies",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.499,
+          "feedback": "Your test passed on the mutant too: `will_it_fly([1, 5, 1], 10)` gives the same result on the original and the mutant. Choose a different input that reaches the changed line and makes its outcome differ."
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_mutant_equivalent_no_distinguishing_input",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.512,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_negative_weight_limit_rejects_empty_list",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_negative_weight_limit_rejects_empty_list.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_negative_weight_limit_rejects_empty_list",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.268,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_single_element_over_weight_does_not_fly",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_single_element_over_weight_does_not_fly.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_element_over_weight_does_not_fly",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.192,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_palindrome_with_zeros_flies",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_with_zeros_flies.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_palindrome_with_zeros_flies",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.196,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_even_length_palindrome_over_weight_does_not_fly",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_even_length_palindrome_over_weight_does_not_fly.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_even_length_palindrome_over_weight_does_not_fly",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.2,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_negative_element_palindrome_within_weight_flies",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_negative_element_palindrome_within_weight_flies.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_negative_element_palindrome_within_weight_flies",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.196,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_negative_sum_within_weight_flies",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_negative_sum_within_weight_flies.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_negative_sum_within_weight_flies",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.264,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_unbalanced_with_zero_weight_limit_does_not_fly",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_unbalanced_with_zero_weight_limit_does_not_fly.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_unbalanced_with_zero_weight_limit_does_not_fly",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_over_weight_check_precedes_palindrome_check",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_over_weight_check_precedes_palindrome_check.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_over_weight_check_precedes_palindrome_check",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.231,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_long_palindrome_sum_exactly_at_limit_flies",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_long_palindrome_sum_exactly_at_limit_flies.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_long_palindrome_sum_exactly_at_limit_flies",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.227,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_mismatch_at_outer_ends_with_large_weight_does_not_fly",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_mismatch_at_outer_ends_with_large_weight_does_not_fly.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_mismatch_at_outer_ends_with_large_weight_does_not_fly",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.202,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_palindrome_sum_one_below_limit_flies",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_sum_one_below_limit_flies.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_palindrome_sum_one_below_limit_flies",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.278,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_palindrome_sum_one_above_limit_does_not_fly",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_sum_one_above_limit_does_not_fly.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_palindrome_sum_one_above_limit_does_not_fly",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_two_element_equal_pair_within_weight_flies",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_two_element_equal_pair_within_weight_flies.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_two_element_equal_pair_within_weight_flies",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_empty_list_with_positive_weight_flies",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_empty_list_with_positive_weight_flies.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_list_with_positive_weight_flies",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_unbalanced_with_negative_elements_does_not_fly",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_unbalanced_with_negative_elements_does_not_fly.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_unbalanced_with_negative_elements_does_not_fly",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_palindrome_with_negative_sum_above_limit_does_not_fly",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_with_negative_sum_above_limit_does_not_fly.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_palindrome_with_negative_sum_above_limit_does_not_fly",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.267,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_unbalanced_list_with_zero_sum_is_rejected_by_palindrome_check",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_unbalanced_list_with_zero_sum_is_rejected_by_palindrome_check.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_unbalanced_list_with_zero_sum_is_rejected_by_palindrome_check",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_single_zero_element_flies_with_zero_limit",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_single_zero_element_flies_with_zero_limit.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_zero_element_flies_with_zero_limit",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_long_unbalanced_list_with_matching_ends_does_not_fly",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_long_unbalanced_list_with_matching_ends_does_not_fly.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_long_unbalanced_list_with_matching_ends_does_not_fly",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 29,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_palindrome_with_large_float_free_weight_flies",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_with_large_float_free_weight_flies.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_palindrome_with_large_float_free_weight_flies",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 30,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_palindrome_sum_equal_to_limit_with_negatives_flies",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_sum_equal_to_limit_with_negatives_flies.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_palindrome_sum_equal_to_limit_with_negatives_flies",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.286,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 31,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_palindrome_of_identical_large_items_over_limit_does_not_fly",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_of_identical_large_items_over_limit_does_not_fly.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_palindrome_of_identical_large_items_over_limit_does_not_fly",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.232,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 32,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_unbalanced_list_rejected_even_when_sum_exceeds_limit",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_unbalanced_list_rejected_even_when_sum_exceeds_limit.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_unbalanced_list_rejected_even_when_sum_exceeds_limit",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 33,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_palindrome_with_single_nonzero_middle_under_limit_flies",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_with_single_nonzero_middle_under_limit_flies.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_palindrome_with_single_nonzero_middle_under_limit_flies",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 34,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_two_element_unequal_pair_with_large_limit_does_not_fly",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_two_element_unequal_pair_with_large_limit_does_not_fly.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_two_element_unequal_pair_with_large_limit_does_not_fly",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 35,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_palindrome_sum_exactly_equal_limit_with_positive_items_flies",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_sum_exactly_equal_limit_with_positive_items_flies.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_palindrome_sum_exactly_equal_limit_with_positive_items_flies",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.272,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 36,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_unbalanced_list_with_matching_sum_limit_does_not_fly",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_unbalanced_list_with_matching_sum_limit_does_not_fly.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_unbalanced_list_with_matching_sum_limit_does_not_fly",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.218,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 37,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_long_palindrome_sum_one_above_limit_does_not_fly",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_long_palindrome_sum_one_above_limit_does_not_fly.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_long_palindrome_sum_one_above_limit_does_not_fly",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.219,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 38,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_single_negative_element_flies_when_limit_is_greater",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_single_negative_element_flies_when_limit_is_greater.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_negative_element_flies_when_limit_is_greater",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 39,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_even_length_mismatch_only_at_last_pair_does_not_fly",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_even_length_mismatch_only_at_last_pair_does_not_fly.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_even_length_mismatch_only_at_last_pair_does_not_fly",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.227,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 40,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_palindrome_sum_negative_limit_exact_flies",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_sum_negative_limit_exact_flies.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_palindrome_sum_negative_limit_exact_flies",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.28,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 41,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_palindrome_with_ten_element_balanced_list_flies",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_with_ten_element_balanced_list_flies.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_palindrome_with_ten_element_balanced_list_flies",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 42,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_unbalanced_even_length_with_equal_middle_pair_does_not_fly",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_unbalanced_even_length_with_equal_middle_pair_does_not_fly.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_unbalanced_even_length_with_equal_middle_pair_does_not_fly",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 43,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_palindrome_with_all_zeros_and_negative_limit_does_not_fly",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_with_all_zeros_and_negative_limit_does_not_fly.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_palindrome_with_all_zeros_and_negative_limit_does_not_fly",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 44,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_single_element_equal_to_limit_flies",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_single_element_equal_to_limit_flies.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_element_equal_to_limit_flies",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 45,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_palindrome_sum_exceeds_limit_by_negative_weight_does_not_fly",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_sum_exceeds_limit_by_negative_weight_does_not_fly.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_palindrome_sum_exceeds_limit_by_negative_weight_does_not_fly",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.293,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 46,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_single_element_equal_to_negative_limit_flies",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_single_element_equal_to_negative_limit_flies.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_element_equal_to_negative_limit_flies",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.23,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 47,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_unbalanced_list_with_sum_below_limit_negative_values_does_not_fly",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_unbalanced_list_with_sum_below_limit_negative_values_does_not_fly.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_unbalanced_list_with_sum_below_limit_negative_values_does_not_fly",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 48,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_palindrome_of_length_four_identical_zeros_flies_with_zero_limit",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_of_length_four_identical_zeros_flies_with_zero_limit.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_palindrome_of_length_four_identical_zeros_flies_with_zero_limit",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 49,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_palindrome_one_element_mismatch_at_second_position_does_not_fly",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_one_element_mismatch_at_second_position_does_not_fly.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_palindrome_one_element_mismatch_at_second_position_does_not_fly",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 50,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_palindrome_sum_equal_limit_with_one_negative_side_flies",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_sum_equal_limit_with_one_negative_side_flies.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_palindrome_sum_equal_limit_with_one_negative_side_flies",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.289,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 51,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_unbalanced_even_list_with_matching_ends_inner_mismatch_does_not_fly",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_unbalanced_even_list_with_matching_ends_inner_mismatch_does_not_fly.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_unbalanced_even_list_with_matching_ends_inner_mismatch_does_not_fly",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 52,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_single_element_far_above_limit_does_not_fly",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_single_element_far_above_limit_does_not_fly.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_element_far_above_limit_does_not_fly",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 53,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_empty_list_with_negative_limit_and_zero_sum_is_rejected",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_empty_list_with_negative_limit_and_zero_sum_is_rejected.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_list_with_negative_limit_and_zero_sum_is_rejected",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 54,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_palindrome_of_zeros_with_positive_limit_flies_even_length",
+      "file": "gen/20261222T100013Z_m6_closed_main_f02c3da8/m2_closed_s3/test_palindrome_of_zeros_with_positive_limit_flies_even_length.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_palindrome_of_zeros_with_positive_limit_flies_even_length",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.23,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261222T100013Z_m6_closed_main_f02c3da8/HumanEval_72__M2__closed__s3",
+  "interrupted_attempts": [],
+  "workspace": "HumanEval_72",
+  "run_id": "20261222T100013Z_m6_closed_main_f02c3da8",
+  "finished_at": "2026-12-22T10:14:27+00:00",
+  "metrics": {
+    "ms": 0.9411764705882353,
+    "n_mutants": 17,
+    "n_killed": 16,
+    "mutmut_status": "ok",
+    "status_counts": {
+      "killed": 16,
+      "survived": 1
+    },
+    "mutant_status": {
+      "solution.x_will_it_fly__mutmut_1": "killed",
+      "solution.x_will_it_fly__mutmut_2": "killed",
+      "solution.x_will_it_fly__mutmut_3": "killed",
+      "solution.x_will_it_fly__mutmut_4": "killed",
+      "solution.x_will_it_fly__mutmut_5": "killed",
+      "solution.x_will_it_fly__mutmut_6": "killed",
+      "solution.x_will_it_fly__mutmut_7": "killed",
+      "solution.x_will_it_fly__mutmut_8": "survived",
+      "solution.x_will_it_fly__mutmut_9": "killed",
+      "solution.x_will_it_fly__mutmut_10": "killed",
+      "solution.x_will_it_fly__mutmut_11": "killed",
+      "solution.x_will_it_fly__mutmut_12": "killed",
+      "solution.x_will_it_fly__mutmut_13": "killed",
+      "solution.x_will_it_fly__mutmut_14": "killed",
+      "solution.x_will_it_fly__mutmut_15": "killed",
+      "solution.x_will_it_fly__mutmut_16": "killed",
+      "solution.x_will_it_fly__mutmut_17": "killed"
+    },
+    "coverage": {
+      "status": "ok",
+      "statements": 10,
+      "covered_statements": 10,
+      "line_coverage": 1.0,
+      "branches": 6,
+      "covered_branches": 6,
+      "branch_coverage": 1.0,
+      "missing_lines": [],
+      "pytest_status": "passed"
+    },
+    "flakiness": {
+      "runs": 3,
+      "run_statuses": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "n_tests": 54,
+      "flaky_tests": [],
+      "n_flaky": 0,
+      "always_failing": [],
+      "n_always_failing": 0
+    },
+    "budget_units": 15,
+    "calls": 15,
+    "live_calls": 14,
+    "cached_calls": 1,
+    "calls_per_phase": {
+      "initial": 1,
+      "targeting": 5,
+      "fallback_more": 9
+    },
+    "input_tokens": 49367,
+    "output_tokens": 9225,
+    "live_input_tokens": 47956,
+    "live_output_tokens": 8556,
+    "tokens_unknown": false,
+    "wall_clock_s": 60.777,
+    "wall_clock_cache_inclusive_s": 63.903,
+    "refused_calls": 0,
+    "refused_by_purpose": {},
+    "truncated_calls": 0,
+    "truncated_by_purpose": {},
+    "validity": {
+      "generated": 54,
+      "first_attempt_valid": 54,
+      "final_valid": 54,
+      "first_attempt_rate": 1.0,
+      "after_repair_rate": 1.0,
+      "repair_calls": 1,
+      "valid_after_repair": 0
+    },
+    "usd": 0.009073600000000001,
+    "usd_calls_without_ledger_entry": 0,
+    "per_killed_mutant": {
+      "n_killed": 16,
+      "calls": 0.9375,
+      "live_calls": 0.875,
+      "tokens": 3662.0,
+      "usd": 0.0005671000000000001
+    },
+    "metrics_wall_clock_s": 2.429
+  }
+}

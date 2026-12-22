@@ -1,0 +1,2282 @@
+{
+  "cut_id": "HumanEval/17",
+  "method": "M1",
+  "cell": "m1_closed_s2",
+  "seed": 2,
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "budget_exhausted",
+  "calls_per_phase": {
+    "initial": 1,
+    "more": 14
+  },
+  "tests": {
+    "generated": 70,
+    "accepted": 70,
+    "accepted_missed_target": 0,
+    "rejected": 0,
+    "kept": 70,
+    "first_attempt_valid": 69,
+    "final_valid": 70,
+    "valid_after_repair": 1,
+    "repair_calls": 1,
+    "renamed": 0,
+    "reject_reasons": {}
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 59952,
+    "output_tokens": 10093,
+    "tokens_unknown": false,
+    "cached_calls": 0,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "refused_calls": 0,
+    "model_latency_s": 47.721,
+    "live_latency_s": 47.721,
+    "cached_latency_s": 0.0,
+    "measured_elapsed_s": 47.904
+  },
+  "timing": {
+    "wall_clock_s": 65.722,
+    "validation_s": 16.458,
+    "mutmut_s": 1.261,
+    "uncached_equivalent_s": 65.722
+  },
+  "suite_dir": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2",
+  "suite_files": [
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_all_quarter_notes.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_all_whole_notes.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_alternating_whole_and_quarter.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_case_sensitive_tokens.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_docstring_example.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_docstring_full_example.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_dot_without_pipe_raises.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_double_space_between_tokens_mixed.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_empty_string.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_empty_token_between_spaces_is_skipped.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_half_note.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_half_note_only_twice_then_empty_spaces.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_half_note_split_into_two_tokens_raises.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_half_note_then_quarter_sum_is_three.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_half_note_token_is_exact_match_only.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_half_note_with_space_before_bar_raises.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_half_note_without_bar_is_whole.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_input_string_not_mutated.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_leading_and_trailing_spaces.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_leading_double_space_only_token.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_leading_space_before_quarter_pipe_not_bar.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_leading_space_before_whole_note.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_long_mixed_sequence_sum.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_lowercase_quarter_token_with_bar_only_raises.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_mixed_all_three_tokens_order.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_mixed_double_spaces_all_types.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_mixed_half_then_whole_sum.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_mixed_quarter_half_whole_order.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_mixed_quarter_then_half_order.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_mixed_sequence.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_mixed_tokens_with_leading_and_trailing_spaces.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_mixed_with_repeated_half_notes.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_multiple_leading_spaces_before_half_note.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_multiple_spaces_between_all_token_types.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_newline_is_not_separator.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_non_space_whitespace_only_string_raises.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_only_spaces_returns_empty.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_pipe_only_inside_longer_string_raises.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_preserves_order.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_quarter_note.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_quarter_note_sum_over_repeats.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_quarter_note_with_trailing_space_then_whole.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_rejects_pipe_after_dot_with_space_separated_bar.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_repeated_spaces_ignored.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_result_is_independent_of_surrounding_spaces.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_result_length_matches_token_count.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_result_sum_of_beats_for_bar.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_returns_distinct_objects_for_equal_inputs.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_returns_empty_for_repeated_spaces_only.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_returns_empty_list_type.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_returns_list_of_ints.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_returns_new_list_each_call.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_returns_one_value_per_note_in_order.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_single_space_input_returns_empty.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_single_token_with_multiple_trailing_spaces.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_space_only_before_quarter_note_not_whole.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_sums_full_bar_of_four_beats.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_tabs_are_not_separators.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_token_with_trailing_pipe_only_is_unknown.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_trailing_space_after_whole_note.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_unknown_token_among_valid_raises.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_unknown_token_raises_key_error.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_uppercase_pipe_token_raises.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_whole_note.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_whole_note_followed_by_pipe_space_raises.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_whole_note_no_bar_then_quarter_order.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_whole_note_pipe_without_space_is_unknown.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_whole_note_returns_int_not_bool.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_whole_note_then_pipe_token_split_by_space.py",
+    "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_zero_length_string_of_only_separators.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 1.238,
+    "n_mutants": 11,
+    "n_killed": 11,
+    "ms": 1.0,
+    "status_counts": {
+      "killed": 11
+    },
+    "mutant_status": {
+      "solution.x_parse_music__mutmut_1": "killed",
+      "solution.x_parse_music__mutmut_2": "killed",
+      "solution.x_parse_music__mutmut_3": "killed",
+      "solution.x_parse_music__mutmut_4": "killed",
+      "solution.x_parse_music__mutmut_5": "killed",
+      "solution.x_parse_music__mutmut_6": "killed",
+      "solution.x_parse_music__mutmut_7": "killed",
+      "solution.x_parse_music__mutmut_8": "killed",
+      "solution.x_parse_music__mutmut_9": "killed",
+      "solution.x_parse_music__mutmut_10": "killed",
+      "solution.x_parse_music__mutmut_11": "killed"
+    }
+  },
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_parse_music_whole_note",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_whole_note.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_whole_note",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.234,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_parse_music_half_note",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_half_note.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_half_note",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_parse_music_quarter_note",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_quarter_note.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_quarter_note",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_parse_music_mixed_sequence",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_mixed_sequence.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_mixed_sequence",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_parse_music_empty_string",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_empty_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_empty_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_repeated_spaces_ignored",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_repeated_spaces_ignored.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_repeated_spaces_ignored",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.269,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_leading_and_trailing_spaces",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_leading_and_trailing_spaces.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_leading_and_trailing_spaces",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_all_whole_notes",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_all_whole_notes.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_all_whole_notes",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_all_quarter_notes",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_all_quarter_notes.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_all_quarter_notes",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_docstring_example",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_docstring_example.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_docstring_example",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_tabs_are_not_separators",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_tabs_are_not_separators.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_tabs_are_not_separators",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.265,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_unknown_token_raises_key_error",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_unknown_token_raises_key_error.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_unknown_token_raises_key_error",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_half_note_without_bar_is_whole",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_half_note_without_bar_is_whole.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_half_note_without_bar_is_whole",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_returns_list_of_ints",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_returns_list_of_ints.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_returns_list_of_ints",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_preserves_order",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_preserves_order.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_preserves_order",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.235,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_newline_is_not_separator",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_newline_is_not_separator.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_newline_is_not_separator",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.29,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_only_spaces_returns_empty",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_only_spaces_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_only_spaces_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_half_note_with_space_before_bar_raises",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_half_note_with_space_before_bar_raises.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_half_note_with_space_before_bar_raises",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_case_sensitive_tokens",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_case_sensitive_tokens.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_case_sensitive_tokens",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.227,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_long_mixed_sequence_sum",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_long_mixed_sequence_sum.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_long_mixed_sequence_sum",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_mixed_all_three_tokens_order",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_mixed_all_three_tokens_order.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_mixed_all_three_tokens_order",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.268,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_single_space_input_returns_empty",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_single_space_input_returns_empty.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_single_space_input_returns_empty",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_token_with_trailing_pipe_only_is_unknown",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_token_with_trailing_pipe_only_is_unknown.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_token_with_trailing_pipe_only_is_unknown",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_dot_without_pipe_raises",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_dot_without_pipe_raises.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_dot_without_pipe_raises",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_returns_new_list_each_call",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_returns_new_list_each_call.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_returns_new_list_each_call",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.22,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_docstring_full_example",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_docstring_full_example.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_docstring_full_example",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.212,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_multiple_spaces_between_all_token_types",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_multiple_spaces_between_all_token_types.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_multiple_spaces_between_all_token_types",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.198,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_whole_note_followed_by_pipe_space_raises",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_whole_note_followed_by_pipe_space_raises.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_whole_note_followed_by_pipe_space_is_separate",
+          "status": "original_failed",
+          "reason": "test_parse_music_whole_note_followed_by_pipe_space_is_separate: KeyError: '|'",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.235,
+          "feedback": "test_parse_music_whole_note_followed_by_pipe_space_is_separate: KeyError: '|'"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_parse_music_whole_note_followed_by_pipe_space_raises",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.265,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 29,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_pipe_only_inside_longer_string_raises",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_pipe_only_inside_longer_string_raises.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_pipe_only_inside_longer_string_raises",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 30,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_returns_empty_list_type",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_returns_empty_list_type.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_returns_empty_list_type",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 31,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_mixed_with_repeated_half_notes",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_mixed_with_repeated_half_notes.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_mixed_with_repeated_half_notes",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.266,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 32,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_alternating_whole_and_quarter",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_alternating_whole_and_quarter.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_alternating_whole_and_quarter",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 33,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_result_sum_of_beats_for_bar",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_result_sum_of_beats_for_bar.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_result_sum_of_beats_for_bar",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 34,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_leading_double_space_only_token",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_leading_double_space_only_token.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_leading_double_space_only_token",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 35,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_lowercase_quarter_token_with_bar_only_raises",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_lowercase_quarter_token_with_bar_only_raises.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_lowercase_quarter_token_with_bar_only_raises",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 36,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_mixed_half_then_whole_sum",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_mixed_half_then_whole_sum.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_mixed_half_then_whole_sum",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.268,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 37,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_single_token_with_multiple_trailing_spaces",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_single_token_with_multiple_trailing_spaces.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_single_token_with_multiple_trailing_spaces",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.23,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 38,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_mixed_quarter_then_half_order",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_mixed_quarter_then_half_order.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_mixed_quarter_then_half_order",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 39,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_whole_note_returns_int_not_bool",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_whole_note_returns_int_not_bool.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_whole_note_returns_int_not_bool",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 40,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_input_string_not_mutated",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_input_string_not_mutated.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_input_string_not_mutated",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 41,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_double_space_between_tokens_mixed",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_double_space_between_tokens_mixed.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_double_space_between_tokens_mixed",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.265,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 42,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_leading_space_before_whole_note",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_leading_space_before_whole_note.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_leading_space_before_whole_note",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 43,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_trailing_space_after_whole_note",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_trailing_space_after_whole_note.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_trailing_space_after_whole_note",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 44,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_half_note_then_quarter_sum_is_three",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_half_note_then_quarter_sum_is_three.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_half_note_then_quarter_sum_is_three",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.219,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 45,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_unknown_token_among_valid_raises",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_unknown_token_among_valid_raises.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_unknown_token_among_valid_raises",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 46,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_mixed_quarter_half_whole_order",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_mixed_quarter_half_whole_order.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_mixed_quarter_half_whole_order",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.241,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 47,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_whole_note_then_pipe_token_split_by_space",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_whole_note_then_pipe_token_split_by_space.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_whole_note_then_pipe_token_split_by_space",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 48,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_multiple_leading_spaces_before_half_note",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_multiple_leading_spaces_before_half_note.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_multiple_leading_spaces_before_half_note",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.207,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 49,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_quarter_note_sum_over_repeats",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_quarter_note_sum_over_repeats.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_quarter_note_sum_over_repeats",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 50,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_returns_distinct_objects_for_equal_inputs",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_returns_distinct_objects_for_equal_inputs.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_returns_distinct_objects_for_equal_inputs",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.231,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 51,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_whole_note_no_bar_then_quarter_order",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_whole_note_no_bar_then_quarter_order.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_whole_note_no_bar_then_quarter_order",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.268,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 52,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_half_note_only_twice_then_empty_spaces",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_half_note_only_twice_then_empty_spaces.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_half_note_only_twice_then_empty_spaces",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 53,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_result_length_matches_token_count",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_result_length_matches_token_count.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_result_length_matches_token_count",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.231,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 54,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_space_only_before_quarter_note_not_whole",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_space_only_before_quarter_note_not_whole.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_space_only_before_quarter_note_not_whole",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 55,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_mixed_double_spaces_all_types",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_mixed_double_spaces_all_types.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_mixed_double_spaces_all_types",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 56,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_empty_token_between_spaces_is_skipped",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_empty_token_between_spaces_is_skipped.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_empty_token_between_spaces_is_skipped",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.283,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 57,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_whole_note_pipe_without_space_is_unknown",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_whole_note_pipe_without_space_is_unknown.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_whole_note_pipe_without_space_is_unknown",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 58,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_returns_one_value_per_note_in_order",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_returns_one_value_per_note_in_order.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_returns_one_value_per_note_in_order",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.23,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 59,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_non_space_whitespace_only_string_raises",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_non_space_whitespace_only_string_raises.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_non_space_whitespace_only_string_raises",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.232,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 60,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_uppercase_pipe_token_raises",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_uppercase_pipe_token_raises.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_uppercase_pipe_token_raises",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.206,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 61,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_leading_space_before_quarter_pipe_not_bar",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_leading_space_before_quarter_pipe_not_bar.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_leading_space_before_quarter_pipe_not_bar",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.267,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 62,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_half_note_split_into_two_tokens_raises",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_half_note_split_into_two_tokens_raises.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_half_note_split_into_two_tokens_raises",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.219,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 63,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_returns_empty_for_repeated_spaces_only",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_returns_empty_for_repeated_spaces_only.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_returns_empty_for_repeated_spaces_only",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 64,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_quarter_note_with_trailing_space_then_whole",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_quarter_note_with_trailing_space_then_whole.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_quarter_note_with_trailing_space_then_whole",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.218,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 65,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_mixed_tokens_with_leading_and_trailing_spaces",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_mixed_tokens_with_leading_and_trailing_spaces.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_mixed_tokens_with_leading_and_trailing_spaces",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.227,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 66,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_zero_length_string_of_only_separators",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_zero_length_string_of_only_separators.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_zero_length_string_of_only_separators",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.272,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 67,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_sums_full_bar_of_four_beats",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_sums_full_bar_of_four_beats.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_sums_full_bar_of_four_beats",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 68,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_rejects_pipe_after_dot_with_space_separated_bar",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_rejects_pipe_after_dot_with_space_separated_bar.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_rejects_pipe_after_dot_with_space_separated_bar",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 69,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_half_note_token_is_exact_match_only",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_half_note_token_is_exact_match_only.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_half_note_token_is_exact_match_only",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 70,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_parse_music_result_is_independent_of_surrounding_spaces",
+      "file": "gen/20261218T105949Z_m6_closed_main_0be0da14/m1_closed_s2/test_parse_music_result_is_independent_of_surrounding_spaces.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_parse_music_result_is_independent_of_surrounding_spaces",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261218T105949Z_m6_closed_main_0be0da14/HumanEval_17__M1__closed__s2",
+  "interrupted_attempts": [],
+  "workspace": "HumanEval_17",
+  "run_id": "20261218T105949Z_m6_closed_main_0be0da14",
+  "finished_at": "2026-12-18T13:19:44+00:00",
+  "metrics": {
+    "ms": 1.0,
+    "n_mutants": 11,
+    "n_killed": 11,
+    "mutmut_status": "ok",
+    "status_counts": {
+      "killed": 11
+    },
+    "mutant_status": {
+      "solution.x_parse_music__mutmut_1": "killed",
+      "solution.x_parse_music__mutmut_2": "killed",
+      "solution.x_parse_music__mutmut_3": "killed",
+      "solution.x_parse_music__mutmut_4": "killed",
+      "solution.x_parse_music__mutmut_5": "killed",
+      "solution.x_parse_music__mutmut_6": "killed",
+      "solution.x_parse_music__mutmut_7": "killed",
+      "solution.x_parse_music__mutmut_8": "killed",
+      "solution.x_parse_music__mutmut_9": "killed",
+      "solution.x_parse_music__mutmut_10": "killed",
+      "solution.x_parse_music__mutmut_11": "killed"
+    },
+    "coverage": {
+      "status": "ok",
+      "statements": 4,
+      "covered_statements": 4,
+      "line_coverage": 1.0,
+      "branches": 0,
+      "covered_branches": 0,
+      "branch_coverage": null,
+      "missing_lines": [],
+      "pytest_status": "passed"
+    },
+    "flakiness": {
+      "runs": 3,
+      "run_statuses": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "n_tests": 70,
+      "flaky_tests": [],
+      "n_flaky": 0,
+      "always_failing": [],
+      "n_always_failing": 0
+    },
+    "budget_units": 15,
+    "calls": 15,
+    "live_calls": 15,
+    "cached_calls": 0,
+    "calls_per_phase": {
+      "initial": 1,
+      "more": 14
+    },
+    "input_tokens": 59952,
+    "output_tokens": 10093,
+    "live_input_tokens": 59952,
+    "live_output_tokens": 10093,
+    "tokens_unknown": false,
+    "wall_clock_s": 65.722,
+    "wall_clock_cache_inclusive_s": 65.722,
+    "refused_calls": 0,
+    "refused_by_purpose": {},
+    "truncated_calls": 0,
+    "truncated_by_purpose": {},
+    "validity": {
+      "generated": 70,
+      "first_attempt_valid": 69,
+      "final_valid": 70,
+      "first_attempt_rate": 0.9857142857142858,
+      "after_repair_rate": 1.0,
+      "repair_calls": 1,
+      "valid_after_repair": 1
+    },
+    "usd": 0.011041700000000002,
+    "usd_calls_without_ledger_entry": 0,
+    "per_killed_mutant": {
+      "n_killed": 11,
+      "calls": 1.3636363636363635,
+      "live_calls": 1.3636363636363635,
+      "tokens": 6367.727272727273,
+      "usd": 0.0010037909090909092
+    },
+    "metrics_wall_clock_s": 2.472
+  }
+}
