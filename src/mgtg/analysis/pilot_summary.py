@@ -69,15 +69,33 @@ def finalize_seq(cell: dict, calls: list[dict]) -> dict[int, int]:
     return last
 
 
+def budget_units(calls: list[dict]) -> dict[int, int]:
+    """call_seq -> budget units used once that request is complete. A format repair is a second request (attempt 2)
+    under the same call_seq and costs its own unit (D1), so units can run ahead of call_seq."""
+    attempts: dict[int, int] = {}
+    for c in calls:
+        seq = (c.get("context") or {}).get("call_seq")
+        if seq is not None:
+            attempts[seq] = max(attempts.get(seq, 1), c.get("attempt") or 1)
+    out, total = {}, 0
+    for seq in sorted(attempts):
+        total += attempts[seq]
+        out[seq] = total
+    return out
+
+
 def suite_states(cell: dict, calls: list[dict]) -> list[dict[str, Any]]:
-    """Suite after every budget unit 1..calls_used: kept tests whose last attempt has call_seq <= that unit."""
-    fin = finalize_seq(cell, calls)
-    kept = sorted((fin[t["seq"]], t["final_name"]) for t in cell["test_records"] if t.get("final_name"))
+    """Suite after every budget unit 1..calls_used: kept tests whose last request was complete by that unit."""
+    fin, unit = finalize_seq(cell, calls), budget_units(calls)
+    kept = sorted((unit.get(fin[t["seq"]], fin[t["seq"]]), t["final_name"])
+                  for t in cell["test_records"] if t.get("final_name"))
     phase_of = {}
     for c in calls:
         ctx = c.get("context") or {}
-        if ctx.get("call_seq") is not None:
-            phase_of.setdefault(ctx["call_seq"], ctx.get("phase"))
+        seq = ctx.get("call_seq")
+        if seq is not None:
+            for u in range(unit.get(seq - 1, 0) + 1, unit[seq] + 1):
+                phase_of.setdefault(u, ctx.get("phase"))
     out = []
     for u in range(1, cell["budget"]["calls_used"] + 1):
         names = tuple(n for s, n in kept if s <= u)

@@ -420,6 +420,17 @@ def test_ms_curve_rebuilds_per_call_suites_and_carries_forward(base):
     assert posthoc.ms_curve(cell, calls, files, ws, cfg, mutmut=mm)["check"] == "MISMATCH"
 
 
+def test_format_repair_uses_its_own_budget_unit(base):
+    """Call 2 needs a format repair (attempt 2, same call_seq), so calls 3 and 4 end at units 4 and 5."""
+    ws = base / "workspaces" / "humaneval" / "HumanEval_0"
+    cell, calls = _posthoc_cell(ws)
+    calls.insert(2, {"attempt": 2, "context": {"call_seq": 2, "phase": "targeting"}})
+    cell["budget"]["calls_used"] = 5
+    states = posthoc.suite_states(cell, calls)
+    assert [s["tests"] for s in states] == [("ta",), ("ta",), ("ta",), ("ta", "tb"), ("ta", "tb", "tc")]
+    assert [s["phase"] for s in states] == ["initial"] + ["targeting"] * 4
+
+
 def test_ms_curve_empty_first_suite_and_missing_file(base):
     cfg = load_config(base / "config.yaml")
     ws = base / "workspaces" / "humaneval" / "HumanEval_0"
@@ -440,7 +451,6 @@ def test_posthoc_run_writes_files_skips_done_and_main(base, monkeypatch):
     out = base / "results" / "experiment" / "ph"
     (out / "cells").mkdir(parents=True)
     (out / "cells" / "HumanEval_0__M2__open__s1.json").write_text(json.dumps(cell))
-    (out / "cells" / "HumanEval_0__M0.json").write_text(json.dumps({"method": "M0"}))
     (base / "logs" / "ph").mkdir(parents=True)
     (base / "logs" / "ph" / "llm_calls.jsonl").write_text("".join(json.dumps(c) + "\n" for c in calls))
     mm = _fake_mutmut({"ta": {"m1"}, "tb": {"m2"}, "tc": {"m3"}})
@@ -451,6 +461,50 @@ def test_posthoc_run_writes_files_skips_done_and_main(base, monkeypatch):
     monkeypatch.setattr(posthoc, "run", lambda *a, **k: rows)
     assert posthoc.main(["--config", str(base / "config.yaml"), "--run-name", "ph"]) == 0
     assert posthoc.main(["--config", str(base / "config.yaml"), "--run-name", "none"]) == 1
+
+
+def test_final_check_reports_mismatch_outcome_changes_and_missing_result():
+    mapping = {"killed": "killed", "timeout": "killed", "survived": "survived"}
+    cell = {"final": {"ms": 0.5, "mutant_status": {"a": "killed", "b": "survived"}}}
+
+    def scored(a, b, ms):
+        return {"mutmut_status": "ok", "ms": ms, "mutant_status": {"a": a, "b": b}}
+
+    same = posthoc.final_check(cell, scored("timeout", "survived", 0.5), mapping)      # timeout counts as killed (D7)
+    assert same["check"] == "ok" and same["n_outcome_changes"] == 0
+    swapped = posthoc.final_check(cell, scored("survived", "killed", 0.5), mapping)
+    assert swapped["check"] == "ok" and [c["mutant"] for c in swapped["outcome_changes"]] == ["a", "b"]
+    diff = posthoc.final_check(cell, scored("killed", "killed", 1.0), mapping)
+    assert diff["check"] == "MISMATCH" and diff["outcome_changes"][0]["mutant"] == "b"
+    none = posthoc.final_check(cell, {"mutmut_status": "timeout", "ms": None}, mapping)
+    assert none["check"] == "NOT_EVALUATED" and none["n_outcome_changes"] == 0
+
+
+def test_posthoc_covers_m0_excludes_cuts_and_lists_mismatches(base, capsys, monkeypatch):
+    out = base / "results" / "experiment" / "ph"
+    (out / "cells").mkdir(parents=True)
+    cfg = load_config(base / "config.yaml")
+    ws = base / "workspaces" / "humaneval" / "HumanEval_0"
+    final = pilot.run_m0_cell(ws, cfg)[0]["final"]
+    cell = {"method": "M0", "cut_id": "HumanEval/0", "workspace": ws.name, "cell": "m0", "final": final}
+    path = out / "cells" / "HumanEval_0__M0.json"
+    path.write_text(json.dumps(cell))
+    (out / "cells" / "HumanEval_9__M0.json").write_text(json.dumps({**cell, "workspace": "HumanEval_9"}))  # no workspace
+    before = path.read_text()
+    argv = ["--config", str(base / "config.yaml"), "--run-name", "ph", "--exclude-cuts"]
+    assert posthoc.main([*argv, "HumanEval/9", "--mutmut-max-children", "2"]) == 0
+    text = capsys.readouterr().out
+    assert "HumanEval_0__M0: ok" in text and "MISMATCH list (0):\n  none" in text and "HumanEval_9__" not in text
+    saved = json.loads((out / "posthoc" / "HumanEval_0__M0.json").read_text())
+    assert saved["final_reeval"]["mutant_status"] == final["mutant_status"] and saved["max_children"] == 2
+    assert not (out / "posthoc" / "HumanEval_9__M0.json").exists()
+    assert path.read_text() == before                                                  # cell files never change
+
+    path.write_text(json.dumps({**cell, "final": {**final, "ms": final["ms"] / 2}}))
+    assert posthoc.main([*argv, "9", "--force"]) == 0
+    assert "MISMATCH list (1):\n  HumanEval_0__M0: MISMATCH stored=" in capsys.readouterr().out
+    monkeypatch.setattr(posthoc, "run", lambda *a, **k: pytest.fail("must not run"))
+    assert posthoc.main([*argv, "HumanEval_77"]) == 1                                  # a typo is refused
 
 
 def test_evaluate_suite_runs_real_mutmut_on_copied_files(base):

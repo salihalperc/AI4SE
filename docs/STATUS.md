@@ -294,7 +294,8 @@ Fixed after closed_main finished, before any of its results were analysed, and b
 - **Metrics.** Primary: final MS (D30). Secondary: AUC of MS-vs-calls (D30), outside both families. E per D8, computed
   after the D35 re-evaluation, so from the re-evaluated statuses.
 
-Implementation details, fixed here so that they are not chosen after seeing results (proposed by the coding agent):
+Implementation details, fixed here so that they are not chosen after seeing results (proposed by the coding agent,
+accepted by the user on 2026-12-22 before the post-hoc run):
 - Bootstrap: CUTs (pairs) resampled with replacement, 10,000 resamples, percentile interval, seed 20261222.
 - Rank-biserial r = (W+ - W-) / (W+ + W-) on the same Pratt ranks as the test (zero differences are ranked, then their
   ranks are dropped). Positive r means M2 > M1 (RQ1) or closed > open (RQ3).
@@ -305,6 +306,22 @@ reasons, calls used, mutmut timeout counts and spend, but no MS value. The stop 
 outcomes: 64 of the 192 M2 cells of S64 stopped with `no_survivors`, so they killed every mutant. No M1 vs M2
 comparison was computed. The runner's console log prints each cell's MS while it runs. The per-cell HumanEval_39
 figures in "D35-D36" were also known.
+
+## Post-hoc command extended for D35 (2026-12-22)
+
+`python -m mgtg.experiment.posthoc` now covers D30 and D35 in one run (not yet run on closed_main):
+- M0 cells are included (final suite only; before, only M1/M2 cells were evaluated).
+- Every cell gets a `check`: `ok`, `MISMATCH` or `NOT_EVALUATED` (mutmut gave no MS). It is printed per cell, and all
+  cells that are not `ok` are listed at the end. Mutants whose killed/survived outcome changed are listed too, also when
+  the MS is equal.
+- The re-evaluated per-mutant statuses are saved (`final_reeval`); E (D8) is computed from them.
+- New options `--exclude-cuts` (needed for HumanEval_39, D36) and `--mutmut-max-children`. Files are written atomically,
+  a lock refuses a second run, and the same command resumes after a stop.
+- **Bug fixed before any post-hoc run on closed_main:** `pilot_summary.suite_states` read `call_seq` as the budget
+  unit. A format repair costs one unit but shares its call's `call_seq`, so after a format repair the rebuilt suites
+  got later tests too early. This would have changed the MS-vs-calls curve and the AUC, not the final MS. It affects 45
+  of the 384 S64 M1/M2 cells. `budget_units` now maps `call_seq` to units. Check against the suite sizes the run logged
+  (final, each M2 round, end of targeting): 59 of 1083 differed before the fix, 0 after.
 
 ## M5 — closed-model (Haiku) pilot results (2026-12-18)
 
@@ -945,6 +962,8 @@ Later decisions (D18-D34) are recorded in the M5 sections above, with their reas
 - (closed 2026-12-18) Refusal handling: decided as D32 (like D24 truncation).
 - (closed 2026-12-18) Spend cap for the main closed-model run: D33, $3.50 at first, raised the same day to $4.00.
 - (closed 2026-12-18) M6 subject sets: D34; selection committed before any run.
+- M8: `validation.sandbox_cpu_margin_s` in config.yaml is never read (`sandbox.py` uses its own default, also 5 s).
+  Either wire it or remove it.
 - D27 with zero survivors: M2 stops without the fallback (interpretation, to confirm).
 - (closed 2026-12-22) HumanEval_39: excluded from the closed-model analysis (D36); no N or timeout change.
 - M7: re-evaluate every final suite on a quiet machine (D35); list the kept HumanEval_39 cells and the reason
