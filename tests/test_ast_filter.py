@@ -127,3 +127,16 @@ def test_non_main_if_at_top_level_is_rejected():
 def test_alias_shadowing_blocked_name_is_rejected():
     code = "from math import floor as eval\n\ndef test_x():\n    pass\n"
     assert not check_code(code, POLICY).ok
+
+
+# Known gap (M8, docs/SDD.md section 6.4): an allowed stdlib module exposes `sys` as an attribute, and
+# `sys.modules` gives every loaded module. strict=True: these tests fail as soon as the filter closes the gap, so
+# the marker (and the threat model) must then be updated.
+@pytest.mark.xfail(strict=True, reason="known gap: modules reachable as attributes of allowed modules")
+@pytest.mark.parametrize("module, expr", [
+    ("typing", "typing.sys.modules['os'].remove('x')"),
+    ("fractions", "fractions.sys.modules['subprocess'].run(['ls'])"),
+    ("re", "re.enum.sys.modules['socket'].socket()"),
+])
+def test_modules_reached_through_attributes_are_rejected(module, expr):
+    assert not check_code(f"import {module}\n\ndef test_x():\n    {expr}\n", POLICY).ok

@@ -8,7 +8,7 @@ Final deliverables: working code, experiment results, an IEEE conference paper, 
 - RQ1: Does mutation feedback (M2) raise the mutation score over the LLM-only baseline (M1) under the same budget?
 - RQ2: What share of generated tests is valid, and how much does the repair step raise it?
 - RQ3: How do the open and the closed model differ in mutation score and cost per killed mutant?
-- RQ4: Do HumanEval results carry over to real-world modules?
+- RQ4: Do HumanEval results carry over to real-world modules? (dropped, D38: future work)
 
 ## Methods compared on the same code under test (CUT)
 - M0: human-written tests (HumanEval `check()` converted to pytest; existing tests of real modules).
@@ -21,11 +21,11 @@ Final deliverables: working code, experiment results, an IEEE conference paper, 
   4. validate: parses, passes AST safety filter, passes on original, fails on targeted mutant
   5. on failure: feed the error back, retry at most r times
   6. add accepted tests, repeat from 2 until no survivors or budget B exhausted
-- M3 (optional, HumanEval only): Pynguin.
+- M3 (optional, HumanEval only): Pynguin. (dropped, D38: future work)
 
 ## Fixed experimental rules
-Decisions D1-D37 (D1-D14 2026-11-11, D15-D22 2026-12-03, D23-D25 2026-12-11, D26-D28 2026-12-12, D29-D30
-2026-12-16, D31-D34 2026-12-18, D35-D37 2026-12-22) override the midterm report where they differ; reasons are in
+Decisions D1-D38 (D1-D14 2026-11-11, D15-D22 2026-12-03, D23-D25 2026-12-11, D26-D28 2026-12-12, D29-D30
+2026-12-16, D31-D34 2026-12-18, D35-D38 2026-12-22) override the midterm report where they differ; reasons are in
 `docs/STATUS.md` ("Decisions and deviations from the midterm report"). All values live in config.yaml.
 - D1: Same budget B of LLM calls per CUT for M1 and M2, and **every call counts, including repair calls**.
   B = 15, k = 2, r = 1.
@@ -114,6 +114,10 @@ Decisions D1-D37 (D1-D14 2026-11-11, D15-D22 2026-12-03, D23-D25 2026-12-11, D26
   - Primary metric final MS (D30); secondary AUC of MS-vs-calls (outside both families); E per D8, computed after
     the D35 re-evaluation.
   - Implementation details (bootstrap settings, Pratt ranks in the effect size, undefined MS) are in STATUS.md, "D37".
+- D38 (2026-12-22): scope cut for the deadline (Saturday 2026-12-26). The real-world modules of M9 (RQ4) and Pynguin
+  (M3) are dropped and reported as future work. The live demo replays a recorded run step by step, offline (M9-lite,
+  Thursday 2026-12-24). Until the open-model runs (open_main, seeds 1-3) are finished: no change under `src/` or to
+  `config.yaml`, and no Ollama use outside those runs.
 - Paid runs: `spending.max_cost_usd` is a hard cap per output dir (all invocations). Every paid request is written
   as `pending` to `<out>/spend.jsonl` before it is sent and `completed`/`failed` after; unfinished requests count
   at their worst case. The pilot needs `--i-approve-paid-call` and prints the estimate first.
@@ -125,7 +129,7 @@ Decisions D1-D37 (D1-D14 2026-11-11, D15-D22 2026-12-03, D23-D25 2026-12-11, D26
   every method (including M0), computed **only at analysis time** over all final runs. Report MS with and
   without them.
 - D9: Calls and tokens per killed mutant for both models; dollar cost only for the closed model.
-- D10: Real-world CUT unit = function; selection rule decided in M9.
+- D10: Real-world CUT unit = function; selection rule decided in M9. (not used, D38)
 - D11: AST filter = import allowlist (pytest, solution, math, re, itertools, functools, collections,
   string, typing, decimal, fractions) + block dunder access, getattr with dunder strings, open, eval, exec,
   compile, __import__. The sandbox remains the real security boundary.
