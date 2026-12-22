@@ -24,8 +24,8 @@ Final deliverables: working code, experiment results, an IEEE conference paper, 
 - M3 (optional, HumanEval only): Pynguin.
 
 ## Fixed experimental rules
-Decisions D1-D34 and D36 (D1-D14 2026-11-11, D15-D22 2026-12-03, D23-D25 2026-12-11, D26-D28 2026-12-12, D29-D30
-2026-12-16, D31-D34 2026-12-18, D36 2026-12-22; D35 not yet recorded) override the midterm report where they differ; reasons are in
+Decisions D1-D36 (D1-D14 2026-11-11, D15-D22 2026-12-03, D23-D25 2026-12-11, D26-D28 2026-12-12, D29-D30
+2026-12-16, D31-D34 2026-12-18, D35-D36 2026-12-22) override the midterm report where they differ; reasons are in
 `docs/STATUS.md` ("Decisions and deviations from the midterm report"). All values live in config.yaml.
 - D1: Same budget B of LLM calls per CUT for M1 and M2, and **every call counts, including repair calls**.
   B = 15, k = 2, r = 1.
@@ -93,12 +93,16 @@ Decisions D1-D34 and D36 (D1-D14 2026-11-11, D15-D22 2026-12-03, D23-D25 2026-12
   S20 = 20 CUTs drawn from S65 with random.Random(20261218).sample, x seeds 1,2,3 x {M1, M2}. M0 for all of S65.
   Selection in `results/experiment/selection.json` (committed before any run). RQ1 on S65 (closed) and S20 (open);
   RQ3 paired on S20.
-- D36 (2026-12-22): runner options `--exclude-cuts <ids...>` (those CUTs are not planned, created or counted as done)
-  and `--mutmut-max-children N` (overrides `mutation.max_children` for that invocation only). Defaults are unchanged,
-  and with default options the cells are identical to the old code (verified). Both options are recorded per
-  invocation in manifest.json. HumanEval_39 (prime_fib, memory blowup in the final mutmut run of M1 s3) runs
-  separately with N. D35 (M7 re-evaluation) re-evaluates ALL HumanEval_39 cells, every seed and method, with the same
-  N. N is TBD (STATUS.md open items).
+- D35 (2026-12-22): in M7, every final suite of every cell is re-evaluated with mutmut on a quiet machine. Any MS
+  mismatch with the stored value is reported as a deviation, and the re-evaluated value is used.
+- D36 (2026-12-22): HumanEval_39 is excluded from the closed-model main analysis for ALL methods and seeds
+  (S65 -> S64). Its mutation analysis cannot complete within the machine's resources: one hanging mutant grows to
+  tens of GB within mutmut's per-mutant timeout. The exclusion rests on infrastructure, not on any MS value. Its
+  existing cell files are kept and listed in the report with the reason (memory-pressure artefacts: false kill of
+  mutant 25, segfault of mutant 35). It is not in S20, so the open model and RQ3 stay on S20. Runner options
+  `--exclude-cuts <ids...>` (those CUTs are not planned, created or counted as done) and `--mutmut-max-children N`
+  (this invocation only) stay, defaults unchanged, recorded per invocation in manifest.json. There is no
+  `--mutmut-timeout`.
 - Paid runs: `spending.max_cost_usd` is a hard cap per output dir (all invocations). Every paid request is written
   as `pending` to `<out>/spend.jsonl` before it is sent and `completed`/`failed` after; unfinished requests count
   at their worst case. The pilot needs `--i-approve-paid-call` and prints the estimate first.
