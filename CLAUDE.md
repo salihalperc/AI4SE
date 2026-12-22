@@ -24,8 +24,8 @@ Final deliverables: working code, experiment results, an IEEE conference paper, 
 - M3 (optional, HumanEval only): Pynguin.
 
 ## Fixed experimental rules
-Decisions D1-D34 (D1-D14 2026-11-11, D15-D22 2026-12-03, D23-D25 2026-12-11, D26-D28 2026-12-12, D29-D30
-2026-12-16, D31-D34 2026-12-18) override the midterm report where they differ; reasons are in
+Decisions D1-D34 and D36 (D1-D14 2026-11-11, D15-D22 2026-12-03, D23-D25 2026-12-11, D26-D28 2026-12-12, D29-D30
+2026-12-16, D31-D34 2026-12-18, D36 2026-12-22; D35 not yet recorded) override the midterm report where they differ; reasons are in
 `docs/STATUS.md` ("Decisions and deviations from the midterm report"). All values live in config.yaml.
 - D1: Same budget B of LLM calls per CUT for M1 and M2, and **every call counts, including repair calls**.
   B = 15, k = 2, r = 1.
@@ -93,6 +93,12 @@ Decisions D1-D34 (D1-D14 2026-11-11, D15-D22 2026-12-03, D23-D25 2026-12-11, D26
   S20 = 20 CUTs drawn from S65 with random.Random(20261218).sample, x seeds 1,2,3 x {M1, M2}. M0 for all of S65.
   Selection in `results/experiment/selection.json` (committed before any run). RQ1 on S65 (closed) and S20 (open);
   RQ3 paired on S20.
+- D36 (2026-12-22): runner options `--exclude-cuts <ids...>` (those CUTs are not planned, created or counted as done)
+  and `--mutmut-max-children N` (overrides `mutation.max_children` for that invocation only). Defaults are unchanged,
+  and with default options the cells are identical to the old code (verified). Both options are recorded per
+  invocation in manifest.json. HumanEval_39 (prime_fib, memory blowup in the final mutmut run of M1 s3) runs
+  separately with N. D35 (M7 re-evaluation) re-evaluates ALL HumanEval_39 cells, every seed and method, with the same
+  N. N is TBD (STATUS.md open items).
 - Paid runs: `spending.max_cost_usd` is a hard cap per output dir (all invocations). Every paid request is written
   as `pending` to `<out>/spend.jsonl` before it is sent and `completed`/`failed` after; unfinished requests count
   at their worst case. The pilot needs `--i-approve-paid-call` and prints the estimate first.

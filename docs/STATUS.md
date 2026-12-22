@@ -1,7 +1,9 @@
 # Project Status
 
-Last updated: 2026-12-18 (D33 cap raised to $4.00; D31-D34 decided; D34 selection committed before any run (e105857); M6 experiment
-runner done, Ollama smoke run passed; no main run started; see "M6 — experiment runner and metrics").
+Last updated: 2026-12-22 (closed_main stopped at 345/455 cells by a memory blowup in HumanEval_39 M1 s3; D36 runner
+options `--exclude-cuts` / `--mutmut-max-children` added; N for HumanEval_39 open; see "D36").
+Before: 2026-12-18 (D33 cap raised to $4.00; D31-D34 decided; D34 selection committed before any run (e105857); M6
+experiment runner done, Ollama smoke run passed).
 
 ## Milestones
 
@@ -193,7 +195,54 @@ calls assumed to use the full 4096 cap, +18,432 output tokens): $0.0194 per unit
 $16.31. The adjusted estimate exceeded the first D33 cap of $3.50, so the cap was raised to **$4.00** (D33 update).
 The adjusted estimate is now below the cap, and the ledger still stops the run cleanly if spending reaches it.
 
-## Decisions D31-D34 (2026-12-18)
+## D36 — runner options for the HumanEval_39 memory blowup (2026-12-22)
+
+**What happened.** The main closed-model run (`results/experiment/closed_main`) was stopped twice by your swap
+watchdog during the final mutmut run of HumanEval_39 M1 s3 (swap at 8.1 GB, then 13.3 GB with all other apps closed;
+your figures, not from a results file). 345 of 455 cells are done; HumanEval_39 s3 (M1, M2) and 108 other cells remain.
+
+**Decision D36.** Two runner options, defaults unchanged, both recorded per invocation in `manifest.json`
+(`exclude_cuts`, `mutmut_max_children`, and the effective `mutation.max_children`):
+- `--exclude-cuts <ids...>`: skip these CUTs of the subject set. Their cells are not planned, not created and not
+  counted as done. An id outside the set is refused (exit 5), so a typo cannot skip or run the wrong CUT.
+- `--mutmut-max-children N`: replaces `mutation.max_children` for this invocation only. It applies to every mutmut
+  run of the invocation: M0, each M2 round, and each final score.
+- HumanEval_39 runs separately with `--mutmut-max-children N`. D35 (M7 re-evaluation) re-evaluates **all**
+  HumanEval_39 cells, every seed and method, with the same N, so all seeds are measured under the same conditions.
+  N: **TBD** (open item below). D35 itself is not yet recorded in this file.
+
+**Default options give the same cells as before (verified 2026-12-22).** The runner CLI ran twice with default
+options, once on `HEAD` bb0a615 (git worktree) and once on the D36 code. Setup: fake LLM, 2 CUTs × seeds 1, 2 ×
+M0/M1/M2, real mutmut, so 10 cells. The cell files were compared after removing timestamps, durations, run ids and
+temp paths: they are identical. HEAD against itself also gives identical files, so the comparison is deterministic.
+The manifests differ only in the three new keys. In code: without the options, `with_max_children` returns the same
+config object, and `resolve_tasks` gives the same list as before.
+
+**Why HumanEval_39 M1 s3 runs out of memory** (from saved files; mutmut 3.8.1 source):
+- mutmut gives each mutant a CPU limit of `ceil((est + 1) × 15 × 2)` s and a wall timeout of half that, where
+  `est` is the measured duration of the tests that cover the mutant. Every test covers `prime_fib`, so `est` is the
+  duration of the whole suite.
+- The s3 suite has two `prime_fib(12)` tests: 9.9 s and 8.8 s validation time, from calls ≥ 9. That gives
+  est ≈ 18 s, so each mutant that hangs may run about 285 s.
+- s1 has one such test (8.6 s): final mutmut run 180 s. s2 has two (8.7 + 8.7 s): 487 s, 8 timeouts and
+  1 segfault. M0 and M2 s1/s2 have none: 19-22 s.
+- Running for that long, each hanging mutant keeps allocating. With the default `max_children` (mutmut uses
+  `os.cpu_count()` = 8), up to 8 of them run at the same time.
+- Which mutants time out depends on the run conditions: M1 s1 timed out on 6, M1 s2 on 9 (other suites). Hence
+  the same N for all HumanEval_39 cells (D35).
+
+**Interrupted attempts of HumanEval_39 M1 s3** (checked 2026-12-22):
+- Attempt `20261222T064607Z_..._d2a7ac14`: 15 live calls, all with `completed` ledger lines. Its partial suite was
+  moved to `workspaces/humaneval/HumanEval_39/gen/_interrupted/` by attempt 2.
+- Attempt `20261222T085501Z_..._aad46e59`: all 15 calls replayed from the cache (no spend). Its partial suite
+  `gen/20261222T085501Z_..._aad46e59/m1_closed_s3` is still in place; the next attempt moves it aside
+  (`unfinished_attempts` / `set_aside_partial`).
+- Neither attempt has a `finished` line, and no cell file exists, so the next run re-runs the cell. Its 15 calls
+  replay from the cache, with no paid request.
+- The ledger has one open `pending` line, from 2026-12-18 (run `..._0be0da14`, worst case $0.0028). It is not from
+  these attempts; it counts at its worst case, as designed.
+
+
 
 | ID | Decision | Reason |
 |---|---|---|
@@ -851,6 +900,12 @@ Later decisions (D18-D34) are recorded in the M5 sections above, with their reas
 - (closed 2026-12-18) Spend cap for the main closed-model run: D33, $3.50 at first, raised the same day to $4.00.
 - (closed 2026-12-18) M6 subject sets: D34; selection committed before any run.
 - D27 with zero survivors: M2 stops without the fallback (interpretation, to confirm).
+- D36: N for HumanEval_39 (`--mutmut-max-children`) is TBD. Conflict: the s3 final mutmut run must finish within
+  `timeouts_s.mutmut_run` = 900 s. It takes about 40 s plus ceil(T / N) × 285 s, where T = 6-9 hanging mutants were
+  seen. So N <= 4 exceeds 900 s, and the cell would be written with `ms = null` and counted as done. N >= 5 runs
+  5/8 of the processes that filled swap. Options: raise the mutmut timeout for these runs, or measure peak memory
+  per child first.
+- D35 (M7 re-evaluation): referenced in D36, not yet recorded here.
 - The Anthropic smoke call (1 call, approved) is still pending until `.env` is ready.
 
 - Ceiling effect already visible in the pilot: most of the 5 pilot CUTs have MS(M0) = 1 (see

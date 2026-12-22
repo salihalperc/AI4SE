@@ -8,6 +8,10 @@
 Subjects: `--subjects S65|S20` (default: the set the selection assigns to the model, D34: closed S65, open S20).
 `--tasks` narrows the run to some CUTs of that set (e.g. a smoke run); a CUT outside the set is refused.
 `--methods` (default M0 M1 M2). M0 does not depend on the model or seed: one cell per CUT, run once.
+D36: `--exclude-cuts` drops CUTs of the set from this invocation (their cells are not planned, not created and not
+reported as done; a CUT outside the set is refused). `--mutmut-max-children N` overrides `mutation.max_children`
+for this invocation only (every mutmut run: M0, M2 rounds, final scores). Both are recorded in the manifest entry.
+Without them the run is the same as before D36.
 
 Reuse, not duplication: every M1/M2 cell goes through `generators.pilot.run_tracked_gen_cell` (the M5 generator,
 validation, response cache, spend ledger with its pending/completed lines, attempt log, resume and
@@ -82,16 +86,37 @@ def plan_cells(tasks: list[str], seeds: list[int], methods: list[str], which: st
     return out
 
 
-def resolve_tasks(selection: dict, which: str, subjects: str | None, tasks: list[str] | None) -> tuple[str, list[str]]:
+def _ws_name(task: str) -> str:
+    """"HumanEval_39", "HumanEval/39" or "39" -> "HumanEval_39"."""
+    return task if task.startswith("HumanEval_") else "HumanEval_" + task.rsplit("/", 1)[-1]
+
+
+def resolve_tasks(selection: dict, which: str, subjects: str | None, tasks: list[str] | None,
+                  exclude: list[str] | None = None) -> tuple[str, list[str]]:
+    """The CUTs of this invocation: the subject set (or `tasks` from it), minus `exclude` (D36). An id in `tasks` or
+    `exclude` that is not in the set is refused, so a typo cannot silently run or skip the wrong CUT."""
     name = subjects or selection["use"][which]
     members = subject_set(selection, name)
-    if not tasks:
-        return name, members
-    chosen = [t if t.startswith("HumanEval_") else "HumanEval_" + t.rsplit("/", 1)[-1] for t in tasks]
-    outside = [t for t in chosen if t not in members]
+    chosen = [_ws_name(t) for t in tasks] if tasks else members
+    excluded = [_ws_name(t) for t in exclude or []]
+    outside = [t for t in chosen + excluded if t not in members]
     if outside:
         raise ValueError(f"not in subject set {name}: {outside}")
-    return name, chosen
+    return name, [t for t in chosen if t not in excluded]
+
+
+def with_max_children(cfg, max_children: int | None):
+    """cfg with `mutation.max_children` replaced (D36), or cfg itself when no override is given."""
+    if max_children is None:
+        return cfg
+    return cfg.model_copy(update={"mutation": cfg.mutation.model_copy(update={"max_children": max_children})})
+
+
+def _positive_int(text: str) -> int:
+    value = int(text)
+    if value < 1:
+        raise argparse.ArgumentTypeError("must be >= 1")
+    return value
 
 
 # ------------------------------------------------------------------------------------------ pre-flight
@@ -212,7 +237,8 @@ def _git_dirty(base: Path) -> bool | None:
 
 def manifest_entry(cfg, base: Path, config_path: Path, argv: list[str], run_id: str, which: str,
                    subjects: str, tasks: list[str], seeds: list[int], methods: list[str], use_cache: bool,
-                   ollama: dict[str, Any] | None, note: str) -> dict[str, Any]:
+                   ollama: dict[str, Any] | None, note: str, exclude_cuts: list[str] | None = None,
+                   mutmut_max_children: int | None = None) -> dict[str, Any]:
     m = getattr(cfg.models, which)
     entry: dict[str, Any] = {
         "run_id": run_id, "started_at": _now(), "command": "python -m mgtg.experiment.runner " + " ".join(argv),
@@ -226,7 +252,9 @@ def manifest_entry(cfg, base: Path, config_path: Path, argv: list[str], run_id: 
         "output_caps": cfg.generation.output_caps.model_dump(),
         "documented_sampling_defaults": documented_defaults(m),
         "prompts": {n: load_prompt(n).sha256 for n in (*TASK_PROMPTS, FORMAT_REPAIR_PROMPT)},
-        "mutation": {"tool": cfg.mutation.tool, "version": cfg.mutation.version},
+        "mutation": {"tool": cfg.mutation.tool, "version": cfg.mutation.version,
+                     "max_children": cfg.mutation.max_children},
+        "exclude_cuts": list(exclude_cuts or []), "mutmut_max_children": mutmut_max_children,   # D36 options
         "hardware": hardware(), "hardware_note": note,
     }
     if which == "open":
@@ -328,6 +356,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--subjects", choices=["S65", "S20"], default=None, help="default: the set D34 assigns the model")
     ap.add_argument("--tasks", nargs="*", default=None, help="only these CUTs of the subject set (e.g. a smoke run)")
     ap.add_argument("--methods", nargs="+", choices=list(METHODS), default=list(METHODS))
+    ap.add_argument("--exclude-cuts", nargs="+", default=None, metavar="CUT",
+                    help="skip these CUTs of the subject set (D36): their cells are not created and not counted")
+    ap.add_argument("--mutmut-max-children", type=_positive_int, default=None, metavar="N",
+                    help="mutmut --max-children for this invocation only (D36); default: mutation.max_children")
     ap.add_argument("--i-approve-paid-call", action="store_true", help="required for --model closed")
     ap.add_argument("--estimate-from", type=Path, default=Path(DEFAULT_PILOT))
     ap.add_argument("--no-cache", action="store_true")
@@ -335,7 +367,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--report-only", action="store_true", help="only rebuild cells.csv from the saved cells")
     args = ap.parse_args(argv)
 
-    cfg = load_config(args.config)
+    cfg = with_max_children(load_config(args.config), args.mutmut_max_children)
     base = args.config.resolve().parent
     out = base / cfg.paths.results / "experiment" / args.run_name
     if args.report_only:
@@ -350,7 +382,7 @@ def main(argv: list[str] | None = None) -> int:
     seeds = args.seeds or list(cfg.generation.seeds)
     selection = load_selection(base / cfg.experiment.selection_path)
     try:
-        subjects, tasks = resolve_tasks(selection, which, args.subjects, args.tasks)
+        subjects, tasks = resolve_tasks(selection, which, args.subjects, args.tasks, args.exclude_cuts)
     except ValueError as exc:
         print(str(exc))
         return EXIT_PREFLIGHT
@@ -384,9 +416,13 @@ def main(argv: list[str] | None = None) -> int:
     run_id = new_run_id(f"m6_{args.run_name}")
     with OutLock(out):
         append_manifest(out, manifest_entry(cfg, base, args.config.resolve(), argv, run_id, which, subjects, tasks,
-                                            seeds, args.methods, not args.no_cache, ollama, args.note))
-        print(f"run {run_id}: {len(plan)} cells ({subjects}, {len(tasks)} CUTs, seeds {seeds}, {args.methods}) -> {out}",
-              flush=True)
+                                            seeds, args.methods, not args.no_cache, ollama, args.note,
+                                            exclude_cuts=[_ws_name(t) for t in args.exclude_cuts or []],
+                                            mutmut_max_children=args.mutmut_max_children))
+        extra = "".join([f", excluded {[_ws_name(t) for t in args.exclude_cuts]}" if args.exclude_cuts else "",
+                         f", mutmut max_children {args.mutmut_max_children}" if args.mutmut_max_children else ""])
+        print(f"run {run_id}: {len(plan)} cells ({subjects}, {len(tasks)} CUTs, seeds {seeds}, {args.methods}{extra}) "
+              f"-> {out}", flush=True)
         status = run_experiment(cfg, base, out, plan, which, run_id, use_cache=not args.no_cache,
                                 log=lambda s: print(s, flush=True))
         n = write_cells_csv(out)

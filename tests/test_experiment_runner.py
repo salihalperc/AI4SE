@@ -279,6 +279,66 @@ def test_main_open_run_writes_manifest_cells_and_csv(base, fake_llm, monkeypatch
     assert runner.main(["--config", str(base / "config.yaml"), "--run-name", "none", "--report-only"]) == 1
 
 
+# ------------------------------------------------------------------------------------------ D36 options
+
+def test_resolve_tasks_exclude_drops_cuts_and_refuses_outsiders():
+    sel = {"sets": {"S65": ["HumanEval_1", "HumanEval_2", "HumanEval_3"]}, "use": {"closed": "S65"}}
+    assert runner.resolve_tasks(sel, "closed", None, None, ["HumanEval/2"]) == ("S65", ["HumanEval_1", "HumanEval_3"])
+    assert runner.resolve_tasks(sel, "closed", None, ["1", "2"], ["2"]) == ("S65", ["HumanEval_1"])
+    assert runner.resolve_tasks(sel, "closed", None, None, []) == runner.resolve_tasks(sel, "closed", None, None)
+    with pytest.raises(ValueError, match="HumanEval_9"):
+        runner.resolve_tasks(sel, "closed", None, None, ["HumanEval_9"])
+
+
+def test_with_max_children_overrides_only_that_field(base):
+    cfg = load_config(base / "config.yaml")
+    assert runner.with_max_children(cfg, None) is cfg
+    cfg2 = runner.with_max_children(cfg, 3)
+    assert cfg2.mutation.max_children == 3 and cfg.mutation.max_children is None
+    assert cfg2.mutation.model_dump(exclude={"max_children"}) == cfg.mutation.model_dump(exclude={"max_children"})
+    assert cfg2.model_dump(exclude={"mutation"}) == cfg.model_dump(exclude={"mutation"})
+
+
+def test_main_rejects_non_positive_max_children(base):
+    with pytest.raises(SystemExit):
+        runner.main(["--config", str(base / "config.yaml"), "--model", "open", "--run-name", "x",
+                     "--mutmut-max-children", "0"])
+
+
+def _spy_mutmut(monkeypatch) -> list:
+    """Record max_children of every mutmut run (M0 in pilot, M1/M2 in generators.common); real mutmut still runs."""
+    from mgtg.generators import common
+    from mgtg.mutation.runner import run_mutmut as real
+    seen = []
+
+    def spy(*a, **k):
+        seen.append(k["max_children"] if "max_children" in k else (a[4] if len(a) > 4 else None))
+        return real(*a, **k)
+    monkeypatch.setattr(pilot, "run_mutmut", spy)
+    monkeypatch.setattr(common, "run_mutmut", spy)
+    return seen
+
+
+@pytest.mark.parametrize("extra, max_children, cuts", [
+    ([], None, ["HumanEval_0", "HumanEval_1"]),
+    (["--exclude-cuts", "HumanEval_0", "--mutmut-max-children", "2"], 2, ["HumanEval_1"]),
+])
+def test_main_d36_options_reach_mutmut_and_the_manifest(base, fake_llm, monkeypatch, extra, max_children, cuts):
+    monkeypatch.setattr(runner, "preflight_open", lambda url, model: (True, "ok", {"version": "1", "digest": "d"}))
+    seen = _spy_mutmut(monkeypatch)
+    args = ["--config", str(base / "config.yaml"), "--model", "open", "--subjects", "S65", "--run-name", "d36",
+            "--seeds", "1", *extra]
+    assert runner.main(args) == 0
+    out = base / "results" / "experiment" / "d36"
+    (entry,) = json.loads((out / "manifest.json").read_text())["runs"]
+    assert entry["tasks"] == cuts and entry["mutmut_max_children"] == max_children
+    assert entry["mutation"]["max_children"] == max_children
+    assert entry["exclude_cuts"] == ([] if max_children is None else ["HumanEval_0"])
+    assert sorted({p.name.split("__")[0] for p in (out / "cells").glob("*.json")}) == cuts
+    assert len(list((out / "cells").glob("*.json"))) == 3 * len(cuts)
+    assert seen and set(seen) == {max_children}       # M0, every M2 round and every final score
+
+
 def test_manifest_entry_closed_records_sdk_api_version_and_cap(base):
     cfg = load_config(base / "config.yaml")
     e = runner.manifest_entry(cfg, base, base / "config.yaml", [], "r", "closed", "S65", ["HumanEval_0"], [1],
