@@ -1,6 +1,7 @@
 # Project Status
 
-Last updated: 2026-12-22 (closed_main stopped at 345/455 cells by a memory blowup in HumanEval_39 M1 s3. D35 is the
+Last updated: 2026-12-22 (closed_main finished: 448 of 448 S64 cells. D37 pre-registers the statistics; see "D37").
+Before: 2026-12-22 (closed_main stopped at 345/455 cells by a memory blowup in HumanEval_39 M1 s3. D35 is the
 M7 re-evaluation of all final suites. D36 excludes HumanEval_39 from the closed-model analysis (S65 -> S64) and adds the
 runner options `--exclude-cuts` and `--mutmut-max-children`; see "D35-D36").
 Before: 2026-12-18 (D33 cap raised to $4.00; D31-D34 decided; D34 selection committed before any run (e105857); M6
@@ -17,7 +18,7 @@ experiment runner done, Ollama smoke run passed).
 | M3 — LLM layer | done (47d20ce) |
 | M4 — validation and safety | done (eb0bf59) |
 | M5 — generators M1/M2 | done: code, 3-task pilot v2 (2026-12-03 to 12-11) and v3 (2026-12-11) run and analysed; D26-D28 applied (2026-12-12); v4 pilot seeds 1-3 run (2026-12-12) and analysed (2026-12-16); prompts frozen at v4; D29/D30 approved; Haiku pilot (dev set, seed 1) run 2026-12-18 and analysed |
-| M6 — experiment runner | done 2026-12-18: runner, metrics, coverage, post-hoc MS-vs-calls; Ollama smoke run (HumanEval/137, seed 1) passed; main runs not started |
+| M6 — experiment runner | done 2026-12-18: runner, metrics, coverage, post-hoc MS-vs-calls; Ollama smoke run (HumanEval/137, seed 1) passed. closed_main finished 2026-12-22 (S64, 448 cells); open main run not started |
 | M7 — analysis | not started |
 | M8 — own code quality + docs | not started |
 | M9 — real-world modules, Pynguin, demo | not started |
@@ -275,6 +276,35 @@ the old refusal test, which expected a format repair) and `test_generators.py` (
 repair call).
 
 S20 (in drawing order): HumanEval/137, 10, 145, 111, 69, 154, 17, 139, 71, 94, 126, 95, 129, 38, 68, 87, 99, 89, 43, 108.
+
+## D37 — statistics, pre-registered (2026-12-22)
+
+Fixed after closed_main finished, before any of its results were analysed, and before the open main run.
+
+- **Tests (RQ1, RQ3).** Two-sided paired Wilcoxon signed-rank test on per-CUT means over seeds 1-3,
+  `zero_method="pratt"`, alpha 0.05.
+- **Effect size.** Matched-pairs rank-biserial correlation with a bootstrap 95% CI (fixed seed).
+- **Multiple comparisons.** Holm within each family. Comparisons with M0 are descriptive only (no test).
+
+| Family | Comparisons |
+|---|---|
+| RQ1 (4) | M2 vs M1, closed, S64, final MS; M2 vs M1, open, S20, final MS; the same two on MS without E |
+| RQ3 (2) | closed vs open, M2, S20; closed vs open, M1, S20 (final MS) |
+
+- **Metrics.** Primary: final MS (D30). Secondary: AUC of MS-vs-calls (D30), outside both families. E per D8, computed
+  after the D35 re-evaluation, so from the re-evaluated statuses.
+
+Implementation details, fixed here so that they are not chosen after seeing results (proposed by the coding agent):
+- Bootstrap: CUTs (pairs) resampled with replacement, 10,000 resamples, percentile interval, seed 20261222.
+- Rank-biserial r = (W+ - W-) / (W+ + W-) on the same Pratt ranks as the test (zero differences are ranked, then their
+  ranks are dropped). Positive r means M2 > M1 (RQ1) or closed > open (RQ3).
+- A CUT whose MS is undefined (M - E = 0) is left out of that comparison, and the number left out is reported.
+
+**What had been seen before this was fixed.** The completeness check of closed_main printed cell counts, stop
+reasons, calls used, mutmut timeout counts and spend, but no MS value. The stop reasons do say something about
+outcomes: 64 of the 192 M2 cells of S64 stopped with `no_survivors`, so they killed every mutant. No M1 vs M2
+comparison was computed. The runner's console log prints each cell's MS while it runs. The per-cell HumanEval_39
+figures in "D35-D36" were also known.
 
 ## M5 — closed-model (Haiku) pilot results (2026-12-18)
 
@@ -907,9 +937,9 @@ Later decisions (D18-D34) are recorded in the M5 sections above, with their reas
 - (closed 2026-12-16) v4 pilot run and analysed; prompts frozen at v4; see "M5 — v4 pilot results".
 - (closed 2026-12-16) D29 output caps approved and applied (suite 4096, repair 1024, kill 1024).
 - (closed 2026-12-18) D30 secondary metric: `python -m mgtg.experiment.posthoc` (M6); run it after the main runs.
-- Main runs not started: Qwen seeds 1, 2, 3 (S20) and the Haiku run (S65; needs your go-ahead; cap $4.00 after
-  the D33 update).
-- Analysis (M7): E (D8), Wilcoxon + effect size, tables and figures from cells.csv and posthoc.csv.
+- (closed 2026-12-22) Haiku main run (closed_main): all 448 S64 cells finished.
+- Open main run not started: Qwen seeds 1, 2, 3 on S20. E (D8) and RQ3 need it.
+- Analysis (M7): E (D8), statistics as fixed in D37, tables and figures from cells.csv and posthoc.csv.
 - (closed 2026-12-18) Closed-model pilot (dev set, seed 1) run and analysed; spend $0.0491.
 - (closed 2026-12-18) D25 re-check on Haiku: the rule fired for kill calls; decided as D31 (kill cap 4096).
 - (closed 2026-12-18) Refusal handling: decided as D32 (like D24 truncation).

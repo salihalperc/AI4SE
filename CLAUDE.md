@@ -24,8 +24,8 @@ Final deliverables: working code, experiment results, an IEEE conference paper, 
 - M3 (optional, HumanEval only): Pynguin.
 
 ## Fixed experimental rules
-Decisions D1-D36 (D1-D14 2026-11-11, D15-D22 2026-12-03, D23-D25 2026-12-11, D26-D28 2026-12-12, D29-D30
-2026-12-16, D31-D34 2026-12-18, D35-D36 2026-12-22) override the midterm report where they differ; reasons are in
+Decisions D1-D37 (D1-D14 2026-11-11, D15-D22 2026-12-03, D23-D25 2026-12-11, D26-D28 2026-12-12, D29-D30
+2026-12-16, D31-D34 2026-12-18, D35-D37 2026-12-22) override the midterm report where they differ; reasons are in
 `docs/STATUS.md` ("Decisions and deviations from the midterm report"). All values live in config.yaml.
 - D1: Same budget B of LLM calls per CUT for M1 and M2, and **every call counts, including repair calls**.
   B = 15, k = 2, r = 1.
@@ -103,6 +103,17 @@ Decisions D1-D36 (D1-D14 2026-11-11, D15-D22 2026-12-03, D23-D25 2026-12-11, D26
   `--exclude-cuts <ids...>` (those CUTs are not planned, created or counted as done) and `--mutmut-max-children N`
   (this invocation only) stay, defaults unchanged, recorded per invocation in manifest.json. There is no
   `--mutmut-timeout`.
+- D37 (pre-registered 2026-12-22, after closed_main finished, before any closed_main result was analysed and before
+  the open main run): statistics.
+  - RQ1/RQ3 tests: two-sided paired Wilcoxon signed-rank on per-CUT means over seeds 1-3, `zero_method="pratt"`,
+    alpha 0.05.
+  - Effect size: matched-pairs rank-biserial correlation with a bootstrap 95% CI (fixed seed).
+  - Holm within each family. RQ1 family (4) = {M2 vs M1 closed on S64, M2 vs M1 open on S20, the same two on MS
+    without E}. RQ3 family (2) = {closed vs open M2 on S20, closed vs open M1 on S20}. Comparisons with M0 are
+    descriptive only.
+  - Primary metric final MS (D30); secondary AUC of MS-vs-calls (outside both families); E per D8, computed after
+    the D35 re-evaluation.
+  - Implementation details (bootstrap settings, Pratt ranks in the effect size, undefined MS) are in STATUS.md, "D37".
 - Paid runs: `spending.max_cost_usd` is a hard cap per output dir (all invocations). Every paid request is written
   as `pending` to `<out>/spend.jsonl` before it is sent and `completed`/`failed` after; unfinished requests count
   at their worst case. The pilot needs `--i-approve-paid-call` and prints the estimate first.
@@ -125,7 +136,7 @@ Decisions D1-D36 (D1-D14 2026-11-11, D15-D22 2026-12-03, D23-D25 2026-12-11, D26
   result caching proves unreliable.
 - Metrics: mutation score (primary), line + branch coverage (coverage.py), test validity rate,
   flakiness (3 reruns), LLM calls, input/output tokens, wall-clock time, cost per killed mutant.
-- Statistics: per-CUT paired Wilcoxon signed-rank test (alpha 0.05) + effect size.
+- Statistics: per-CUT paired Wilcoxon signed-rank test (alpha 0.05) + effect size; details fixed in D37.
 
 ## Hard rules for the coding agent
 1. **No invented numbers.** Every number in results, tables, figures or docs must come from a file the
