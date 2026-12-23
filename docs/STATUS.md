@@ -1038,6 +1038,7 @@ sections of their own. CLAUDE.md lists all of them.
 - (closed 2026-12-18) D30 secondary metric: `python -m mgtg.experiment.posthoc` (M6); run it after the main runs.
 - (closed 2026-12-22) Haiku main run (closed_main): all 448 S64 cells finished.
 - Open main run not started: Qwen seeds 1, 2, 3 on S20. E (D8) and RQ3 need it.
+- open_main s1 done: 559 calls, 63 replayed from cache (2026-12-18 to 2026-12-23), 1 length-capped, 1 repeat-limit (D39).
 - Analysis (M7): E (D8), statistics as fixed in D37, tables and figures from cells.csv and posthoc.csv.
 - (closed 2026-12-18) Closed-model pilot (dev set, seed 1) run and analysed; spend $0.0491.
 - (closed 2026-12-18) D25 re-check on Haiku: the rule fired for kill calls; decided as D31 (kill cap 4096).
