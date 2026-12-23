@@ -102,7 +102,7 @@ class LLMTimeout(LLMError):
     that counts as a call (the model did work), instead of raising."""
 
 
-TRUNCATED_STOP_REASONS = ("length", "max_tokens")
+TRUNCATED_STOP_REASONS = ("length", "max_tokens", "repeat_limit")   # repeat_limit: Ollama repetition abort (D39)
 REFUSAL_STOP_REASONS = ("refusal",)   # D32: handled like truncation (no format repair)
 
 

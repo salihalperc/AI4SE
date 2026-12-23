@@ -1,6 +1,8 @@
 # Project Status
 
-Last updated: 2026-12-22 (M8: docs, tests and coverage done, self-mutation open).
+Last updated: 2026-12-23 (open_main seed 1 stopped at HumanEval_139 M1 by an Ollama repeat-limit abort; fixed as D39, not
+resumed yet).
+Before: 2026-12-22 (M8: docs, tests and coverage done, self-mutation open).
 Before: 2026-12-22 (closed_main finished: 448 of 448 S64 cells. D37 pre-registers the statistics; see "D37").
 Before: 2026-12-22 (closed_main stopped at 345/455 cells by a memory blowup in HumanEval_39 M1 s3. D35 is the
 M7 re-evaluation of all final suites. D36 excludes HumanEval_39 from the closed-model analysis (S65 -> S64) and adds the
@@ -317,6 +319,31 @@ The lowest module is `src/mgtg/mutation/census.py` with 89%. `mutation/_mutmut_d
 - To finish: `python tests/self_quality/self_mutation.py run --work <empty dir>`, with a work dir outside `/tmp` and no
   experiment running. `report` needs a "before" and an "after" directory, but `run` has no option to leave out the M8
   tests. Either add one, or report only the "after" score.
+
+## D39 — Ollama repeat-limit abort is a truncated call (2026-12-23)
+
+- **What happened:** open_main seed 1 crashed in `HumanEval_139__M1__open__s1`, on the request after the initial suite
+  call (call_seq 2, seed 1002), with `ollama HTTP 500: {"error":"prediction aborted, token repeat limit reached"}`.
+  Ollama stops a degenerate repetition loop this way. The per-call seed is fixed (D22), so a resume would be expected
+  to hit it again.
+- **Decision:** HTTP 500 with "token repeat limit reached" in the body is handled like an answer cut at the output cap
+  (D24): one call of B, `truncated: true`, `stop_reason: "repeat_limit"`, no format repair, no retry, the generator
+  moves on. The raw error body is in `provider_meta.error_body`. Every other HTTP error stays fatal.
+- **Authorised exception to the D38 freeze.** Files under `src/`: `llm/ollama_client.py` (the check) and `llm/base.py`
+  (`repeat_limit` added to `TRUNCATED_STOP_REASONS`, which the D24 path and the metrics read). Prompts, sampling, seeds,
+  caps, budget rules and the cache key are unchanged.
+- **Token counts:** Ollama reports none for an aborted request. They are logged as null, the cell gets
+  `tokens_unknown: true`, and its token totals are a lower bound.
+- **Cache:** it already stored every HTTP 200 answer, including truncated and refused ones, but no timeouts or HTTP
+  errors. The abort is now cached like a truncated answer, so a rerun of the cell replays the same outcome.
+- **Earlier runs:** no line in the open-model `llm_calls.jsonl` files (674 calls, 197 of them in open_main) and no file
+  in the response cache contains this error. The logs alone cannot prove this, because before D39 a failed request
+  raised before it was logged. Finished cells are unaffected because the error ended the process, so no cell could
+  finish after it.
+- **Two code versions in seed 1:** the cells finished before the crash ran on bca29de, the rest will run on the D39
+  commit (`manifest.json` records the commit per invocation). The two versions differ only when this error occurs.
+- `analysis/pilot_summary.py`, `pilot_analysis.py` and `output_tokens.py` have their own lists of truncation stop reasons
+  without `repeat_limit`. Not changed (freeze); extend them if they are ever used on open_main.
 
 ## D38 — scope cut for the deadline (2026-12-22)
 
@@ -973,7 +1000,7 @@ Findings while running it:
 ## Decisions and deviations from the midterm report
 
 Decided on 2026-11-11 after the kick-off review. They override Section VIII of the report where they differ.
-Later decisions are recorded in the sections above, with their reasons: D18-D34 in the M5 and M6 sections, D35-D38 in
+Later decisions are recorded in the sections above, with their reasons: D18-D34 in the M5 and M6 sections, D35-D39 in
 sections of their own. CLAUDE.md lists all of them.
 
 | # | Decision | Report said | Reason |

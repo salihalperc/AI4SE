@@ -12,6 +12,10 @@ report their values.
 
 `num_ctx` is always sent explicitly (D12). If prompt + output tokens reach `ctx_warn_ratio * num_ctx`, or
 generation stopped with done_reason "length", a warning is attached to the completion and logged.
+
+D39: when the model falls into a repetition loop, Ollama aborts with HTTP 500 "token repeat limit reached". That is
+returned as a truncated completion (stop_reason "repeat_limit", empty text, token counts unknown, error body in
+provider_meta). Every other HTTP error raises LLMError.
 """
 
 from __future__ import annotations
@@ -23,6 +27,8 @@ from typing import Any
 import requests
 
 from mgtg.llm.base import Completion, LLMClient, LLMError, LLMTimeout, Message
+
+REPEAT_LIMIT_ERROR = "token repeat limit reached"   # D39
 
 
 class OllamaClient(LLMClient):
@@ -97,6 +103,12 @@ class OllamaClient(LLMClient):
         except requests.RequestException as exc:
             raise LLMError(f"ollama request failed: {type(exc).__name__}: {exc}") from exc
         latency = time.monotonic() - start
+        if resp.status_code == 500 and REPEAT_LIMIT_ERROR in resp.text:   # D39: handled like a truncated answer
+            note = f"generation aborted by Ollama (HTTP 500, {REPEAT_LIMIT_ERROR}); treated as truncated (D39)"
+            warnings.warn(f"[ollama {self.model}] {note}", RuntimeWarning, stacklevel=2)
+            return Completion(text="", input_tokens=None, output_tokens=None, latency_s=latency, model=self.model,
+                              stop_reason="repeat_limit", warnings=(note,),
+                              provider_meta={"http_status": resp.status_code, "error_body": resp.text})
         if resp.status_code != 200:
             raise LLMError(f"ollama HTTP {resp.status_code}: {resp.text[:500]}")
         data = resp.json()

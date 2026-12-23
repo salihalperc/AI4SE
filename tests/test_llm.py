@@ -334,6 +334,49 @@ def test_ollama_http_error_raises():
         c.generate(MSGS, TestSuiteResponse)
 
 
+# D39: Ollama's repetition abort (HTTP 500) is a truncated answer; every other HTTP error stays fatal.
+REPEAT_LIMIT_BODY = {"error": "prediction aborted, token repeat limit reached"}
+
+
+def test_d39_repeat_limit_abort_is_a_truncated_call_without_repair(tmp_path):
+    abort = FakeResponse(500, REPEAT_LIMIT_BODY)
+    sess = FakeSession([abort, _ollama_reply()])
+    c = OllamaClient("m", None, session=sess, logger=RunLogger(tmp_path), max_format_repairs=1)
+    with pytest.warns(RuntimeWarning, match="token repeat limit reached"):
+        res = c.generate(MSGS, TestSuiteResponse, seed=1002)
+    assert res.parsed is None and res.truncated is True and res.n_calls == 1 and res.usage.n_truncated == 1
+    assert res.usage.tokens_unknown is True
+    assert len(sess.calls) == 1 and len(sess.responses) == 1        # neither a retry nor a format repair
+    (line,) = _log_lines(tmp_path)
+    assert line["truncated"] is True and line["stop_reason"] == "repeat_limit" and line["kind"] == "initial"
+    assert line["provider_meta"] == {"http_status": 500, "error_body": abort.text}
+
+
+def test_d39_repeat_limit_abort_is_cached_like_a_truncated_answer(tmp_path):
+    sess = FakeSession([FakeResponse(500, REPEAT_LIMIT_BODY)])
+    c = OllamaClient("m", None, session=sess, logger=RunLogger(tmp_path / "log"),
+                     cache=ResponseCache(tmp_path / "cache"))
+    with pytest.warns(RuntimeWarning, match="token repeat limit reached"):
+        c.generate(MSGS, TestSuiteResponse, seed=1002)
+    again = c.generate(MSGS, TestSuiteResponse, seed=1002)
+    assert len(sess.calls) == 1 and again.truncated is True and again.n_calls == 1
+    assert [l["cached"] for l in _log_lines(tmp_path / "log")] == [False, True]
+
+
+@pytest.mark.parametrize("status, body", [
+    (500, {"error": "model runner has unexpectedly stopped"}),
+    (500, {"error": "prediction aborted"}),
+    (503, REPEAT_LIMIT_BODY),                                       # only HTTP 500 is matched
+])
+def test_d39_other_http_errors_stay_fatal(tmp_path, status, body):
+    sess = FakeSession([FakeResponse(status, body), _ollama_reply()])
+    c = OllamaClient("m", None, session=sess, logger=RunLogger(tmp_path), cache=ResponseCache(tmp_path / "cache"))
+    with pytest.raises(LLMError, match=f"HTTP {status}"):
+        c.generate(MSGS, TestSuiteResponse)
+    assert len(sess.calls) == 1 and not (tmp_path / "llm_calls.jsonl").exists()
+    assert list((tmp_path / "cache").iterdir()) == []
+
+
 def test_ollama_connection_error_raises():
     import requests
 

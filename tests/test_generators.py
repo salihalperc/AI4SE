@@ -273,6 +273,43 @@ def test_d24_m1_truncated_call_counts_is_logged_and_m1_moves_on(ws, stop):
     assert any(r["status"] == "accepted" for r in s["test_records"])
 
 
+def test_d39_m1_ollama_repeat_limit_abort_costs_one_call_and_m1_moves_on(ws):
+    """The open_main crash: the abort hits a "more" call. Real OllamaClient, mocked HTTP."""
+    from types import SimpleNamespace
+
+    from mgtg.llm.ollama_client import OllamaClient
+
+    def ok(test):
+        data = {"model": "m", "message": {"content": json.dumps(suite(test))}, "done_reason": "stop",
+                "prompt_eval_count": 10, "eval_count": 5}
+        return SimpleNamespace(status_code=200, json=lambda: data, text="")
+
+    body = '{"error":"prediction aborted, token repeat limit reached"}'
+    replies = [ok(GOOD), SimpleNamespace(status_code=500, text=body), ok(MORE)]
+    sent = []
+
+    def post(url, json=None, timeout=None):
+        if url.endswith("/api/show"):
+            return SimpleNamespace(status_code=200, json=lambda: {"parameters": None})
+        sent.append(json)
+        return replies.pop(0)
+
+    client = OllamaClient("m", None, session=SimpleNamespace(post=post), max_format_repairs=1)
+    ctx = make_ctx(ws, client, B=3)
+    client.logger = ctx.logger
+    with pytest.warns(RuntimeWarning, match="token repeat limit reached"):
+        s = run_m1(ctx)
+    assert len(sent) == 3 == s["budget"]["calls_used"] == s["llm"]["calls"]
+    calls = _logged_calls(ws)
+    assert [c["kind"] for c in calls] == ["initial"] * 3             # no format repair
+    assert [c["purpose"] for c in calls] == ["initial_suite", "more_suite", "more_suite"]   # and no test repair
+    assert [c["truncated"] for c in calls] == [False, True, False]
+    assert [c["seed"] for c in calls] == [1001, 1002, 1003]          # seeds of later calls do not shift
+    assert s["llm"]["truncated_calls"] == 1
+    aborted = [r for r in s["test_records"] if r["call_seq"] == 2]
+    assert [a["status"] for r in aborted for a in r["attempts"]] == ["truncated"]
+
+
 def test_d24_m2_truncated_kill_call_moves_on_to_the_next_target(ws):
     llm = ScriptedLLM({"initial": [suite(GOOD)], "kill": [Capped(), kill(KILLER)], "more": [suite(MORE)]})
     s = run_m2(make_ctx(ws, llm, B=8, r=0))
