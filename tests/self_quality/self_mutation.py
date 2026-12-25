@@ -2,7 +2,8 @@
 
     python tests/self_quality/self_mutation.py run --work <empty dir> --label after      # all modules
     python tests/self_quality/self_mutation.py run --work <dir> --label after --modules dto score
-    python tests/self_quality/self_mutation.py report --before <dir> --after <dir>        # writes the summary
+    python tests/self_quality/self_mutation.py report --after <dir>                       # writes the summary
+    python tests/self_quality/self_mutation.py report --before <dir> --after <dir>        # with a baseline
 
 Each module is mutated in its own copy of src/, tests/ and config.yaml below `--work`; the repository is never
 modified. mutmut (pinned 3.8.1) mutates only that module and runs only the test files listed in MODULES. For
@@ -113,27 +114,28 @@ def collect(dest: Path, module: str) -> dict:
             "per_function": {k: dict(v) for k, v in per_fn.items()}, "not_killed": alive}
 
 
-def report(before: Path, after: Path) -> None:
-    data = {}
-    for label, (module, _) in MODULES.items():
-        data[label] = {"module": module, "scope": FUNCTIONS.get(label, "whole module"),
-                       "before": collect(before / label, module), "after": collect(after / label, module)}
+def report(before: Path | None, after: Path) -> None:
+    """Scores per module. Without `before`, only the "after" score is reported (the baseline was lost, STATUS M8)."""
+    dirs = {"before": before, "after": after} if before else {"after": after}
+    data = {label: {"module": module, "scope": FUNCTIONS.get(label, "whole module"),
+                    **{k: collect(d / label, module) for k, d in dirs.items()}} for label, (module, _) in MODULES.items()}
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "self_mutation.json").write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     lines = ["# Mutation testing of our own core modules (mutmut 3.8.1)", "",
              "Written by `tests/self_quality/self_mutation.py report`. MS = killed / mutants run (D7 mapping; no",
              "mutant is removed as equivalent). Survivor diffs: `self_mutation.json`.", "",
-             "| Module | Scope | Mutants | Killed before | MS before | Killed after | MS after |",
-             "|---|---|---|---|---|---|---|"]
+             "| Module | Scope | " + " | ".join(f"Mutants {k} | Killed {k} | MS {k}" for k in dirs) + " |",
+             "|---|---|" + "---|---|---|" * len(dirs)]
     tot = Counter()
+    ms = lambda killed, n: f"{killed / n:.1%}" if n else "n/a"
     for d in data.values():
-        b, a = d["before"], d["after"]
         scope = d["scope"] if isinstance(d["scope"], str) else f"{len(d['scope'])} budget/accounting functions"
-        n = str(a["mutants_run"]) if a["mutants_run"] == b["mutants_run"] else f"{b['mutants_run']} / {a['mutants_run']}"
-        lines.append(f"| `{d['module']}` | {scope} | {n} | {b['killed']} | {b['ms']:.1%} | {a['killed']} | {a['ms']:.1%} |")
-        tot.update(bn=b["mutants_run"], bk=b["killed"], an=a["mutants_run"], ak=a["killed"])
-    n = str(tot["an"]) if tot["an"] == tot["bn"] else f"{tot['bn']} / {tot['an']}"
-    lines.append(f"| **Total** | | {n} | {tot['bk']} | {tot['bk'] / tot['bn']:.1%} | {tot['ak']} | {tot['ak'] / tot['an']:.1%} |")
+        cols = " | ".join(f"{d[k]['mutants_run']} | {d[k]['killed']} | {ms(d[k]['killed'], d[k]['mutants_run'])}" for k in dirs)
+        lines.append(f"| `{d['module']}` | {scope} | {cols} |")
+        for k in dirs:
+            tot.update({(k, "n"): d[k]["mutants_run"], (k, "killed"): d[k]["killed"]})
+    cols = " | ".join(f"{tot[k, 'n']} | {tot[k, 'killed']} | {ms(tot[k, 'killed'], tot[k, 'n'])}" for k in dirs)
+    lines.append(f"| **Total** | | {cols} |")
     (OUT / "self_mutation.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 
@@ -147,13 +149,13 @@ def main() -> None:
     r.add_argument("--modules", nargs="+", choices=list(MODULES), default=list(MODULES))
     r.add_argument("--max-children", type=int, default=6)
     p = sub.add_parser("report")
-    p.add_argument("--before", type=Path, required=True)
+    p.add_argument("--before", type=Path, default=None)
     p.add_argument("--after", type=Path, required=True)
     a = ap.parse_args()
     if a.cmd == "run":
         run(a.work.resolve() / a.label, a.modules, a.max_children)
     else:
-        report(a.before.resolve(), a.after.resolve())
+        report(a.before.resolve() if a.before else None, a.after.resolve())
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 # Project Status
 
-Last updated: 2026-12-23 (open_main seed 1 stopped at HumanEval_139 M1 by an Ollama repeat-limit abort; fixed as D39, not
+Last updated: 2026-12-26 (M7 analysis code and `scripts/night.sh` written, not yet run on the real data; see "M7").
+Before: 2026-12-23 (open_main seed 1 stopped at HumanEval_139 M1 by an Ollama repeat-limit abort; fixed as D39, not
 resumed yet).
 Before: 2026-12-22 (M8: docs, tests and coverage done, self-mutation open).
 Before: 2026-12-22 (closed_main finished: 448 of 448 S64 cells. D37 pre-registers the statistics; see "D37").
@@ -22,7 +23,7 @@ experiment runner done, Ollama smoke run passed).
 | M4 — validation and safety | done (eb0bf59) |
 | M5 — generators M1/M2 | done: code, 3-task pilot v2 (2026-12-03 to 12-11) and v3 (2026-12-11) run and analysed; D26-D28 applied (2026-12-12); v4 pilot seeds 1-3 run (2026-12-12) and analysed (2026-12-16); prompts frozen at v4; D29/D30 approved; Haiku pilot (dev set, seed 1) run 2026-12-18 and analysed |
 | M6 — experiment runner | done 2026-12-18: runner, metrics, coverage, post-hoc MS-vs-calls; Ollama smoke run (HumanEval/137, seed 1) passed. closed_main finished 2026-12-22 (S64, 448 cells); open main run not started |
-| M7 — analysis | not started |
+| M7 — analysis | code and tests done 2026-12-26; run pending until the open_main post-hoc run has finished; see "M7" |
 | M8 — own code quality + docs | partly done 2026-12-22: docs, new tests and coverage report done; self-mutation scores TBD (runs not finished); see "M8" |
 | M9 — real-world modules, Pynguin, demo | cut down by D38: only the offline replay demo (M9-lite, planned for Thursday 2026-12-24) |
 
@@ -279,6 +280,22 @@ the old refusal test, which expected a format repair) and `test_generators.py` (
 repair call).
 
 S20 (in drawing order): HumanEval/137, 10, 145, 111, 69, 154, 17, 139, 71, 94, 126, 95, 129, 38, 68, 87, 99, 89, 43, 108.
+
+## M7 — analysis code (2026-12-26, not yet run on the real data)
+
+- `python -m mgtg.analysis.m7` reads only files below `results/` and writes `results/analysis/` (`m7_summary.md`,
+  `m7_results.json`, two CSV files, three figures as PNG and PDF). It stops if a planned cell or its post-hoc file is missing.
+  Tested on a synthetic results tree only (`tests/test_m7.py`).
+- `bash scripts/night.sh` waits for the open_main post-hoc run, then runs self-mutation ("after" scores only, work dir
+  `.selfmut_work/`, git-ignored), then M7. A failed self-mutation does not stop M7.
+- `self_mutation.py report` now works without `--before`, because the baseline run was lost (see "M8").
+
+Details that D8, D35 and D37 leave open, fixed here before any result was computed:
+- E is one set per CUT over both models' final suites and M0. CUTs outside S20 rest on the closed model and M0 only.
+- NOT_EVALUATED cells use the stored result; if that is missing too, the seed is left out of the CUT's mean. Both are counted.
+- Differences of per-CUT means are rounded to 12 decimals before ranking, so float noise creates no false difference.
+- If all differences are zero, p = 1 and r = 0; a bootstrap resample with only zeros also counts as r = 0.
+- The AUC comparison (secondary, outside both families) is reported with an unadjusted p-value.
 
 ## M8 — own code quality and docs (2026-12-22, self-mutation still open)
 
