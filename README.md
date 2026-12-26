@@ -87,7 +87,18 @@ python tests/self_quality/self_mutation.py run --work <empty dir>   # mutmut on 
 ```
 
 `bash tests/self_quality/coverage_report.sh` saves `results/self_quality/coverage.txt` and `coverage.xml` (and `html/`,
-not committed). The mutation report, `self_mutation.md`, is not available yet (see `docs/STATUS.md`, "M8").
+not committed). `self_mutation.py report --after <dir>/after` then
+writes `results/self_quality/self_mutation.md`.
+
+Mutation scores of the core modules (2026-12-26, from that file):
+
+| Module | Mutants | Killed | MS |
+|---|---|---|---|
+| `validate/ast_filter.py` | 251 | 243 | 96.8% |
+| `mutation/score.py` | 44 | 44 | 100.0% |
+| `llm/dto.py` | 72 | 66 | 91.7% |
+| `generators/common.py` (9 budget and accounting functions) | 563 | 558 | 99.1% |
+| **Total** | 930 | 911 | 98.0% |
 
 ## Repository layout
 

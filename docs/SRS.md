@@ -1,7 +1,7 @@
 # Software Requirements Specification (SRS)
 
 Mutation-Guided LLM Unit Test Generation (`mgtg`), COM4541 Project #27. Structured in the spirit of IEEE 830.
-Version of 2026-12-22 (milestone M8). Design: `docs/SDD.md`. Decisions D1-D40: `docs/STATUS.md`.
+Version of 2026-12-26 (milestone M8). Design: `docs/SDD.md`. Decisions D1-D40: `docs/STATUS.md`.
 
 ## 1. Introduction
 
@@ -155,8 +155,8 @@ Command-line modules (`python -m mgtg...`, listed in `README.md`). Exit codes of
 - **FR-27** The system shall rebuild the suite after every budget unit and compute the MS-vs-calls curve and its area
   without changing the run (D30).
 - **FR-28** The system shall re-evaluate every final suite and list every difference from the stored result (D35).
-- **FR-29** The system shall test RQ1 and RQ3 with the pre-registered statistics (D37). *Milestone M7, not
-  implemented yet.*
+- **FR-29** The system shall test RQ1 and RQ3 with the pre-registered statistics (D37). Results:
+  `results/analysis/m7_summary.md`.
 
 ### 3.3 Performance Requirements
 - **NFR-1** One pytest run, one mutmut run and one LLM request shall each stop at the limit set in `config.yaml`
@@ -195,8 +195,8 @@ Known gaps are listed in `docs/SDD.md`, section 6.4.
 
 #### 3.5.4 Maintainability
 - **NFR-14** Line and branch coverage of `src/mgtg` shall be at least 80%. The measured value is in
-  `results/self_quality/coverage.txt`; mutation scores of the core modules are TBD
-  (`docs/STATUS.md`, "M8"); they will be in `results/self_quality/self_mutation.md`.
+  `results/self_quality/coverage.txt`; mutation scores of the core modules are in
+  `results/self_quality/self_mutation.md`.
 
 ### 3.6 Other Requirements
 - **NFR-15** Every number in a table, figure or document shall come from a file the code wrote under `results/`.
@@ -236,7 +236,7 @@ Known gaps are listed in `docs/SDD.md`, section 6.4.
 | FR-26 | `test_experiment_runner.py`, `test_budget_accounting.py` | `test_llm_metrics_counts_refusals_truncations_cost_and_per_killed`, `test_flakiness_separates_flaky_from_always_failing`, `test_coverage_measure_real_sandbox_run`, `test_cell_summary_reports_every_count` |
 | FR-27 | `test_experiment_runner.py` | `test_ms_curve_rebuilds_per_call_suites_and_carries_forward`, `test_format_repair_uses_its_own_budget_unit` |
 | FR-28 | `test_experiment_runner.py` | `test_final_check_reports_mismatch_outcome_changes_and_missing_result`, `test_posthoc_covers_m0_excludes_cuts_and_lists_mismatches` |
-| FR-29 | none yet | Milestone M7 |
+| FR-29 | `test_m7.py` | `test_paired_test_agrees_with_scipy_and_is_antisymmetric`, `test_holm_is_monotone_capped_and_keeps_order`, `test_bootstrap_is_reproducible_and_follows_the_seed`, `test_families_and_direction` |
 | NFR-1 | `test_sandbox.py`, `test_mutation_runner.py`, `test_generators.py` | `test_infinite_loop_is_killed_by_timeout`, `test_timeout_kills_mutmut`, `test_timeout_counts_as_one_call_without_format_repair` |
 | NFR-2 | `test_llm.py` | `test_cache_replays_without_calling_provider`, `test_cache_key_depends_on_seed_and_messages` |
 | NFR-3 | `test_generators.py` | `test_cache_hits_count_at_their_logged_latency_and_as_calls` |

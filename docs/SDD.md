@@ -1,7 +1,7 @@
 # Software Design Description (SDD)
 
 Mutation-Guided LLM Unit Test Generation (`mgtg`). Structured in the spirit of IEEE 1016.
-Version of 2026-12-22 (milestone M8). Requirements: `docs/SRS.md`. Decisions D1-D40: `docs/STATUS.md`.
+Version of 2026-12-26 (milestone M8). Requirements: `docs/SRS.md`. Decisions D1-D40: `docs/STATUS.md`.
 
 ## 1. Introduction
 
@@ -10,8 +10,7 @@ This document explains how the system is built and why: its components, the M2 l
 security design.
 
 ### 1.2 Scope
-It covers the code under `src/mgtg/`. The statistical analysis (milestone M7) and the replay demo (D38) are not built
-yet; their place in the design is marked.
+It covers the code under `src/mgtg/`. The replay demo (D38) is not built yet.
 
 ### 1.3 Definitions and References
 Terms are defined in `docs/SRS.md`, section 1.3. The method comes from `docs/Midterm_Report.pdf`; where the two differ,
@@ -70,7 +69,7 @@ flowchart LR
         MR["runner.py<br/>mutmut wrapper"]
         SC["score.py"]
     end
-    ANA["analysis<br/>pilot reports; statistics in M7"]
+    ANA["analysis<br/>pilot reports; m7.py: statistics"]
     WS[("workspaces/")]
     RES[("results/")]
     OS["Ollama server<br/>(local)"]
@@ -118,7 +117,7 @@ flowchart LR
 | `validate` | Static filter, checks on the original and on a mutant, sandbox | `check_code`, `passes_on_original`, `fails_on_mutant`, `run_pytest` |
 | `generators` | M1, M2, their shared pipeline, tracked execution of a cell | `run_m1`, `run_m2`, `run_tracked_gen_cell` |
 | `experiment` | Subject selection, main runner, metrics, post-hoc evaluation | `python -m mgtg.experiment.runner`, `...posthoc` |
-| `analysis` | Reports on the pilots; tests and figures for the paper are milestone M7 | `python -m mgtg.analysis.pilot_analysis` |
+| `analysis` | Statistics, tables and figures of the main experiment (M7); reports on the pilots | `python -m mgtg.analysis.m7`, `...pilot_analysis` |
 
 ## 4. Detailed Design
 
@@ -228,8 +227,10 @@ computed per cell and flattened into `cells.csv`; E is not known at that point a
 distinct suite, and compares the final one with the stored result (D30, D35).
 
 ### 4.8 Analysis
-Implemented: the pilot reports. Planned for M7 with the method fixed in D37: paired Wilcoxon tests, effect sizes with
-bootstrap intervals, Holm correction, tables and figures.
+`m7.py` reads the cell files and post-hoc files of both main runs and refuses an incomplete run. It computes E (D8) and
+the method fixed in D37: paired Wilcoxon tests, effect sizes with bootstrap intervals and Holm correction. It writes the
+tables and figures to `results/analysis/`; the results are in `results/analysis/m7_summary.md`. The other modules report on
+the pilots.
 
 ## 5. Data Design
 
@@ -385,7 +386,7 @@ sequenceDiagram
 | FR-18 to FR-21 | `validate/`, `generators/common.py` (4.4, 6.2) |
 | FR-22 to FR-26 | `experiment/runner.py`, `experiment/metrics.py`, `generators/pilot.py` (4.7) |
 | FR-27, FR-28 | `experiment/posthoc.py` (4.7) |
-| FR-29 | `analysis/`, planned for M7 (4.8) |
+| FR-29 | `analysis/m7.py` (4.8) |
 | NFR-1, NFR-6, NFR-7 | `validate/sandbox.py`, `mutation/runner.py` (6.3) |
 | NFR-2, NFR-3, NFR-5, NFR-8, NFR-9 | `llm/` (4.5, 6.1) |
 | NFR-4 | `config.py` |

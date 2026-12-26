@@ -26,7 +26,7 @@ experiment runner done, Ollama smoke run passed).
 | M5 — generators M1/M2 | done: code, 3-task pilot v2 (2026-12-03 to 12-11) and v3 (2026-12-11) run and analysed; D26-D28 applied (2026-12-12); v4 pilot seeds 1-3 run (2026-12-12) and analysed (2026-12-16); prompts frozen at v4; D29/D30 approved; Haiku pilot (dev set, seed 1) run 2026-12-18 and analysed |
 | M6 — experiment runner | done 2026-12-18: runner, metrics, coverage, post-hoc MS-vs-calls; Ollama smoke run (HumanEval/137, seed 1) passed. closed_main finished 2026-12-22 (S64, 448 cells); open_main finished 2026-12-25 (S20, 140 cells) |
 | M7 — analysis | done 2026-12-26: run on closed_main and open_main, results in `results/analysis/m7_summary.md`; see "M7" |
-| M8 — own code quality + docs | partly done 2026-12-22: docs, new tests and coverage report done; self-mutation scores TBD (runs not finished); see "M8" |
+| M8 — own code quality + docs | done 2026-12-26: docs, new tests, coverage report and self-mutation (98.0% over four core modules); see "M8" |
 | M9 — real-world modules, Pynguin, demo | cut down by D38: only the offline replay demo (M9-lite, planned for Thursday 2026-12-24) |
 
 ## M0 — what was done
@@ -335,7 +335,7 @@ Details that D8, D35 and D37 leave open, fixed here before any result was comput
 - If all differences are zero, p = 1 and r = 0; a bootstrap resample with only zeros also counts as r = 0.
 - The AUC comparison (secondary, outside both families) is reported with an unadjusted p-value.
 
-## M8 — own code quality and docs (2026-12-22, self-mutation still open)
+## M8 — own code quality and docs (2026-12-22, self-mutation 2026-12-26)
 
 **Done**
 - `docs/SRS.md`, `docs/SDD.md` and `README.md` are filled in.
@@ -359,21 +359,24 @@ The target of 80% is met. Line coverage is 97.6% and branch coverage 91.3% (`cov
 
 The lowest module is `src/mgtg/mutation/census.py` with 89%. `mutation/_mutmut_dump.py` is omitted (it runs only inside a subprocess).
 
-**Self-mutation: TBD, not finished**
+**Self-mutation (2026-12-26)** — source: `results/self_quality/self_mutation.md` and `.json`
 
-| Module | Scope | MS before | MS after |
-|---|---|---|---|
-| `validate/ast_filter.py` | whole module | TBD | TBD |
-| `mutation/score.py` | whole module | TBD | TBD |
-| `llm/dto.py` | whole module | TBD | TBD |
-| `generators/common.py` | 9 budget and accounting functions | TBD | TBD |
+| Module | Scope | Mutants | Killed | MS |
+|---|---|---|---|---|
+| `validate/ast_filter.py` (after D40) | whole module | 251 | 243 | 96.8% |
+| `mutation/score.py` | whole module | 44 | 44 | 100.0% |
+| `llm/dto.py` | whole module | 72 | 66 | 91.7% |
+| `generators/common.py` | 9 budget and accounting functions | 563 | 558 | 99.1% |
+| **Total** | | 930 | 911 | 98.0% |
 
-- The baseline of `generators/common.py` was still running when the last session ended, and the final "after" run of the
-  four modules had not started. The working directories were in `/private/tmp` and are gone after the reboot at 20:39.
-  `self_mutation.json` and `self_mutation.md` were never written.
-- To finish: `python tests/self_quality/self_mutation.py run --work <empty dir>`, with a work dir outside `/tmp` and no
-  experiment running. `report` needs a "before" and an "after" directory, but `run` has no option to leave out the M8
-  tests. Either add one, or report only the "after" score.
+- `ast_filter.py` was run again after D40 (before the fix: 214 of 217 killed, 98.6%). The other three modules keep the
+  results of the night run of 2026-12-26.
+- 3 of the 8 survivors in `ast_filter.py` were there before D40. The 5 new ones change only the message or the line number
+  of a violation, not whether a test is rejected.
+- There is no "before" score: the baseline run was lost in the reboot of 2026-12-22, so the effect of the M8 tests on the
+  score is not measured.
+- `self_mutation.py report` now builds diffs only for mutants that were not killed. The old version built one for every
+  mutant and discarded the rest, which took most of its time. The results of the three kept modules are unchanged.
 
 ## D39 — Ollama repeat-limit abort is a truncated call (2026-12-23)
 
@@ -1100,7 +1103,7 @@ sections of their own. CLAUDE.md lists all of them.
 - (closed 2026-12-18) Refusal handling: decided as D32 (like D24 truncation).
 - (closed 2026-12-18) Spend cap for the main closed-model run: D33, $3.50 at first, raised the same day to $4.00.
 - (closed 2026-12-18) M6 subject sets: D34; selection committed before any run.
-- M8: self-mutation runs of the four core modules not finished, scores TBD; see "M8".
+- (closed 2026-12-26) M8: self-mutation of the four core modules; see "M8".
 - (closed 2026-12-26) M8: AST filter gap (SDD section 6.4), closed as D40.
 - M8: `validation.sandbox_cpu_margin_s` in config.yaml is never read (`sandbox.py` uses its own default, also 5 s).
   Either wire it or remove it.
