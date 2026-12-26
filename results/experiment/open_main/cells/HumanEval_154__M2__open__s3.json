@@ -1,0 +1,889 @@
+{
+  "cut_id": "HumanEval/154",
+  "method": "M2",
+  "cell": "m2_open_s3",
+  "seed": 3,
+  "provider": "ollama",
+  "model": "qwen2.5-coder:7b",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "all_survivors_targeted",
+  "calls_per_phase": {
+    "initial": 1,
+    "targeting": 8,
+    "fallback_more": 6
+  },
+  "tests": {
+    "generated": 19,
+    "accepted": 11,
+    "accepted_missed_target": 3,
+    "rejected": 5,
+    "kept": 14,
+    "first_attempt_valid": 10,
+    "final_valid": 14,
+    "valid_after_repair": 4,
+    "repair_calls": 8,
+    "renamed": 1,
+    "reject_reasons": {
+      "original_failed": 5
+    }
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 18942,
+    "output_tokens": 2549,
+    "tokens_unknown": false,
+    "cached_calls": 1,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "refused_calls": 0,
+    "model_latency_s": 389.751,
+    "live_latency_s": 342.387,
+    "cached_latency_s": 47.364,
+    "measured_elapsed_s": 342.443
+  },
+  "timing": {
+    "wall_clock_s": 353.954,
+    "validation_s": 6.598,
+    "mutmut_s": 4.644,
+    "uncached_equivalent_s": 401.318
+  },
+  "suite_dir": "gen/20261225T011204Z_m6_open_main_3ac0a024/m2_open_s3",
+  "suite_files": [
+    "gen/20261225T011204Z_m6_open_main_3ac0a024/m2_open_s3/test_cyclic_rotation_match.py",
+    "gen/20261225T011204Z_m6_open_main_3ac0a024/m2_open_s3/test_cyclic_rotation_match_long_words.py",
+    "gen/20261225T011204Z_m6_open_main_3ac0a024/m2_open_s3/test_cyclic_rotation_match_multiple_rotations.py",
+    "gen/20261225T011204Z_m6_open_main_3ac0a024/m2_open_s3/test_cyclic_rotation_match_mutant.py",
+    "gen/20261225T011204Z_m6_open_main_3ac0a024/m2_open_s3/test_cyclic_rotation_match_mutant_2.py",
+    "gen/20261225T011204Z_m6_open_main_3ac0a024/m2_open_s3/test_cyclic_rotation_match_no_rotation_match.py",
+    "gen/20261225T011204Z_m6_open_main_3ac0a024/m2_open_s3/test_cyclic_rotation_match_odd_length_second_word.py",
+    "gen/20261225T011204Z_m6_open_main_3ac0a024/m2_open_s3/test_cyclic_rotation_match_single_character_rotation.py",
+    "gen/20261225T011204Z_m6_open_main_3ac0a024/m2_open_s3/test_cyclic_rotation_match_single_letter_rotated.py",
+    "gen/20261225T011204Z_m6_open_main_3ac0a024/m2_open_s3/test_edge_case_empty_string.py",
+    "gen/20261225T011204Z_m6_open_main_3ac0a024/m2_open_s3/test_edge_case_single_character.py",
+    "gen/20261225T011204Z_m6_open_main_3ac0a024/m2_open_s3/test_normal_case_1.py",
+    "gen/20261225T011204Z_m6_open_main_3ac0a024/m2_open_s3/test_normal_case_2.py",
+    "gen/20261225T011204Z_m6_open_main_3ac0a024/m2_open_s3/test_odd_length_first_word.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 1.196,
+    "n_mutants": 15,
+    "n_killed": 11,
+    "ms": 0.7333333333333333,
+    "status_counts": {
+      "killed": 11,
+      "survived": 4
+    },
+    "mutant_status": {
+      "solution.x_cycpattern_check__mutmut_1": "killed",
+      "solution.x_cycpattern_check__mutmut_2": "killed",
+      "solution.x_cycpattern_check__mutmut_3": "killed",
+      "solution.x_cycpattern_check__mutmut_4": "killed",
+      "solution.x_cycpattern_check__mutmut_5": "killed",
+      "solution.x_cycpattern_check__mutmut_6": "survived",
+      "solution.x_cycpattern_check__mutmut_7": "survived",
+      "solution.x_cycpattern_check__mutmut_8": "killed",
+      "solution.x_cycpattern_check__mutmut_9": "killed",
+      "solution.x_cycpattern_check__mutmut_10": "survived",
+      "solution.x_cycpattern_check__mutmut_11": "killed",
+      "solution.x_cycpattern_check__mutmut_12": "killed",
+      "solution.x_cycpattern_check__mutmut_13": "survived",
+      "solution.x_cycpattern_check__mutmut_14": "killed",
+      "solution.x_cycpattern_check__mutmut_15": "killed"
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "mutmut_status": "ok",
+      "n_tests": 5,
+      "calls_used_before": 1,
+      "n_mutants": 15,
+      "n_survivors": 4,
+      "picks": [
+        "solution.x_cycpattern_check__mutmut_7",
+        "solution.x_cycpattern_check__mutmut_6"
+      ],
+      "skipped_already_killed": []
+    },
+    {
+      "round": 2,
+      "mutmut_status": "ok",
+      "n_tests": 7,
+      "calls_used_before": 5,
+      "n_mutants": 15,
+      "n_survivors": 4,
+      "picks": [
+        "solution.x_cycpattern_check__mutmut_10",
+        "solution.x_cycpattern_check__mutmut_13"
+      ],
+      "skipped_already_killed": []
+    },
+    {
+      "round": 3,
+      "mutmut_status": "ok",
+      "n_tests": 8,
+      "calls_used_before": 9,
+      "n_mutants": 15,
+      "n_survivors": 4,
+      "picks": []
+    }
+  ],
+  "targeted": {
+    "solution.x_cycpattern_check__mutmut_7": 1,
+    "solution.x_cycpattern_check__mutmut_6": 1,
+    "solution.x_cycpattern_check__mutmut_10": 1,
+    "solution.x_cycpattern_check__mutmut_13": 1
+  },
+  "targeting_end": {
+    "reason": "all_survivors_targeted",
+    "calls_used": 9,
+    "n_tests": 8,
+    "measured_by": "round mutmut run",
+    "ms": 0.7333333333333333,
+    "n_killed": 11,
+    "n_mutants": 15
+  },
+  "fallback_calls": 6,
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_normal_case_1",
+      "file": "gen/20261225T011204Z_m6_open_main_3ac0a024/m2_open_s3/test_normal_case_1.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_normal_case_1",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.197,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_normal_case_2",
+      "file": "gen/20261225T011204Z_m6_open_main_3ac0a024/m2_open_s3/test_normal_case_2.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_normal_case_2",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.18,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_edge_case_empty_string",
+      "file": "gen/20261225T011204Z_m6_open_main_3ac0a024/m2_open_s3/test_edge_case_empty_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_edge_case_empty_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_edge_case_single_character",
+      "file": "gen/20261225T011204Z_m6_open_main_3ac0a024/m2_open_s3/test_edge_case_single_character.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_edge_case_single_character",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_cyclic_rotation_match",
+      "file": "gen/20261225T011204Z_m6_open_main_3ac0a024/m2_open_s3/test_cyclic_rotation_match.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_cyclic_rotation_match",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.216,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "kill",
+      "call_seq": 2,
+      "target_mutant": "solution.x_cycpattern_check__mutmut_7",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_odd_length_first_word",
+      "file": "gen/20261225T011204Z_m6_open_main_3ac0a024/m2_open_s3/test_odd_length_first_word.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_odd_length_first_word",
+          "status": "original_failed",
+          "reason": "test_odd_length_first_word: AssertionError: assert True == False\n +  where True = cycpattern_check('abc', 'bca')",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": "test_odd_length_first_word: AssertionError: assert True == False\n +  where True = cycpattern_check('abc', 'bca')"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_odd_length_first_word",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.446,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "kill",
+      "call_seq": 4,
+      "target_mutant": "solution.x_cycpattern_check__mutmut_6",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_cyclic_rotation_match_mutant",
+      "file": "gen/20261225T011204Z_m6_open_main_3ac0a024/m2_open_s3/test_cyclic_rotation_match_mutant.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_cyclic_rotation_match_mutant",
+          "status": "original_failed",
+          "reason": "test_cyclic_rotation_match_mutant: AssertionError: assert True == False\n +  where True = cycpattern_check('abab', 'baa')",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": "test_cyclic_rotation_match_mutant: AssertionError: assert True == False\n +  where True = cycpattern_check('abab', 'baa')"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_cyclic_rotation_match_mutant",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.447,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "kill",
+      "call_seq": 6,
+      "target_mutant": "solution.x_cycpattern_check__mutmut_10",
+      "phase": "targeting",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": false,
+      "final_reason": "original_failed: test_cyclic_rotation_match_mutant_fails: AssertionError: assert True == False\n +  where True = cycpattern_check('abab', 'aba')",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_cyclic_rotation_match_mutant_fails",
+          "status": "original_failed",
+          "reason": "test_cyclic_rotation_match_mutant_fails: AssertionError: assert True == False\n +  where True = cycpattern_check('abab', 'baa')",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.202,
+          "feedback": "test_cyclic_rotation_match_mutant_fails: AssertionError: assert True == False\n +  where True = cycpattern_check('abab', 'baa')"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_cyclic_rotation_match_mutant_fails",
+          "status": "original_failed",
+          "reason": "test_cyclic_rotation_match_mutant_fails: AssertionError: assert True == False\n +  where True = cycpattern_check('abab', 'aba')",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "kill",
+      "call_seq": 8,
+      "target_mutant": "solution.x_cycpattern_check__mutmut_13",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_cyclic_rotation_match_mutant_2",
+      "file": "gen/20261225T011204Z_m6_open_main_3ac0a024/m2_open_s3/test_cyclic_rotation_match_mutant_2.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_cyclic_rotation_match_mutant_2",
+          "status": "original_failed",
+          "reason": "test_cyclic_rotation_match_mutant_2: AssertionError: assert True == False\n +  where True = cycpattern_check('abab', 'baa')",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": "test_cyclic_rotation_match_mutant",
+          "validation_s": 0.221,
+          "feedback": "test_cyclic_rotation_match_mutant_2: AssertionError: assert True == False\n +  where True = cycpattern_check('abab', 'baa')"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_cyclic_rotation_match_mutant_2",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": "test_cyclic_rotation_match_mutant",
+          "validation_s": 0.462,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_cyclic_rotation_match_odd_length_second_word",
+      "file": "gen/20261225T011204Z_m6_open_main_3ac0a024/m2_open_s3/test_cyclic_rotation_match_odd_length_second_word.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_cyclic_rotation_match_odd_length_second_word",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.22,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_cyclic_rotation_match_different_lengths: AssertionError: assert False == True\n +  where False = cycpattern_check('hello', 'lohe')",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_cyclic_rotation_match_different_lengths",
+          "status": "original_failed",
+          "reason": "test_cyclic_rotation_match_different_lengths: AssertionError: assert False == True\n +  where False = cycpattern_check('hello', 'lohe')",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.234,
+          "feedback": "test_cyclic_rotation_match_different_lengths: AssertionError: assert False == True\n +  where False = cycpattern_check('hello', 'lohe')"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_cyclic_rotation_match_different_lengths",
+          "status": "original_failed",
+          "reason": "test_cyclic_rotation_match_different_lengths: AssertionError: assert False == True\n +  where False = cycpattern_check('hello', 'lohe')",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_cyclic_rotation_match_different_lengths_reversed: AssertionError: assert False == True\n +  where False = cycpattern_check('hello', 'lleh')",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_cyclic_rotation_match_different_lengths_reversed",
+          "status": "original_failed",
+          "reason": "test_cyclic_rotation_match_different_lengths_reversed: AssertionError: assert False == True\n +  where False = cycpattern_check('hello', 'eoll')",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": "test_cyclic_rotation_match_different_lengths_reversed: AssertionError: assert False == True\n +  where False = cycpattern_check('hello', 'eoll')"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_cyclic_rotation_match_different_lengths_reversed",
+          "status": "original_failed",
+          "reason": "test_cyclic_rotation_match_different_lengths_reversed: AssertionError: assert False == True\n +  where False = cycpattern_check('hello', 'lleh')",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_cyclic_rotation_match_single_character_rotation",
+      "file": "gen/20261225T011204Z_m6_open_main_3ac0a024/m2_open_s3/test_cyclic_rotation_match_single_character_rotation.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_cyclic_rotation_match_single_character_rotation",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.216,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_cyclic_rotation_match_no_rotation_match",
+      "file": "gen/20261225T011204Z_m6_open_main_3ac0a024/m2_open_s3/test_cyclic_rotation_match_no_rotation_match.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_cyclic_rotation_match_no_rotation_match",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_cyclic_rotation_match_long_words",
+      "file": "gen/20261225T011204Z_m6_open_main_3ac0a024/m2_open_s3/test_cyclic_rotation_match_long_words.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_cyclic_rotation_match_long_words",
+          "status": "original_failed",
+          "reason": "test_cyclic_rotation_match_long_words: AssertionError: assert False == True\n +  where False = cycpattern_check('abcdefghijklmnopqrstuvwxyz', 'ghijklmnopqrstuvwxyzab')",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": "test_cyclic_rotation_match_long_words: AssertionError: assert False == True\n +  where False = cycpattern_check('abcdefghijklmnopqrstuvwxyz', 'ghijklmnopqrstuvwxyzab')"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_cyclic_rotation_match_long_words",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_cyclic_rotation_match_single_letter_rotated",
+      "file": "gen/20261225T011204Z_m6_open_main_3ac0a024/m2_open_s3/test_cyclic_rotation_match_single_letter_rotated.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_cyclic_rotation_match_single_letter_rotated",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_cyclic_rotation_match_multiple_rotations",
+      "file": "gen/20261225T011204Z_m6_open_main_3ac0a024/m2_open_s3/test_cyclic_rotation_match_multiple_rotations.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_cyclic_rotation_match_multiple_rotations",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_cyclic_rotation_match_empty_second_word: AssertionError: assert True == False\n +  where True = cycpattern_check('abc', '')",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_cyclic_rotation_match_empty_second_word",
+          "status": "original_failed",
+          "reason": "test_cyclic_rotation_match_empty_second_word: AssertionError: assert True == False\n +  where True = cycpattern_check('abc', '')",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.237,
+          "feedback": "test_cyclic_rotation_match_empty_second_word: AssertionError: assert True == False\n +  where True = cycpattern_check('abc', '')"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_cyclic_rotation_match_empty_second_word",
+          "status": "original_failed",
+          "reason": "test_cyclic_rotation_match_empty_second_word: AssertionError: assert True == False\n +  where True = cycpattern_check('abc', '')",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_cyclic_rotation_match_same_length_words: AssertionError: assert False == True\n +  where False = cycpattern_check('abcd', 'dcba')",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_cyclic_rotation_match_same_length_words",
+          "status": "original_failed",
+          "reason": "test_cyclic_rotation_match_same_length_words: AssertionError: assert False == True\n +  where False = cycpattern_check('abcd', 'dcba')",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261225T011204Z_m6_open_main_3ac0a024/HumanEval_154__M2__open__s3",
+  "interrupted_attempts": [],
+  "workspace": "HumanEval_154",
+  "run_id": "20261225T011204Z_m6_open_main_3ac0a024",
+  "finished_at": "2026-12-25T03:09:34+00:00",
+  "metrics": {
+    "ms": 0.7333333333333333,
+    "n_mutants": 15,
+    "n_killed": 11,
+    "mutmut_status": "ok",
+    "status_counts": {
+      "killed": 11,
+      "survived": 4
+    },
+    "mutant_status": {
+      "solution.x_cycpattern_check__mutmut_1": "killed",
+      "solution.x_cycpattern_check__mutmut_2": "killed",
+      "solution.x_cycpattern_check__mutmut_3": "killed",
+      "solution.x_cycpattern_check__mutmut_4": "killed",
+      "solution.x_cycpattern_check__mutmut_5": "killed",
+      "solution.x_cycpattern_check__mutmut_6": "survived",
+      "solution.x_cycpattern_check__mutmut_7": "survived",
+      "solution.x_cycpattern_check__mutmut_8": "killed",
+      "solution.x_cycpattern_check__mutmut_9": "killed",
+      "solution.x_cycpattern_check__mutmut_10": "survived",
+      "solution.x_cycpattern_check__mutmut_11": "killed",
+      "solution.x_cycpattern_check__mutmut_12": "killed",
+      "solution.x_cycpattern_check__mutmut_13": "survived",
+      "solution.x_cycpattern_check__mutmut_14": "killed",
+      "solution.x_cycpattern_check__mutmut_15": "killed"
+    },
+    "coverage": {
+      "status": "ok",
+      "statements": 8,
+      "covered_statements": 8,
+      "line_coverage": 1.0,
+      "branches": 6,
+      "covered_branches": 6,
+      "branch_coverage": 1.0,
+      "missing_lines": [],
+      "pytest_status": "passed"
+    },
+    "flakiness": {
+      "runs": 3,
+      "run_statuses": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "n_tests": 14,
+      "flaky_tests": [],
+      "n_flaky": 0,
+      "always_failing": [],
+      "n_always_failing": 0
+    },
+    "budget_units": 15,
+    "calls": 15,
+    "live_calls": 14,
+    "cached_calls": 1,
+    "calls_per_phase": {
+      "initial": 1,
+      "targeting": 8,
+      "fallback_more": 6
+    },
+    "input_tokens": 18942,
+    "output_tokens": 2549,
+    "live_input_tokens": 18347,
+    "live_output_tokens": 2188,
+    "tokens_unknown": false,
+    "wall_clock_s": 353.954,
+    "wall_clock_cache_inclusive_s": 401.318,
+    "refused_calls": 0,
+    "refused_by_purpose": {},
+    "truncated_calls": 0,
+    "truncated_by_purpose": {},
+    "validity": {
+      "generated": 19,
+      "first_attempt_valid": 10,
+      "final_valid": 14,
+      "first_attempt_rate": 0.5263157894736842,
+      "after_repair_rate": 0.7368421052631579,
+      "repair_calls": 8,
+      "valid_after_repair": 4
+    },
+    "per_killed_mutant": {
+      "n_killed": 11,
+      "calls": 1.3636363636363635,
+      "live_calls": 1.2727272727272727,
+      "tokens": 1953.7272727272727,
+      "usd": null
+    },
+    "metrics_wall_clock_s": 2.271
+  }
+}

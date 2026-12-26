@@ -1,0 +1,1113 @@
+{
+  "cut_id": "HumanEval/10",
+  "method": "M2",
+  "cell": "m2_open_s2",
+  "seed": 2,
+  "provider": "ollama",
+  "model": "qwen2.5-coder:7b",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "all_survivors_targeted",
+  "calls_per_phase": {
+    "initial": 1,
+    "targeting": 4,
+    "fallback_more": 10
+  },
+  "tests": {
+    "generated": 27,
+    "accepted": 17,
+    "accepted_missed_target": 2,
+    "rejected": 8,
+    "kept": 19,
+    "first_attempt_valid": 16,
+    "final_valid": 19,
+    "valid_after_repair": 3,
+    "repair_calls": 8,
+    "renamed": 1,
+    "reject_reasons": {
+      "original_failed": 8
+    }
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 19439,
+    "output_tokens": 2900,
+    "tokens_unknown": false,
+    "cached_calls": 1,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "refused_calls": 0,
+    "model_latency_s": 346.652,
+    "live_latency_s": 263.106,
+    "cached_latency_s": 83.546,
+    "measured_elapsed_s": 263.164
+  },
+  "timing": {
+    "wall_clock_s": 319.879,
+    "validation_s": 8.413,
+    "mutmut_s": 48.042,
+    "uncached_equivalent_s": 403.425
+  },
+  "suite_dir": "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2",
+  "suite_files": [
+    "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_already_palindrome.py",
+    "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_beginning_with_palindrome.py",
+    "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_edge_case_empty_string.py",
+    "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_empty_string.py",
+    "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_long_non_palindrome.py",
+    "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_long_string.py",
+    "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_multiple_consecutive_identical_chars.py",
+    "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_mutant_behavior.py",
+    "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_mutant_behavior_2.py",
+    "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_non_palindrome.py",
+    "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_palindrome_with_long_prefix.py",
+    "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_palindrome_with_multiple_repeated_characters.py",
+    "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_palindrome_with_repeated_characters.py",
+    "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_palindrome_with_single_character.py",
+    "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_palindrome_with_single_repeated_character.py",
+    "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_palindrome_with_special_characters.py",
+    "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_single_character_palindrome.py",
+    "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_single_letter.py",
+    "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_string_with_non_alphabetical_chars.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 16.122,
+    "n_mutants": 15,
+    "n_killed": 14,
+    "ms": 0.9333333333333333,
+    "status_counts": {
+      "timeout": 3,
+      "killed": 11,
+      "survived": 1
+    },
+    "mutant_status": {
+      "solution.x_is_palindrome__mutmut_1": "timeout",
+      "solution.x_is_palindrome__mutmut_2": "killed",
+      "solution.x_is_palindrome__mutmut_3": "killed",
+      "solution.x_make_palindrome__mutmut_1": "killed",
+      "solution.x_make_palindrome__mutmut_2": "killed",
+      "solution.x_make_palindrome__mutmut_3": "killed",
+      "solution.x_make_palindrome__mutmut_4": "killed",
+      "solution.x_make_palindrome__mutmut_5": "timeout",
+      "solution.x_make_palindrome__mutmut_6": "killed",
+      "solution.x_make_palindrome__mutmut_7": "timeout",
+      "solution.x_make_palindrome__mutmut_8": "survived",
+      "solution.x_make_palindrome__mutmut_9": "killed",
+      "solution.x_make_palindrome__mutmut_10": "killed",
+      "solution.x_make_palindrome__mutmut_11": "killed",
+      "solution.x_make_palindrome__mutmut_12": "killed"
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "mutmut_status": "ok",
+      "n_tests": 5,
+      "calls_used_before": 1,
+      "n_mutants": 15,
+      "n_survivors": 2,
+      "picks": [
+        "solution.x_make_palindrome__mutmut_8",
+        "solution.x_make_palindrome__mutmut_9"
+      ],
+      "skipped_already_killed": []
+    },
+    {
+      "round": 2,
+      "mutmut_status": "ok",
+      "n_tests": 7,
+      "calls_used_before": 5,
+      "n_mutants": 15,
+      "n_survivors": 2,
+      "picks": []
+    }
+  ],
+  "targeted": {
+    "solution.x_make_palindrome__mutmut_8": 1,
+    "solution.x_make_palindrome__mutmut_9": 1
+  },
+  "targeting_end": {
+    "reason": "all_survivors_targeted",
+    "calls_used": 5,
+    "n_tests": 7,
+    "measured_by": "round mutmut run",
+    "ms": 0.8666666666666667,
+    "n_killed": 13,
+    "n_mutants": 15
+  },
+  "fallback_calls": 10,
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_empty_string",
+      "file": "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_empty_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.189,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_already_palindrome",
+      "file": "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_already_palindrome.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_already_palindrome",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.219,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_single_letter",
+      "file": "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_single_letter.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_letter",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.216,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_non_palindrome",
+      "file": "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_non_palindrome.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_non_palindrome",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.216,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_long_string",
+      "file": "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_long_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_long_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.235,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "kill",
+      "call_seq": 2,
+      "target_mutant": "solution.x_make_palindrome__mutmut_8",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_mutant_behavior",
+      "file": "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_mutant_behavior.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_mutant_behavior",
+          "status": "original_failed",
+          "reason": "test_mutant_behavior: AssertionError: assert 'catac' == 'acat'\n  \n  - acat\n  + catac",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.263,
+          "feedback": "test_mutant_behavior: AssertionError: assert 'catac' == 'acat'\n  \n  - acat\n  + catac"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_mutant_behavior",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.438,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "kill",
+      "call_seq": 4,
+      "target_mutant": "solution.x_make_palindrome__mutmut_9",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_mutant_behavior_2",
+      "file": "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_mutant_behavior_2.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_mutant_behavior_2",
+          "status": "original_failed",
+          "reason": "test_mutant_behavior_2: AssertionError: assert 'catac' == 'cataca'\n  \n  - cataca\n  ?      -\n  + catac",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": "test_mutant_behavior",
+          "validation_s": 0.268,
+          "feedback": "test_mutant_behavior_2: AssertionError: assert 'catac' == 'cataca'\n  \n  - cataca\n  ?      -\n  + catac"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_mutant_behavior_2",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": "test_mutant_behavior",
+          "validation_s": 0.476,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_beginning_with_palindrome",
+      "file": "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_beginning_with_palindrome.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_beginning_with_palindrome",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.232,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_single_character_palindrome",
+      "file": "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_single_character_palindrome.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_character_palindrome",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_multiple_consecutive_identical_chars",
+      "file": "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_multiple_consecutive_identical_chars.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_multiple_consecutive_identical_chars",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_single_word: AssertionError: assert 'hellolleh' == 'helloolleh'\n  \n  - helloolleh\n  ?      -\n  + hellolleh",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_word",
+          "status": "original_failed",
+          "reason": "test_single_word: AssertionError: assert 'hellolleh' == 'helloolleh'\n  \n  - helloolleh\n  ?      -\n  + hellolleh",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": "test_single_word: AssertionError: assert 'hellolleh' == 'helloolleh'\n  \n  - helloolleh\n  ?      -\n  + hellolleh"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_single_word",
+          "status": "original_failed",
+          "reason": "test_single_word: AssertionError: assert 'hellolleh' == 'helloolleh'\n  \n  - helloolleh\n  ?      -\n  + hellolleh",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.268,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_edge_case_empty_string",
+      "file": "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_edge_case_empty_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_edge_case_empty_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_palindrome_with_single_character",
+      "file": "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_palindrome_with_single_character.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_palindrome_with_single_character",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.259,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_palindrome_with_repeated_characters",
+      "file": "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_palindrome_with_repeated_characters.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_palindrome_with_repeated_characters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_palindrome_with_leading_spaces: AssertionError: assert '  catac  ' == '  cat  atac'\n  \n  -   cat  atac\n  +   catac",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_palindrome_with_leading_spaces",
+          "status": "original_failed",
+          "reason": "test_palindrome_with_leading_spaces: AssertionError: assert '  catac  ' == '  cat  atac'\n  \n  -   cat  atac\n  +   catac",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": "test_palindrome_with_leading_spaces: AssertionError: assert '  catac  ' == '  cat  atac'\n  \n  -   cat  atac\n  +   catac"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_palindrome_with_leading_spaces",
+          "status": "original_failed",
+          "reason": "test_palindrome_with_leading_spaces: AssertionError: assert '  catac  ' == '  cat  atac'\n  \n  -   cat  atac\n  +   catac",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_palindrome_with_trailing_spaces: AssertionError: assert 'cat  tac' == 'cat  cat'\n  \n  - cat  cat\n  ?       --\n  + cat  tac\n  ?      ++",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_palindrome_with_trailing_spaces",
+          "status": "original_failed",
+          "reason": "test_palindrome_with_trailing_spaces: AssertionError: assert 'cat  tac' == 'cat  taca'\n  \n  - cat  taca\n  ?         -\n  + cat  tac",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": "test_palindrome_with_trailing_spaces: AssertionError: assert 'cat  tac' == 'cat  taca'\n  \n  - cat  taca\n  ?         -\n  + cat  tac"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_palindrome_with_trailing_spaces",
+          "status": "original_failed",
+          "reason": "test_palindrome_with_trailing_spaces: AssertionError: assert 'cat  tac' == 'cat  cat'\n  \n  - cat  cat\n  ?       --\n  + cat  tac\n  ?      ++",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_palindrome_with_special_characters",
+      "file": "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_palindrome_with_special_characters.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_palindrome_with_special_characters",
+          "status": "original_failed",
+          "reason": "test_palindrome_with_special_characters: AssertionError: assert '!@#@!' == '!@##@!'\n  \n  - !@##@!\n  ?    -\n  + !@#@!",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": "test_palindrome_with_special_characters: AssertionError: assert '!@#@!' == '!@##@!'\n  \n  - !@##@!\n  ?    -\n  + !@#@!"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_palindrome_with_special_characters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_non_palindrome_with_prefix: AssertionError: assert 'abcba' == 'abccba'\n  \n  - abccba\n  ?    -\n  + abcba",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_non_palindrome_with_prefix",
+          "status": "original_failed",
+          "reason": "test_non_palindrome_with_prefix: AssertionError: assert 'abcba' == 'abccba'\n  \n  - abccba\n  ?    -\n  + abcba",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": "test_non_palindrome_with_prefix: AssertionError: assert 'abcba' == 'abccba'\n  \n  - abccba\n  ?    -\n  + abcba"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_non_palindrome_with_prefix",
+          "status": "original_failed",
+          "reason": "test_non_palindrome_with_prefix: AssertionError: assert 'abcba' == 'abccba'\n  \n  - abccba\n  ?    -\n  + abcba",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_palindrome_with_mixed_case: AssertionError: assert 'AbcbA' == 'AbcCbA'\n  \n  - AbcCbA\n  ?    -\n  + AbcbA",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_palindrome_with_mixed_case",
+          "status": "original_failed",
+          "reason": "test_palindrome_with_mixed_case: AssertionError: assert 'AbcbA' == 'AbcCbA'\n  \n  - AbcCbA\n  ?    -\n  + AbcbA",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.232,
+          "feedback": "test_palindrome_with_mixed_case: AssertionError: assert 'AbcbA' == 'AbcCbA'\n  \n  - AbcCbA\n  ?    -\n  + AbcbA"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_palindrome_with_mixed_case",
+          "status": "original_failed",
+          "reason": "test_palindrome_with_mixed_case: AssertionError: assert 'AbcbA' == 'AbcCbA'\n  \n  - AbcCbA\n  ?    -\n  + AbcbA",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_palindrome_with_long_prefix",
+      "file": "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_palindrome_with_long_prefix.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_palindrome_with_long_prefix",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.219,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_palindrome_with_single_repeated_character",
+      "file": "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_palindrome_with_single_repeated_character.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_palindrome_with_single_repeated_character",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.229,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_palindrome_with_multiple_repeated_characters",
+      "file": "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_palindrome_with_multiple_repeated_characters.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_palindrome_with_multiple_repeated_characters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.235,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_short_non_palindrome: AssertionError: assert 'abcba' == 'abccba'\n  \n  - abccba\n  ?    -\n  + abcba",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_short_non_palindrome",
+          "status": "original_failed",
+          "reason": "test_short_non_palindrome: AssertionError: assert 'abcba' == 'abccba'\n  \n  - abccba\n  ?    -\n  + abcba",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_long_non_palindrome",
+      "file": "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_long_non_palindrome.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_long_non_palindrome",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_string_with_non_alphabetical_chars",
+      "file": "gen/20261224T123712Z_m6_open_main_f63ba03c/m2_open_s2/test_string_with_non_alphabetical_chars.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_string_with_non_alphabetical_chars",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.23,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_string_with_leading_space: AssertionError: assert ' abcba ' == ' abc abc'\n  \n  -  abc abc\n  +  abcba",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_string_with_leading_space",
+          "status": "original_failed",
+          "reason": "test_string_with_leading_space: AssertionError: assert ' abcba ' == ' abc abc'\n  \n  -  abc abc\n  +  abcba",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.234,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_string_with_trailing_space: AssertionError: assert 'abc cba' == ' abc abc '\n  \n  -  abc abc \n  + abc cba",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_string_with_trailing_space",
+          "status": "original_failed",
+          "reason": "test_string_with_trailing_space: AssertionError: assert 'abc cba' == ' abc abc '\n  \n  -  abc abc \n  + abc cba",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.239,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261224T123712Z_m6_open_main_f63ba03c/HumanEval_10__M2__open__s2",
+  "interrupted_attempts": [],
+  "workspace": "HumanEval_10",
+  "run_id": "20261224T123712Z_m6_open_main_f63ba03c",
+  "finished_at": "2026-12-24T12:43:56+00:00",
+  "metrics": {
+    "ms": 0.9333333333333333,
+    "n_mutants": 15,
+    "n_killed": 14,
+    "mutmut_status": "ok",
+    "status_counts": {
+      "timeout": 3,
+      "killed": 11,
+      "survived": 1
+    },
+    "mutant_status": {
+      "solution.x_is_palindrome__mutmut_1": "timeout",
+      "solution.x_is_palindrome__mutmut_2": "killed",
+      "solution.x_is_palindrome__mutmut_3": "killed",
+      "solution.x_make_palindrome__mutmut_1": "killed",
+      "solution.x_make_palindrome__mutmut_2": "killed",
+      "solution.x_make_palindrome__mutmut_3": "killed",
+      "solution.x_make_palindrome__mutmut_4": "killed",
+      "solution.x_make_palindrome__mutmut_5": "timeout",
+      "solution.x_make_palindrome__mutmut_6": "killed",
+      "solution.x_make_palindrome__mutmut_7": "timeout",
+      "solution.x_make_palindrome__mutmut_8": "survived",
+      "solution.x_make_palindrome__mutmut_9": "killed",
+      "solution.x_make_palindrome__mutmut_10": "killed",
+      "solution.x_make_palindrome__mutmut_11": "killed",
+      "solution.x_make_palindrome__mutmut_12": "killed"
+    },
+    "coverage": {
+      "status": "ok",
+      "statements": 9,
+      "covered_statements": 9,
+      "line_coverage": 1.0,
+      "branches": 4,
+      "covered_branches": 4,
+      "branch_coverage": 1.0,
+      "missing_lines": [],
+      "pytest_status": "passed"
+    },
+    "flakiness": {
+      "runs": 3,
+      "run_statuses": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "n_tests": 19,
+      "flaky_tests": [],
+      "n_flaky": 0,
+      "always_failing": [],
+      "n_always_failing": 0
+    },
+    "budget_units": 15,
+    "calls": 15,
+    "live_calls": 14,
+    "cached_calls": 1,
+    "calls_per_phase": {
+      "initial": 1,
+      "targeting": 4,
+      "fallback_more": 10
+    },
+    "input_tokens": 19439,
+    "output_tokens": 2900,
+    "live_input_tokens": 18838,
+    "live_output_tokens": 2558,
+    "tokens_unknown": false,
+    "wall_clock_s": 319.879,
+    "wall_clock_cache_inclusive_s": 403.425,
+    "refused_calls": 0,
+    "refused_by_purpose": {},
+    "truncated_calls": 0,
+    "truncated_by_purpose": {},
+    "validity": {
+      "generated": 27,
+      "first_attempt_valid": 16,
+      "final_valid": 19,
+      "first_attempt_rate": 0.5925925925925926,
+      "after_repair_rate": 0.7037037037037037,
+      "repair_calls": 8,
+      "valid_after_repair": 3
+    },
+    "per_killed_mutant": {
+      "n_killed": 14,
+      "calls": 1.0714285714285714,
+      "live_calls": 1.0,
+      "tokens": 1595.642857142857,
+      "usd": null
+    },
+    "metrics_wall_clock_s": 1.629
+  }
+}

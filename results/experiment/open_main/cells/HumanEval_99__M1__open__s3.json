@@ -1,0 +1,1622 @@
+{
+  "cut_id": "HumanEval/99",
+  "method": "M1",
+  "cell": "m1_open_s3",
+  "seed": 3,
+  "provider": "ollama",
+  "model": "qwen2.5-coder:7b",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "budget_exhausted",
+  "calls_per_phase": {
+    "initial": 1,
+    "more": 14
+  },
+  "tests": {
+    "generated": 45,
+    "accepted": 42,
+    "accepted_missed_target": 0,
+    "rejected": 3,
+    "kept": 42,
+    "first_attempt_valid": 40,
+    "final_valid": 42,
+    "valid_after_repair": 2,
+    "repair_calls": 5,
+    "renamed": 0,
+    "reject_reasons": {
+      "original_failed": 3
+    }
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 27179,
+    "output_tokens": 4646,
+    "tokens_unknown": false,
+    "cached_calls": 13,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "refused_calls": 0,
+    "model_latency_s": 494.26,
+    "live_latency_s": 86.001,
+    "cached_latency_s": 408.26,
+    "measured_elapsed_s": 86.065
+  },
+  "timing": {
+    "wall_clock_s": 115.585,
+    "validation_s": 12.598,
+    "mutmut_s": 16.844,
+    "uncached_equivalent_s": 523.845
+  },
+  "suite_dir": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3",
+  "suite_files": [
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_edge_case_0_5.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_edge_case_neg_0_5.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_edge_case_zero_with_leading_zeros_and_decimal_point.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_float_with_leading_zeros.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_float_with_trailing_zeros.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_large_decimal_input.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_large_integer.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_large_negative_decimal_input.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_large_negative_float.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_large_negative_integer.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_large_positive_decimal_input.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_large_positive_float.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_negative_float_equidistant.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_negative_float_not_rounding.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_negative_float_rounding.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_negative_float_with_leading_zeroes_and_trailing_dot.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_negative_float_with_leading_zeros.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_negative_float_with_trailing_zeros.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_negative_integer.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_negative_large_decimal_input.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_negative_large_number.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_negative_small_decimal_input.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_negative_small_decimal_with_leading_zero.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_positive_float_equidistant.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_positive_float_not_rounding.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_positive_float_rounding.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_positive_float_with_leading_zeroes_and_trailing_dot.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_positive_float_with_leading_zeros.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_positive_integer.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_single_digit_input.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_single_digit_with_leading_zero.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_single_digit_with_leading_zeroes_and_dot.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_single_digit_with_leading_zeros_and_decimal_point.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_small_decimal_input.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_small_decimal_with_leading_zero.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_trailing_dot.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_zero_input.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_zero_with_leading_zeros.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_zero_with_trailing_dot.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_zero_with_trailing_zeroes_and_dot.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_zero_with_trailing_zeros.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_zero_with_trailing_zeros_and_decimal_point.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 16.829,
+    "n_mutants": 30,
+    "n_killed": 23,
+    "ms": 0.7666666666666667,
+    "status_counts": {
+      "killed": 22,
+      "survived": 7,
+      "timeout": 1
+    },
+    "mutant_status": {
+      "solution.x_closest_integer__mutmut_1": "killed",
+      "solution.x_closest_integer__mutmut_2": "survived",
+      "solution.x_closest_integer__mutmut_3": "killed",
+      "solution.x_closest_integer__mutmut_4": "survived",
+      "solution.x_closest_integer__mutmut_5": "killed",
+      "solution.x_closest_integer__mutmut_6": "killed",
+      "solution.x_closest_integer__mutmut_7": "killed",
+      "solution.x_closest_integer__mutmut_8": "survived",
+      "solution.x_closest_integer__mutmut_9": "killed",
+      "solution.x_closest_integer__mutmut_10": "timeout",
+      "solution.x_closest_integer__mutmut_11": "killed",
+      "solution.x_closest_integer__mutmut_12": "killed",
+      "solution.x_closest_integer__mutmut_13": "killed",
+      "solution.x_closest_integer__mutmut_14": "killed",
+      "solution.x_closest_integer__mutmut_15": "killed",
+      "solution.x_closest_integer__mutmut_16": "killed",
+      "solution.x_closest_integer__mutmut_17": "killed",
+      "solution.x_closest_integer__mutmut_18": "survived",
+      "solution.x_closest_integer__mutmut_19": "killed",
+      "solution.x_closest_integer__mutmut_20": "killed",
+      "solution.x_closest_integer__mutmut_21": "killed",
+      "solution.x_closest_integer__mutmut_22": "killed",
+      "solution.x_closest_integer__mutmut_23": "killed",
+      "solution.x_closest_integer__mutmut_24": "survived",
+      "solution.x_closest_integer__mutmut_25": "killed",
+      "solution.x_closest_integer__mutmut_26": "killed",
+      "solution.x_closest_integer__mutmut_27": "killed",
+      "solution.x_closest_integer__mutmut_28": "killed",
+      "solution.x_closest_integer__mutmut_29": "survived",
+      "solution.x_closest_integer__mutmut_30": "survived"
+    }
+  },
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_closest_integer_positive_integer",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_positive_integer.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_positive_integer",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.292,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_closest_integer_negative_integer",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_negative_integer.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_negative_integer",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.199,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_closest_integer_positive_float_not_rounding",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_positive_float_not_rounding.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_positive_float_not_rounding",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.198,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_closest_integer_negative_float_not_rounding",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_negative_float_not_rounding.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_negative_float_not_rounding",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.195,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_closest_integer_positive_float_equidistant",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_positive_float_equidistant.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_positive_float_equidistant",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.2,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_negative_float_equidistant",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_negative_float_equidistant.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_negative_float_equidistant",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.194,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_positive_float_rounding",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_positive_float_rounding.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_positive_float_rounding",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.19,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_negative_float_rounding",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_negative_float_rounding.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_negative_float_rounding",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.186,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_closest_integer_empty_string: ValueError: could not convert string to float: ''",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_empty_string",
+          "status": "original_failed",
+          "reason": "test_closest_integer_empty_string: ValueError: could not convert string to float: ''",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.248,
+          "feedback": "test_closest_integer_empty_string: ValueError: could not convert string to float: ''"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_closest_integer_empty_string",
+          "status": "original_failed",
+          "reason": "test_closest_integer_empty_string: ValueError: could not convert string to float: ''",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.341,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "more",
+      "call_seq": 2,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_float_with_trailing_zeros",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_float_with_trailing_zeros.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_float_with_trailing_zeros",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.234,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_zero_input",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_zero_input.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_zero_input",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.22,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_closest_integer_empty_string: ValueError: could not convert string to float: ''",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_empty_string",
+          "status": "original_failed",
+          "reason": "test_closest_integer_empty_string: ValueError: could not convert string to float: ''",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.326,
+          "feedback": "test_closest_integer_empty_string: ValueError: could not convert string to float: ''"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_closest_integer_empty_string",
+          "status": "original_failed",
+          "reason": "test_closest_integer_empty_string: ValueError: could not convert string to float: ''",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.337,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_trailing_dot",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_trailing_dot.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_trailing_dot",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.204,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_float_with_leading_zeros",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_float_with_leading_zeros.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_float_with_leading_zeros",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.193,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_negative_float_with_trailing_zeros",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_negative_float_with_trailing_zeros.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_negative_float_with_trailing_zeros",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.184,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_edge_case_0_5",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_edge_case_0_5.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_edge_case_0_5",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.219,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_edge_case_neg_0_5",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_edge_case_neg_0_5.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_edge_case_neg_0_5",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.329,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_single_digit_input",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_single_digit_input.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_single_digit_input",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.2,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_zero_with_trailing_dot",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_zero_with_trailing_dot.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_zero_with_trailing_dot",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.216,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "origin": "more",
+      "call_seq": 6,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_negative_large_number",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_negative_large_number.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_negative_large_number",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.23,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_zero_with_trailing_zeros",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_zero_with_trailing_zeros.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_zero_with_trailing_zeros",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.274,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_small_decimal_input",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_small_decimal_input.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_small_decimal_input",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.225,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_large_decimal_input",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_large_decimal_input.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_large_decimal_input",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_negative_small_decimal_input",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_negative_small_decimal_input.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_negative_small_decimal_input",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.287,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_negative_large_decimal_input",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_negative_large_decimal_input.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_negative_large_decimal_input",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.274,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_negative_float_with_leading_zeros",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_negative_float_with_leading_zeros.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_negative_float_with_leading_zeros",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.238,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_positive_float_with_leading_zeros",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_positive_float_with_leading_zeros.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_positive_float_with_leading_zeros",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.205,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_zero_with_leading_zeros",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_zero_with_leading_zeros.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_zero_with_leading_zeros",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.306,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 29,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_large_positive_float",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_large_positive_float.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_large_positive_float",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.252,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 30,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_large_negative_float",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_large_negative_float.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_large_negative_float",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.261,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 31,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_negative_float_with_leading_zeroes_and_trailing_dot",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_negative_float_with_leading_zeroes_and_trailing_dot.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_negative_float_with_leading_zeroes_and_trailing_dot",
+          "status": "original_failed",
+          "reason": "test_closest_integer_negative_float_with_leading_zeroes_and_trailing_dot: ValueError: could not convert string to float: '-0015.3.'",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.193,
+          "feedback": "test_closest_integer_negative_float_with_leading_zeroes_and_trailing_dot: ValueError: could not convert string to float: '-0015.3.'"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_closest_integer_negative_float_with_leading_zeroes_and_trailing_dot",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.282,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 32,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_positive_float_with_leading_zeroes_and_trailing_dot",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_positive_float_with_leading_zeroes_and_trailing_dot.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_positive_float_with_leading_zeroes_and_trailing_dot",
+          "status": "original_failed",
+          "reason": "test_closest_integer_positive_float_with_leading_zeroes_and_trailing_dot: ValueError: could not convert string to float: '0015.3.'",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.329,
+          "feedback": "test_closest_integer_positive_float_with_leading_zeroes_and_trailing_dot: ValueError: could not convert string to float: '0015.3.'"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_closest_integer_positive_float_with_leading_zeroes_and_trailing_dot",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.268,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 33,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_zero_with_trailing_zeroes_and_dot",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_zero_with_trailing_zeroes_and_dot.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_zero_with_trailing_zeroes_and_dot",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.237,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 34,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_closest_integer_negative_float_with_trailing_zeroes_and_dot: ValueError: could not convert string to float: '-15.300.'",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_negative_float_with_trailing_zeroes_and_dot",
+          "status": "original_failed",
+          "reason": "test_closest_integer_negative_float_with_trailing_zeroes_and_dot: ValueError: could not convert string to float: '-15.300.'",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.282,
+          "feedback": "test_closest_integer_negative_float_with_trailing_zeroes_and_dot: ValueError: could not convert string to float: '-15.300.'"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_closest_integer_negative_float_with_trailing_zeroes_and_dot",
+          "status": "original_failed",
+          "reason": "test_closest_integer_negative_float_with_trailing_zeroes_and_dot: ValueError: could not convert string to float: '-15.300.'",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.324,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 35,
+      "origin": "more",
+      "call_seq": 9,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_single_digit_with_leading_zeroes_and_dot",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_single_digit_with_leading_zeroes_and_dot.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_single_digit_with_leading_zeroes_and_dot",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.281,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 36,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_large_positive_decimal_input",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_large_positive_decimal_input.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_large_positive_decimal_input",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.481,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 37,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_large_negative_decimal_input",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_large_negative_decimal_input.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_large_negative_decimal_input",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.292,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 38,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_zero_with_trailing_zeros_and_decimal_point",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_zero_with_trailing_zeros_and_decimal_point.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_zero_with_trailing_zeros_and_decimal_point",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.249,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 39,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_single_digit_with_leading_zeros_and_decimal_point",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_single_digit_with_leading_zeros_and_decimal_point.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_single_digit_with_leading_zeros_and_decimal_point",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.293,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 40,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_edge_case_zero_with_leading_zeros_and_decimal_point",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_edge_case_zero_with_leading_zeros_and_decimal_point.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_edge_case_zero_with_leading_zeros_and_decimal_point",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.282,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 41,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_single_digit_with_leading_zero",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_single_digit_with_leading_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_single_digit_with_leading_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.282,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 42,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_small_decimal_with_leading_zero",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_small_decimal_with_leading_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_small_decimal_with_leading_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 43,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_negative_small_decimal_with_leading_zero",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_negative_small_decimal_with_leading_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_negative_small_decimal_with_leading_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 44,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_large_integer",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_large_integer.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_large_integer",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 45,
+      "origin": "more",
+      "call_seq": 14,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_closest_integer_large_negative_integer",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m1_open_s3/test_closest_integer_large_negative_integer.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_large_negative_integer",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261225T080534Z_m6_open_main_c466040b/HumanEval_99__M1__open__s3",
+  "interrupted_attempts": [
+    {
+      "run_id": "20261225T065611Z_m6_open_main_c1343628",
+      "log_dir": "results/runs/20261225T065611Z_m6_open_main_c1343628/HumanEval_99__M1__open__s3"
+    }
+  ],
+  "workspace": "HumanEval_99",
+  "run_id": "20261225T080534Z_m6_open_main_c466040b",
+  "finished_at": "2026-12-25T08:07:30+00:00",
+  "metrics": {
+    "ms": 0.7666666666666667,
+    "n_mutants": 30,
+    "n_killed": 23,
+    "mutmut_status": "ok",
+    "status_counts": {
+      "killed": 22,
+      "survived": 7,
+      "timeout": 1
+    },
+    "mutant_status": {
+      "solution.x_closest_integer__mutmut_1": "killed",
+      "solution.x_closest_integer__mutmut_2": "survived",
+      "solution.x_closest_integer__mutmut_3": "killed",
+      "solution.x_closest_integer__mutmut_4": "survived",
+      "solution.x_closest_integer__mutmut_5": "killed",
+      "solution.x_closest_integer__mutmut_6": "killed",
+      "solution.x_closest_integer__mutmut_7": "killed",
+      "solution.x_closest_integer__mutmut_8": "survived",
+      "solution.x_closest_integer__mutmut_9": "killed",
+      "solution.x_closest_integer__mutmut_10": "timeout",
+      "solution.x_closest_integer__mutmut_11": "killed",
+      "solution.x_closest_integer__mutmut_12": "killed",
+      "solution.x_closest_integer__mutmut_13": "killed",
+      "solution.x_closest_integer__mutmut_14": "killed",
+      "solution.x_closest_integer__mutmut_15": "killed",
+      "solution.x_closest_integer__mutmut_16": "killed",
+      "solution.x_closest_integer__mutmut_17": "killed",
+      "solution.x_closest_integer__mutmut_18": "survived",
+      "solution.x_closest_integer__mutmut_19": "killed",
+      "solution.x_closest_integer__mutmut_20": "killed",
+      "solution.x_closest_integer__mutmut_21": "killed",
+      "solution.x_closest_integer__mutmut_22": "killed",
+      "solution.x_closest_integer__mutmut_23": "killed",
+      "solution.x_closest_integer__mutmut_24": "survived",
+      "solution.x_closest_integer__mutmut_25": "killed",
+      "solution.x_closest_integer__mutmut_26": "killed",
+      "solution.x_closest_integer__mutmut_27": "killed",
+      "solution.x_closest_integer__mutmut_28": "killed",
+      "solution.x_closest_integer__mutmut_29": "survived",
+      "solution.x_closest_integer__mutmut_30": "survived"
+    },
+    "coverage": {
+      "status": "ok",
+      "statements": 14,
+      "covered_statements": 13,
+      "line_coverage": 0.9285714285714286,
+      "branches": 10,
+      "covered_branches": 9,
+      "branch_coverage": 0.9,
+      "missing_lines": [
+        36
+      ],
+      "pytest_status": "passed"
+    },
+    "flakiness": {
+      "runs": 3,
+      "run_statuses": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "n_tests": 42,
+      "flaky_tests": [],
+      "n_flaky": 0,
+      "always_failing": [],
+      "n_always_failing": 0
+    },
+    "budget_units": 15,
+    "calls": 15,
+    "live_calls": 2,
+    "cached_calls": 13,
+    "calls_per_phase": {
+      "initial": 1,
+      "more": 14
+    },
+    "input_tokens": 27179,
+    "output_tokens": 4646,
+    "live_input_tokens": 4796,
+    "live_output_tokens": 902,
+    "tokens_unknown": false,
+    "wall_clock_s": 115.585,
+    "wall_clock_cache_inclusive_s": 523.845,
+    "refused_calls": 0,
+    "refused_by_purpose": {},
+    "truncated_calls": 0,
+    "truncated_by_purpose": {},
+    "validity": {
+      "generated": 45,
+      "first_attempt_valid": 40,
+      "final_valid": 42,
+      "first_attempt_rate": 0.8888888888888888,
+      "after_repair_rate": 0.9333333333333333,
+      "repair_calls": 5,
+      "valid_after_repair": 2
+    },
+    "per_killed_mutant": {
+      "n_killed": 23,
+      "calls": 0.6521739130434783,
+      "live_calls": 0.08695652173913043,
+      "tokens": 1383.695652173913,
+      "usd": null
+    },
+    "metrics_wall_clock_s": 2.463
+  }
+}

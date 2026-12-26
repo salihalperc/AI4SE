@@ -1,0 +1,742 @@
+{
+  "cut_id": "HumanEval/99",
+  "method": "M2",
+  "cell": "m2_open_s3",
+  "seed": 3,
+  "provider": "ollama",
+  "model": "qwen2.5-coder:7b",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "budget_exhausted",
+  "calls_per_phase": {
+    "initial": 1,
+    "targeting": 14
+  },
+  "tests": {
+    "generated": 13,
+    "accepted": 7,
+    "accepted_missed_target": 5,
+    "rejected": 1,
+    "kept": 12,
+    "first_attempt_valid": 11,
+    "final_valid": 12,
+    "valid_after_repair": 1,
+    "repair_calls": 6,
+    "renamed": 1,
+    "reject_reasons": {
+      "original_failed": 1
+    }
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 19703,
+    "output_tokens": 2122,
+    "tokens_unknown": false,
+    "cached_calls": 1,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "refused_calls": 0,
+    "model_latency_s": 178.977,
+    "live_latency_s": 139.498,
+    "cached_latency_s": 39.479,
+    "measured_elapsed_s": 139.556
+  },
+  "timing": {
+    "wall_clock_s": 156.207,
+    "validation_s": 7.172,
+    "mutmut_s": 8.515,
+    "uncached_equivalent_s": 195.686
+  },
+  "suite_dir": "gen/20261225T080534Z_m6_open_main_c466040b/m2_open_s3",
+  "suite_files": [
+    "gen/20261225T080534Z_m6_open_main_c466040b/m2_open_s3/test_closest_integer_negative_float_equidistant.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m2_open_s3/test_closest_integer_negative_float_equidistant_mutant.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m2_open_s3/test_closest_integer_negative_float_equidistant_mutant_2.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m2_open_s3/test_closest_integer_negative_float_infinite_loop.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m2_open_s3/test_closest_integer_negative_float_not_rounding.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m2_open_s3/test_closest_integer_negative_float_remove_trailing_zeros.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m2_open_s3/test_closest_integer_negative_float_trailing_zeros_mutant.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m2_open_s3/test_closest_integer_negative_float_with_trailing_zeros.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m2_open_s3/test_closest_integer_negative_integer.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m2_open_s3/test_closest_integer_positive_float_equidistant.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m2_open_s3/test_closest_integer_positive_float_not_rounding.py",
+    "gen/20261225T080534Z_m6_open_main_c466040b/m2_open_s3/test_closest_integer_positive_integer.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 1.755,
+    "n_mutants": 30,
+    "n_killed": 24,
+    "ms": 0.8,
+    "status_counts": {
+      "killed": 24,
+      "survived": 6
+    },
+    "mutant_status": {
+      "solution.x_closest_integer__mutmut_1": "killed",
+      "solution.x_closest_integer__mutmut_2": "killed",
+      "solution.x_closest_integer__mutmut_3": "killed",
+      "solution.x_closest_integer__mutmut_4": "killed",
+      "solution.x_closest_integer__mutmut_5": "killed",
+      "solution.x_closest_integer__mutmut_6": "killed",
+      "solution.x_closest_integer__mutmut_7": "killed",
+      "solution.x_closest_integer__mutmut_8": "killed",
+      "solution.x_closest_integer__mutmut_9": "killed",
+      "solution.x_closest_integer__mutmut_10": "killed",
+      "solution.x_closest_integer__mutmut_11": "killed",
+      "solution.x_closest_integer__mutmut_12": "killed",
+      "solution.x_closest_integer__mutmut_13": "killed",
+      "solution.x_closest_integer__mutmut_14": "killed",
+      "solution.x_closest_integer__mutmut_15": "killed",
+      "solution.x_closest_integer__mutmut_16": "killed",
+      "solution.x_closest_integer__mutmut_17": "killed",
+      "solution.x_closest_integer__mutmut_18": "survived",
+      "solution.x_closest_integer__mutmut_19": "survived",
+      "solution.x_closest_integer__mutmut_20": "killed",
+      "solution.x_closest_integer__mutmut_21": "killed",
+      "solution.x_closest_integer__mutmut_22": "killed",
+      "solution.x_closest_integer__mutmut_23": "killed",
+      "solution.x_closest_integer__mutmut_24": "survived",
+      "solution.x_closest_integer__mutmut_25": "survived",
+      "solution.x_closest_integer__mutmut_26": "killed",
+      "solution.x_closest_integer__mutmut_27": "killed",
+      "solution.x_closest_integer__mutmut_28": "killed",
+      "solution.x_closest_integer__mutmut_29": "survived",
+      "solution.x_closest_integer__mutmut_30": "survived"
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "mutmut_status": "ok",
+      "n_tests": 5,
+      "calls_used_before": 1,
+      "n_mutants": 30,
+      "n_survivors": 17,
+      "picks": [
+        "solution.x_closest_integer__mutmut_10",
+        "solution.x_closest_integer__mutmut_2"
+      ],
+      "skipped_already_killed": []
+    },
+    {
+      "round": 2,
+      "mutmut_status": "ok",
+      "n_tests": 7,
+      "calls_used_before": 4,
+      "n_mutants": 30,
+      "n_survivors": 14,
+      "picks": [
+        "solution.x_closest_integer__mutmut_18",
+        "solution.x_closest_integer__mutmut_29"
+      ],
+      "skipped_already_killed": []
+    },
+    {
+      "round": 3,
+      "mutmut_status": "ok",
+      "n_tests": 8,
+      "calls_used_before": 8,
+      "n_mutants": 30,
+      "n_survivors": 11,
+      "picks": [
+        "solution.x_closest_integer__mutmut_8",
+        "solution.x_closest_integer__mutmut_30"
+      ],
+      "skipped_already_killed": []
+    },
+    {
+      "round": 4,
+      "mutmut_status": "ok",
+      "n_tests": 10,
+      "calls_used_before": 12,
+      "n_mutants": 30,
+      "n_survivors": 6,
+      "picks": [
+        "solution.x_closest_integer__mutmut_24",
+        "solution.x_closest_integer__mutmut_25"
+      ],
+      "skipped_already_killed": []
+    }
+  ],
+  "targeted": {
+    "solution.x_closest_integer__mutmut_10": 1,
+    "solution.x_closest_integer__mutmut_2": 1,
+    "solution.x_closest_integer__mutmut_18": 1,
+    "solution.x_closest_integer__mutmut_29": 1,
+    "solution.x_closest_integer__mutmut_8": 1,
+    "solution.x_closest_integer__mutmut_30": 1,
+    "solution.x_closest_integer__mutmut_24": 1,
+    "solution.x_closest_integer__mutmut_25": 1
+  },
+  "targeting_end": {
+    "reason": "budget_exhausted",
+    "calls_used": 15,
+    "n_tests": 12,
+    "measured_by": "final mutmut run",
+    "ms": 0.8,
+    "n_killed": 24,
+    "n_mutants": 30
+  },
+  "fallback_calls": 0,
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_closest_integer_positive_integer",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m2_open_s3/test_closest_integer_positive_integer.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_positive_integer",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.182,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_closest_integer_negative_integer",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m2_open_s3/test_closest_integer_negative_integer.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_negative_integer",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.216,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_closest_integer_positive_float_not_rounding",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m2_open_s3/test_closest_integer_positive_float_not_rounding.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_positive_float_not_rounding",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_closest_integer_negative_float_not_rounding",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m2_open_s3/test_closest_integer_negative_float_not_rounding.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_negative_float_not_rounding",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_closest_integer_positive_float_equidistant",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m2_open_s3/test_closest_integer_positive_float_equidistant.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_positive_float_equidistant",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.253,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "kill",
+      "call_seq": 2,
+      "target_mutant": "solution.x_closest_integer__mutmut_10",
+      "phase": "targeting",
+      "status": "accepted",
+      "final_name": "test_closest_integer_negative_float_infinite_loop",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m2_open_s3/test_closest_integer_negative_float_infinite_loop.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": true,
+      "final_kills_target": true,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_negative_float_infinite_loop",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": true,
+          "renamed_from": null,
+          "validation_s": 0.525,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "kill",
+      "call_seq": 3,
+      "target_mutant": "solution.x_closest_integer__mutmut_2",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_closest_integer_negative_float_remove_trailing_zeros",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m2_open_s3/test_closest_integer_negative_float_remove_trailing_zeros.py",
+      "n_repairs": 1,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": false,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_negative_float_remove_trailing_zeros",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.45,
+          "feedback": "Your test passed on the mutant too: `closest_integer('-10.0')` gives the same result on the original and the mutant. Choose a different input that reaches the changed line and makes its outcome differ."
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_closest_integer_positive_float_remove_trailing_zeros",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.508,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "kill",
+      "call_seq": 5,
+      "target_mutant": "solution.x_closest_integer__mutmut_18",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_closest_integer_negative_float_equidistant",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m2_open_s3/test_closest_integer_negative_float_equidistant.py",
+      "n_repairs": 1,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": false,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_negative_float_equidistant",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.494,
+          "feedback": "Your test passed on the mutant too: `closest_integer('-14.5')` gives the same result on the original and the mutant. Choose a different input that reaches the changed line and makes its outcome differ."
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_closest_integer_negative_float_near_half",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.449,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "kill",
+      "call_seq": 7,
+      "target_mutant": "solution.x_closest_integer__mutmut_29",
+      "phase": "targeting",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": false,
+      "final_reason": "original_failed: test_closest_integer_empty_string: ValueError: could not convert string to float: ''",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_empty_string",
+          "status": "original_failed",
+          "reason": "test_closest_integer_empty_string: ValueError: could not convert string to float: ''",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.26,
+          "feedback": "test_closest_integer_empty_string: ValueError: could not convert string to float: ''"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_closest_integer_empty_string",
+          "status": "original_failed",
+          "reason": "test_closest_integer_empty_string: ValueError: could not convert string to float: ''",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.234,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "kill",
+      "call_seq": 9,
+      "target_mutant": "solution.x_closest_integer__mutmut_8",
+      "phase": "targeting",
+      "status": "accepted",
+      "final_name": "test_closest_integer_negative_float_equidistant_mutant",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m2_open_s3/test_closest_integer_negative_float_equidistant_mutant.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": true,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_negative_float_infinite_loop_mutant",
+          "status": "original_failed",
+          "reason": "test_closest_integer_negative_float_infinite_loop_mutant: ValueError: could not convert string to float: '-14.5XX0XX'",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.252,
+          "feedback": "test_closest_integer_negative_float_infinite_loop_mutant: ValueError: could not convert string to float: '-14.5XX0XX'"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_closest_integer_negative_float_equidistant_mutant",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": true,
+          "renamed_from": null,
+          "validation_s": 0.509,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "kill",
+      "call_seq": 11,
+      "target_mutant": "solution.x_closest_integer__mutmut_30",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_closest_integer_negative_float_with_trailing_zeros",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m2_open_s3/test_closest_integer_negative_float_with_trailing_zeros.py",
+      "n_repairs": 1,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": false,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_negative_float_with_trailing_zeros",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.565,
+          "feedback": "Your test passed on the mutant too: `closest_integer('-14.500')` gives the same result on the original and the mutant. Choose a different input that reaches the changed line and makes its outcome differ."
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_closest_integer_negative_float_with_trailing_zeros",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.447,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "kill",
+      "call_seq": 13,
+      "target_mutant": "solution.x_closest_integer__mutmut_24",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_closest_integer_negative_float_trailing_zeros_mutant",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m2_open_s3/test_closest_integer_negative_float_trailing_zeros_mutant.py",
+      "n_repairs": 1,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": false,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_negative_float_trailing_zeros_mutant",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.473,
+          "feedback": "Your test passed on the mutant too: `closest_integer('-14.500')` gives the same result on the original and the mutant. Choose a different input that reaches the changed line and makes its outcome differ."
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_closest_integer_negative_float_trailing_zeros_mutant",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.453,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "origin": "kill",
+      "call_seq": 15,
+      "target_mutant": "solution.x_closest_integer__mutmut_25",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_closest_integer_negative_float_equidistant_mutant_2",
+      "file": "gen/20261225T080534Z_m6_open_main_c466040b/m2_open_s3/test_closest_integer_negative_float_equidistant_mutant_2.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": false,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_closest_integer_negative_float_equidistant_mutant_2",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": "test_closest_integer_negative_float_equidistant_mutant",
+          "validation_s": 0.473,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261225T080534Z_m6_open_main_c466040b/HumanEval_99__M2__open__s3",
+  "interrupted_attempts": [],
+  "workspace": "HumanEval_99",
+  "run_id": "20261225T080534Z_m6_open_main_c466040b",
+  "finished_at": "2026-12-25T08:10:09+00:00",
+  "metrics": {
+    "ms": 0.8,
+    "n_mutants": 30,
+    "n_killed": 24,
+    "mutmut_status": "ok",
+    "status_counts": {
+      "killed": 24,
+      "survived": 6
+    },
+    "mutant_status": {
+      "solution.x_closest_integer__mutmut_1": "killed",
+      "solution.x_closest_integer__mutmut_2": "killed",
+      "solution.x_closest_integer__mutmut_3": "killed",
+      "solution.x_closest_integer__mutmut_4": "killed",
+      "solution.x_closest_integer__mutmut_5": "killed",
+      "solution.x_closest_integer__mutmut_6": "killed",
+      "solution.x_closest_integer__mutmut_7": "killed",
+      "solution.x_closest_integer__mutmut_8": "killed",
+      "solution.x_closest_integer__mutmut_9": "killed",
+      "solution.x_closest_integer__mutmut_10": "killed",
+      "solution.x_closest_integer__mutmut_11": "killed",
+      "solution.x_closest_integer__mutmut_12": "killed",
+      "solution.x_closest_integer__mutmut_13": "killed",
+      "solution.x_closest_integer__mutmut_14": "killed",
+      "solution.x_closest_integer__mutmut_15": "killed",
+      "solution.x_closest_integer__mutmut_16": "killed",
+      "solution.x_closest_integer__mutmut_17": "killed",
+      "solution.x_closest_integer__mutmut_18": "survived",
+      "solution.x_closest_integer__mutmut_19": "survived",
+      "solution.x_closest_integer__mutmut_20": "killed",
+      "solution.x_closest_integer__mutmut_21": "killed",
+      "solution.x_closest_integer__mutmut_22": "killed",
+      "solution.x_closest_integer__mutmut_23": "killed",
+      "solution.x_closest_integer__mutmut_24": "survived",
+      "solution.x_closest_integer__mutmut_25": "survived",
+      "solution.x_closest_integer__mutmut_26": "killed",
+      "solution.x_closest_integer__mutmut_27": "killed",
+      "solution.x_closest_integer__mutmut_28": "killed",
+      "solution.x_closest_integer__mutmut_29": "survived",
+      "solution.x_closest_integer__mutmut_30": "survived"
+    },
+    "coverage": {
+      "status": "ok",
+      "statements": 14,
+      "covered_statements": 13,
+      "line_coverage": 0.9285714285714286,
+      "branches": 10,
+      "covered_branches": 9,
+      "branch_coverage": 0.9,
+      "missing_lines": [
+        36
+      ],
+      "pytest_status": "passed"
+    },
+    "flakiness": {
+      "runs": 3,
+      "run_statuses": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "n_tests": 12,
+      "flaky_tests": [],
+      "n_flaky": 0,
+      "always_failing": [],
+      "n_always_failing": 0
+    },
+    "budget_units": 15,
+    "calls": 15,
+    "live_calls": 14,
+    "cached_calls": 1,
+    "calls_per_phase": {
+      "initial": 1,
+      "targeting": 14
+    },
+    "input_tokens": 19703,
+    "output_tokens": 2122,
+    "live_input_tokens": 19027,
+    "live_output_tokens": 1710,
+    "tokens_unknown": false,
+    "wall_clock_s": 156.207,
+    "wall_clock_cache_inclusive_s": 195.686,
+    "refused_calls": 0,
+    "refused_by_purpose": {},
+    "truncated_calls": 0,
+    "truncated_by_purpose": {},
+    "validity": {
+      "generated": 13,
+      "first_attempt_valid": 11,
+      "final_valid": 12,
+      "first_attempt_rate": 0.8461538461538461,
+      "after_repair_rate": 0.9230769230769231,
+      "repair_calls": 6,
+      "valid_after_repair": 1
+    },
+    "per_killed_mutant": {
+      "n_killed": 24,
+      "calls": 0.625,
+      "live_calls": 0.5833333333333334,
+      "tokens": 909.375,
+      "usd": null
+    },
+    "metrics_wall_clock_s": 2.108
+  }
+}

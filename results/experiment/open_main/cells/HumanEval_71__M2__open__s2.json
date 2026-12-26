@@ -1,0 +1,918 @@
+{
+  "cut_id": "HumanEval/71",
+  "method": "M2",
+  "cell": "m2_open_s2",
+  "seed": 2,
+  "provider": "ollama",
+  "model": "qwen2.5-coder:7b",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "all_survivors_targeted",
+  "calls_per_phase": {
+    "initial": 1,
+    "targeting": 8,
+    "fallback_more": 6
+  },
+  "tests": {
+    "generated": 19,
+    "accepted": 12,
+    "accepted_missed_target": 1,
+    "rejected": 6,
+    "kept": 13,
+    "first_attempt_valid": 11,
+    "final_valid": 13,
+    "valid_after_repair": 2,
+    "repair_calls": 8,
+    "renamed": 0,
+    "reject_reasons": {
+      "original_failed": 6
+    }
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 18718,
+    "output_tokens": 2489,
+    "tokens_unknown": false,
+    "cached_calls": 1,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "refused_calls": 0,
+    "model_latency_s": 319.298,
+    "live_latency_s": 273.594,
+    "cached_latency_s": 45.704,
+    "measured_elapsed_s": 273.639
+  },
+  "timing": {
+    "wall_clock_s": 287.025,
+    "validation_s": 6.375,
+    "mutmut_s": 6.986,
+    "uncached_equivalent_s": 332.729
+  },
+  "suite_dir": "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2",
+  "suite_files": [
+    "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_equilateral_triangle.py",
+    "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_invalid_triangle.py",
+    "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_isosceles_triangle.py",
+    "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_negative_side.py",
+    "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_scalene_triangle.py",
+    "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_small_triangle.py",
+    "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_triangle_with_one_negative_side.py",
+    "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_triangle_with_one_zero_side.py",
+    "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_triangle_with_two_negative_sides.py",
+    "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_triangle_with_two_zero_sides.py",
+    "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_valid_triangle.py",
+    "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_valid_triangle_mutant.py",
+    "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_zero_side.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 1.869,
+    "n_mutants": 30,
+    "n_killed": 26,
+    "ms": 0.8666666666666667,
+    "status_counts": {
+      "survived": 4,
+      "killed": 26
+    },
+    "mutant_status": {
+      "solution.x_triangle_area__mutmut_1": "survived",
+      "solution.x_triangle_area__mutmut_2": "killed",
+      "solution.x_triangle_area__mutmut_3": "killed",
+      "solution.x_triangle_area__mutmut_4": "survived",
+      "solution.x_triangle_area__mutmut_5": "killed",
+      "solution.x_triangle_area__mutmut_6": "survived",
+      "solution.x_triangle_area__mutmut_7": "killed",
+      "solution.x_triangle_area__mutmut_8": "survived",
+      "solution.x_triangle_area__mutmut_9": "killed",
+      "solution.x_triangle_area__mutmut_10": "killed",
+      "solution.x_triangle_area__mutmut_11": "killed",
+      "solution.x_triangle_area__mutmut_12": "killed",
+      "solution.x_triangle_area__mutmut_13": "killed",
+      "solution.x_triangle_area__mutmut_14": "killed",
+      "solution.x_triangle_area__mutmut_15": "killed",
+      "solution.x_triangle_area__mutmut_16": "killed",
+      "solution.x_triangle_area__mutmut_17": "killed",
+      "solution.x_triangle_area__mutmut_18": "killed",
+      "solution.x_triangle_area__mutmut_19": "killed",
+      "solution.x_triangle_area__mutmut_20": "killed",
+      "solution.x_triangle_area__mutmut_21": "killed",
+      "solution.x_triangle_area__mutmut_22": "killed",
+      "solution.x_triangle_area__mutmut_23": "killed",
+      "solution.x_triangle_area__mutmut_24": "killed",
+      "solution.x_triangle_area__mutmut_25": "killed",
+      "solution.x_triangle_area__mutmut_26": "killed",
+      "solution.x_triangle_area__mutmut_27": "killed",
+      "solution.x_triangle_area__mutmut_28": "killed",
+      "solution.x_triangle_area__mutmut_29": "killed",
+      "solution.x_triangle_area__mutmut_30": "killed"
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "mutmut_status": "ok",
+      "n_tests": 5,
+      "calls_used_before": 1,
+      "n_mutants": 30,
+      "n_survivors": 4,
+      "picks": [
+        "solution.x_triangle_area__mutmut_4",
+        "solution.x_triangle_area__mutmut_6"
+      ],
+      "skipped_already_killed": []
+    },
+    {
+      "round": 2,
+      "mutmut_status": "ok",
+      "n_tests": 5,
+      "calls_used_before": 5,
+      "n_mutants": 30,
+      "n_survivors": 4,
+      "picks": [
+        "solution.x_triangle_area__mutmut_1",
+        "solution.x_triangle_area__mutmut_8"
+      ],
+      "skipped_already_killed": []
+    },
+    {
+      "round": 3,
+      "mutmut_status": "ok",
+      "n_tests": 6,
+      "calls_used_before": 9,
+      "n_mutants": 30,
+      "n_survivors": 4,
+      "picks": []
+    }
+  ],
+  "targeted": {
+    "solution.x_triangle_area__mutmut_4": 1,
+    "solution.x_triangle_area__mutmut_6": 1,
+    "solution.x_triangle_area__mutmut_1": 1,
+    "solution.x_triangle_area__mutmut_8": 1
+  },
+  "targeting_end": {
+    "reason": "all_survivors_targeted",
+    "calls_used": 9,
+    "n_tests": 6,
+    "measured_by": "round mutmut run",
+    "ms": 0.8666666666666667,
+    "n_killed": 26,
+    "n_mutants": 30
+  },
+  "fallback_calls": 6,
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_valid_triangle",
+      "file": "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_valid_triangle.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_valid_triangle",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.212,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_invalid_triangle",
+      "file": "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_invalid_triangle.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_invalid_triangle",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.23,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_equilateral_triangle",
+      "file": "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_equilateral_triangle.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_equilateral_triangle",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.227,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_zero_side",
+      "file": "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_zero_side.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_zero_side",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_negative_side",
+      "file": "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_negative_side.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_negative_side",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.216,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "kill",
+      "call_seq": 2,
+      "target_mutant": "solution.x_triangle_area__mutmut_4",
+      "phase": "targeting",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": false,
+      "final_reason": "original_failed: test_valid_triangle_with_equal_sides: assert 6.93 < 1e-06\n +  where 6.93 = abs((3.9 - 10.83))\n +    where 3.9 = triangle_area(3, 3, 3)",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_valid_triangle_with_equal_sides",
+          "status": "original_failed",
+          "reason": "test_valid_triangle_with_equal_sides: assert 3.9 == 10.83\n +  where 3.9 = triangle_area(3, 3, 3)",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.248,
+          "feedback": "test_valid_triangle_with_equal_sides: assert 3.9 == 10.83\n +  where 3.9 = triangle_area(3, 3, 3)"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_valid_triangle_with_equal_sides",
+          "status": "original_failed",
+          "reason": "test_valid_triangle_with_equal_sides: assert 6.93 < 1e-06\n +  where 6.93 = abs((3.9 - 10.83))\n +    where 3.9 = triangle_area(3, 3, 3)",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "kill",
+      "call_seq": 4,
+      "target_mutant": "solution.x_triangle_area__mutmut_6",
+      "phase": "targeting",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": false,
+      "final_reason": "original_failed: test_valid_triangle_with_mutant: assert 7.0 < 1e-06\n +  where 7.0 = abs((6.0 + 1))\n +    where 6.0 = triangle_area(3, 4, 5)",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_valid_triangle_with_mutant",
+          "status": "original_failed",
+          "reason": "test_valid_triangle_with_mutant: assert 6.0 == -1\n +  where 6.0 = triangle_area(3, 4, 5)",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.227,
+          "feedback": "test_valid_triangle_with_mutant: assert 6.0 == -1\n +  where 6.0 = triangle_area(3, 4, 5)"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_valid_triangle_with_mutant",
+          "status": "original_failed",
+          "reason": "test_valid_triangle_with_mutant: assert 7.0 < 1e-06\n +  where 7.0 = abs((6.0 + 1))\n +    where 6.0 = triangle_area(3, 4, 5)",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "kill",
+      "call_seq": 6,
+      "target_mutant": "solution.x_triangle_area__mutmut_1",
+      "phase": "targeting",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": false,
+      "final_reason": "original_failed: test_mutant_behavior: assert 7.0 < 1e-06\n +  where 7.0 = abs((6.0 + 1))\n +    where 6.0 = triangle_area(3, 4, 5)",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_mutant_behavior",
+          "status": "original_failed",
+          "reason": "test_mutant_behavior: assert 6.0 == -1\n +  where 6.0 = triangle_area(3, 4, 5)",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": "test_mutant_behavior: assert 6.0 == -1\n +  where 6.0 = triangle_area(3, 4, 5)"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_mutant_behavior",
+          "status": "original_failed",
+          "reason": "test_mutant_behavior: assert 7.0 < 1e-06\n +  where 7.0 = abs((6.0 + 1))\n +    where 6.0 = triangle_area(3, 4, 5)",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "kill",
+      "call_seq": 8,
+      "target_mutant": "solution.x_triangle_area__mutmut_8",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_valid_triangle_mutant",
+      "file": "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_valid_triangle_mutant.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_valid_triangle_mutant",
+          "status": "original_failed",
+          "reason": "test_valid_triangle_mutant: assert 6.0 == -1\n +  where 6.0 = triangle_area(3, 4, 5)",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": "test_valid_triangle_mutant: assert 6.0 == -1\n +  where 6.0 = triangle_area(3, 4, 5)"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_valid_triangle_mutant",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.437,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_triangle_with_one_zero_side",
+      "file": "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_triangle_with_one_zero_side.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_triangle_with_one_zero_side",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.234,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_triangle_with_two_zero_sides",
+      "file": "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_triangle_with_two_zero_sides.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_triangle_with_two_zero_sides",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.252,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_triangle_with_large_sides: assert 16346.030000000028 < 1e-06\n +  where 16346.030000000028 = abs((433012.7 - 416666.67))\n +    where 433012.7 = triangle_area(1000, 1000, 1000)",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_triangle_with_large_sides",
+          "status": "original_failed",
+          "reason": "test_triangle_with_large_sides: assert 433012.7 == 416666.67\n +  where 433012.7 = triangle_area(1000, 1000, 1000)",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.293,
+          "feedback": "test_triangle_with_large_sides: assert 433012.7 == 416666.67\n +  where 433012.7 = triangle_area(1000, 1000, 1000)"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_triangle_with_large_sides",
+          "status": "original_failed",
+          "reason": "test_triangle_with_large_sides: assert 16346.030000000028 < 1e-06\n +  where 16346.030000000028 = abs((433012.7 - 416666.67))\n +    where 433012.7 = triangle_area(1000, 1000, 1000)",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.23,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_triangle_with_one_negative_side",
+      "file": "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_triangle_with_one_negative_side.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_triangle_with_one_negative_side",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.218,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_triangle_with_two_negative_sides",
+      "file": "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_triangle_with_two_negative_sides.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_triangle_with_two_negative_sides",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.22,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_small_triangle",
+      "file": "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_small_triangle.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_small_triangle",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.217,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_scalene_triangle",
+      "file": "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_scalene_triangle.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_scalene_triangle",
+          "status": "original_failed",
+          "reason": "test_scalene_triangle: assert 5.33 == 5.69\n +  where 5.33 = triangle_area(3, 4, 6)",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.22,
+          "feedback": "test_scalene_triangle: assert 5.33 == 5.69\n +  where 5.33 = triangle_area(3, 4, 6)"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_scalene_triangle",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_isosceles_triangle",
+      "file": "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_isosceles_triangle.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_isosceles_triangle",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.218,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_boundary_case: assert 2.1899999999999995 < 1e-06\n +  where 2.1899999999999995 = abs((9.81 - 12.0))\n +    where 9.81 = triangle_area(5, 5, 9)",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_boundary_case",
+          "status": "original_failed",
+          "reason": "test_boundary_case: assert 9.81 == 12.0\n +  where 9.81 = triangle_area(5, 5, 9)",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.229,
+          "feedback": "test_boundary_case: assert 9.81 == 12.0\n +  where 9.81 = triangle_area(5, 5, 9)"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_boundary_case",
+          "status": "original_failed",
+          "reason": "test_boundary_case: assert 2.1899999999999995 < 1e-06\n +  where 2.1899999999999995 = abs((9.81 - 12.0))\n +    where 9.81 = triangle_area(5, 5, 9)",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.231,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_zero_area_triangle: assert 1.0 < 1e-06\n +  where 1.0 = abs((-1 - 0.0))\n +    where -1 = triangle_area(10, 10, 20)",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_zero_area_triangle",
+          "status": "original_failed",
+          "reason": "test_zero_area_triangle: assert -1 == 0.0\n +  where -1 = triangle_area(10, 10, 20)",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.229,
+          "feedback": "test_zero_area_triangle: assert -1 == 0.0\n +  where -1 = triangle_area(10, 10, 20)"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_zero_area_triangle",
+          "status": "original_failed",
+          "reason": "test_zero_area_triangle: assert 1.0 < 1e-06\n +  where 1.0 = abs((-1 - 0.0))\n +    where -1 = triangle_area(10, 10, 20)",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.229,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261224T215152Z_m6_open_main_4a40e612/HumanEval_71__M2__open__s2",
+  "interrupted_attempts": [],
+  "workspace": "HumanEval_71",
+  "run_id": "20261224T215152Z_m6_open_main_4a40e612",
+  "finished_at": "2026-12-24T22:19:51+00:00",
+  "metrics": {
+    "ms": 0.8666666666666667,
+    "n_mutants": 30,
+    "n_killed": 26,
+    "mutmut_status": "ok",
+    "status_counts": {
+      "survived": 4,
+      "killed": 26
+    },
+    "mutant_status": {
+      "solution.x_triangle_area__mutmut_1": "survived",
+      "solution.x_triangle_area__mutmut_2": "killed",
+      "solution.x_triangle_area__mutmut_3": "killed",
+      "solution.x_triangle_area__mutmut_4": "survived",
+      "solution.x_triangle_area__mutmut_5": "killed",
+      "solution.x_triangle_area__mutmut_6": "survived",
+      "solution.x_triangle_area__mutmut_7": "killed",
+      "solution.x_triangle_area__mutmut_8": "survived",
+      "solution.x_triangle_area__mutmut_9": "killed",
+      "solution.x_triangle_area__mutmut_10": "killed",
+      "solution.x_triangle_area__mutmut_11": "killed",
+      "solution.x_triangle_area__mutmut_12": "killed",
+      "solution.x_triangle_area__mutmut_13": "killed",
+      "solution.x_triangle_area__mutmut_14": "killed",
+      "solution.x_triangle_area__mutmut_15": "killed",
+      "solution.x_triangle_area__mutmut_16": "killed",
+      "solution.x_triangle_area__mutmut_17": "killed",
+      "solution.x_triangle_area__mutmut_18": "killed",
+      "solution.x_triangle_area__mutmut_19": "killed",
+      "solution.x_triangle_area__mutmut_20": "killed",
+      "solution.x_triangle_area__mutmut_21": "killed",
+      "solution.x_triangle_area__mutmut_22": "killed",
+      "solution.x_triangle_area__mutmut_23": "killed",
+      "solution.x_triangle_area__mutmut_24": "killed",
+      "solution.x_triangle_area__mutmut_25": "killed",
+      "solution.x_triangle_area__mutmut_26": "killed",
+      "solution.x_triangle_area__mutmut_27": "killed",
+      "solution.x_triangle_area__mutmut_28": "killed",
+      "solution.x_triangle_area__mutmut_29": "killed",
+      "solution.x_triangle_area__mutmut_30": "killed"
+    },
+    "coverage": {
+      "status": "ok",
+      "statements": 7,
+      "covered_statements": 7,
+      "line_coverage": 1.0,
+      "branches": 2,
+      "covered_branches": 2,
+      "branch_coverage": 1.0,
+      "missing_lines": [],
+      "pytest_status": "passed"
+    },
+    "flakiness": {
+      "runs": 3,
+      "run_statuses": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "n_tests": 13,
+      "flaky_tests": [],
+      "n_flaky": 0,
+      "always_failing": [],
+      "n_always_failing": 0
+    },
+    "budget_units": 15,
+    "calls": 15,
+    "live_calls": 14,
+    "cached_calls": 1,
+    "calls_per_phase": {
+      "initial": 1,
+      "targeting": 8,
+      "fallback_more": 6
+    },
+    "input_tokens": 18718,
+    "output_tokens": 2489,
+    "live_input_tokens": 18112,
+    "live_output_tokens": 2095,
+    "tokens_unknown": false,
+    "wall_clock_s": 287.025,
+    "wall_clock_cache_inclusive_s": 332.729,
+    "refused_calls": 0,
+    "refused_by_purpose": {},
+    "truncated_calls": 0,
+    "truncated_by_purpose": {},
+    "validity": {
+      "generated": 19,
+      "first_attempt_valid": 11,
+      "final_valid": 13,
+      "first_attempt_rate": 0.5789473684210527,
+      "after_repair_rate": 0.6842105263157895,
+      "repair_calls": 8,
+      "valid_after_repair": 2
+    },
+    "per_killed_mutant": {
+      "n_killed": 26,
+      "calls": 0.5769230769230769,
+      "live_calls": 0.5384615384615384,
+      "tokens": 815.6538461538462,
+      "usd": null
+    },
+    "metrics_wall_clock_s": 1.965
+  }
+}

@@ -1,0 +1,915 @@
+{
+  "cut_id": "HumanEval/38",
+  "method": "M1",
+  "cell": "m1_open_s2",
+  "seed": 2,
+  "provider": "ollama",
+  "model": "qwen2.5-coder:7b",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "budget_exhausted",
+  "calls_per_phase": {
+    "initial": 3,
+    "more": 12
+  },
+  "tests": {
+    "generated": 20,
+    "accepted": 7,
+    "accepted_missed_target": 0,
+    "rejected": 13,
+    "kept": 7,
+    "first_attempt_valid": 7,
+    "final_valid": 7,
+    "valid_after_repair": 0,
+    "repair_calls": 11,
+    "renamed": 0,
+    "reject_reasons": {
+      "original_failed": 13
+    }
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 17680,
+    "output_tokens": 2288,
+    "tokens_unknown": false,
+    "cached_calls": 0,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "refused_calls": 0,
+    "model_latency_s": 298.75,
+    "live_latency_s": 298.75,
+    "cached_latency_s": 0.0,
+    "measured_elapsed_s": 298.807
+  },
+  "timing": {
+    "wall_clock_s": 308.149,
+    "validation_s": 7.401,
+    "mutmut_s": 1.908,
+    "uncached_equivalent_s": 308.149
+  },
+  "suite_dir": "gen/20261224T215152Z_m6_open_main_4a40e612/m1_open_s2",
+  "suite_files": [
+    "gen/20261224T215152Z_m6_open_main_4a40e612/m1_open_s2/test_decode_cyclic_all_characters_same.py",
+    "gen/20261224T215152Z_m6_open_main_4a40e612/m1_open_s2/test_decode_cyclic_empty_group.py",
+    "gen/20261224T215152Z_m6_open_main_4a40e612/m1_open_s2/test_decode_cyclic_empty_string.py",
+    "gen/20261224T215152Z_m6_open_main_4a40e612/m1_open_s2/test_decode_cyclic_one_character_in_group.py",
+    "gen/20261224T215152Z_m6_open_main_4a40e612/m1_open_s2/test_decode_cyclic_single_character.py",
+    "gen/20261224T215152Z_m6_open_main_4a40e612/m1_open_s2/test_decode_cyclic_two_characters.py",
+    "gen/20261224T215152Z_m6_open_main_4a40e612/m1_open_s2/test_decode_cyclic_two_characters_in_group.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 1.901,
+    "n_mutants": 28,
+    "n_killed": 18,
+    "ms": 0.6428571428571429,
+    "status_counts": {
+      "killed": 18,
+      "survived": 10
+    },
+    "mutant_status": {
+      "solution.x_encode_cyclic__mutmut_1": "killed",
+      "solution.x_encode_cyclic__mutmut_2": "killed",
+      "solution.x_encode_cyclic__mutmut_3": "survived",
+      "solution.x_encode_cyclic__mutmut_4": "killed",
+      "solution.x_encode_cyclic__mutmut_5": "killed",
+      "solution.x_encode_cyclic__mutmut_6": "killed",
+      "solution.x_encode_cyclic__mutmut_7": "killed",
+      "solution.x_encode_cyclic__mutmut_8": "killed",
+      "solution.x_encode_cyclic__mutmut_9": "killed",
+      "solution.x_encode_cyclic__mutmut_10": "survived",
+      "solution.x_encode_cyclic__mutmut_11": "survived",
+      "solution.x_encode_cyclic__mutmut_12": "killed",
+      "solution.x_encode_cyclic__mutmut_13": "killed",
+      "solution.x_encode_cyclic__mutmut_14": "killed",
+      "solution.x_encode_cyclic__mutmut_15": "survived",
+      "solution.x_encode_cyclic__mutmut_16": "killed",
+      "solution.x_encode_cyclic__mutmut_17": "killed",
+      "solution.x_encode_cyclic__mutmut_18": "survived",
+      "solution.x_encode_cyclic__mutmut_19": "survived",
+      "solution.x_encode_cyclic__mutmut_20": "killed",
+      "solution.x_encode_cyclic__mutmut_21": "killed",
+      "solution.x_encode_cyclic__mutmut_22": "survived",
+      "solution.x_encode_cyclic__mutmut_23": "survived",
+      "solution.x_encode_cyclic__mutmut_24": "survived",
+      "solution.x_encode_cyclic__mutmut_25": "killed",
+      "solution.x_encode_cyclic__mutmut_26": "survived",
+      "solution.x_decode_cyclic__mutmut_1": "killed",
+      "solution.x_decode_cyclic__mutmut_2": "killed"
+    }
+  },
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_decode_cyclic_normal_case: AssertionError: assert 'cabfdeighj' == 'abcdefghij'\n  \n  - abcdefghij\n  + cabfdeighj",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_decode_cyclic_normal_case",
+          "status": "original_failed",
+          "reason": "test_decode_cyclic_normal_case: AssertionError: assert 'fdeighj' == 'abcdefghij'\n  \n  - abcdefghij\n  + fdeighj",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": "test_decode_cyclic_normal_case: AssertionError: assert 'fdeighj' == 'abcdefghij'\n  \n  - abcdefghij\n  + fdeighj"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_decode_cyclic_normal_case",
+          "status": "original_failed",
+          "reason": "test_decode_cyclic_normal_case: AssertionError: assert 'cabfdeighj' == 'abcdefghij'\n  \n  - abcdefghij\n  + cabfdeighj",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_decode_cyclic_empty_string",
+      "file": "gen/20261224T215152Z_m6_open_main_4a40e612/m1_open_s2/test_decode_cyclic_empty_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_decode_cyclic_empty_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.214,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_decode_cyclic_single_character",
+      "file": "gen/20261224T215152Z_m6_open_main_4a40e612/m1_open_s2/test_decode_cyclic_single_character.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_decode_cyclic_single_character",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.219,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_decode_cyclic_two_characters",
+      "file": "gen/20261224T215152Z_m6_open_main_4a40e612/m1_open_s2/test_decode_cyclic_two_characters.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_decode_cyclic_two_characters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.227,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_decode_cyclic_multiple_groups: AssertionError: assert 'fdeighljkomnp' == 'abcdefghijklmnop'\n  \n  - abcdefghijklmnop\n  + fdeighljkomnp",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_decode_cyclic_multiple_groups",
+          "status": "original_failed",
+          "reason": "test_decode_cyclic_multiple_groups: AssertionError: assert 'fdeighljkomnp' == 'abcdefghijklmnop'\n  \n  - abcdefghijklmnop\n  + fdeighljkomnp",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.245,
+          "feedback": "test_decode_cyclic_multiple_groups: AssertionError: assert 'fdeighljkomnp' == 'abcdefghijklmnop'\n  \n  - abcdefghijklmnop\n  + fdeighljkomnp"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_decode_cyclic_multiple_groups",
+          "status": "original_failed",
+          "reason": "test_decode_cyclic_multiple_groups: AssertionError: assert 'fdeighljkomnp' == 'abcdefghijklmnop'\n  \n  - abcdefghijklmnop\n  + fdeighljkomnp",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.233,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_decode_cyclic_three_characters: AssertionError: assert 'cab' == 'abc'\n  \n  - abc\n  + cab",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_decode_cyclic_three_characters",
+          "status": "original_failed",
+          "reason": "test_decode_cyclic_three_characters: AssertionError: assert 'cab' == 'abc'\n  \n  - abc\n  + cab",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.391,
+          "feedback": "test_decode_cyclic_three_characters: AssertionError: assert 'cab' == 'abc'\n  \n  - abc\n  + cab"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_decode_cyclic_three_characters",
+          "status": "original_failed",
+          "reason": "test_decode_cyclic_three_characters: AssertionError: assert 'cab' == 'abc'\n  \n  - abc\n  + cab",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.334,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_decode_cyclic_multiple_groups: AssertionError: assert 'cabfde' == 'abcdef'\n  \n  - abcdef\n  + cabfde",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_decode_cyclic_multiple_groups",
+          "status": "original_failed",
+          "reason": "test_decode_cyclic_multiple_groups: AssertionError: assert 'cabfde' == 'abcdef'\n  \n  - abcdef\n  + cabfde",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.203,
+          "feedback": "test_decode_cyclic_multiple_groups: AssertionError: assert 'cabfde' == 'abcdef'\n  \n  - abcdef\n  + cabfde"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_decode_cyclic_multiple_groups",
+          "status": "original_failed",
+          "reason": "test_decode_cyclic_multiple_groups: AssertionError: assert 'cabfde' == 'abcdef'\n  \n  - abcdef\n  + cabfde",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_decode_cyclic_one_character_in_group",
+      "file": "gen/20261224T215152Z_m6_open_main_4a40e612/m1_open_s2/test_decode_cyclic_one_character_in_group.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_decode_cyclic_one_character_in_group",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_decode_cyclic_two_characters_in_group",
+      "file": "gen/20261224T215152Z_m6_open_main_4a40e612/m1_open_s2/test_decode_cyclic_two_characters_in_group.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_decode_cyclic_two_characters_in_group",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.259,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "more",
+      "call_seq": 4,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_decode_cyclic_large_input: AssertionError: assert 'cabfdeighljk...mnrpqustxvwyz' == 'abcdefghijkl...nopqrstuvwxyz'\n  \n  - abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz\n[+1 more line; full report in element text]",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_decode_cyclic_large_input",
+          "status": "original_failed",
+          "reason": "test_decode_cyclic_large_input: AssertionError: assert 'cabfdeighljkomnrpqustxvwyz' == 'abcdefghijklmnopqrstuvwxyz'\n  \n  - abcdefghijklmnopqrstuvwxyz\n  + cabfdeighljkomnrpqustxvwyz",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.262,
+          "feedback": "test_decode_cyclic_large_input: AssertionError: assert 'cabfdeighljkomnrpqustxvwyz' == 'abcdefghijklmnopqrstuvwxyz'\n  \n  - abcdefghijklmnopqrstuvwxyz\n  + cabfdeighljkomnrpqustxvwyz"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_decode_cyclic_large_input",
+          "status": "original_failed",
+          "reason": "test_decode_cyclic_large_input: AssertionError: assert 'cabfdeighljk...mnrpqustxvwyz' == 'abcdefghijkl...nopqrstuvwxyz'\n  \n  - abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz\n[+1 more line; full report in element text]",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.231,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_decode_cyclic_multiple_groups: AssertionError: assert 'cabfde' == 'bcaefd'\n  \n  - bcaefd\n  + cabfde",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_decode_cyclic_multiple_groups",
+          "status": "original_failed",
+          "reason": "test_decode_cyclic_multiple_groups: AssertionError: assert 'cabfde' == 'bcaefd'\n  \n  - bcaefd\n  + cabfde",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.241,
+          "feedback": "test_decode_cyclic_multiple_groups: AssertionError: assert 'cabfde' == 'bcaefd'\n  \n  - bcaefd\n  + cabfde"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_decode_cyclic_multiple_groups",
+          "status": "original_failed",
+          "reason": "test_decode_cyclic_multiple_groups: AssertionError: assert 'cabfde' == 'bcaefd'\n  \n  - bcaefd\n  + cabfde",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.233,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_decode_cyclic_single_group: AssertionError: assert 'cab' == 'bca'\n  \n  - bca\n  + cab",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_decode_cyclic_single_group",
+          "status": "original_failed",
+          "reason": "test_decode_cyclic_single_group: AssertionError: assert 'cab' == 'bca'\n  \n  - bca\n  + cab",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.237,
+          "feedback": "test_decode_cyclic_single_group: AssertionError: assert 'cab' == 'bca'\n  \n  - bca\n  + cab"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_decode_cyclic_single_group",
+          "status": "original_failed",
+          "reason": "test_decode_cyclic_single_group: AssertionError: assert 'cab' == 'bca'\n  \n  - bca\n  + cab",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.233,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_decode_cyclic_odd_length_string: AssertionError: assert 'cabde' == 'bcaed'\n  \n  - bcaed\n  + cabde",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_decode_cyclic_odd_length_string",
+          "status": "original_failed",
+          "reason": "test_decode_cyclic_odd_length_string: AssertionError: assert 'cabde' == 'bcade'\n  \n  - bcade\n  ? -\n  + cabde\n  ?   +",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": "test_decode_cyclic_odd_length_string: AssertionError: assert 'cabde' == 'bcade'\n  \n  - bcade\n  ? -\n  + cabde\n  ?   +"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_decode_cyclic_odd_length_string",
+          "status": "original_failed",
+          "reason": "test_decode_cyclic_odd_length_string: AssertionError: assert 'cabde' == 'bcaed'\n  \n  - bcaed\n  + cabde",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.227,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_decode_cyclic_empty_group",
+      "file": "gen/20261224T215152Z_m6_open_main_4a40e612/m1_open_s2/test_decode_cyclic_empty_group.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_decode_cyclic_empty_group",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.217,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "origin": "more",
+      "call_seq": 8,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_decode_cyclic_all_characters_same",
+      "file": "gen/20261224T215152Z_m6_open_main_4a40e612/m1_open_s2/test_decode_cyclic_all_characters_same.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_decode_cyclic_all_characters_same",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.219,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_decode_cyclic_multiple_groups: AssertionError: assert 'cabfde' == 'bcaefd'\n  \n  - bcaefd\n  + cabfde",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_decode_cyclic_multiple_groups",
+          "status": "original_failed",
+          "reason": "test_decode_cyclic_multiple_groups: AssertionError: assert 'cabfde' == 'bcaefd'\n  \n  - bcaefd\n  + cabfde",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.231,
+          "feedback": "test_decode_cyclic_multiple_groups: AssertionError: assert 'cabfde' == 'bcaefd'\n  \n  - bcaefd\n  + cabfde"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_decode_cyclic_multiple_groups",
+          "status": "original_failed",
+          "reason": "test_decode_cyclic_multiple_groups: AssertionError: assert 'cabfde' == 'bcaefd'\n  \n  - bcaefd\n  + cabfde",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.23,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_decode_cyclic_with_repeated_characters: AssertionError: assert 'aaacbbc' == 'aabcbc'\n  \n  - aabcbc\n  + aaacbbc",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_decode_cyclic_with_repeated_characters",
+          "status": "original_failed",
+          "reason": "test_decode_cyclic_with_repeated_characters: AssertionError: assert 'aaacbbc' == 'aabbcc'\n  \n  - aabbcc\n  ?      -\n  + aaacbbc\n  ?   ++",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.236,
+          "feedback": "test_decode_cyclic_with_repeated_characters: AssertionError: assert 'aaacbbc' == 'aabbcc'\n  \n  - aabbcc\n  ?      -\n  + aaacbbc\n  ?   ++"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_decode_cyclic_with_repeated_characters",
+          "status": "original_failed",
+          "reason": "test_decode_cyclic_with_repeated_characters: AssertionError: assert 'aaacbbc' == 'aabcbc'\n  \n  - aabcbc\n  + aaacbbc",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_decode_cyclic_with_single_letter_groups: AssertionError: assert 'cabde' == 'bcaed'\n  \n  - bcaed\n  + cabde",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_decode_cyclic_with_single_letter_groups",
+          "status": "original_failed",
+          "reason": "test_decode_cyclic_with_single_letter_groups: AssertionError: assert 'cabde' == 'bcaed'\n  \n  - bcaed\n  + cabde",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.244,
+          "feedback": "test_decode_cyclic_with_single_letter_groups: AssertionError: assert 'cabde' == 'bcaed'\n  \n  - bcaed\n  + cabde"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_decode_cyclic_with_single_letter_groups",
+          "status": "original_failed",
+          "reason": "test_decode_cyclic_with_single_letter_groups: AssertionError: assert 'cabde' == 'bcaed'\n  \n  - bcaed\n  + cabde",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_decode_cyclic_with_odd_length_string: AssertionError: assert 'cab' == 'bca'\n  \n  - bca\n  + cab",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_decode_cyclic_with_odd_length_string",
+          "status": "original_failed",
+          "reason": "test_decode_cyclic_with_odd_length_string: AssertionError: assert 'cab' == 'bca'\n  \n  - bca\n  + cab",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.232,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "origin": "more",
+      "call_seq": 12,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_decode_cyclic_with_spaces: AssertionError: assert 'ba   ced  f' == 'b c d e f a'\n  \n  - b c d e f a\n  + ba   ced  f",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_decode_cyclic_with_spaces",
+          "status": "original_failed",
+          "reason": "test_decode_cyclic_with_spaces: AssertionError: assert 'ba   ced  f' == 'b c d e f a'\n  \n  - b c d e f a\n  + ba   ced  f",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.238,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261224T215152Z_m6_open_main_4a40e612/HumanEval_38__M1__open__s2",
+  "interrupted_attempts": [],
+  "workspace": "HumanEval_38",
+  "run_id": "20261224T215152Z_m6_open_main_4a40e612",
+  "finished_at": "2026-12-24T23:29:36+00:00",
+  "metrics": {
+    "ms": 0.6428571428571429,
+    "n_mutants": 28,
+    "n_killed": 18,
+    "mutmut_status": "ok",
+    "status_counts": {
+      "killed": 18,
+      "survived": 10
+    },
+    "mutant_status": {
+      "solution.x_encode_cyclic__mutmut_1": "killed",
+      "solution.x_encode_cyclic__mutmut_2": "killed",
+      "solution.x_encode_cyclic__mutmut_3": "survived",
+      "solution.x_encode_cyclic__mutmut_4": "killed",
+      "solution.x_encode_cyclic__mutmut_5": "killed",
+      "solution.x_encode_cyclic__mutmut_6": "killed",
+      "solution.x_encode_cyclic__mutmut_7": "killed",
+      "solution.x_encode_cyclic__mutmut_8": "killed",
+      "solution.x_encode_cyclic__mutmut_9": "killed",
+      "solution.x_encode_cyclic__mutmut_10": "survived",
+      "solution.x_encode_cyclic__mutmut_11": "survived",
+      "solution.x_encode_cyclic__mutmut_12": "killed",
+      "solution.x_encode_cyclic__mutmut_13": "killed",
+      "solution.x_encode_cyclic__mutmut_14": "killed",
+      "solution.x_encode_cyclic__mutmut_15": "survived",
+      "solution.x_encode_cyclic__mutmut_16": "killed",
+      "solution.x_encode_cyclic__mutmut_17": "killed",
+      "solution.x_encode_cyclic__mutmut_18": "survived",
+      "solution.x_encode_cyclic__mutmut_19": "survived",
+      "solution.x_encode_cyclic__mutmut_20": "killed",
+      "solution.x_encode_cyclic__mutmut_21": "killed",
+      "solution.x_encode_cyclic__mutmut_22": "survived",
+      "solution.x_encode_cyclic__mutmut_23": "survived",
+      "solution.x_encode_cyclic__mutmut_24": "survived",
+      "solution.x_encode_cyclic__mutmut_25": "killed",
+      "solution.x_encode_cyclic__mutmut_26": "survived",
+      "solution.x_decode_cyclic__mutmut_1": "killed",
+      "solution.x_decode_cyclic__mutmut_2": "killed"
+    },
+    "coverage": {
+      "status": "ok",
+      "statements": 6,
+      "covered_statements": 6,
+      "line_coverage": 1.0,
+      "branches": 0,
+      "covered_branches": 0,
+      "branch_coverage": null,
+      "missing_lines": [],
+      "pytest_status": "passed"
+    },
+    "flakiness": {
+      "runs": 3,
+      "run_statuses": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "n_tests": 7,
+      "flaky_tests": [],
+      "n_flaky": 0,
+      "always_failing": [],
+      "n_always_failing": 0
+    },
+    "budget_units": 15,
+    "calls": 15,
+    "live_calls": 15,
+    "cached_calls": 0,
+    "calls_per_phase": {
+      "initial": 3,
+      "more": 12
+    },
+    "input_tokens": 17680,
+    "output_tokens": 2288,
+    "live_input_tokens": 17680,
+    "live_output_tokens": 2288,
+    "tokens_unknown": false,
+    "wall_clock_s": 308.149,
+    "wall_clock_cache_inclusive_s": 308.149,
+    "refused_calls": 0,
+    "refused_by_purpose": {},
+    "truncated_calls": 0,
+    "truncated_by_purpose": {},
+    "validity": {
+      "generated": 20,
+      "first_attempt_valid": 7,
+      "final_valid": 7,
+      "first_attempt_rate": 0.35,
+      "after_repair_rate": 0.35,
+      "repair_calls": 11,
+      "valid_after_repair": 0
+    },
+    "per_killed_mutant": {
+      "n_killed": 18,
+      "calls": 0.8333333333333334,
+      "live_calls": 0.8333333333333334,
+      "tokens": 1109.3333333333333,
+      "usd": null
+    },
+    "metrics_wall_clock_s": 1.86
+  }
+}

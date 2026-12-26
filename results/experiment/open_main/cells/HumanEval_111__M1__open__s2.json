@@ -1,0 +1,1318 @@
+{
+  "cut_id": "HumanEval/111",
+  "method": "M1",
+  "cell": "m1_open_s2",
+  "seed": 2,
+  "provider": "ollama",
+  "model": "qwen2.5-coder:7b",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "budget_exhausted",
+  "calls_per_phase": {
+    "initial": 2,
+    "more": 13
+  },
+  "tests": {
+    "generated": 35,
+    "accepted": 28,
+    "accepted_missed_target": 0,
+    "rejected": 7,
+    "kept": 28,
+    "first_attempt_valid": 26,
+    "final_valid": 28,
+    "valid_after_repair": 2,
+    "repair_calls": 8,
+    "renamed": 0,
+    "reject_reasons": {
+      "original_failed": 7
+    }
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 23750,
+    "output_tokens": 3965,
+    "tokens_unknown": false,
+    "cached_calls": 0,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "refused_calls": 0,
+    "model_latency_s": 321.868,
+    "live_latency_s": 321.868,
+    "cached_latency_s": 0.0,
+    "measured_elapsed_s": 321.936
+  },
+  "timing": {
+    "wall_clock_s": 334.417,
+    "validation_s": 11.08,
+    "mutmut_s": 1.357,
+    "uncached_equivalent_s": 334.417
+  },
+  "suite_dir": "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2",
+  "suite_files": [
+    "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_case_sensitivity.py",
+    "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_consecutive_repeated_letters.py",
+    "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_consecutive_spaces.py",
+    "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_empty_input.py",
+    "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_empty_string_with_non_alphabetic_characters.py",
+    "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_leading_and_trailing_spaces.py",
+    "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_mixed_case_letters.py",
+    "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_mixed_spaces_and_letters.py",
+    "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_multiple_letters.py",
+    "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_multiple_max_counts.py",
+    "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_multiple_spaces.py",
+    "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_multiple_spaces_in_string.py",
+    "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_multiple_spaces_in_string_with_max_repeats.py",
+    "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_non_alphabetic_characters.py",
+    "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_non_alphabetic_repeated_characters.py",
+    "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_non_ascii_letters.py",
+    "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_repeated_letters.py",
+    "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_single_character_at_end.py",
+    "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_single_character_at_start.py",
+    "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_single_character_repeated.py",
+    "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_single_character_repeated_more_than_max_repeats.py",
+    "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_single_character_string.py",
+    "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_single_letter.py",
+    "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_single_repeated_letters.py",
+    "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_single_space.py",
+    "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_single_space_in_string.py",
+    "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_space_only.py",
+    "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_uppercase_letters.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 1.345,
+    "n_mutants": 18,
+    "n_killed": 15,
+    "ms": 0.8333333333333334,
+    "status_counts": {
+      "killed": 15,
+      "survived": 3
+    },
+    "mutant_status": {
+      "solution.x_histogram__mutmut_1": "killed",
+      "solution.x_histogram__mutmut_2": "killed",
+      "solution.x_histogram__mutmut_3": "survived",
+      "solution.x_histogram__mutmut_4": "killed",
+      "solution.x_histogram__mutmut_5": "killed",
+      "solution.x_histogram__mutmut_6": "killed",
+      "solution.x_histogram__mutmut_7": "killed",
+      "solution.x_histogram__mutmut_8": "killed",
+      "solution.x_histogram__mutmut_9": "survived",
+      "solution.x_histogram__mutmut_10": "killed",
+      "solution.x_histogram__mutmut_11": "killed",
+      "solution.x_histogram__mutmut_12": "killed",
+      "solution.x_histogram__mutmut_13": "killed",
+      "solution.x_histogram__mutmut_14": "survived",
+      "solution.x_histogram__mutmut_15": "killed",
+      "solution.x_histogram__mutmut_16": "killed",
+      "solution.x_histogram__mutmut_17": "killed",
+      "solution.x_histogram__mutmut_18": "killed"
+    }
+  },
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_single_letter",
+      "file": "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_single_letter.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_letter",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.271,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_multiple_letters",
+      "file": "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_multiple_letters.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_multiple_letters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.211,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_repeated_letters",
+      "file": "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_repeated_letters.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_repeated_letters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.212,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_case_insensitivity: AssertionError: assert {'A': 1, 'b':...B': 1, 'a': 1} == {'A': 2, 'B': 2}\n  \n  Differing items:\n  {'B': 1} != {'B': 2}\n  {'A': 1} != {'A': 2}\n  Left contains 2 more items:\n  {'a': 1, 'b': 1}\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_case_insensitivity",
+          "status": "original_failed",
+          "reason": "test_case_insensitivity: AssertionError: assert {'A': 2} == {'A': 2, 'B': 2}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 1 more item:\n  {'B': 2}\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.218,
+          "feedback": "test_case_insensitivity: AssertionError: assert {'A': 2} == {'A': 2, 'B': 2}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 1 more item:\n  {'B': 2}\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_case_insensitivity",
+          "status": "original_failed",
+          "reason": "test_case_insensitivity: AssertionError: assert {'A': 1, 'b':...B': 1, 'a': 1} == {'A': 2, 'B': 2}\n  \n  Differing items:\n  {'B': 1} != {'B': 2}\n  {'A': 1} != {'A': 2}\n  Left contains 2 more items:\n  {'a': 1, 'b': 1}\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.261,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_empty_input",
+      "file": "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_empty_input.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_input",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.212,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_case_insensitivity: AssertionError: assert {'B': 2} == {'a': 2, 'b': 2}\n  \n  Left contains 1 more item:\n  {'B': 2}\n  Right contains 2 more items:\n  {'a': 2, 'b': 2}\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_case_insensitivity",
+          "status": "original_failed",
+          "reason": "test_case_insensitivity: AssertionError: assert {'A': 1, 'B': 1, 'b': 1} == {'b': 2}\n  \n  Differing items:\n  {'b': 1} != {'b': 2}\n  Left contains 2 more items:\n  {'A': 1, 'B': 1}\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.268,
+          "feedback": "test_case_insensitivity: AssertionError: assert {'A': 1, 'B': 1, 'b': 1} == {'b': 2}\n  \n  Differing items:\n  {'b': 1} != {'b': 2}\n  Left contains 2 more items:\n  {'A': 1, 'B': 1}\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_case_insensitivity",
+          "status": "original_failed",
+          "reason": "test_case_insensitivity: AssertionError: assert {'B': 2} == {'a': 2, 'b': 2}\n  \n  Left contains 1 more item:\n  {'B': 2}\n  Right contains 2 more items:\n  {'a': 2, 'b': 2}\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_leading_and_trailing_spaces",
+      "file": "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_leading_and_trailing_spaces.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_leading_and_trailing_spaces",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.211,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_multiple_max_counts",
+      "file": "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_multiple_max_counts.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_multiple_max_counts",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.212,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_space_only",
+      "file": "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_space_only.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_space_only",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.21,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "more",
+      "call_seq": 3,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_non_ascii_letters",
+      "file": "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_non_ascii_letters.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_non_ascii_letters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.213,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_multiple_spaces",
+      "file": "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_multiple_spaces.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_multiple_spaces",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.403,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_case_sensitivity",
+      "file": "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_case_sensitivity.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_case_sensitivity",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.22,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_large_input: AssertionError: assert {'b': 1000, 'c': 1000} == {'a': 1000, '...00, 'c': 1000}\n  \n  Omitting 2 identical items, use -vv to show\n  Right contains 1 more item:\n  {'a': 1000}\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_large_input",
+          "status": "original_failed",
+          "reason": "test_large_input: AssertionError: assert {'b': 1000} == {'a': 1000}\n  \n  Left contains 1 more item:\n  {'b': 1000}\n  Right contains 1 more item:\n  {'a': 1000}\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.232,
+          "feedback": "test_large_input: AssertionError: assert {'b': 1000} == {'a': 1000}\n  \n  Left contains 1 more item:\n  {'b': 1000}\n  Right contains 1 more item:\n  {'a': 1000}\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_large_input",
+          "status": "original_failed",
+          "reason": "test_large_input: AssertionError: assert {'b': 1000, 'c': 1000} == {'a': 1000, '...00, 'c': 1000}\n  \n  Omitting 2 identical items, use -vv to show\n  Right contains 1 more item:\n  {'a': 1000}\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.298,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_single_character_string",
+      "file": "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_single_character_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_character_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.251,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "origin": "more",
+      "call_seq": 5,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_consecutive_spaces",
+      "file": "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_consecutive_spaces.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_consecutive_spaces",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.251,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_single_character_repeated",
+      "file": "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_single_character_repeated.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_character_repeated",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.354,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_mixed_case_letters: AssertionError: assert {'a': 2, 'B': 2} == {'A': 3, 'B': 3}\n  \n  Differing items:\n  {'B': 2} != {'B': 3}\n  Left contains 1 more item:\n  {'a': 2}\n  Right contains 1 more item:\n  {'A': 3}\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_mixed_case_letters",
+          "status": "original_failed",
+          "reason": "test_mixed_case_letters: AssertionError: assert {'a': 2, 'B': 2} == {'a': 3, 'b': 3}\n  \n  Differing items:\n  {'a': 2} != {'a': 3}\n  Left contains 1 more item:\n  {'B': 2}\n  Right contains 1 more item:\n  {'b': 3}\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.23,
+          "feedback": "test_mixed_case_letters: AssertionError: assert {'a': 2, 'B': 2} == {'a': 3, 'b': 3}\n  \n  Differing items:\n  {'a': 2} != {'a': 3}\n  Left contains 1 more item:\n  {'B': 2}\n  Right contains 1 more item:\n  {'b': 3}\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_mixed_case_letters",
+          "status": "original_failed",
+          "reason": "test_mixed_case_letters: AssertionError: assert {'a': 2, 'B': 2} == {'A': 3, 'B': 3}\n  \n  Differing items:\n  {'B': 2} != {'B': 3}\n  Left contains 1 more item:\n  {'a': 2}\n  Right contains 1 more item:\n  {'A': 3}\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.363,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_non_alphabetic_characters",
+      "file": "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_non_alphabetic_characters.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_non_alphabetic_characters",
+          "status": "original_failed",
+          "reason": "test_non_alphabetic_characters: AssertionError: assert {'a': 1, 'b':..., '2': 1, ...} == {'a': 1, 'b': 1}\n  \n  Omitting 2 identical items, use -vv to show\n  Left contains 3 more items:\n  {'1': 1, '2': 1, '3': 1}\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": "test_non_alphabetic_characters: AssertionError: assert {'a': 1, 'b':..., '2': 1, ...} == {'a': 1, 'b': 1}\n  \n  Omitting 2 identical items, use -vv to show\n  Left contains 3 more items:\n  {'1': 1, '2': 1, '3': 1}\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_non_alphabetic_characters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.241,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_single_space",
+      "file": "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_single_space.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_space",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.22,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "origin": "more",
+      "call_seq": 7,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_multiple_spaces_in_string",
+      "file": "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_multiple_spaces_in_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_multiple_spaces_in_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.217,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_consecutive_repeated_letters: AssertionError: assert {'a': 3} == {'a': 3, 'b': 2, 'c': 2}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 2 more items:\n  {'b': 2, 'c': 2}\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_consecutive_repeated_letters",
+          "status": "original_failed",
+          "reason": "test_consecutive_repeated_letters: AssertionError: assert {'a': 3} == {'a': 3, 'b': 2, 'c': 2}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 2 more items:\n  {'b': 2, 'c': 2}\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.512,
+          "feedback": "test_consecutive_repeated_letters: AssertionError: assert {'a': 3} == {'a': 3, 'b': 2, 'c': 2}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 2 more items:\n  {'b': 2, 'c': 2}\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_consecutive_repeated_letters",
+          "status": "original_failed",
+          "reason": "test_consecutive_repeated_letters: AssertionError: assert {'a': 3} == {'a': 3, 'b': 2, 'c': 2}\n  \n  Omitting 1 identical items, use -vv to show\n  Right contains 2 more items:\n  {'b': 2, 'c': 2}\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.498,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_single_repeated_letters",
+      "file": "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_single_repeated_letters.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_repeated_letters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.22,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_mixed_case_letters",
+      "file": "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_mixed_case_letters.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_mixed_case_letters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.219,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_non_alphabetic_repeated_characters",
+      "file": "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_non_alphabetic_repeated_characters.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_non_alphabetic_repeated_characters",
+          "status": "original_failed",
+          "reason": "test_non_alphabetic_repeated_characters: AssertionError: assert {'1': 3, '2': 3, '3': 3} == {'a': 1, 'b':..., '2': 3, ...}\n  \n  Omitting 3 identical items, use -vv to show\n  Right contains 2 more items:\n  {'a': 1, 'b': 1}\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.226,
+          "feedback": "test_non_alphabetic_repeated_characters: AssertionError: assert {'1': 3, '2': 3, '3': 3} == {'a': 1, 'b':..., '2': 3, ...}\n  \n  Omitting 3 identical items, use -vv to show\n  Right contains 2 more items:\n  {'a': 1, 'b': 1}\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_non_alphabetic_repeated_characters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.256,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "origin": "more",
+      "call_seq": 10,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_single_space_in_string",
+      "file": "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_single_space_in_string.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_space_in_string",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.221,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_whitespace_characters: AssertionError: assert {'a': 1, 'b\\tc\\n': 1} == {'a': 1, 'b': 1, 'c': 1}\n  \n  Omitting 1 identical items, use -vv to show\n  Left contains 1 more item:\n  {'b\\tc\\n': 1}\n  Right contains 2 more items:\n  {'b': 1, 'c': 1}\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_whitespace_characters",
+          "status": "rejected_static",
+          "reason": "line 4: [syntax] unterminated string literal (detected at line 4)",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.0,
+          "feedback": "line 4: [syntax] unterminated string literal (detected at line 4)"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_whitespace_characters",
+          "status": "original_failed",
+          "reason": "test_whitespace_characters: AssertionError: assert {'a': 1, 'b\\tc\\n': 1} == {'a': 1, 'b': 1, 'c': 1}\n  \n  Omitting 1 identical items, use -vv to show\n  Left contains 1 more item:\n  {'b\\tc\\n': 1}\n  Right contains 2 more items:\n  {'b': 1, 'c': 1}\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.416,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_uppercase_letters",
+      "file": "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_uppercase_letters.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_uppercase_letters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.217,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_mixed_spaces_and_letters",
+      "file": "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_mixed_spaces_and_letters.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_mixed_spaces_and_letters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.216,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 29,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_single_character_at_start",
+      "file": "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_single_character_at_start.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_character_at_start",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 30,
+      "origin": "more",
+      "call_seq": 13,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_single_character_at_end",
+      "file": "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_single_character_at_end.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_character_at_end",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.218,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 31,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_consecutive_repeated_letters",
+      "file": "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_consecutive_repeated_letters.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_consecutive_repeated_letters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.525,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 32,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_multiple_spaces_in_string_with_max_repeats",
+      "file": "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_multiple_spaces_in_string_with_max_repeats.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_multiple_spaces_in_string_with_max_repeats",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.227,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 33,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_non_alphabetic_repeated_characters_with_max_repeats: AssertionError: assert {'1': 3, '2': 3, '3': 3} == {'a': 1, 'b':..., '2': 3, ...}\n  \n  Omitting 3 identical items, use -vv to show\n  Right contains 2 more items:\n  {'a': 1, 'b': 1}\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_non_alphabetic_repeated_characters_with_max_repeats",
+          "status": "original_failed",
+          "reason": "test_non_alphabetic_repeated_characters_with_max_repeats: AssertionError: assert {'1': 3, '2': 3, '3': 3} == {'a': 1, 'b':..., '2': 3, ...}\n  \n  Omitting 3 identical items, use -vv to show\n  Right contains 2 more items:\n  {'a': 1, 'b': 1}\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.223,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 34,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_single_character_repeated_more_than_max_repeats",
+      "file": "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_single_character_repeated_more_than_max_repeats.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_character_repeated_more_than_max_repeats",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.222,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 35,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "more",
+      "status": "accepted",
+      "final_name": "test_empty_string_with_non_alphabetic_characters",
+      "file": "gen/20261224T170507Z_m6_open_main_d70e7850/m1_open_s2/test_empty_string_with_non_alphabetic_characters.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_string_with_non_alphabetic_characters",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.219,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261224T170507Z_m6_open_main_d70e7850/HumanEval_111__M1__open__s2",
+  "interrupted_attempts": [],
+  "workspace": "HumanEval_111",
+  "run_id": "20261224T170507Z_m6_open_main_d70e7850",
+  "finished_at": "2026-12-24T17:12:54+00:00",
+  "metrics": {
+    "ms": 0.8333333333333334,
+    "n_mutants": 18,
+    "n_killed": 15,
+    "mutmut_status": "ok",
+    "status_counts": {
+      "killed": 15,
+      "survived": 3
+    },
+    "mutant_status": {
+      "solution.x_histogram__mutmut_1": "killed",
+      "solution.x_histogram__mutmut_2": "killed",
+      "solution.x_histogram__mutmut_3": "survived",
+      "solution.x_histogram__mutmut_4": "killed",
+      "solution.x_histogram__mutmut_5": "killed",
+      "solution.x_histogram__mutmut_6": "killed",
+      "solution.x_histogram__mutmut_7": "killed",
+      "solution.x_histogram__mutmut_8": "killed",
+      "solution.x_histogram__mutmut_9": "survived",
+      "solution.x_histogram__mutmut_10": "killed",
+      "solution.x_histogram__mutmut_11": "killed",
+      "solution.x_histogram__mutmut_12": "killed",
+      "solution.x_histogram__mutmut_13": "killed",
+      "solution.x_histogram__mutmut_14": "survived",
+      "solution.x_histogram__mutmut_15": "killed",
+      "solution.x_histogram__mutmut_16": "killed",
+      "solution.x_histogram__mutmut_17": "killed",
+      "solution.x_histogram__mutmut_18": "killed"
+    },
+    "coverage": {
+      "status": "ok",
+      "statements": 12,
+      "covered_statements": 12,
+      "line_coverage": 1.0,
+      "branches": 10,
+      "covered_branches": 10,
+      "branch_coverage": 1.0,
+      "missing_lines": [],
+      "pytest_status": "passed"
+    },
+    "flakiness": {
+      "runs": 3,
+      "run_statuses": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "n_tests": 28,
+      "flaky_tests": [],
+      "n_flaky": 0,
+      "always_failing": [],
+      "n_always_failing": 0
+    },
+    "budget_units": 15,
+    "calls": 15,
+    "live_calls": 15,
+    "cached_calls": 0,
+    "calls_per_phase": {
+      "initial": 2,
+      "more": 13
+    },
+    "input_tokens": 23750,
+    "output_tokens": 3965,
+    "live_input_tokens": 23750,
+    "live_output_tokens": 3965,
+    "tokens_unknown": false,
+    "wall_clock_s": 334.417,
+    "wall_clock_cache_inclusive_s": 334.417,
+    "refused_calls": 0,
+    "refused_by_purpose": {},
+    "truncated_calls": 0,
+    "truncated_by_purpose": {},
+    "validity": {
+      "generated": 35,
+      "first_attempt_valid": 26,
+      "final_valid": 28,
+      "first_attempt_rate": 0.7428571428571429,
+      "after_repair_rate": 0.8,
+      "repair_calls": 8,
+      "valid_after_repair": 2
+    },
+    "per_killed_mutant": {
+      "n_killed": 15,
+      "calls": 1.0,
+      "live_calls": 1.0,
+      "tokens": 1847.6666666666667,
+      "usd": null
+    },
+    "metrics_wall_clock_s": 1.916
+  }
+}

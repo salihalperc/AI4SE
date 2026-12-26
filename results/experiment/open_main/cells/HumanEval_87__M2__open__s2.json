@@ -1,0 +1,809 @@
+{
+  "cut_id": "HumanEval/87",
+  "method": "M2",
+  "cell": "m2_open_s2",
+  "seed": 2,
+  "provider": "ollama",
+  "model": "qwen2.5-coder:7b",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "all_survivors_targeted",
+  "calls_per_phase": {
+    "initial": 2,
+    "targeting": 12,
+    "fallback_more": 1
+  },
+  "tests": {
+    "generated": 16,
+    "accepted": 5,
+    "accepted_missed_target": 4,
+    "rejected": 7,
+    "kept": 9,
+    "first_attempt_valid": 8,
+    "final_valid": 9,
+    "valid_after_repair": 1,
+    "repair_calls": 7,
+    "renamed": 1,
+    "reject_reasons": {
+      "original_failed": 7
+    }
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 20486,
+    "output_tokens": 2914,
+    "tokens_unknown": false,
+    "cached_calls": 2,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "refused_calls": 0,
+    "model_latency_s": 411.718,
+    "live_latency_s": 343.407,
+    "cached_latency_s": 68.311,
+    "measured_elapsed_s": 343.473
+  },
+  "timing": {
+    "wall_clock_s": 358.432,
+    "validation_s": 7.373,
+    "mutmut_s": 7.055,
+    "uncached_equivalent_s": 426.743
+  },
+  "suite_dir": "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2",
+  "suite_files": [
+    "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_descending_columns.py",
+    "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_descending_columns_mutant.py",
+    "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_empty_list.py",
+    "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_empty_sublist.py",
+    "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_row_with_one_column.py",
+    "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_single_element.py",
+    "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_sorted_columns.py",
+    "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_sorted_columns_mutant.py",
+    "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_sorted_columns_mutant_2.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 1.495,
+    "n_mutants": 19,
+    "n_killed": 13,
+    "ms": 0.6842105263157895,
+    "status_counts": {
+      "killed": 13,
+      "survived": 6
+    },
+    "mutant_status": {
+      "solution.x_get_row__mutmut_1": "killed",
+      "solution.x_get_row__mutmut_2": "killed",
+      "solution.x_get_row__mutmut_3": "killed",
+      "solution.x_get_row__mutmut_4": "killed",
+      "solution.x_get_row__mutmut_5": "killed",
+      "solution.x_get_row__mutmut_6": "survived",
+      "solution.x_get_row__mutmut_7": "killed",
+      "solution.x_get_row__mutmut_8": "survived",
+      "solution.x_get_row__mutmut_9": "killed",
+      "solution.x_get_row__mutmut_10": "survived",
+      "solution.x_get_row__mutmut_11": "killed",
+      "solution.x_get_row__mutmut_12": "killed",
+      "solution.x_get_row__mutmut_13": "survived",
+      "solution.x_get_row__mutmut_14": "survived",
+      "solution.x_get_row__mutmut_15": "killed",
+      "solution.x_get_row__mutmut_16": "killed",
+      "solution.x_get_row__mutmut_17": "survived",
+      "solution.x_get_row__mutmut_18": "killed",
+      "solution.x_get_row__mutmut_19": "killed"
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "mutmut_status": "ok",
+      "n_tests": 4,
+      "calls_used_before": 2,
+      "n_mutants": 19,
+      "n_survivors": 6,
+      "picks": [
+        "solution.x_get_row__mutmut_6",
+        "solution.x_get_row__mutmut_14"
+      ],
+      "skipped_already_killed": []
+    },
+    {
+      "round": 2,
+      "mutmut_status": "ok",
+      "n_tests": 6,
+      "calls_used_before": 6,
+      "n_mutants": 19,
+      "n_survivors": 6,
+      "picks": [
+        "solution.x_get_row__mutmut_13",
+        "solution.x_get_row__mutmut_10"
+      ],
+      "skipped_already_killed": []
+    },
+    {
+      "round": 3,
+      "mutmut_status": "ok",
+      "n_tests": 6,
+      "calls_used_before": 10,
+      "n_mutants": 19,
+      "n_survivors": 6,
+      "picks": [
+        "solution.x_get_row__mutmut_8",
+        "solution.x_get_row__mutmut_17"
+      ],
+      "skipped_already_killed": []
+    },
+    {
+      "round": 4,
+      "mutmut_status": "ok",
+      "n_tests": 8,
+      "calls_used_before": 14,
+      "n_mutants": 19,
+      "n_survivors": 6,
+      "picks": []
+    }
+  ],
+  "targeted": {
+    "solution.x_get_row__mutmut_6": 1,
+    "solution.x_get_row__mutmut_14": 1,
+    "solution.x_get_row__mutmut_13": 1,
+    "solution.x_get_row__mutmut_10": 1,
+    "solution.x_get_row__mutmut_8": 1,
+    "solution.x_get_row__mutmut_17": 1
+  },
+  "targeting_end": {
+    "reason": "all_survivors_targeted",
+    "calls_used": 14,
+    "n_tests": 8,
+    "measured_by": "round mutmut run",
+    "ms": 0.6842105263157895,
+    "n_killed": 13,
+    "n_mutants": 19
+  },
+  "fallback_calls": 1,
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_empty_list",
+      "file": "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_empty_list.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_list",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.198,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_single_element",
+      "file": "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_single_element.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_element",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.228,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_multiple_elements: assert [(0, 0), (1, ...2, 1), (2, 0)] == [(0, 0), (2, ...2, 0), (1, 1)]\n  \n  At index 1 diff: (1, 1) != (2, 2)\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_multiple_elements",
+          "status": "original_failed",
+          "reason": "test_multiple_elements: assert [(0, 0), (1, ...2, 1), (2, 0)] == [(0, 0), (1, ...2, 2), (2, 0)]\n  \n  At index 2 diff: (2, 1) != (2, 2)\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.229,
+          "feedback": "test_multiple_elements: assert [(0, 0), (1, ...2, 1), (2, 0)] == [(0, 0), (1, ...2, 2), (2, 0)]\n  \n  At index 2 diff: (2, 1) != (2, 2)\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_multiple_elements",
+          "status": "original_failed",
+          "reason": "test_multiple_elements: assert [(0, 0), (1, ...2, 1), (2, 0)] == [(0, 0), (2, ...2, 0), (1, 1)]\n  \n  At index 1 diff: (1, 1) != (2, 2)\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.227,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_sorted_columns",
+      "file": "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_sorted_columns.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_sorted_columns",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.22,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_row_with_one_column",
+      "file": "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_row_with_one_column.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_row_with_one_column",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.219,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "kill",
+      "call_seq": 3,
+      "target_mutant": "solution.x_get_row__mutmut_6",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_sorted_columns_mutant",
+      "file": "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_sorted_columns_mutant.py",
+      "n_repairs": 1,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": false,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_sorted_columns_mutant",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.458,
+          "feedback": "Your test passed on the mutant too: `get_row([[2, 1], [1, 2]], 1)` gives the same result on the original and the mutant. Choose a different input that reaches the changed line and makes its outcome differ."
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_sorted_columns_mutant_fixed",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.451,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "kill",
+      "call_seq": 5,
+      "target_mutant": "solution.x_get_row__mutmut_14",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_sorted_columns_mutant_2",
+      "file": "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_sorted_columns_mutant_2.py",
+      "n_repairs": 1,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": false,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_sorted_columns_mutant_2",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": "test_sorted_columns_mutant",
+          "validation_s": 0.451,
+          "feedback": "Your test passed on the mutant too: `get_row([[2, 1], [1, 2]], 1)` gives the same result on the original and the mutant. Choose a different input that reaches the changed line and makes its outcome differ."
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_sorted_columns_mutant_2",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": "test_sorted_columns_mutant",
+          "validation_s": 0.451,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "kill",
+      "call_seq": 7,
+      "target_mutant": "solution.x_get_row__mutmut_13",
+      "phase": "targeting",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": false,
+      "final_reason": "original_failed: test_sorted_columns_mutant_3: assert [(0, 2), (0, ...1, 1), (1, 0)] == [(0, 2), (0, ...1, 1), (1, 0)]\n  \n  At index 2 diff: (1, 1) != (1, 2)\n  Right contains one more item: (1, 0)\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_sorted_columns_mutant_3",
+          "status": "original_failed",
+          "reason": "test_sorted_columns_mutant_3: assert [(0, 2), (0, ...1, 1), (1, 0)] == [(0, 2), (0, ...1, 1), (1, 0)]\n  \n  At index 2 diff: (1, 1) != (1, 2)\n  Right contains one more item: (1, 0)\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.257,
+          "feedback": "test_sorted_columns_mutant_3: assert [(0, 2), (0, ...1, 1), (1, 0)] == [(0, 2), (0, ...1, 1), (1, 0)]\n  \n  At index 2 diff: (1, 1) != (1, 2)\n  Right contains one more item: (1, 0)\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_sorted_columns_mutant_3",
+          "status": "original_failed",
+          "reason": "test_sorted_columns_mutant_3: assert [(0, 2), (0, ...1, 1), (1, 0)] == [(0, 2), (0, ...1, 1), (1, 0)]\n  \n  At index 2 diff: (1, 1) != (1, 2)\n  Right contains one more item: (1, 0)\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.376,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "kill",
+      "call_seq": 9,
+      "target_mutant": "solution.x_get_row__mutmut_10",
+      "phase": "targeting",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": false,
+      "final_reason": "original_failed: test_mutant_behavior: assert [(0, 1), (1, ...3, 0), (4, 0)] == [(0, 1), (1, ...3, 1), (4, 1)]\n  \n  At index 1 diff: (1, 0) != (1, 1)\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_mutant_behavior",
+          "status": "original_failed",
+          "reason": "test_mutant_behavior: assert [(0, 1), (1, ...3, 0), (4, 0)] == [(0, 0), (1, ...3, 1), (4, 1)]\n  \n  At index 0 diff: (0, 1) != (0, 0)\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.416,
+          "feedback": "test_mutant_behavior: assert [(0, 1), (1, ...3, 0), (4, 0)] == [(0, 0), (1, ...3, 1), (4, 1)]\n  \n  At index 0 diff: (0, 1) != (0, 0)\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_mutant_behavior",
+          "status": "original_failed",
+          "reason": "test_mutant_behavior: assert [(0, 1), (1, ...3, 0), (4, 0)] == [(0, 1), (1, ...3, 1), (4, 1)]\n  \n  At index 1 diff: (1, 0) != (1, 1)\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.364,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "kill",
+      "call_seq": 11,
+      "target_mutant": "solution.x_get_row__mutmut_8",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_descending_columns",
+      "file": "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_descending_columns.py",
+      "n_repairs": 1,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": false,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_descending_columns",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.594,
+          "feedback": "Your test passed on the mutant too: `get_row([[2, 1], [1, 2]], 1)` gives the same result on the original and the mutant. Choose a different input that reaches the changed line and makes its outcome differ."
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_descending_columns_mutant",
+          "status": "original_failed",
+          "reason": "test_descending_columns_mutant: assert [(0, 0), (1, 1)] == [(1, 1), (0, 0)]\n  \n  At index 0 diff: (0, 0) != (1, 1)\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.241,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "kill",
+      "call_seq": 13,
+      "target_mutant": "solution.x_get_row__mutmut_17",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_descending_columns_mutant",
+      "file": "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_descending_columns_mutant.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_descending_columns_mutant",
+          "status": "original_failed",
+          "reason": "test_descending_columns_mutant: assert [(0, 1), (1, 0)] == [(0, 0), (1, 1)]\n  \n  At index 0 diff: (0, 1) != (0, 0)\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.224,
+          "feedback": "test_descending_columns_mutant: assert [(0, 1), (1, 0)] == [(0, 0), (1, 1)]\n  \n  At index 0 diff: (0, 1) != (0, 0)\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_descending_columns_mutant",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.449,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_row_with_multiple_elements: assert [(0, 1), (1, 0), (2, 2)] == [(1, 1), (0, 1)]\n  \n  At index 0 diff: (0, 1) != (1, 1)\n  Left contains one more item: (2, 2)\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_row_with_multiple_elements",
+          "status": "original_failed",
+          "reason": "test_row_with_multiple_elements: assert [(0, 1), (1, 0), (2, 2)] == [(1, 1), (0, 1)]\n  \n  At index 0 diff: (0, 1) != (1, 1)\n  Left contains one more item: (2, 2)\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.387,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_negative_number: assert [(0, 1), (1, 0), (2, 2)] == [(0, 1), (1, 0)]\n  \n  Left contains one more item: (2, 2)\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_negative_number",
+          "status": "original_failed",
+          "reason": "test_negative_number: assert [(0, 1), (1, 0), (2, 2)] == [(0, 1), (1, 0)]\n  \n  Left contains one more item: (2, 2)\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.231,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_multiple_elements_in_different_rows: assert [(0, 1), (1, ...2, 1), (3, 0)] == [(1, 0), (0, ...2, 0), (3, 0)]\n  \n  At index 0 diff: (0, 1) != (1, 0)\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_multiple_elements_in_different_rows",
+          "status": "original_failed",
+          "reason": "test_multiple_elements_in_different_rows: assert [(0, 1), (1, ...2, 1), (3, 0)] == [(1, 0), (0, ...2, 0), (3, 0)]\n  \n  At index 0 diff: (0, 1) != (1, 0)\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.229,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_empty_sublist",
+      "file": "gen/20261224T215152Z_m6_open_main_4a40e612/m2_open_s2/test_empty_sublist.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_empty_sublist",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.23,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_single_element_in_large_matrix: assert [(0, 99), (0,... (0, 94), ...] == [(0, 0), (1, ..., (5, 0), ...]\n  \n  At index 0 diff: (0, 99) != (0, 0)\n  Left contains 9900 more items, first extra item: (1, 99)\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_single_element_in_large_matrix",
+          "status": "original_failed",
+          "reason": "test_single_element_in_large_matrix: assert [(0, 99), (0,... (0, 94), ...] == [(0, 0), (1, ..., (5, 0), ...]\n  \n  At index 0 diff: (0, 99) != (0, 0)\n  Left contains 9900 more items, first extra item: (1, 99)\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.243,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261224T215152Z_m6_open_main_4a40e612/HumanEval_87__M2__open__s2",
+  "interrupted_attempts": [],
+  "workspace": "HumanEval_87",
+  "run_id": "20261224T215152Z_m6_open_main_4a40e612",
+  "finished_at": "2026-12-25T00:05:01+00:00",
+  "metrics": {
+    "ms": 0.6842105263157895,
+    "n_mutants": 19,
+    "n_killed": 13,
+    "mutmut_status": "ok",
+    "status_counts": {
+      "killed": 13,
+      "survived": 6
+    },
+    "mutant_status": {
+      "solution.x_get_row__mutmut_1": "killed",
+      "solution.x_get_row__mutmut_2": "killed",
+      "solution.x_get_row__mutmut_3": "killed",
+      "solution.x_get_row__mutmut_4": "killed",
+      "solution.x_get_row__mutmut_5": "killed",
+      "solution.x_get_row__mutmut_6": "survived",
+      "solution.x_get_row__mutmut_7": "killed",
+      "solution.x_get_row__mutmut_8": "survived",
+      "solution.x_get_row__mutmut_9": "killed",
+      "solution.x_get_row__mutmut_10": "survived",
+      "solution.x_get_row__mutmut_11": "killed",
+      "solution.x_get_row__mutmut_12": "killed",
+      "solution.x_get_row__mutmut_13": "survived",
+      "solution.x_get_row__mutmut_14": "survived",
+      "solution.x_get_row__mutmut_15": "killed",
+      "solution.x_get_row__mutmut_16": "killed",
+      "solution.x_get_row__mutmut_17": "survived",
+      "solution.x_get_row__mutmut_18": "killed",
+      "solution.x_get_row__mutmut_19": "killed"
+    },
+    "coverage": {
+      "status": "ok",
+      "statements": 3,
+      "covered_statements": 3,
+      "line_coverage": 1.0,
+      "branches": 0,
+      "covered_branches": 0,
+      "branch_coverage": null,
+      "missing_lines": [],
+      "pytest_status": "passed"
+    },
+    "flakiness": {
+      "runs": 3,
+      "run_statuses": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "n_tests": 9,
+      "flaky_tests": [],
+      "n_flaky": 0,
+      "always_failing": [],
+      "n_always_failing": 0
+    },
+    "budget_units": 15,
+    "calls": 15,
+    "live_calls": 13,
+    "cached_calls": 2,
+    "calls_per_phase": {
+      "initial": 2,
+      "targeting": 12,
+      "fallback_more": 1
+    },
+    "input_tokens": 20486,
+    "output_tokens": 2914,
+    "live_input_tokens": 18370,
+    "live_output_tokens": 2378,
+    "tokens_unknown": false,
+    "wall_clock_s": 358.432,
+    "wall_clock_cache_inclusive_s": 426.743,
+    "refused_calls": 0,
+    "refused_by_purpose": {},
+    "truncated_calls": 0,
+    "truncated_by_purpose": {},
+    "validity": {
+      "generated": 16,
+      "first_attempt_valid": 8,
+      "final_valid": 9,
+      "first_attempt_rate": 0.5,
+      "after_repair_rate": 0.5625,
+      "repair_calls": 7,
+      "valid_after_repair": 1
+    },
+    "per_killed_mutant": {
+      "n_killed": 13,
+      "calls": 1.1538461538461537,
+      "live_calls": 1.0,
+      "tokens": 1800.0,
+      "usd": null
+    },
+    "metrics_wall_clock_s": 2.359
+  }
+}

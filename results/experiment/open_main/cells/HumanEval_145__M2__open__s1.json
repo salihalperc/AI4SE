@@ -1,0 +1,881 @@
+{
+  "cut_id": "HumanEval/145",
+  "method": "M2",
+  "cell": "m2_open_s1",
+  "seed": 1,
+  "provider": "ollama",
+  "model": "qwen2.5-coder:7b",
+  "budget": {
+    "B": 15,
+    "k": 2,
+    "r": 1,
+    "calls_used": 15
+  },
+  "stop_reason": "all_survivors_targeted",
+  "calls_per_phase": {
+    "initial": 4,
+    "targeting": 6,
+    "fallback_more": 5
+  },
+  "tests": {
+    "generated": 18,
+    "accepted": 9,
+    "accepted_missed_target": 3,
+    "rejected": 6,
+    "kept": 12,
+    "first_attempt_valid": 10,
+    "final_valid": 12,
+    "valid_after_repair": 2,
+    "repair_calls": 9,
+    "renamed": 0,
+    "reject_reasons": {
+      "original_failed": 6
+    }
+  },
+  "llm": {
+    "calls": 15,
+    "input_tokens": 19989,
+    "output_tokens": 3034,
+    "tokens_unknown": false,
+    "cached_calls": 4,
+    "calls_with_warnings": 0,
+    "truncated_calls": 0,
+    "timed_out_calls": 0,
+    "refused_calls": 0,
+    "model_latency_s": 348.8,
+    "live_latency_s": 277.238,
+    "cached_latency_s": 71.562,
+    "measured_elapsed_s": 277.294
+  },
+  "timing": {
+    "wall_clock_s": 292.025,
+    "validation_s": 8.584,
+    "mutmut_s": 5.843,
+    "uncached_equivalent_s": 363.587
+  },
+  "suite_dir": "gen/20261223T062050Z_m6_open_main_06958fd3/m2_open_s1",
+  "suite_files": [
+    "gen/20261223T062050Z_m6_open_main_06958fd3/m2_open_s1/test_behavior_of_negation.py",
+    "gen/20261223T062050Z_m6_open_main_06958fd3/m2_open_s1/test_negative_and_positive_one.py",
+    "gen/20261223T062050Z_m6_open_main_06958fd3/m2_open_s1/test_sorting_with_empty_list.py",
+    "gen/20261223T062050Z_m6_open_main_06958fd3/m2_open_s1/test_sorting_with_negative_and_zero.py",
+    "gen/20261223T062050Z_m6_open_main_06958fd3/m2_open_s1/test_sorting_with_negative_numbers.py",
+    "gen/20261223T062050Z_m6_open_main_06958fd3/m2_open_s1/test_sorting_with_positive_numbers.py",
+    "gen/20261223T062050Z_m6_open_main_06958fd3/m2_open_s1/test_sorting_with_repeated_zeroes.py",
+    "gen/20261223T062050Z_m6_open_main_06958fd3/m2_open_s1/test_sorting_with_single_negative_number.py",
+    "gen/20261223T062050Z_m6_open_main_06958fd3/m2_open_s1/test_sorting_with_single_positive_number.py",
+    "gen/20261223T062050Z_m6_open_main_06958fd3/m2_open_s1/test_sorting_with_zero.py",
+    "gen/20261223T062050Z_m6_open_main_06958fd3/m2_open_s1/test_sorting_with_zero_and_positive_numbers.py",
+    "gen/20261223T062050Z_m6_open_main_06958fd3/m2_open_s1/test_sorting_with_zero_negation.py"
+  ],
+  "final": {
+    "mutmut_status": "ok",
+    "note": "",
+    "mutmut_wall_clock_s": 1.503,
+    "n_mutants": 22,
+    "n_killed": 19,
+    "ms": 0.8636363636363636,
+    "status_counts": {
+      "killed": 19,
+      "survived": 3
+    },
+    "mutant_status": {
+      "solution.x_order_by_points__mutmut_1": "killed",
+      "solution.x_order_by_points__mutmut_2": "killed",
+      "solution.x_order_by_points__mutmut_3": "survived",
+      "solution.x_order_by_points__mutmut_4": "survived",
+      "solution.x_order_by_points__mutmut_5": "killed",
+      "solution.x_order_by_points__mutmut_6": "killed",
+      "solution.x_order_by_points__mutmut_7": "killed",
+      "solution.x_order_by_points__mutmut_8": "killed",
+      "solution.x_order_by_points__mutmut_9": "killed",
+      "solution.x_order_by_points__mutmut_10": "killed",
+      "solution.x_order_by_points__mutmut_11": "killed",
+      "solution.x_order_by_points__mutmut_12": "killed",
+      "solution.x_order_by_points__mutmut_13": "killed",
+      "solution.x_order_by_points__mutmut_14": "killed",
+      "solution.x_order_by_points__mutmut_15": "killed",
+      "solution.x_order_by_points__mutmut_16": "survived",
+      "solution.x_order_by_points__mutmut_17": "killed",
+      "solution.x_order_by_points__mutmut_18": "killed",
+      "solution.x_order_by_points__mutmut_19": "killed",
+      "solution.x_order_by_points__mutmut_20": "killed",
+      "solution.x_order_by_points__mutmut_21": "killed",
+      "solution.x_order_by_points__mutmut_22": "killed"
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "mutmut_status": "ok",
+      "n_tests": 4,
+      "calls_used_before": 4,
+      "n_mutants": 22,
+      "n_survivors": 3,
+      "picks": [
+        "solution.x_order_by_points__mutmut_3",
+        "solution.x_order_by_points__mutmut_4"
+      ],
+      "skipped_already_killed": []
+    },
+    {
+      "round": 2,
+      "mutmut_status": "ok",
+      "n_tests": 6,
+      "calls_used_before": 8,
+      "n_mutants": 22,
+      "n_survivors": 3,
+      "picks": [
+        "solution.x_order_by_points__mutmut_16"
+      ],
+      "skipped_already_killed": []
+    },
+    {
+      "round": 3,
+      "mutmut_status": "ok",
+      "n_tests": 7,
+      "calls_used_before": 10,
+      "n_mutants": 22,
+      "n_survivors": 3,
+      "picks": []
+    }
+  ],
+  "targeted": {
+    "solution.x_order_by_points__mutmut_3": 1,
+    "solution.x_order_by_points__mutmut_4": 1,
+    "solution.x_order_by_points__mutmut_16": 1
+  },
+  "targeting_end": {
+    "reason": "all_survivors_targeted",
+    "calls_used": 10,
+    "n_tests": 7,
+    "measured_by": "round mutmut run",
+    "ms": 0.8636363636363636,
+    "n_killed": 19,
+    "n_mutants": 22
+  },
+  "fallback_calls": 5,
+  "test_records": [
+    {
+      "seq": 1,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_sorting_with_positive_numbers",
+      "file": "gen/20261223T062050Z_m6_open_main_06958fd3/m2_open_s1/test_sorting_with_positive_numbers.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_sorting_with_positive_numbers",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.237,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_sorting_with_empty_list",
+      "file": "gen/20261223T062050Z_m6_open_main_06958fd3/m2_open_s1/test_sorting_with_empty_list.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_sorting_with_empty_list",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.232,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_sorting_with_negative_numbers",
+      "file": "gen/20261223T062050Z_m6_open_main_06958fd3/m2_open_s1/test_sorting_with_negative_numbers.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_sorting_with_negative_numbers",
+          "status": "original_failed",
+          "reason": "test_sorting_with_negative_numbers: assert [-32, -21, 0, 1, 11] == [0, 1, 11, -21, -32]\n  \n  At index 0 diff: -32 != 0\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.242,
+          "feedback": "test_sorting_with_negative_numbers: assert [-32, -21, 0, 1, 11] == [0, 1, 11, -21, -32]\n  \n  At index 0 diff: -32 != 0\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_sorting_with_negative_numbers",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.231,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "accepted",
+      "final_name": "test_sorting_with_zero",
+      "file": "gen/20261223T062050Z_m6_open_main_06958fd3/m2_open_s1/test_sorting_with_zero.py",
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_sorting_with_zero",
+          "status": "original_failed",
+          "reason": "test_sorting_with_zero: assert [-20, -10, 0, 10, 20] == [0, -10, 10, -20, 20]\n  \n  At index 0 diff: -20 != 0\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.234,
+          "feedback": "test_sorting_with_zero: assert [-20, -10, 0, 10, 20] == [0, -10, 10, -20, 20]\n  \n  At index 0 diff: -20 != 0\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_sorting_with_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.215,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "origin": "initial",
+      "call_seq": 1,
+      "target_mutant": null,
+      "phase": "initial",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_sorting_with_duplicate_sums: assert [12, 21, 31, 23, 32] == [12, 21, 23, 31, 32]\n  \n  At index 2 diff: 31 != 23\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_sorting_with_duplicate_sums",
+          "status": "original_failed",
+          "reason": "test_sorting_with_duplicate_sums: assert [12, 21, 31, 23, 32] == [12, 21, 23, 31, 32]\n  \n  At index 2 diff: 31 != 23\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.286,
+          "feedback": "test_sorting_with_duplicate_sums: assert [12, 21, 31, 23, 32] == [12, 21, 23, 31, 32]\n  \n  At index 2 diff: 31 != 23\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_sorting_with_duplicate_sums",
+          "status": "original_failed",
+          "reason": "test_sorting_with_duplicate_sums: assert [12, 21, 31, 23, 32] == [12, 21, 23, 31, 32]\n  \n  At index 2 diff: 31 != 23\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.303,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "origin": "kill",
+      "call_seq": 5,
+      "target_mutant": "solution.x_order_by_points__mutmut_3",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_sorting_with_zero_negation",
+      "file": "gen/20261223T062050Z_m6_open_main_06958fd3/m2_open_s1/test_sorting_with_zero_negation.py",
+      "n_repairs": 1,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": false,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_sorting_with_zero_negation",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.676,
+          "feedback": "Your test passed on the mutant too: `order_by_points([0])` gives the same result on the original and the mutant. Choose a different input that reaches the changed line and makes its outcome differ."
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_sorting_with_negative_zero",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.56,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "origin": "kill",
+      "call_seq": 7,
+      "target_mutant": "solution.x_order_by_points__mutmut_4",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_negative_and_positive_one",
+      "file": "gen/20261223T062050Z_m6_open_main_06958fd3/m2_open_s1/test_negative_and_positive_one.py",
+      "n_repairs": 1,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": false,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_negative_and_positive_one",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.566,
+          "feedback": "Your test passed on the mutant too: `order_by_points([1, -1])` gives the same result on the original and the mutant. Choose a different input that reaches the changed line and makes its outcome differ."
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_negative_and_positive_two",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.513,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "origin": "kill",
+      "call_seq": 9,
+      "target_mutant": "solution.x_order_by_points__mutmut_16",
+      "phase": "targeting",
+      "status": "accepted_missed_target",
+      "final_name": "test_behavior_of_negation",
+      "file": "gen/20261223T062050Z_m6_open_main_06958fd3/m2_open_s1/test_behavior_of_negation.py",
+      "n_repairs": 1,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": false,
+      "final_kills_target": false,
+      "final_reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_behavior_of_negation",
+          "status": "missed_target",
+          "reason": "the test passed on the mutant, so it does not distinguish the mutant from the original",
+          "passes_original": true,
+          "kills_target": false,
+          "renamed_from": null,
+          "validation_s": 0.535,
+          "feedback": "Your test passed on the mutant too: `order_by_points([1, -1])` gives the same result on the original and the mutant. Choose a different input that reaches the changed line and makes its outcome differ."
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_behavior_of_negation_with_negative_number",
+          "status": "original_failed",
+          "reason": "test_behavior_of_negation_with_negative_number: assert [-3, 3] == [3, -3]\n  \n  At index 0 diff: -3 != 3\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.292,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_sorting_with_duplicate_digit_sums: assert [111, 12, 21, 3] == [3, 12, 21, 111]\n  \n  At index 0 diff: 111 != 3\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_sorting_with_duplicate_digit_sums",
+          "status": "original_failed",
+          "reason": "test_sorting_with_duplicate_digit_sums: assert [111, 12, 21, 3] == [3, 12, 21, 111]\n  \n  At index 0 diff: 111 != 3\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.256,
+          "feedback": "test_sorting_with_duplicate_digit_sums: assert [111, 12, 21, 3] == [3, 12, 21, 111]\n  \n  At index 0 diff: 111 != 3\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_sorting_with_duplicate_digit_sums",
+          "status": "original_failed",
+          "reason": "test_sorting_with_duplicate_digit_sums: assert [111, 12, 21, 3] == [3, 12, 21, 111]\n  \n  At index 0 diff: 111 != 3\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.447,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_sorting_with_large_numbers: assert [111111111, 1...21, 555555555] == [111111111, 1...55, 987654321]\n  \n  At index 2 diff: 987654321 != 555555555\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_sorting_with_large_numbers",
+          "status": "original_failed",
+          "reason": "test_sorting_with_large_numbers: assert [111111111, 1...21, 555555555] == [111111111, 5...89, 987654321]\n  \n  At index 1 diff: 123456789 != 555555555\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.265,
+          "feedback": "test_sorting_with_large_numbers: assert [111111111, 1...21, 555555555] == [111111111, 5...89, 987654321]\n  \n  At index 1 diff: 123456789 != 555555555\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_sorting_with_large_numbers",
+          "status": "original_failed",
+          "reason": "test_sorting_with_large_numbers: assert [111111111, 1...21, 555555555] == [111111111, 1...55, 987654321]\n  \n  At index 2 diff: 987654321 != 555555555\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.294,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_sorting_with_zero_and_positive_numbers",
+      "file": "gen/20261223T062050Z_m6_open_main_06958fd3/m2_open_s1/test_sorting_with_zero_and_positive_numbers.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_sorting_with_zero_and_positive_numbers",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.233,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_sorting_with_negative_and_zero",
+      "file": "gen/20261223T062050Z_m6_open_main_06958fd3/m2_open_s1/test_sorting_with_negative_and_zero.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_sorting_with_negative_and_zero",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.237,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "origin": "more",
+      "call_seq": 11,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 1,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_sorting_with_large_negative_numbers: assert [-111111111, ...5, -123456789] == [-987654321, ...9, -111111111]\n  \n  At index 0 diff: -111111111 != -987654321\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_sorting_with_large_negative_numbers",
+          "status": "original_failed",
+          "reason": "test_sorting_with_large_negative_numbers: assert [-111111111, ...5, -123456789] == [-987654321, ...9, -111111111]\n  \n  At index 0 diff: -111111111 != -987654321\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.246,
+          "feedback": "test_sorting_with_large_negative_numbers: assert [-111111111, ...5, -123456789] == [-987654321, ...9, -111111111]\n  \n  At index 0 diff: -111111111 != -987654321\n  Use -v to get more diff"
+        },
+        {
+          "attempt": 1,
+          "test_name": "test_sorting_with_large_negative_numbers",
+          "status": "original_failed",
+          "reason": "test_sorting_with_large_negative_numbers: assert [-111111111, ...5, -123456789] == [-987654321, ...9, -111111111]\n  \n  At index 0 diff: -111111111 != -987654321\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.274,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_sorting_with_large_numbers: assert [0, -123, 123...54321, 123456] == [-654321, 123... -123, 123, 0]\n  \n  At index 0 diff: 0 != -654321\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_sorting_with_large_numbers",
+          "status": "original_failed",
+          "reason": "test_sorting_with_large_numbers: assert [0, -123, 123...54321, 123456] == [-654321, 123... -123, 123, 0]\n  \n  At index 0 diff: 0 != -654321\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.264,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "rejected",
+      "final_name": null,
+      "file": null,
+      "n_repairs": 0,
+      "first_attempt_valid": false,
+      "final_valid": false,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "original_failed: test_sorting_with_repeated_digit_sums: assert [11, 12, 21, 22] == [11, 21, 12, 22]\n  \n  At index 1 diff: 12 != 21\n  Use -v to get more diff",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_sorting_with_repeated_digit_sums",
+          "status": "original_failed",
+          "reason": "test_sorting_with_repeated_digit_sums: assert [11, 12, 21, 22] == [11, 21, 12, 22]\n  \n  At index 1 diff: 12 != 21\n  Use -v to get more diff",
+          "passes_original": false,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.233,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_sorting_with_single_negative_number",
+      "file": "gen/20261223T062050Z_m6_open_main_06958fd3/m2_open_s1/test_sorting_with_single_negative_number.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_sorting_with_single_negative_number",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.242,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_sorting_with_single_positive_number",
+      "file": "gen/20261223T062050Z_m6_open_main_06958fd3/m2_open_s1/test_sorting_with_single_positive_number.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_sorting_with_single_positive_number",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.236,
+          "feedback": null
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "origin": "more",
+      "call_seq": 15,
+      "target_mutant": null,
+      "phase": "fallback_more",
+      "status": "accepted",
+      "final_name": "test_sorting_with_repeated_zeroes",
+      "file": "gen/20261223T062050Z_m6_open_main_06958fd3/m2_open_s1/test_sorting_with_repeated_zeroes.py",
+      "n_repairs": 0,
+      "first_attempt_valid": true,
+      "final_valid": true,
+      "first_attempt_kills_target": null,
+      "final_kills_target": null,
+      "final_reason": "",
+      "attempts": [
+        {
+          "attempt": 0,
+          "test_name": "test_sorting_with_repeated_zeroes",
+          "status": "accepted",
+          "reason": "",
+          "passes_original": true,
+          "kills_target": null,
+          "renamed_from": null,
+          "validation_s": 0.235,
+          "feedback": null
+        }
+      ]
+    }
+  ],
+  "log_dir": "results/runs/20261223T062050Z_m6_open_main_06958fd3/HumanEval_145__M2__open__s1",
+  "interrupted_attempts": [],
+  "workspace": "HumanEval_145",
+  "run_id": "20261223T062050Z_m6_open_main_06958fd3",
+  "finished_at": "2026-12-23T06:38:06+00:00",
+  "metrics": {
+    "ms": 0.8636363636363636,
+    "n_mutants": 22,
+    "n_killed": 19,
+    "mutmut_status": "ok",
+    "status_counts": {
+      "killed": 19,
+      "survived": 3
+    },
+    "mutant_status": {
+      "solution.x_order_by_points__mutmut_1": "killed",
+      "solution.x_order_by_points__mutmut_2": "killed",
+      "solution.x_order_by_points__mutmut_3": "survived",
+      "solution.x_order_by_points__mutmut_4": "survived",
+      "solution.x_order_by_points__mutmut_5": "killed",
+      "solution.x_order_by_points__mutmut_6": "killed",
+      "solution.x_order_by_points__mutmut_7": "killed",
+      "solution.x_order_by_points__mutmut_8": "killed",
+      "solution.x_order_by_points__mutmut_9": "killed",
+      "solution.x_order_by_points__mutmut_10": "killed",
+      "solution.x_order_by_points__mutmut_11": "killed",
+      "solution.x_order_by_points__mutmut_12": "killed",
+      "solution.x_order_by_points__mutmut_13": "killed",
+      "solution.x_order_by_points__mutmut_14": "killed",
+      "solution.x_order_by_points__mutmut_15": "killed",
+      "solution.x_order_by_points__mutmut_16": "survived",
+      "solution.x_order_by_points__mutmut_17": "killed",
+      "solution.x_order_by_points__mutmut_18": "killed",
+      "solution.x_order_by_points__mutmut_19": "killed",
+      "solution.x_order_by_points__mutmut_20": "killed",
+      "solution.x_order_by_points__mutmut_21": "killed",
+      "solution.x_order_by_points__mutmut_22": "killed"
+    },
+    "coverage": {
+      "status": "ok",
+      "statements": 8,
+      "covered_statements": 8,
+      "line_coverage": 1.0,
+      "branches": 0,
+      "covered_branches": 0,
+      "branch_coverage": null,
+      "missing_lines": [],
+      "pytest_status": "passed"
+    },
+    "flakiness": {
+      "runs": 3,
+      "run_statuses": [
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "n_tests": 12,
+      "flaky_tests": [],
+      "n_flaky": 0,
+      "always_failing": [],
+      "n_always_failing": 0
+    },
+    "budget_units": 15,
+    "calls": 15,
+    "live_calls": 11,
+    "cached_calls": 4,
+    "calls_per_phase": {
+      "initial": 4,
+      "targeting": 6,
+      "fallback_more": 5
+    },
+    "input_tokens": 19989,
+    "output_tokens": 3034,
+    "live_input_tokens": 15440,
+    "live_output_tokens": 2268,
+    "tokens_unknown": false,
+    "wall_clock_s": 292.025,
+    "wall_clock_cache_inclusive_s": 363.587,
+    "refused_calls": 0,
+    "refused_by_purpose": {},
+    "truncated_calls": 0,
+    "truncated_by_purpose": {},
+    "validity": {
+      "generated": 18,
+      "first_attempt_valid": 10,
+      "final_valid": 12,
+      "first_attempt_rate": 0.5555555555555556,
+      "after_repair_rate": 0.6666666666666666,
+      "repair_calls": 9,
+      "valid_after_repair": 2
+    },
+    "per_killed_mutant": {
+      "n_killed": 19,
+      "calls": 0.7894736842105263,
+      "live_calls": 0.5789473684210527,
+      "tokens": 1211.7368421052631,
+      "usd": null
+    },
+    "metrics_wall_clock_s": 1.902
+  }
+}
