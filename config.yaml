@@ -119,9 +119,13 @@ validation:
   blocked_calls: [open, eval, exec, compile, __import__, globals, locals, vars, breakpoint, input, exit, quit]
   block_dunder_access: true
   allowed_dunder_names: [__name__]   # only for an `if __name__ == "__main__":` guard
-  # Attribute names that write to the filesystem or import/run things (D11 refinement, M4).
+  # Attribute names that write to the filesystem or import/run things (D11 refinement, M4), then names under which
+  # an allowed module or a solution exposes a module outside the allowlist (D40).
   blocked_attributes: [write_text, write_bytes, unlink, rmdir, mkdir, makedirs, touch, rename, chmod, chown,
-                       symlink_to, hardlink_to, open, system, popen, importorskip]
+                       symlink_to, hardlink_to, open, system, popen, importorskip,
+                       sys, _sys, os, _os, posix, builtins, bltns, importlib, subprocess, socket, shutil, pathlib,
+                       ctypes, inspect, _sre, _string, contextlib, copyreg, enum, hashlib, numbers, operator, types,
+                       warnings]
   # pytest fixtures giving filesystem, environment or config access (D11 refinement, M4).
   blocked_fixtures: [tmp_path, tmpdir, tmp_path_factory, tmpdir_factory, monkeypatch, request, pytestconfig,
                      pytester, testdir]

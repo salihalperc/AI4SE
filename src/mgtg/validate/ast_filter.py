@@ -14,8 +14,13 @@ Rules (each violation is reported with a rule id, a short detail and the line nu
 - dunder_string:     no string constant containing `__word__`. Covers getattr(x, "__class__"),
                      globals()["__builtins__"], "{0.__class__}".format(x), and string annotations that
                      typing.get_type_hints would eval.
-- dynamic_attribute: getattr/setattr/delattr/hasattr need a constant string attribute name.
-- blocked_attribute: attribute names such as write_text/unlink/mkdir/importorskip/system.
+- dynamic_attribute: getattr/setattr/delattr/hasattr need a constant string attribute name and may only be
+                     called directly (no `functools.reduce(getattr, ...)`, no aliasing).
+- blocked_attribute: attribute names such as write_text/unlink/mkdir/importorskip/system, and (D40) names under
+                     which an allowed module exposes a module outside the allowlist (typing.sys,
+                     collections._sys, re.enum, ...). Checked in `x.name`, `getattr(x, "name")`,
+                     `from m import name` and `case C(name=...)`. The check is on the name, so it also holds
+                     when the module was first assigned to another variable.
 - blocked_fixture:   test parameters naming filesystem or config fixtures (tmp_path, monkeypatch, request, ...).
 - top_level:         at module level only imports, function/class definitions, assignments, docstrings and
                      an `if __name__ == "__main__":` block. Anything else would run at import time.
@@ -114,6 +119,14 @@ def check_code(code: str, policy: FilterPolicy) -> FilterResult:
     def add(rule: str, detail: str, node: ast.AST | None) -> None:
         found.append(Violation(rule, detail, getattr(node, "lineno", None)))
 
+    def check_attribute(name: str, node: ast.AST) -> None:
+        if _DUNDER_RE.fullmatch(name):
+            add("dunder_attribute", f"dunder attribute '.{name}' is not allowed", node)
+        elif name in policy.blocked_attributes:
+            add("blocked_attribute", f"attribute '.{name}' is not allowed", node)
+
+    direct_calls = {id(n.func) for n in ast.walk(tree) if isinstance(n, ast.Call)}
+
     for node in tree.body:
         is_docstring = isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant) and isinstance(node.value.value, str)
         if not (isinstance(node, _TOP_LEVEL_OK) or is_docstring or _is_main_guard(node)):
@@ -130,16 +143,21 @@ def check_code(code: str, policy: FilterPolicy) -> FilterResult:
                 add("import", "relative imports are not allowed", node)
             elif (node.module or "").split(".")[0] not in policy.allowed_imports:
                 add("import", f"import from '{node.module}' is not allowed", node)
+            else:
+                for alias in node.names:
+                    check_attribute(alias.name, node)
         elif isinstance(node, ast.Name):
             if node.id in policy.blocked_names:
                 add("blocked_name", f"use of '{node.id}' is not allowed", node)
             elif _DUNDER_RE.fullmatch(node.id) and node.id not in policy.allowed_dunder_names:
                 add("dunder_name", f"dunder name '{node.id}' is not allowed", node)
+            elif node.id in _ATTR_FUNCS and id(node) not in direct_calls:
+                add("dynamic_attribute", f"'{node.id}' may only be called directly", node)
         elif isinstance(node, ast.Attribute):
-            if _DUNDER_RE.fullmatch(node.attr):
-                add("dunder_attribute", f"dunder attribute '.{node.attr}' is not allowed", node)
-            elif node.attr in policy.blocked_attributes:
-                add("blocked_attribute", f"attribute '.{node.attr}' is not allowed", node)
+            check_attribute(node.attr, node)
+        elif isinstance(node, ast.MatchClass):
+            for name in node.kwd_attrs:
+                check_attribute(name, node)
         elif isinstance(node, ast.Constant) and isinstance(node.value, str):
             if _DUNDER_RE.search(node.value) and node.value not in ("__main__",):
                 add("dunder_string", "string constants containing dunder names are not allowed", node)
@@ -147,6 +165,8 @@ def check_code(code: str, policy: FilterPolicy) -> FilterResult:
             if isinstance(node.func, ast.Name) and node.func.id in _ATTR_FUNCS:
                 if len(node.args) < 2 or not (isinstance(node.args[1], ast.Constant) and isinstance(node.args[1].value, str)):
                     add("dynamic_attribute", f"{node.func.id}() needs a constant string attribute name", node)
+                elif node.args[1].value in policy.blocked_attributes:
+                    check_attribute(node.args[1].value, node)
         elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             for p in _function_params(node):
                 if p in policy.blocked_fixtures:

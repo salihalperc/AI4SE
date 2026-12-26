@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import importlib
+import types
 from pathlib import Path
 
 import pytest
@@ -129,10 +131,7 @@ def test_alias_shadowing_blocked_name_is_rejected():
     assert not check_code(code, POLICY).ok
 
 
-# Known gap (M8, docs/SDD.md section 6.4): an allowed stdlib module exposes `sys` as an attribute, and
-# `sys.modules` gives every loaded module. strict=True: these tests fail as soon as the filter closes the gap, so
-# the marker (and the threat model) must then be updated.
-@pytest.mark.xfail(strict=True, reason="known gap: modules reachable as attributes of allowed modules")
+# D40: allowed modules expose other modules as attributes; `typing.sys.modules` gives every loaded module.
 @pytest.mark.parametrize("module, expr", [
     ("typing", "typing.sys.modules['os'].remove('x')"),
     ("fractions", "fractions.sys.modules['subprocess'].run(['ls'])"),
@@ -140,3 +139,57 @@ def test_alias_shadowing_blocked_name_is_rejected():
 ])
 def test_modules_reached_through_attributes_are_rejected(module, expr):
     assert not check_code(f"import {module}\n\ndef test_x():\n    {expr}\n", POLICY).ok
+
+
+MODULE_ACCESS = {
+    "private_alias": ("import collections\n\ndef test_x():\n    collections._sys.modules\n", "blocked_attribute"),
+    "builtins_via_enum": ("import re\n\ndef test_x():\n    re.enum.bltns\n", "blocked_attribute"),
+    "submodule": ("import collections.abc\n\ndef test_x():\n    collections.abc.sys\n", "blocked_attribute"),
+    "module_in_variable": ("import typing\n\ndef test_x():\n    t = typing\n    t.sys\n", "blocked_attribute"),
+    "import_alias": ("import typing as t\n\ndef test_x():\n    t.sys\n", "blocked_attribute"),
+    "from_import": ("from typing import sys\n\ndef test_x():\n    sys.modules\n", "blocked_attribute"),
+    "from_import_as": ("from typing import sys as s\n\ndef test_x():\n    s.modules\n", "blocked_attribute"),
+    "constant_getattr": ("import typing\n\ndef test_x():\n    getattr(typing, 'sys')\n", "blocked_attribute"),
+    "getattr_as_value": ("import functools\nimport typing\n\ndef test_x():\n"
+                         "    functools.reduce(getattr, ['sys'], typing)\n", "dynamic_attribute"),
+    "match_class": ("import typing\n\ndef test_x():\n    match typing:\n        case object(sys=s):\n"
+                    "            s.modules\n", "blocked_attribute"),
+}
+
+
+@pytest.mark.parametrize("name", sorted(MODULE_ACCESS))
+def test_other_routes_to_a_forbidden_module_are_rejected(name):
+    code, rule = MODULE_ACCESS[name]
+    assert {v.rule for v in check_code(code, POLICY).violations} == {rule}
+
+
+def _exposed_modules(allowed):
+    """(path, attribute) of every module outside the allowlist that is an attribute of an allowed module."""
+    todo = [(name, importlib.import_module(name)) for name in sorted(allowed - {"solution"})]
+    seen, found = set(), []
+    while todo:
+        path, module = todo.pop()
+        if id(module) in seen:
+            continue
+        seen.add(id(module))
+        for attr, value in vars(module).items():
+            if isinstance(value, types.ModuleType):
+                if value.__name__.split(".")[0] in allowed:
+                    todo.append((f"{path}.{attr}", value))
+                else:
+                    found.append((path, attr))
+    return found
+
+
+def test_every_forbidden_module_exposed_by_an_allowed_module_is_blocked():
+    exposed = _exposed_modules(POLICY.allowed_imports)
+    assert ("typing", "sys") in exposed  # the search itself works
+    assert [f"{path}.{attr}" for path, attr in exposed if attr not in POLICY.blocked_attributes] == []
+
+
+def test_allowed_modules_stay_reachable_as_attributes():
+    code = ("import collections.abc\nimport typing\nfrom collections import abc\n\ndef test_x():\n"
+            "    assert isinstance([], collections.abc.Sequence)\n    assert isinstance([], abc.Sized)\n"
+            "    assert typing.collections.Counter('a')['a'] == 1\n")
+    res = check_code(code, POLICY)
+    assert res.ok, res.reason

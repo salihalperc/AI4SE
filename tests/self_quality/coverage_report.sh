@@ -20,8 +20,8 @@ shard experiment tests/test_experiment_runner.py tests/test_experiment_selection
 shard rest tests --ignore=tests/test_generators.py --ignore=tests/test_experiment_runner.py \
   --ignore=tests/test_experiment_selection.py --ignore=tests/test_spend.py \
   $(printf -- '--ignore=%s ' $NEW) -k "not $GAP" &
+shard added_in_m8 $NEW tests/test_ast_filter.py -k "$GAP or test_core_mutants or test_budget_accounting" &
 wait
-shard added_in_m8 $NEW tests/test_ast_filter.py -k "$GAP or test_core_mutants or test_budget_accounting"
 cat "$TMP"/*.res | tee $OUT/tests.txt
 [ -e "$TMP/failed" ] && exit 1
 OLD="$TMP/generators_1 $TMP/generators_2 $TMP/experiment $TMP/rest"
