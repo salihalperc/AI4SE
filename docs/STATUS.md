@@ -1,6 +1,8 @@
 # Project Status
 
-Last updated: 2026-12-26 (M7 analysis code and `scripts/night.sh` written, not yet run on the real data; see "M7").
+Last updated: 2026-12-26 (all experiments and the M7 analysis done; AST filter gap closed, see "D40"; see also
+"HumanEval_154 M1 s3").
+Before: 2026-12-26 (M7 analysis code and `scripts/night.sh` written, not yet run on the real data; see "M7").
 Before: 2026-12-23 (open_main seed 1 stopped at HumanEval_139 M1 by an Ollama repeat-limit abort; fixed as D39, not
 resumed yet).
 Before: 2026-12-22 (M8: docs, tests and coverage done, self-mutation open).
@@ -22,8 +24,8 @@ experiment runner done, Ollama smoke run passed).
 | M3 — LLM layer | done (47d20ce) |
 | M4 — validation and safety | done (eb0bf59) |
 | M5 — generators M1/M2 | done: code, 3-task pilot v2 (2026-12-03 to 12-11) and v3 (2026-12-11) run and analysed; D26-D28 applied (2026-12-12); v4 pilot seeds 1-3 run (2026-12-12) and analysed (2026-12-16); prompts frozen at v4; D29/D30 approved; Haiku pilot (dev set, seed 1) run 2026-12-18 and analysed |
-| M6 — experiment runner | done 2026-12-18: runner, metrics, coverage, post-hoc MS-vs-calls; Ollama smoke run (HumanEval/137, seed 1) passed. closed_main finished 2026-12-22 (S64, 448 cells); open main run not started |
-| M7 — analysis | code and tests done 2026-12-26; run pending until the open_main post-hoc run has finished; see "M7" |
+| M6 — experiment runner | done 2026-12-18: runner, metrics, coverage, post-hoc MS-vs-calls; Ollama smoke run (HumanEval/137, seed 1) passed. closed_main finished 2026-12-22 (S64, 448 cells); open_main finished 2026-12-25 (S20, 140 cells) |
+| M7 — analysis | done 2026-12-26: run on closed_main and open_main, results in `results/analysis/m7_summary.md`; see "M7" |
 | M8 — own code quality + docs | partly done 2026-12-22: docs, new tests and coverage report done; self-mutation scores TBD (runs not finished); see "M8" |
 | M9 — real-world modules, Pynguin, demo | cut down by D38: only the offline replay demo (M9-lite, planned for Thursday 2026-12-24) |
 
@@ -281,7 +283,43 @@ repair call).
 
 S20 (in drawing order): HumanEval/137, 10, 145, 111, 69, 154, 17, 139, 71, 94, 126, 95, 129, 38, 68, 87, 99, 89, 43, 108.
 
-## M7 — analysis code (2026-12-26, not yet run on the real data)
+## D40 — AST filter gap closed (2026-12-26)
+
+- **Gap:** allowed modules expose other modules as attributes, so `typing.sys.modules['os']` passed the filter (found in
+  M8, SDD section 6.4).
+- **Fix:** `validation.blocked_attributes` now also holds the names under which an allowed module exposes a module outside
+  the allowlist (`sys`, `_sys`, `enum`, `types`, `operator`, `contextlib`, ...), plus names such as `os`, `builtins`,
+  `importlib`, `subprocess`, `socket`. The names are checked in `x.name`, `getattr(x, "name")`, `from m import name` and
+  `case C(name=...)`. `getattr` and similar may only be called directly, not passed on as a value. Allowed modules stay
+  reachable (`collections.abc`). The check is on names: a test using its own attribute called `types` is rejected too.
+- **Tests:** the three expected-failure cases now pass as normal tests. New ones cover ten other routes, and one walks
+  the real allowed modules and fails if any exposed module is missing from the list.
+- **Effect on the results: none.** Of the tests the old filter accepted, the new one rejects 0 of 19744 files under
+  `workspaces/**/gen/` and 0 of 19512 under `results/**/suites/` (copies of kept tests; the two sets overlap). Source:
+  `results/self_quality/filter_d40_scan.json`.
+- **Full test suite after the fix** (`results/self_quality/tests.txt`, `coverage.txt`, `coverage.xml`): 492 passed,
+  0 failed, 0 xfailed. Coverage: line 97.7% (4469/4573), branch 91.7% (1121/1222), combined 96.5%. This replaces the
+  figures of 2026-12-22 in "M8".
+- All runs used the old filter. `config.yaml` changed, so its hash differs from the one in the run manifests.
+
+## HumanEval_154 M1 s3 (open_main) — NOT_EVALUATED (2026-12-26)
+
+- The final suite of `HumanEval_154__M1__open__s3` has no MS. mutmut reached the 900 s run limit
+  (`timeouts_s.mutmut_run`) both in the run and in the D35 re-evaluation, after 6 of 15 mutants. It is the only such
+  cell: 139 of 140 in open_main and 448 of 448 in closed_main are `ok`.
+- **Likely cause:** every suite from call 10 on times out, and call 10 added `test_large_pattern_match_with_rotation`,
+  which passes strings of 1,000,000 characters. It passes on the original in time but has to run for each mutant. Not
+  confirmed by a run without this test.
+- **Handling:** the rule fixed before the analysis (see "M7"): no stored value either, so seed 3 is left out of the CUT's
+  M1 mean, which rests on seeds 1 and 2. No test was removed and no limit was changed. The cell has no AUC either.
+- **Effect on E (D8):** E uses final suites only, so this cell does not count. After calls 5-9 its suite killed 12 of 15
+  mutants, but E lists 4 mutants for HumanEval_154. At least one of them is therefore killable, and E is too large by at
+  least 1 for this CUT. The published values follow D8 as defined and were not changed.
+
+## M7 — analysis code (2026-12-26)
+
+Run on the real data on 2026-12-26 (`results/analysis/`). The notes below were written before that run.
+
 
 - `python -m mgtg.analysis.m7` reads only files below `results/` and writes `results/analysis/` (`m7_summary.md`,
   `m7_results.json`, two CSV files, three figures as PNG and PDF). It stops if a planned cell or its post-hoc file is missing.
@@ -1017,7 +1055,7 @@ Findings while running it:
 ## Decisions and deviations from the midterm report
 
 Decided on 2026-11-11 after the kick-off review. They override Section VIII of the report where they differ.
-Later decisions are recorded in the sections above, with their reasons: D18-D34 in the M5 and M6 sections, D35-D39 in
+Later decisions are recorded in the sections above, with their reasons: D18-D34 in the M5 and M6 sections, D35-D40 in
 sections of their own. CLAUDE.md lists all of them.
 
 | # | Decision | Report said | Reason |
@@ -1054,16 +1092,16 @@ sections of their own. CLAUDE.md lists all of them.
 - (closed 2026-12-16) D29 output caps approved and applied (suite 4096, repair 1024, kill 1024).
 - (closed 2026-12-18) D30 secondary metric: `python -m mgtg.experiment.posthoc` (M6); run it after the main runs.
 - (closed 2026-12-22) Haiku main run (closed_main): all 448 S64 cells finished.
-- Open main run not started: Qwen seeds 1, 2, 3 on S20. E (D8) and RQ3 need it.
+- (closed 2026-12-25) Open main run (open_main): Qwen seeds 1, 2, 3 on S20, all 140 cells finished.
 - open_main s1 done: 559 calls, 63 replayed from cache (2026-12-18 to 2026-12-23), 1 length-capped, 1 repeat-limit (D39).
-- Analysis (M7): E (D8), statistics as fixed in D37, tables and figures from cells.csv and posthoc.csv.
+- (closed 2026-12-26) Analysis (M7): E (D8), statistics as fixed in D37, tables and figures from cells.csv and posthoc.csv.
 - (closed 2026-12-18) Closed-model pilot (dev set, seed 1) run and analysed; spend $0.0491.
 - (closed 2026-12-18) D25 re-check on Haiku: the rule fired for kill calls; decided as D31 (kill cap 4096).
 - (closed 2026-12-18) Refusal handling: decided as D32 (like D24 truncation).
 - (closed 2026-12-18) Spend cap for the main closed-model run: D33, $3.50 at first, raised the same day to $4.00.
 - (closed 2026-12-18) M6 subject sets: D34; selection committed before any run.
 - M8: self-mutation runs of the four core modules not finished, scores TBD; see "M8".
-- M8, after the open main run (D38 freeze): close the AST filter gap (SDD section 6.4).
+- (closed 2026-12-26) M8: AST filter gap (SDD section 6.4), closed as D40.
 - M8: `validation.sandbox_cpu_margin_s` in config.yaml is never read (`sandbox.py` uses its own default, also 5 s).
   Either wire it or remove it.
 - D27 with zero survivors: M2 stops without the fallback (interpretation, to confirm).

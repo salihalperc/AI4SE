@@ -1,7 +1,7 @@
 # Software Requirements Specification (SRS)
 
 Mutation-Guided LLM Unit Test Generation (`mgtg`), COM4541 Project #27. Structured in the spirit of IEEE 830.
-Version of 2026-12-22 (milestone M8). Design: `docs/SDD.md`. Decisions D1-D38: `docs/STATUS.md`.
+Version of 2026-12-22 (milestone M8). Design: `docs/SDD.md`. Decisions D1-D40: `docs/STATUS.md`.
 
 ## 1. Introduction
 

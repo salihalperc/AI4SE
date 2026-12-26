@@ -24,8 +24,8 @@ Final deliverables: working code, experiment results, an IEEE conference paper, 
 - M3 (optional, HumanEval only): Pynguin. (dropped, D38: future work)
 
 ## Fixed experimental rules
-Decisions D1-D38 (D1-D14 2026-11-11, D15-D22 2026-12-03, D23-D25 2026-12-11, D26-D28 2026-12-12, D29-D30
-2026-12-16, D31-D34 2026-12-18, D35-D38 2026-12-22) override the midterm report where they differ; reasons are in
+Decisions D1-D40 (D1-D14 2026-11-11, D15-D22 2026-12-03, D23-D25 2026-12-11, D26-D28 2026-12-12, D29-D30
+2026-12-16, D31-D34 2026-12-18, D35-D38 2026-12-22, D39 2026-12-23, D40 2026-12-26) override the midterm report where they differ; reasons are in
 `docs/STATUS.md` ("Decisions and deviations from the midterm report"). All values live in config.yaml.
 - D1: Same budget B of LLM calls per CUT for M1 and M2, and **every call counts, including repair calls**.
   B = 15, k = 2, r = 1.
@@ -118,6 +118,12 @@ Decisions D1-D38 (D1-D14 2026-11-11, D15-D22 2026-12-03, D23-D25 2026-12-11, D26
   (M3) are dropped and reported as future work. The live demo replays a recorded run step by step, offline (M9-lite,
   Thursday 2026-12-24). Until the open-model runs (open_main, seeds 1-3) are finished: no change under `src/` or to
   `config.yaml`, and no Ollama use outside those runs.
+- D39 (2026-12-23): Ollama's HTTP 500 "token repeat limit reached" is handled like an answer cut at the output cap
+  (D24): counts toward B, logged as `truncated` with `stop_reason: "repeat_limit"`, no format repair, no retry, the
+  generator moves on. Its token counts are unknown (null), so the cell's token totals are a lower bound. Every other
+  HTTP error stays fatal. Authorised exception to the D38 freeze.
+- D40 (2026-12-26, after all runs): the AST filter also blocks the attribute names under which an allowed module exposes
+  a module outside the allowlist (`typing.sys`, `collections._sys`, `re.enum`, ...; `validation.blocked_attributes`).
 - Paid runs: `spending.max_cost_usd` is a hard cap per output dir (all invocations). Every paid request is written
   as `pending` to `<out>/spend.jsonl` before it is sent and `completed`/`failed` after; unfinished requests count
   at their worst case. The pilot needs `--i-approve-paid-call` and prints the estimate first.

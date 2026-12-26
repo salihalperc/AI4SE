@@ -1,7 +1,7 @@
 # Software Design Description (SDD)
 
 Mutation-Guided LLM Unit Test Generation (`mgtg`). Structured in the spirit of IEEE 1016.
-Version of 2026-12-22 (milestone M8). Requirements: `docs/SRS.md`. Decisions D1-D38: `docs/STATUS.md`.
+Version of 2026-12-22 (milestone M8). Requirements: `docs/SRS.md`. Decisions D1-D40: `docs/STATUS.md`.
 
 ## 1. Introduction
 
@@ -295,8 +295,8 @@ The filter rejects what it cannot clearly allow. The lists are in `config.yaml` 
 | `import` | modules outside the allowlist, relative imports |
 | `blocked_name` | `open`, `eval`, `exec`, `__import__` and others, also as aliases |
 | `dunder_name`, `dunder_attribute`, `dunder_string` | access through `__names__`, also inside strings |
-| `dynamic_attribute` | `getattr` and similar with a name computed at run time |
-| `blocked_attribute`, `blocked_fixture` | file and process methods; fixtures such as `tmp_path`, `monkeypatch` |
+| `dynamic_attribute` | `getattr` and similar with a name computed at run time, or passed on as a value |
+| `blocked_attribute`, `blocked_fixture` | file and process methods, modules exposed by allowed modules (D40); fixtures such as `tmp_path`, `monkeypatch` |
 | `top_level` | statements that would run at import time |
 
 ### 6.3 Sandboxed Execution
@@ -316,12 +316,11 @@ The filter rejects what it cannot clearly allow. The lists are in `config.yaml` 
 2. **No operating-system network sandbox.** Network modules are blocked only by the import allowlist.
 3. **No file-system isolation.** The child process runs as the same user and could read or write by absolute path if the
    filter let such code through.
-4. **The AST filter can be bypassed through module attributes.** Allowed modules expose others, for example
-   `typing.sys.modules['os']`. The filter accepts this, and then gaps 2 and 3 apply. It was found in M8 and is recorded
-   as expected-failure tests in `tests/test_ast_filter.py`. No generated test and no kept suite file in the saved runs
-   contains the pattern (`results/self_quality/filter_gap_scan.json`). The fix, blocking `sys`, `modules` and similar
-   attribute names, waits until the open-model runs are finished, because `src/` and `config.yaml` are frozen until
-   then.
+4. **The AST filter checks names, not values.** The bypass through module attributes (`typing.sys.modules['os']`) found
+   in M8 was closed after the runs (D40): the names under which allowed modules expose other modules are blocked, and a
+   test compares the list with the real modules. No saved generated test is affected
+   (`results/self_quality/filter_d40_scan.json`). Other routes remain, for example strings that `typing.get_type_hints`
+   evaluates or the helpers of the `pytest` module, and then gaps 2 and 3 apply.
 
 Running the experiment in a container without network and with a memory limit would close gaps 1 to 3 and limit gap 4.
 This is future work.
@@ -394,7 +393,7 @@ sequenceDiagram
 | NFR-12, NFR-13 | `generators/pilot.py`, `generators/m2_mutation_guided.py` |
 
 ## 9. Decision Log
-Design decisions are not repeated here. `docs/STATUS.md` gives each decision (D1-D38) with its reason and date;
+Design decisions are not repeated here. `docs/STATUS.md` gives each decision (D1-D40) with its reason and date;
 `CLAUDE.md` lists the rules that follow from them. The ones that shape this design most: D1 (budget), D2 (same validation
 for both methods), D7 (status mapping), D11 (filter), D14 (fresh copies), D18 and D27 (when targeting ends), D24 and D32
 (cut-off and refused answers), D26 (feedback after a missed target), D30 and D35 (post-hoc evaluation).

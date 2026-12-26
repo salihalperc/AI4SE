@@ -11,7 +11,7 @@ the mutation score, measured with mutmut.
 | `docs/Midterm_Report.pdf` | Method and research questions |
 | `docs/SRS.md` | Requirements and the tests that check them |
 | `docs/SDD.md` | Architecture, M2 loop, data formats, security design and known gaps |
-| `docs/STATUS.md` | Milestones, decisions D1-D38 with reasons, deviations from the report |
+| `docs/STATUS.md` | Milestones, decisions D1-D40 with reasons, deviations from the report |
 
 ## Setup (macOS / Linux)
 
@@ -47,7 +47,7 @@ command.
 | 4 | Main run, open model | `python -m mgtg.experiment.runner --model open --seeds 1 --run-name open_main` (then seeds 2, 3) | `results/experiment/open_main/` |
 | 5 | Main run, closed model (**paid**) | `python -m mgtg.experiment.runner --model closed --seeds 1 2 3 --run-name closed_main --exclude-cuts HumanEval_39` | `results/experiment/closed_main/` |
 | 6 | Re-evaluate final suites, MS vs calls | `python -m mgtg.experiment.posthoc --run-name closed_main --exclude-cuts HumanEval_39` | `posthoc/` and `posthoc.csv` in the run's directory |
-| 7 | Statistics, tables, figures | milestone M7, not implemented yet | |
+| 7 | Statistics, tables, figures | `python -m mgtg.analysis.m7` (needs stage 6 for both runs) | `results/analysis/` |
 
 Stage 5 only prints an estimate and stops. It sends requests only if you add `--i-approve-paid-call`, and it stops at
 the spending cap in `config.yaml`. HumanEval_39 is excluded because its mutation analysis exhausts the memory (D36).
@@ -63,8 +63,13 @@ The dataset is committed at `data/humaneval/HumanEval.jsonl.gz` (MIT license, Op
 
 ## Where the results are
 
+**Start with [`results/analysis/m7_summary.md`](results/analysis/m7_summary.md)**: mutation scores, coverage, validity,
+statistical tests, possibly equivalent mutants and cost of the main experiment.
+
 | Path | Contents |
 |---|---|
+| `results/analysis/` | The M7 summary, its data (`m7_results.json`, `per_cut.csv`, `equivalent.csv`) and the figures |
+| `results/experiment/<run>/posthoc.csv`, `posthoc/` | Re-evaluated final MS (D35) and MS after each call (D30) |
 | `results/experiment/<run>/cells.csv` | One row per cell (method, model, seed, function): MS, coverage, validity, calls, tokens, cost |
 | `results/experiment/<run>/cells/*.json` | Full record of each cell, including every generated test's outcome |
 | `results/experiment/<run>/manifest.json` | Versions, configuration, prompts and hardware of each invocation |
