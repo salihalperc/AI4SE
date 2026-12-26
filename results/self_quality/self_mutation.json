@@ -1,0 +1,311 @@
+{
+ "ast_filter": {
+  "module": "src/mgtg/validate/ast_filter.py",
+  "scope": "whole module",
+  "after": {
+   "mutants_run": 251,
+   "killed": 243,
+   "ms": 0.9681274900398407,
+   "status_counts": {
+    "killed": 243,
+    "survived": 8
+   },
+   "run": {
+    "seconds": 51.9,
+    "max_children": 6,
+    "rc": 0
+   },
+   "per_function": {
+    "FilterPolicy.from_config": {
+     "killed": 15
+    },
+    "Violation.__str__": {
+     "killed": 4
+    },
+    "is_main_guard": {
+     "killed": 21
+    },
+    "function_params": {
+     "killed": 1
+    },
+    "check_code": {
+     "killed": 202,
+     "not_killed": 8
+    }
+   },
+   "not_killed": [
+    {
+     "mutant": "x_check_code__mutmut_24",
+     "status": "survived",
+     "diff": [
+      "-        found.append(Violation(rule, detail, getattr(node, \"lineno\", None)))",
+      "+        found.append(Violation(rule, detail, getattr(node, \"lineno\", )))"
+     ]
+    },
+    {
+     "mutant": "x_check_code__mutmut_90",
+     "status": "survived",
+     "diff": [
+      "-            elif (node.module or \"\").split(\".\")[0] not in policy.allowed_imports:",
+      "+            elif (node.module or \"XXXX\").split(\".\")[0] not in policy.allowed_imports:"
+     ]
+    },
+    {
+     "mutant": "x_check_code__mutmut_103",
+     "status": "survived",
+     "diff": [
+      "-                    check_attribute(alias.name, node)",
+      "+                    check_attribute(alias.name, None)"
+     ]
+    },
+    {
+     "mutant": "x_check_code__mutmut_131",
+     "status": "survived",
+     "diff": [
+      "-                add(\"dynamic_attribute\", f\"'{node.id}' may only be called directly\", node)",
+      "+                add(\"dynamic_attribute\", None, node)"
+     ]
+    },
+    {
+     "mutant": "x_check_code__mutmut_132",
+     "status": "survived",
+     "diff": [
+      "-                add(\"dynamic_attribute\", f\"'{node.id}' may only be called directly\", node)",
+      "+                add(\"dynamic_attribute\", f\"'{node.id}' may only be called directly\", None)"
+     ]
+    },
+    {
+     "mutant": "x_check_code__mutmut_143",
+     "status": "survived",
+     "diff": [
+      "-                check_attribute(name, node)",
+      "+                check_attribute(name, None)"
+     ]
+    },
+    {
+     "mutant": "x_check_code__mutmut_180",
+     "status": "survived",
+     "diff": [
+      "-                    check_attribute(node.args[1].value, node)",
+      "+                    check_attribute(node.args[1].value, None)"
+     ]
+    },
+    {
+     "mutant": "x_check_code__mutmut_208",
+     "status": "survived",
+     "diff": [
+      "-    found.sort(key=lambda v: (v.line or 0, v.rule))",
+      "+    found.sort(key=lambda v: (v.line or 1, v.rule))"
+     ]
+    }
+   ]
+  }
+ },
+ "score": {
+  "module": "src/mgtg/mutation/score.py",
+  "scope": "whole module",
+  "after": {
+   "mutants_run": 44,
+   "killed": 44,
+   "ms": 1.0,
+   "status_counts": {
+    "killed": 44
+   },
+   "run": {
+    "seconds": 1.3,
+    "max_children": 6,
+    "rc": 0
+   },
+   "per_function": {
+    "map_statuses": {
+     "killed": 4
+    },
+    "mutation_score": {
+     "killed": 40
+    }
+   },
+   "not_killed": []
+  }
+ },
+ "dto": {
+  "module": "src/mgtg/llm/dto.py",
+  "scope": "whole module",
+  "after": {
+   "mutants_run": 72,
+   "killed": 66,
+   "ms": 0.9166666666666666,
+   "status_counts": {
+    "killed": 66,
+    "survived": 6
+   },
+   "run": {
+    "seconds": 5.3,
+    "max_children": 6,
+    "rc": 0
+   },
+   "per_function": {
+    "inline": {
+     "killed": 57,
+     "not_killed": 4
+    },
+    "wire_schema": {
+     "killed": 9,
+     "not_killed": 2
+    }
+   },
+   "not_killed": [
+    {
+     "mutant": "x__inline__mutmut_8",
+     "status": "survived",
+     "diff": [
+      "-            name = node[\"$ref\"].rsplit(\"/\", 1)[-1]",
+      "+            name = node[\"$ref\"].rsplit(\"/\", )[-1]"
+     ]
+    },
+    {
+     "mutant": "x__inline__mutmut_13",
+     "status": "survived",
+     "diff": [
+      "-            name = node[\"$ref\"].rsplit(\"/\", 1)[-1]",
+      "+            name = node[\"$ref\"].rsplit(\"/\", 2)[-1]"
+     ]
+    },
+    {
+     "mutant": "x__inline__mutmut_14",
+     "status": "survived",
+     "diff": [
+      "-            name = node[\"$ref\"].rsplit(\"/\", 1)[-1]",
+      "+            name = node[\"$ref\"].rsplit(\"/\", 1)[+1]"
+     ]
+    },
+    {
+     "mutant": "x__inline__mutmut_21",
+     "status": "survived",
+     "diff": [
+      "-            return _inline(copy.deepcopy(defs[name]), defs)",
+      "+            return _inline(copy.copy(defs[name]), defs)"
+     ]
+    },
+    {
+     "mutant": "x_wire_schema__mutmut_7",
+     "status": "survived",
+     "diff": [
+      "-    return _inline(full, full.get(\"$defs\", {}))",
+      "+    return _inline(full, full.get(\"$defs\", None))"
+     ]
+    },
+    {
+     "mutant": "x_wire_schema__mutmut_9",
+     "status": "survived",
+     "diff": [
+      "-    return _inline(full, full.get(\"$defs\", {}))",
+      "+    return _inline(full, full.get(\"$defs\", ))"
+     ]
+    }
+   ]
+  }
+ },
+ "common": {
+  "module": "src/mgtg/generators/common.py",
+  "scope": [
+   "xǁCallBudgetǁcharge",
+   "xǁGenSettingsǁoutput_cap_for",
+   "xǁGenContextǁcall",
+   "xǁGenContextǁprocess_test",
+   "xǁGenContextǁrecord_unparsed_call",
+   "x_unparsed_status",
+   "x_call_seed",
+   "x_cell_summary",
+   "x__reason_counts"
+  ],
+  "after": {
+   "mutants_run": 563,
+   "killed": 558,
+   "ms": 0.9911190053285968,
+   "status_counts": {
+    "killed": 558,
+    "survived": 5
+   },
+   "run": {
+    "seconds": 192.1,
+    "max_children": 6,
+    "rc": 0
+   },
+   "per_function": {
+    "CallBudget.charge": {
+     "killed": 5
+    },
+    "GenSettings.output_cap_for": {
+     "killed": 18
+    },
+    "GenContext.call": {
+     "killed": 85
+    },
+    "GenContext.process_test": {
+     "killed": 187,
+     "not_killed": 1
+    },
+    "GenContext.record_unparsed_call": {
+     "killed": 51,
+     "not_killed": 1
+    },
+    "unparsed_status": {
+     "killed": 10
+    },
+    "call_seed": {
+     "killed": 11
+    },
+    "cell_summary": {
+     "killed": 167,
+     "not_killed": 1
+    },
+    "reason_counts": {
+     "killed": 24,
+     "not_killed": 2
+    }
+   },
+   "not_killed": [
+    {
+     "mutant": "xǁGenContextǁprocess_test__mutmut_29",
+     "status": "survived",
+     "diff": [
+      "-    for i in range(self.settings.r + 1):",
+      "+    for i in range(self.settings.r + 2):"
+     ]
+    },
+    {
+     "mutant": "xǁGenContextǁrecord_unparsed_call__mutmut_17",
+     "status": "survived",
+     "diff": [
+      "-                     target_mutant=target.name if target else None, status=\"rejected\", phase=self.phase,",
+      "+                     target_mutant=target.name if target else None, phase=self.phase,"
+     ]
+    },
+    {
+     "mutant": "x_cell_summary__mutmut_113",
+     "status": "survived",
+     "diff": [
+      "-                \"live_latency_s\": round(u.latency_s - u.cached_latency_s, 3),",
+      "+                \"live_latency_s\": round(u.latency_s - u.cached_latency_s, 4),"
+     ]
+    },
+    {
+     "mutant": "x__reason_counts__mutmut_10",
+     "status": "survived",
+     "diff": [
+      "-            key = r.final_reason.split(\":\", 1)[0] or \"unknown\"",
+      "+            key = r.final_reason.split(\":\", )[0] or \"unknown\""
+     ]
+    },
+    {
+     "mutant": "x__reason_counts__mutmut_13",
+     "status": "survived",
+     "diff": [
+      "-            key = r.final_reason.split(\":\", 1)[0] or \"unknown\"",
+      "+            key = r.final_reason.split(\":\", 2)[0] or \"unknown\""
+     ]
+    }
+   ]
+  }
+ }
+}

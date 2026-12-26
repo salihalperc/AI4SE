@@ -95,8 +95,10 @@ def collect(dest: Path, module: str) -> dict:
             "from mutmut.stats import status_by_exit_code as S;p=sys.argv[1];"
             "m=json.loads(Path('mutants',p+'.meta').read_text())['exit_code_by_key'];"
             "c=Path('mutants',p).read_text();"
-            "print(json.dumps([[n,S[e],get_diff_for_mutant(n,source=c,path=p)] for n,e in m.items() if e is not None]))")
-    rows = json.loads(subprocess.run([sys.executable, "-c", code, module], cwd=dest, capture_output=True, text=True,
+            "K=sys.argv[2:];"  # diffs are slow and only kept for mutants that were not killed
+            "print(json.dumps([[n,S[e],'' if S[e] in K else get_diff_for_mutant(n,source=c,path=p)] "
+            "for n,e in m.items() if e is not None]))")
+    rows = json.loads(subprocess.run([sys.executable, "-c", code, module, *sorted(KILLED)], cwd=dest, capture_output=True, text=True,
                                      check=True).stdout)
     per_fn: dict[str, Counter] = {}
     alive = []
