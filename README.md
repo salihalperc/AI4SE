@@ -61,6 +61,25 @@ python -m mgtg.llm.smoke --provider ollama --task HumanEval/0
 The dataset is committed at `data/humaneval/HumanEval.jsonl.gz` (MIT license, OpenAI) and checked against a SHA-256 in
 `config.yaml`.
 
+## Demo
+
+Replays one cell of the experiment step by step: every call, the generated tests, the filter and test verdicts, the
+targeted mutant, and the mutation score after each call. The model's answers come from the response cache
+(`results/cache/`); the filter, the tests and mutmut run live. It needs no Ollama, no network and no API key, and costs
+nothing.
+
+```bash
+python -m mgtg.demo --model open --pause       # HumanEval_126, seed 2: a test misses its mutant, the repair kills it
+python -m mgtg.demo --model closed --pause     # HumanEval_134, seed 1: two targeted tests kill their mutants
+```
+
+`--pause` waits for Enter between steps. Choose another cell with `--cut`, `--method` (M1 or M2) and `--seed`, for example
+`python -m mgtg.demo --cut HumanEval_43 --method M2 --model open --seed 3` (all mutants die at the first call, so it has
+no targeting phase). If an answer is not in the cache, the demo stops with exit code 3 and calls no model.
+
+The demo needs `workspaces/` (stage 1) and `results/cache/`. Both are git-ignored, so on a fresh clone the cache must be
+copied from the machine that ran the experiment. Output goes to a new temporary directory, never to `results/`.
+
 ## Where the results are
 
 **Start with [`results/analysis/m7_summary.md`](results/analysis/m7_summary.md)**: mutation scores, coverage, validity,

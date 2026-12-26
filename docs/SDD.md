@@ -10,7 +10,7 @@ This document explains how the system is built and why: its components, the M2 l
 security design.
 
 ### 1.2 Scope
-It covers the code under `src/mgtg/`. The replay demo (D38) is not built yet.
+It covers the code under `src/mgtg/`, including the replay demo (4.9).
 
 ### 1.3 Definitions and References
 Terms are defined in `docs/SRS.md`, section 1.3. The method comes from `docs/Midterm_Report.pdf`; where the two differ,
@@ -117,6 +117,7 @@ flowchart LR
 | `validate` | Static filter, checks on the original and on a mutant, sandbox | `check_code`, `passes_on_original`, `fails_on_mutant`, `run_pytest` |
 | `generators` | M1, M2, their shared pipeline, tracked execution of a cell | `run_m1`, `run_m2`, `run_tracked_gen_cell` |
 | `experiment` | Subject selection, main runner, metrics, post-hoc evaluation | `python -m mgtg.experiment.runner`, `...posthoc` |
+| `demo.py` | Offline replay of one cell (D38) | `python -m mgtg.demo` |
 | `analysis` | Statistics, tables and figures of the main experiment (M7); reports on the pilots | `python -m mgtg.analysis.m7`, `...pilot_analysis` |
 
 ## 4. Detailed Design
@@ -231,6 +232,12 @@ distinct suite, and compares the final one with the stored result (D30, D35).
 the method fixed in D37: paired Wilcoxon tests, effect sizes with bootstrap intervals and Holm correction. It writes the
 tables and figures to `results/analysis/`; the results are in `results/analysis/m7_summary.md`. The other modules report on
 the pilots.
+
+### 4.9 Replay Demo
+`demo.py` runs `run_m1` or `run_m2` on one cell again and prints each step. `DemoContext` extends `GenContext`: every
+method calls the original one and only adds output. The client has the experiment's cache keys, but its cache is read-only
+and its transport is removed, so a missing answer ends the demo instead of calling a model. The workspace is copied to a
+temporary directory; `results/` and `workspaces/` are only read.
 
 ## 5. Data Design
 

@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-26 (all experiments and the M7 analysis done; AST filter gap closed, see "D40"; see also
+Last updated: 2026-12-26 (replay demo done, see "M9-lite"; all experiments and the M7 analysis done; AST filter gap closed, see "D40"; see also
 "HumanEval_154 M1 s3").
 Before: 2026-12-26 (M7 analysis code and `scripts/night.sh` written, not yet run on the real data; see "M7").
 Before: 2026-12-23 (open_main seed 1 stopped at HumanEval_139 M1 by an Ollama repeat-limit abort; fixed as D39, not
@@ -27,7 +27,7 @@ experiment runner done, Ollama smoke run passed).
 | M6 — experiment runner | done 2026-12-18: runner, metrics, coverage, post-hoc MS-vs-calls; Ollama smoke run (HumanEval/137, seed 1) passed. closed_main finished 2026-12-22 (S64, 448 cells); open_main finished 2026-12-25 (S20, 140 cells) |
 | M7 — analysis | done 2026-12-26: run on closed_main and open_main, results in `results/analysis/m7_summary.md`; see "M7" |
 | M8 — own code quality + docs | done 2026-12-26: docs, new tests, coverage report and self-mutation (98.0% over four core modules); see "M8" |
-| M9 — real-world modules, Pynguin, demo | cut down by D38: only the offline replay demo (M9-lite, planned for Thursday 2026-12-24) |
+| M9 — real-world modules, Pynguin, demo | cut down by D38: only the offline replay demo, done 2026-12-26; see "M9-lite" |
 
 ## M0 — what was done
 
@@ -282,6 +282,19 @@ the old refusal test, which expected a format repair) and `test_generators.py` (
 repair call).
 
 S20 (in drawing order): HumanEval/137, 10, 145, 111, 69, 154, 17, 139, 71, 94, 126, 95, 129, 38, 68, 87, 99, 89, 43, 108.
+
+## M9-lite — replay demo (2026-12-26)
+
+- `python -m mgtg.demo` (`src/mgtg/demo.py`) runs one cell again from the response cache and prints each step. The filter,
+  the sandboxed tests, mutmut and coverage run live. A request that is not in the cache ends it with exit code 3.
+- Default cells: open HumanEval_126 M2 seed 2 (the first targeted test misses, its repair kills the mutant) and closed
+  HumanEval_134 M2 seed 1 (two targeted mutants, both killed).
+- Checked with the network blocked by macOS (`sandbox-exec`) and no API key, on seven commands: the two defaults,
+  HumanEval_43 (M2 seeds 1 and 3, M1 seed 1) and HumanEval_99 (M2 seed 3) give the recorded MS, calls and mutant
+  outcomes; an unknown seed aborts. No file under `results/` or `workspaces/` changed.
+- Not every cell was tried. A cell with a timed-out request, or whose error text differs between runs, would abort.
+- Tests: `tests/test_demo.py` (12, all pass): cache only, abort on a miss, nothing written in the project, `.env` not read.
+- The cache is git-ignored: the demo runs only where `results/cache/` exists.
 
 ## D40 — AST filter gap closed (2026-12-26)
 
